@@ -16,6 +16,7 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.util.Comparator;
 import java.util.concurrent.CompletableFuture;
 
 public class DMZBlockTagGenerator extends BlockTagsProvider {
@@ -161,11 +162,13 @@ public class DMZBlockTagGenerator extends BlockTagsProvider {
 				.add(MainBlocks.GRAVITY_DEVICE.get());
 
 
-		for (DragonBallSetDefinition setDefinition : DragonBallDefinitions.getBallSets()) {
-			for (RegistryObject<Block> block : MainBlocks.getDragonBallBlocks(setDefinition.getId()).values()) {
-				this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(block.get());
-			}
-		}
+		// Map.copyOf iteration is salted per JVM: sort by set id and registry name so the tag's
+		// byte order is stable across runs and the CI drift gate can mean something.
+		DragonBallDefinitions.getBallSets().stream()
+				.sorted(Comparator.comparing(DragonBallSetDefinition::getId))
+				.forEach(setDefinition -> MainBlocks.getDragonBallBlocks(setDefinition.getId()).values().stream()
+						.sorted(Comparator.comparing(block -> block.getId().toString()))
+						.forEach(block -> this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(block.get())));
 
 		this.tag(BlockTags.MINEABLE_WITH_SHOVEL)
 				.add(MainBlocks.NAMEK_GRASS_BLOCK.get())

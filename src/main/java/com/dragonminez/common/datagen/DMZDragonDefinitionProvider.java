@@ -10,8 +10,10 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 
 import java.nio.file.Path;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 public class DMZDragonDefinitionProvider implements DataProvider {
@@ -29,8 +31,13 @@ public class DMZDragonDefinitionProvider implements DataProvider {
 			future = CompletableFuture.allOf(future, save(cachedOutput, definition.toJson(), "dragonballs/" + definition.getId() + "/definitions/ballset.json"));
 		}
 
+		// One radar.json per set: earth_radar and fused_radar both claim the earth set, and two
+		// saves onto one path race per run. Bootstrap order decides - first registered wins, the
+		// other stays code-only at runtime.
+		Set<String> radarSetsWritten = new HashSet<>();
 		for (DragonRadarDefinition definition : DragonBallDefinitions.getBootstrapRadars()) {
-			if (definition.getBallSetId() != null && setsById.containsKey(definition.getBallSetId())) {
+			if (definition.getBallSetId() != null && setsById.containsKey(definition.getBallSetId())
+					&& radarSetsWritten.add(definition.getBallSetId())) {
 				future = CompletableFuture.allOf(future, save(cachedOutput, definition.toJson(), "dragonballs/" + definition.getBallSetId() + "/definitions/radar.json"));
 			}
 		}
