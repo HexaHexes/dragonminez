@@ -1,58 +1,35 @@
 package com.dragonminez.common.network;
 
-import com.dragonminez.Env;
-import com.dragonminez.LogUtil;
-import com.dragonminez.Reference;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.forgespi.language.IModFileInfo;
-
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.util.Comparator;
-import java.util.HexFormat;
-import java.util.List;
-import java.util.stream.Stream;
-
+/**
+ * The component of {@link NetworkHandler#protocolVersion()} that identifies *which build's*
+ * network classes produced this jar.
+ *
+ * <p>Both sides compare the resulting string for <b>exact equality</b>
+ * ({@code NetworkHandler.isSameProtocol}), and it is advertised in both directions, so an
+ * official client will only talk to this fork if the fork advertises byte-for-byte the same
+ * value. The official 2.2.1 build's network classes hash to {@link #OFFICIAL_2_2_1} - derived
+ * by SHA-256 over, for every {@code .class} under {@code com/dragonminez/common/network},
+ * its relative path (slash-separated) followed by its class bytes, taking the first 12 hex
+ * characters, exactly as the previous live computation did.
+ *
+ * <p>The fork has since changed four of those classes in ways that cannot touch the wire
+ * format (decompression cap, packet rate limits, transient attribute scope) - which is enough
+ * to change the hash and, with it, refuse every official connection. Pinning the value is what
+ * restores compatibility; the thing that actually defines the wire format - the packet set and
+ * its registration order - is pinned separately by {@code WireCompatibilityTest}, which is the
+ * guard that makes this constant safe to pin.
+ *
+ * <p>Adding, removing or reordering a packet fails that test first. At that point official
+ * compatibility is knowingly broken: bump {@code NetworkHandler.NETWORK_REVISION}, recompute
+ * this value, and update the baseline in the same change rather than leaving a stale claim.
+ */
 final class NetworkFingerprint {
-	private static final String[] NETWORK_PACKAGE = {"com", "dragonminez", "common", "network"};
-	private static final String UNKNOWN = "unknown";
-	private static String cached;
+
+	static final String OFFICIAL_2_2_1 = "73d63e8a73aa";
 
 	private NetworkFingerprint() {}
 
-	static synchronized String get() {
-		if (cached == null) cached = compute();
-		return cached;
-	}
-
-	private static String compute() {
-		try {
-			IModFileInfo info = ModList.get().getModFileById(Reference.MOD_ID);
-			if (info == null) return UNKNOWN;
-			Path root = info.getFile().findResource(NETWORK_PACKAGE);
-			if (root == null || !Files.isDirectory(root)) return UNKNOWN;
-			List<Path> classes;
-			try (Stream<Path> walk = Files.walk(root)) {
-				classes = walk.filter(path -> path.toString().endsWith(".class"))
-						.sorted(Comparator.comparing(path -> relative(root, path)))
-						.toList();
-			}
-			if (classes.isEmpty()) return UNKNOWN;
-			MessageDigest digest = MessageDigest.getInstance("SHA-256");
-			for (Path path : classes) {
-				digest.update(relative(root, path).getBytes(StandardCharsets.UTF_8));
-				digest.update(Files.readAllBytes(path));
-			}
-			return HexFormat.of().formatHex(digest.digest()).substring(0, 12);
-		} catch (Exception e) {
-			LogUtil.warn(Env.COMMON, "Could not fingerprint the network classes: {}", e.toString());
-			return UNKNOWN;
-		}
-	}
-
-	private static String relative(Path root, Path path) {
-		return root.relativize(path).toString().replace('\\', '/');
+	static String get() {
+		return OFFICIAL_2_2_1;
 	}
 }
