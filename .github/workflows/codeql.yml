@@ -60,9 +60,11 @@ jobs:
           # repos where the PAT is not granted (pseudocore-curios junit model).
           PACKAGE_READ_TOKEN: ${{ secrets.PACKAGE_READ_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.PACKAGE_READ_TOKEN || github.token }}
-        # --no-build-cache forces javac to run: a FROM-CACHE compileJava runs no
+        # compileJava only: runData crashes under the CodeQL environment
+# (moddev unionfs cannot read /META-INF/versions there) and extraction
+# only needs classes. --no-build-cache forces javac to run: a FROM-CACHE
         # compiler and CodeQL fails with "no source code seen during build".
-        run: ./gradlew clean assemble --no-build-cache --no-daemon --stacktrace
+        run: ./gradlew clean compileJava --no-build-cache --no-daemon --stacktrace
 
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@v4
