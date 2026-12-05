@@ -428,6 +428,11 @@ public class ConfigManager {
 				DatapackDefinitions.read(resourceManager, "techniques/evasion", TechniqueConfig.EvasionAttackConfig.class));
 		publishTechniques();
 
+		// The cached config-sync payload serialises the published merges (techniques, forms,
+		// stack forms, races), so without this a pack change reaches clients only after a
+		// config reload or a rejoin - a vanilla /reload would leave them stale.
+		invalidateSyncPayloads();
+
 		if (LAYERING_LOGGED.compareAndSet(false, true)) {
 			int raceFormGroups = formDatapackByRace.values().stream().mapToInt(Map::size).sum();
 			int techniques = techniqueKiDatapack.size() + techniqueStrikeDatapack.size() + techniqueEvasionDatapack.size();
