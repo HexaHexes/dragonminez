@@ -8,9 +8,9 @@ Prefer repeatable workflows over one-off explanations. If an instruction will be
 
 Use the right layer:
 
-- `AI/Agents.md`: Local onboarding, repo rules, and operating procedure every AI agent must follow.
-- `AI/Skills.md`: How to design and apply repeatable AI workflows.
-- `AI/Memory.md`: Durable lessons, decisions, pitfalls, and conventions learned from past work.
+- `agents/AGENTS.md`: Local onboarding, repo rules, and operating procedure every AI agent must follow.
+- `docs/skills.md`: How to design and apply repeatable AI workflows.
+- `agents/REPO.md`: Durable lessons, decisions, pitfalls, and conventions learned from past work.
 - Codex/Superpowers skills: Runtime-loaded procedural workflows for broadly reusable techniques.
 
 ## DragonMineZ Constraints

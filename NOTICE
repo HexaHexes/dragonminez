@@ -1,0 +1,21 @@
+DragonMineZ (unofficial HexaHexes fork)
+Copyright (c) 2026 Bitwise Madness
+
+This fork is licensed under the GNU General Public License v3.0 - see the
+accompanying LICENSE file. Upstream DragonMineZ is GPL-3.0; the organization's
+LGPL-2.1 default cannot be applied without relicensing every upstream
+contribution, which is recorded as a sanctioned exception in agents/REPO.md.
+
+This is an unofficial fork of DragonMineZ, permitted by the DragonMineZ team
+for Minecraft 1.20.1 use until their 3.0 release. The official project lives at
+https://github.com/DragonMineZ/dragonminez and is not affiliated with or
+endorsed by this fork's maintainers.
+
+Third-party projects read through public APIs or declared for compatibility:
+
+- Minecraft is a trademark of Mojang AB. This mod is not affiliated with or
+  endorsed by Mojang.
+- Forge (MinecraftForge): https://github.com/MinecraftForge/MinecraftForge
+- GeckoLib, TerraBlender, Curios, Better Combat, Enhanced Equipment Display,
+  JEI and WorldGuard are referenced through their public APIs only. No code
+  from them is included in this repository.

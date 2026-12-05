@@ -20,6 +20,11 @@
 
 ---
 
+> **Fork no oficial.** Este repositorio es un fork no oficial de DragonMineZ, mantenido para
+> Minecraft Forge 1.20.1 mientras el equipo de DragonMineZ trabaja en la versión 3.0. El equipo
+> de DragonMineZ permite este fork para uso en 1.20.1, incluidos modpacks, hasta el lanzamiento
+> de la versión 3.0. El proyecto oficial está en https://github.com/DragonMineZ/dragonminez.
+
 ## Acerca de
 
 **DragonMine Z** es un mod inmersivo de **Minecraft Forge 1.20.1** en desarrollo, inspirado en la obra más famosa de Akira Toriyama: [Dragon Ball](https://en.dragon-ball-official.com/).
@@ -154,3 +159,11 @@ Copyright © 2026 GeckoThePecko. Consulta el archivo [`THIRD_PARTY_LICENSES`](TH
 Este programa es software libre: puedes redistribuirlo y/o modificarlo bajo los términos de la Licencia Pública General de GNU publicada por la Free Software Foundation, ya sea la versión 3 de la Licencia o, a tu elección, cualquier versión posterior.
 
 [Licencia Pública General de GNU v3.0](https://github.com/DragonMineZ/dragonminez/blob/main/LICENSE)
+
+---
+
+## AI disclosure
+
+Parts of this project were written with the assistance of AI coding tools.
+AI-assisted code, data and documentation ship only after human review by the
+maintainers.

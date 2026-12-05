@@ -3,7 +3,7 @@ name: Language Files Check
 on:
   push:
     branches:
-      - main
+      - forge-*
     paths:
       - lang/**
       - src/main/resources/assets/dragonminez/lang/**

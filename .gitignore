@@ -45,3 +45,7 @@ forge*changelog.txt
 
 run-data/
 src/generated/resources/.cache
+
+# crash and run logs (hs_err_pid10304.log was committed once; never again)
+logs/
+hs_err_*.log
