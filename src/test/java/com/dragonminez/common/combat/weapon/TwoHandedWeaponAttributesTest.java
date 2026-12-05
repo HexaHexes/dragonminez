@@ -28,8 +28,10 @@ class TwoHandedWeaponAttributesTest {
 
     @AfterEach
     void clearRegistry() {
-        WeaponRegistry.registrations.clear();
-        WeaponRegistry.containers.clear();
+        // Snapshots rather than live maps: the field now holds an immutable copy-on-write
+        // view (see WeaponRegistry), so .clear() would throw UnsupportedOperationException.
+        WeaponRegistry.registrations = java.util.Collections.emptyMap();
+        WeaponRegistry.containers = java.util.Collections.emptyMap();
     }
 
     @Test
