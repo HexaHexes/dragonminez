@@ -3,7 +3,7 @@ name: DragonMineZ Release Prepare
 on:
   push:
     branches:
-      - main
+      - forge-*
     paths:
       - gradle.properties
   workflow_dispatch: {}

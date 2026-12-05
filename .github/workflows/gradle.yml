@@ -3,14 +3,14 @@ name: Java CI
 on:
   pull_request:
     branches:
-      - main
+      - forge-*
     paths:
       - '**.java'
       - 'build.gradle.kts'
 
   push:
     branches:
-      - main
+      - forge-*
     paths:
       - '**.java'
       - 'build.gradle.kts'
