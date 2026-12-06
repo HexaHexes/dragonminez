@@ -10,14 +10,13 @@ import org.jetbrains.annotations.Nullable;
  * Client duck interface merged into {@code Minecraft} by {@code
  * MinecraftMixin}.
  *
- * <p>The members whose signatures Better Combat also merges into {@code
- * Minecraft} ({@code MinecraftClient_BetterCombat}) - including the
- * {@code default} methods, whose same-signature duplicates would leave the
- * class with no resolvable implementation at runtime - are prefixed with
- * {@code dragonminez$}. Mixin keeps only the first writer of a
- * same-signature method, and the JVM cannot pick between two inherited
- * defaults. Members without a Better Combat counterpart keep their plain
- * names.</p>
+ * <p>The members a third-party mixin could also merge into {@code
+ * Minecraft} - including the {@code default} methods, whose same-signature
+ * duplicates would leave the class with no resolvable implementation at
+ * runtime - are prefixed with {@code dragonminez$}. Mixin keeps only the
+ * first writer of a same-signature method, and the JVM cannot pick between
+ * two inherited defaults. Members with no plausible counterpart keep their
+ * plain names.</p>
  */
 public interface Minecraft_DMZ {
     int dragonminez$getComboCount();

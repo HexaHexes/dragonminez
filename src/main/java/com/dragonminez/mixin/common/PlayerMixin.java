@@ -1,12 +1,10 @@
 package com.dragonminez.mixin.common;
 
 import com.dragonminez.Reference;
-import com.dragonminez.common.compat.BetterCombatCompat;
 import com.dragonminez.common.combat.logic.player.PlayerAttackHelper;
 import com.dragonminez.common.combat.logic.player.PlayerAttackProperties;
 import com.dragonminez.common.combat.player.AttackHand;
 import com.dragonminez.common.combat.util.Player_DMZ;
-// import net.bettercombat.logic.PlayerAttackHelper;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -99,8 +97,7 @@ public abstract class PlayerMixin implements Player_DMZ, PlayerAttackProperties 
 	@Redirect(method = "attack", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;getDamageBonus(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/MobType;)F"))
 	private float dragonminez$comboDamageBonus(ItemStack stack, MobType mobType) {
-		return EnchantmentHelper.getDamageBonus(
-				BetterCombatCompat.isLoaded() ? stack : dragonminez$resolveAttackStack(stack), mobType);
+		return EnchantmentHelper.getDamageBonus(dragonminez$resolveAttackStack(stack), mobType);
 	}
 
 	/**
@@ -115,7 +112,7 @@ public abstract class PlayerMixin implements Player_DMZ, PlayerAttackProperties 
 	 */
 	@ModifyVariable(method = "attack", at = @At("STORE"), ordinal = 1)
 	private ItemStack dragonminez$comboAttackStack(ItemStack stack) {
-		return BetterCombatCompat.isLoaded() ? stack : dragonminez$resolveAttackStack(stack);
+		return dragonminez$resolveAttackStack(stack);
 	}
 
 	/**
@@ -147,7 +144,6 @@ public abstract class PlayerMixin implements Player_DMZ, PlayerAttackProperties 
 			target = "Lnet/minecraft/world/item/ItemStack;isEmpty()Z", ordinal = 1))
 	private boolean dragonminez$comboStackBroke(ItemStack stack) {
 		if (!stack.isEmpty()) return false;
-		if (BetterCombatCompat.isLoaded()) return true;
 		Player self = (Player) (Object) this;
 		if (stack != self.getOffhandItem()) return true;
 		ForgeEventFactory.onPlayerDestroyItem(self, this.dragonminez$breakCandidate, InteractionHand.OFF_HAND);

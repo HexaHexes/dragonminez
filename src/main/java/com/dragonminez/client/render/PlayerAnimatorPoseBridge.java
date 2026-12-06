@@ -17,16 +17,15 @@ import java.util.Map;
  *
  * <h2>Why this exists</h2>
  *
- * <p>playerAnimator drives Better Combat's swings: BC loads its attack animations into a
- * playerAnimator {@code ModifierLayer}, and playerAnimator then pushes the resulting channels onto
- * the vanilla {@code PlayerModel} from its own {@code PlayerRendererMixin} /
+ * <p>playerAnimator pushes the pose channels written by animation mods onto the vanilla
+ * {@code PlayerModel} from its own {@code PlayerRendererMixin} /
  * {@code PlayerModelMixin}. DragonMineZ replaces that renderer with {@link DMZPlayerRenderer}, so
- * neither mixin ever runs for our players and the swing never reaches the model - the animation
- * resolves (see BetterCombatCompat) but nothing visibly moves.
+ * neither mixin ever runs for our players and a swing animation resolves but nothing visibly
+ * moves.
  *
  * <p>This bridge reads the same channels playerAnimator would have written and applies them to geo
- * bones instead. Access is reflective and gated on the mod being present, so playerAnimator stays
- * a soft dependency exactly like Better Combat itself.
+ * bones instead. Access is reflective and gated on the library being present, so playerAnimator
+ * stays a soft dependency.
  *
  * <h2>How the channels map</h2>
  *
