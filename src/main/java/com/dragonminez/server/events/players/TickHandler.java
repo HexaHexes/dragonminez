@@ -128,10 +128,9 @@ public class TickHandler {
 	 * says: {@code katana} is {@code two_handed: true} while {@code sword} (the Brave Sword's
 	 * parent) is not, and unknown items default to two so nothing is ever silently hidden.
 	 *
-	 * <p>Two-handed weapons render once because that is EED's two-handed stance: it hides the off
-	 * hand when one is wielded, and DragonMineZ already hides the off-hand item in the hand for the
-	 * same reason ({@code DMZPlayerItemInHandLayer} returns an empty stack). A mirrored second copy
-	 * would contradict both.
+	 * <p>Two-handed weapons render once: DragonMineZ hides the off-hand item in the hand while
+	 * one is wielded ({@code DMZPlayerItemInHandLayer} returns an empty stack), so a mirrored
+	 * second copy would show the same weapon twice.
 	 */
 	private static int allowedSlots(ItemStack stack) {
 		WeaponAttributes attributes = WeaponRegistry.getAttributes(stack);
@@ -436,14 +435,11 @@ public class TickHandler {
 				// A two-handed weapon or tool takes both hands, so nothing is being wielded from
 				// the off hand while one is up: its copy is carried, not held. Both slot systems
 				// read this - the hip below and the back further down - so an off-hand copy never
-				// claims a blade-in-hand slot, and never leaves the DragonMineZ draw set either.
-				// That set is what feeds EED's blacklist, and dropping the item from it (which is
-				// what 2640b27 did) handed the Brave Sword to EED's body display. Computed here
-				// because the hip block runs first.
+				// claims a blade-in-hand slot. Computed here because the hip block runs first.
 				boolean twoHandedWield = PlayerAttackHelper.isTwoHandedWielding(serverPlayer);
 				// The Yajirobe katana is two-handed (katana.json sets "two_handed"), so it takes one
 				// slot - a second copy stays off the right hip rather than stacking two copies of
-				// the same model, which is EED's two-handed stance applied to our own render.
+				// the same model on the player.
 				int maxKatanaSlots = allowedSlots(MainItems.KATANA_YAJIROBE.get().getDefaultInstance());
 				int katanaCount = 0;
 				int containerSize = serverPlayer.getInventory().getContainerSize();
@@ -486,11 +482,10 @@ public class TickHandler {
 				// While two-handing, the off-hand copy is carried rather than held: it must not
 				// be recorded as a blade in hand (both hands are on the main weapon), but it
 				// must not be dropped from this capture either. Dropping it removed the weapon
-				// from Status.backWeapons, and renderedBodyWeapons builds EED's blacklist from
-				// exactly that - so EED drew the Brave Sword itself while both hands were on the
-				// main weapon, instead of us drawing it sheathed. It goes to the front of the
-				// stowed list: the copy the player can see being carried wins the slot over one
-				// that merely sits in the hotbar.
+				// from Status.backWeapons, so it stopped rendering sheathed on the back
+				// altogether while both hands were on the main weapon. It goes to the front of
+				// the stowed list: the copy the player can see being carried wins the slot over
+				// one that merely sits in the hotbar.
 				List<ItemStack> heldWeapons = new ArrayList<>(2);
 				List<ItemStack> stowedWeapons = new ArrayList<>(2);
 				for (int i = 0; i < serverPlayer.getInventory().getContainerSize(); i++) {

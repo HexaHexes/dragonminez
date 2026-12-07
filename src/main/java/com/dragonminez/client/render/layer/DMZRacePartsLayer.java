@@ -739,10 +739,9 @@ public class DMZRacePartsLayer<T extends AbstractClientPlayer & GeoAnimatable> e
 	}
 
 	private void renderSword(PoseStack poseStack, T animatable, GeoBone playerBodyBone, MultiBufferSource bufferSource, float partialTick, int packedLight) {
-		// These renders stay DragonMineZ's even when Enhanced Equipment Display is installed.
-		// EED draws the plain item, whose renderer hides the sheath/holster bone, so it cannot
-		// show the sheathed state this method exists for - see EnhancedEquipmentDisplayCompat,
-		// which keeps EED off these four instead of making us stand down.
+		// Plain item renderers hide the sheath/holster bone, so a back-carried weapon drawn
+		// as a plain item shows no sheath. This method draws the sheathed state DragonMineZ's
+		// own model carries.
 		var statsCap = StatsProvider.get(StatsCapability.INSTANCE, animatable);
 		var stats = statsCap.orElse(new StatsData(animatable));
 

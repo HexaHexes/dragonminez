@@ -10,7 +10,6 @@ import com.dragonminez.common.combat.logic.player.TargetHelper;
 import com.dragonminez.common.combat.player.AttackHand;
 import com.dragonminez.common.combat.util.Minecraft_DMZ;
 import com.dragonminez.common.combat.util.SoundHelper;
-import com.dragonminez.common.compat.BetterCombatCompat;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.C2S.CombatAttackRequestC2S;
 import com.dragonminez.common.network.C2S.MeleeAttackStartC2S;
@@ -86,14 +85,6 @@ public abstract class MinecraftMixin implements Minecraft_DMZ {
 			return;
 		}
 
-		// Better Combat owns weapon melee when it is present: stand down
-		// WITHOUT cancelling so its own startAttack injection at this same
-		// HEAD takes the click (order between the two mods' injectors is
-		// not guaranteed, so both must be able to run). An empty main hand
-		// never yields here - ki weapons, fists and form combos have no
-		// Better Combat attributes and stay on this pipeline.
-		if (BetterCombatCompat.drivesMelee(player)) return;
-
 		cir.cancel();
 		cir.setReturnValue(false);
 
@@ -166,9 +157,6 @@ public abstract class MinecraftMixin implements Minecraft_DMZ {
 			}
 			return;
 		}
-		// Hold-to-attack yields to Better Combat for held items too, for
-		// the same reason as the startAttack gate above.
-		if (BetterCombatCompat.drivesMelee(player)) return;
 		ci.cancel();
 
 		if (player.tickCount - lastBlockMineTick <= BLOCK_MINE_ATTACK_GRACE) return;
