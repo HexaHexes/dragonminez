@@ -44,11 +44,15 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.ByteArrayOutputStream;
@@ -58,7 +62,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Supplier;
 import java.util.zip.DataFormatException;
 import java.util.zip.Deflater;
 import java.util.zip.Inflater;
@@ -126,11 +129,11 @@ public class SyncQuestRegistryS2C {
 		return sendTo(fromRegistry(), player);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() ->
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() ->
 				DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> this::handleOnClient)
 		);
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 
 	private void handleOnClient() {

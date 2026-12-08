@@ -6,11 +6,12 @@ import com.dragonminez.common.network.S2C.StatsSyncS2C;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.skills.Skill;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class FlightModeLockC2S {
 	public FlightModeLockC2S() {}
@@ -23,9 +24,9 @@ public class FlightModeLockC2S {
 		return new FlightModeLockC2S(buf);
 	}
 
-	public static void handle(FlightModeLockC2S msg, Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+	public static void handle(FlightModeLockC2S msg, PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "flightmodelockc2s", player.level().getGameTime(), 2)) return;
 
@@ -42,6 +43,6 @@ public class FlightModeLockC2S {
 				NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 			});
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

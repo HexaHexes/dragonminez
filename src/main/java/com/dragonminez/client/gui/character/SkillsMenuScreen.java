@@ -618,7 +618,7 @@ public class SkillsMenuScreen extends BaseMenuScreen {
 				.textureCoords(0, 0, 0, 10)
 				.textureSize(10, 10)
 				.onPress(button -> {
-					NetworkHandler.INSTANCE.sendToServer(new UpgradeTechniqueC2S(selectedSkill, statName));
+					NetworkHandler.sendToServer(new UpgradeTechniqueC2S(selectedSkill, statName));
 				})
 				.build();
 		btn.active = active;
@@ -753,7 +753,7 @@ public class SkillsMenuScreen extends BaseMenuScreen {
 						.textureSize(10, 10)
 						.message(Component.literal(String.valueOf(i + 1)))
 						.onPress(btn -> {
-							NetworkHandler.INSTANCE.sendToServer(new EquipTechniqueC2S(slotIndex, selectedSkill));
+							NetworkHandler.sendToServer(new EquipTechniqueC2S(slotIndex, selectedSkill));
 							isBinding = false;
 							isImportingTechnique = false;
 							refreshButtons();
@@ -808,7 +808,7 @@ public class SkillsMenuScreen extends BaseMenuScreen {
 					.message(tr("gui.dragonminez.skills.upgrade"))
 					.onPress(btn -> {
 						if (canUpgrade) {
-							NetworkHandler.INSTANCE.sendToServer(new UpdateSkillC2S(UpdateSkillC2S.SkillAction.UPGRADE, selectedSkill, cost));
+							NetworkHandler.sendToServer(new UpdateSkillC2S(UpdateSkillC2S.SkillAction.UPGRADE, selectedSkill, cost));
 							updateStatsData();
 						}
 					})
@@ -1387,7 +1387,7 @@ public class SkillsMenuScreen extends BaseMenuScreen {
 			setActionStatus(tr("gui.dragonminez.skills.status.invalid_code"), 0xFF5555);
 			return;
 		}
-		NetworkHandler.INSTANCE.sendToServer(new ImportTechniqueC2S(code));
+		NetworkHandler.sendToServer(new ImportTechniqueC2S(code));
 	}
 
 	private void setActionStatus(Component text, int color) {
@@ -1595,7 +1595,7 @@ public class SkillsMenuScreen extends BaseMenuScreen {
 					boolean requisiteLocked = FormRequisites.check(statsData, clicked.data, true).isLocked();
 
 					if (canPurchaseLevel && !isFirstStackLevel && !requisiteLocked && !isMasterOnlyFirstFormLevel(clicked.formType, targetLevel) && cost != -1 && cost != Integer.MAX_VALUE && statsData.getResources().getTrainingPointsExact() >= cost) {
-						NetworkHandler.INSTANCE.sendToServer(new UpdateSkillC2S(UpdateSkillC2S.SkillAction.UPGRADE, clicked.formType, cost));
+						NetworkHandler.sendToServer(new UpdateSkillC2S(UpdateSkillC2S.SkillAction.UPGRADE, clicked.formType, cost));
 						updateStatsData();
 					}
 				} else {

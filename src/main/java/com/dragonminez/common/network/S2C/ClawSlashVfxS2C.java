@@ -1,12 +1,14 @@
 package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.client.render.effects.ClawSlashEffect;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class ClawSlashVfxS2C {
 
@@ -52,9 +54,9 @@ public class ClawSlashVfxS2C {
 		buf.writeBoolean(burst);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 				() -> () -> ClawSlashEffect.spawn(x, y, z, scale, color, lifetime, count, burst)));
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

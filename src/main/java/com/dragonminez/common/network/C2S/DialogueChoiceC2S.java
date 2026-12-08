@@ -1,11 +1,12 @@
 package com.dragonminez.common.network.C2S;
 
 import com.dragonminez.common.dialogue.DialogueService;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 /** The player's pick on a dialogue node; fully re-validated server-side by DialogueService. */
 public class DialogueChoiceC2S {
@@ -33,12 +34,12 @@ public class DialogueChoiceC2S {
 		return new DialogueChoiceC2S(buf.readUtf(), buf.readInt(), buf.readUtf(), buf.readVarInt());
 	}
 
-	public static void handle(DialogueChoiceC2S msg, Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer sender = ctx.get().getSender();
+	public static void handle(DialogueChoiceC2S msg, PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer sender = ctx.getSender();
 			if (sender == null) return;
 			DialogueService.handleChoice(sender, msg.npcId, msg.entityId, msg.nodeId, msg.choiceIndex);
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

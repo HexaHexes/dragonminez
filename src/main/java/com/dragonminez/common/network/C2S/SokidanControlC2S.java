@@ -2,13 +2,15 @@ package com.dragonminez.common.network.C2S;
 
 import com.dragonminez.common.network.PacketRateLimiter;
 import com.dragonminez.common.init.entities.ki.KiBlastEntity;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
 import java.util.List;
-import java.util.function.Supplier;
 
 public class SokidanControlC2S {
 
@@ -21,9 +23,9 @@ public class SokidanControlC2S {
     public void toBytes(FriendlyByteBuf buf) {
     }
 
-    public void handle(Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
-            ServerPlayer player = ctx.get().getSender();
+    public void handle(PacketContext ctx) {
+        ctx.enqueueWork(() -> {
+            ServerPlayer player = ctx.getSender();
             if (player != null && player.level() != null
                     && PacketRateLimiter.allow(player.getUUID(), "sokidan_control", player.level().getGameTime(), 4L)) {
                 double searchRadius = 64.0;
@@ -38,6 +40,6 @@ public class SokidanControlC2S {
                 }
             }
         });
-        ctx.get().setPacketHandled(true);
+        ctx.setPacketHandled(true);
     }
 }

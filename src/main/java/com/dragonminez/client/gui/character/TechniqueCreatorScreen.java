@@ -212,7 +212,7 @@ public class TechniqueCreatorScreen extends ScaledScreen {
 			}
 			return;
 		}
-		NetworkHandler.INSTANCE.sendToServer(draft.toPacket());
+		NetworkHandler.sendToServer(draft.toPacket());
 		onClose();
 	}
 

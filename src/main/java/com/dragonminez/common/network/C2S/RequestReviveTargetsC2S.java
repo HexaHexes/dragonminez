@@ -2,13 +2,14 @@ package com.dragonminez.common.network.C2S;
 
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.ReviveTargetsS2C;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Supplier;
 
 public class RequestReviveTargetsC2S {
 
@@ -18,9 +19,9 @@ public class RequestReviveTargetsC2S {
 
 	public void encode(FriendlyByteBuf ignored) {}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player == null) return;
 			List<ReviveTargetsS2C.Entry> entries = new ArrayList<>();
 			for (ServerPlayer other : player.server.getPlayerList().getPlayers()) {
@@ -30,6 +31,6 @@ public class RequestReviveTargetsC2S {
 			entries.sort((a, b) -> a.name().compareToIgnoreCase(b.name()));
 			NetworkHandler.sendToPlayer(new ReviveTargetsS2C(entries), player);
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

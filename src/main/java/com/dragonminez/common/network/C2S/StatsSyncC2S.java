@@ -13,11 +13,12 @@ import com.dragonminez.common.wish.wishes.ReCustomizeWish;
 import com.dragonminez.common.stats.character.Character;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class StatsSyncC2S {
 
@@ -155,9 +156,9 @@ public class StatsSyncC2S {
 		this.renderHairBase = renderHairBase;
 	}
 
-	public static void handle(StatsSyncC2S msg, Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+	public static void handle(StatsSyncC2S msg, PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "stats_sync", player.level().getGameTime(), 2)) return;
 
@@ -202,6 +203,6 @@ public class StatsSyncC2S {
 				StatsSyncS2C.sendRequested(player);
 			});
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

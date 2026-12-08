@@ -3,10 +3,10 @@ package com.dragonminez.common.network.S2C;
 import com.dragonminez.client.systems.impactframes.ImpactFrame;
 import com.dragonminez.client.systems.impactframes.ImpactFramesHandler;
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class TriggerImpactFrameS2C {
 
@@ -36,12 +36,12 @@ public class TriggerImpactFrameS2C {
 		buf.writeBoolean(invert);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> {
 			if (ConfigManager.getUserConfig().isImpactFramesEnabled()) {
 				ImpactFramesHandler.addImpactFrame(new ImpactFrame(threshold, lerp, duration, invert));
 			}
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

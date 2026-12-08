@@ -1,12 +1,14 @@
 package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.client.render.effects.SwordSlashEffect;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class SwordSlashS2C {
 
@@ -65,9 +67,9 @@ public class SwordSlashS2C {
 		buf.writeVarInt(lifetime);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 				() -> () -> SwordSlashEffect.spawn(x, y, z, dx, dy, dz, speed, roll, radius, color, coreColor, lifetime)));
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

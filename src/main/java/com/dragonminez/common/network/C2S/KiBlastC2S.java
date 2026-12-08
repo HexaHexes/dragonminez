@@ -12,18 +12,21 @@ import com.dragonminez.common.stats.character.Cooldowns;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.training.MinigameSessionManager;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.effect.MobEffectInstance;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 public class KiBlastC2S {
 	public static final int VOLLEY_SHOTS = 6;
@@ -71,9 +74,9 @@ public class KiBlastC2S {
 		buffer.writeInt(colorBorder);
 	}
 
-	public static void handle(KiBlastC2S msg, Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+	public static void handle(KiBlastC2S msg, PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player == null) return;
 			if (player.isDeadOrDying() || player.isSpectator()) return;
 
@@ -129,7 +132,7 @@ public class KiBlastC2S {
 			}
 		});
 
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 
 	private static void setKiBlastCooldown(ServerPlayer player, StatsData data, int ticks) {

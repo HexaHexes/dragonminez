@@ -1,15 +1,17 @@
 package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.client.systems.worldboss.ClientWorldBossState;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 public class WorldBossContributionS2C {
 	public static final int MAX_ENTRIES = 32;
@@ -67,9 +69,9 @@ public class WorldBossContributionS2C {
 		for (int i = 0; i < size; i++) entries.get(i).encode(buf);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 				() -> () -> ClientWorldBossState.Contribution.accept(bossKey, bossNameKey, elapsedTicks, finished, cleared, entries)));
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

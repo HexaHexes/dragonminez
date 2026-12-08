@@ -13,16 +13,17 @@ import com.dragonminez.common.stats.character.MasterLocation;
 import com.dragonminez.common.util.ITTeleportHelper;
 import com.dragonminez.common.util.TransformationsHelper;
 import com.dragonminez.server.events.players.combat.DashHandler;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 public class RequestITTargetsC2S {
 	private static final int MENU_SKILL_LEVEL = 5;
@@ -36,9 +37,9 @@ public class RequestITTargetsC2S {
 
 	public void encode(FriendlyByteBuf ignored) {}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "it_targets", player.level().getGameTime(), 10L)) return;
 
@@ -92,7 +93,7 @@ public class RequestITTargetsC2S {
 				NetworkHandler.sendToPlayer(new OpenITMenuS2C(entries), player);
 			});
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 
 	public static boolean isValidExternalTarget(ServerPlayer self, StatsData selfData, double selfBp, ServerPlayer target, StatsData targetData, double maxRange) {

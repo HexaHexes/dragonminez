@@ -3,14 +3,18 @@ package com.dragonminez.common.network.S2C;
 import com.dragonminez.common.network.ClientPacketHandler;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.nbt.CompoundTag;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class SkinPixelsSyncS2C {
 	private final int playerId;
@@ -37,8 +41,8 @@ public class SkinPixelsSyncS2C {
 		return new SkinPixelsSyncS2C(buf.readInt(), buf.readNbt());
 	}
 
-	public static void handle(SkinPixelsSyncS2C msg, Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.handleSkinPixelsSync(msg.playerId, msg.tag)));
-		ctx.get().setPacketHandled(true);
+	public static void handle(SkinPixelsSyncS2C msg, PacketContext ctx) {
+		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.handleSkinPixelsSync(msg.playerId, msg.tag)));
+		ctx.setPacketHandled(true);
 	}
 }

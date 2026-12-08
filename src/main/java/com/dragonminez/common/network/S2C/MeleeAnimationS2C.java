@@ -1,10 +1,10 @@
 package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.common.network.ClientPacketHandler;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class MeleeAnimationS2C {
 
@@ -34,10 +34,10 @@ public class MeleeAnimationS2C {
 		buffer.writeFloat(this.speedMultiplier);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> {
 			ClientPacketHandler.handleMeleeAnimationPacket(this.entityId, this.animationName, this.isOffhand, this.speedMultiplier);
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

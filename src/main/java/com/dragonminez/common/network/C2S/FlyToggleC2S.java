@@ -8,11 +8,12 @@ import com.dragonminez.common.stats.skills.Skill;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.events.players.statuseffect.FlyStatusHandler;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class FlyToggleC2S {
 
@@ -34,9 +35,9 @@ public class FlyToggleC2S {
         return new FlyToggleC2S(buf);
     }
 
-    public static void handle(FlyToggleC2S msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
-            ServerPlayer player = ctx.get().getSender();
+    public static void handle(FlyToggleC2S msg, PacketContext ctx) {
+        ctx.enqueueWork(() -> {
+            ServerPlayer player = ctx.getSender();
             if (player == null) return;
             if (!PacketRateLimiter.allow(player.getUUID(), "flytogglec2s", player.level().getGameTime(), 2)) return;
 
@@ -75,6 +76,6 @@ public class FlyToggleC2S {
                 NetworkHandler.sendToTrackingEntityAndSelf(new ProgressionSyncS2C(player), player);
             });
         });
-        ctx.get().setPacketHandled(true);
+        ctx.setPacketHandled(true);
     }
 }

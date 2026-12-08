@@ -23,20 +23,30 @@ import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.storage.StorageManager;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerLevel;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.effect.MobEffectInstance;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.EntityType;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.item.ItemEntity;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.item.Item;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.item.ItemStack;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.phys.AABB;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.network.NetworkEvent;
 
 import java.util.Set;
-import java.util.function.Supplier;
 
 public class NPCActionC2S {
 
@@ -66,7 +76,7 @@ public class NPCActionC2S {
 		buf.writeInt(this.value);
 	}
 
-	public static void handle(NPCActionC2S packet, Supplier<NetworkEvent.Context> ctx) {
+	public static void handle(NPCActionC2S packet, PacketContext ctx) {
 		NetworkEvent.Context context = ctx.get();
 		context.enqueueWork(() -> {
 			ServerPlayer player = context.getSender();

@@ -12,17 +12,26 @@ import com.dragonminez.common.combat.logic.player.TransientAttributeScope;
 import com.dragonminez.common.combat.weapon.WeaponAttributes;
 import com.dragonminez.common.training.MinigameSessionManager;
 import lombok.Getter;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.Entity;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.LivingEntity;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import io.netty.handler.codec.DecoderException;
 
@@ -34,7 +43,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Supplier;
 
 @Getter
 public class CombatAttackRequestC2S {
@@ -79,10 +87,10 @@ public class CombatAttackRequestC2S {
 		}
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
+	public void handle(PacketContext ctx) {
 		long arrivalNanos = System.nanoTime();
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player == null) return;
 			MinigameSessionManager.onPlayerAction(player, "melee");
 			this.arrivalPitch = player.getXRot();
@@ -90,7 +98,7 @@ public class CombatAttackRequestC2S {
 			if (MeleeWindupTracker.canStrike(player)) MeleeWindupTracker.submitHit(player, this, arrivalNanos);
 		});
 
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 
     private static final UUID SWEEPING_MODIFIER_UUID = UUID.fromString("99435a26-9fa8-48b4-a8eb-8438bf228eb3");

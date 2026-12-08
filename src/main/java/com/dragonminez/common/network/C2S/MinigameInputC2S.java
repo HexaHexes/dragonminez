@@ -3,13 +3,14 @@ package com.dragonminez.common.network.C2S;
 import com.dragonminez.common.training.MinigameEvent;
 import com.dragonminez.common.training.MinigameSessionManager;
 import lombok.Getter;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Supplier;
 
 @Getter
 public class MinigameInputC2S {
@@ -87,11 +88,11 @@ public class MinigameInputC2S {
 		}
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player != null) MinigameSessionManager.input(player, this);
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

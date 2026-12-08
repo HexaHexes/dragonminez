@@ -13,12 +13,14 @@ import com.dragonminez.common.stats.character.Character;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.wish.wishes.ReCustomizeWish;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class UpdateCharacterC2S {
 	private final String className;
@@ -136,9 +138,9 @@ public class UpdateCharacterC2S {
 		);
 	}
 
-	public static void handle(UpdateCharacterC2S msg, Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+	public static void handle(UpdateCharacterC2S msg, PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player == null || !player.isAlive()) return;
 			if (!ReCustomizeWish.consume(player)) return;
 
@@ -162,6 +164,6 @@ public class UpdateCharacterC2S {
 				MinecraftForge.EVENT_BUS.post(new DMZEvent.CharacterRecustomizedEvent(player, data));
 			});
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

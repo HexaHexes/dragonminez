@@ -4,8 +4,17 @@ pluginManagement {
         mavenCentral()
         maven("https://maven.minecraftforge.net")
         maven("https://maven.neoforged.net/releases")
-        // Loom (the fabric toolchain) publishes its plugin markers here.
+        // Loom publishes its plugin jar here; the plugin marker modules for its
+        // releases are not published to either repository, so the strategy
+        // below resolves the jar artifact directly.
         maven("https://maven.fabricmc.net/")
+    }
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "fabric-loom") {
+                useModule("net.fabricmc:fabric-loom:${requested.version}")
+            }
+        }
     }
 }
 

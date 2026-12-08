@@ -5,15 +5,17 @@ import com.dragonminez.common.util.gson.GsonUtils;
 import com.dragonminez.common.wish.Wish;
 import com.dragonminez.common.wish.WishManager;
 import com.google.gson.reflect.TypeToken;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
 
 public class SyncWishesS2C {
 
@@ -32,8 +34,8 @@ public class SyncWishesS2C {
         buf.writeByteArray(compressedWishes);
     }
 
-    public void handle(Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
+    public void handle(PacketContext ctx) {
+        ctx.enqueueWork(() -> {
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
                 String decompressedJson = CompressionUtil.decompress(compressedWishes);
                 Type mapType = new TypeToken<Map<String, List<Wish>>>(){}.getType();
@@ -41,6 +43,6 @@ public class SyncWishesS2C {
                 if (wishes != null) WishManager.applySyncedWishes(wishes);
             });
         });
-        ctx.get().setPacketHandled(true);
+        ctx.setPacketHandled(true);
     }
 }

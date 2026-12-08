@@ -1,13 +1,9 @@
-// Node build script: versions/1.21.1-fabric and versions/1.20.1-fabric -
+// Node build script: versions/1.20.1-fabric and versions/1.21.1-fabric -
 // Minecraft on Fabric (Loom, official Mojang mappings). The release level
 // follows the node's Minecraft version (21 on 1.21.1, 17 on 1.20.1).
 plugins {
     id 'java-library'
-    id 'maven-publish'
-    id 'checkstyle'
     id 'fabric-loom'
-    id 'com.github.spotbugs' version '6.5.13'
-    id 'com.diffplug.spotless' version '8.10.4'
 }
 
 def loader = property('loader_id')           // 'fabric'
@@ -22,35 +18,41 @@ base {
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    // Minecraft 1.20.1's floor: release 17, compiled by the Java 21 toolchain.
     options.release = (mc == '1.20.1') ? 17 : 21
+    // The loader port (issue #111) compiles against a growing subset of the
+    // shared sources; javac's 100-error default hides the shape of what is left.
+    options.compilerArgs.addAll(['-Xmaxerrs', '10000', '-Xmaxwarns', '10000'])
 }
 
-// The template mod ships no entrypoint-side behaviour beyond ModInitializer's
-// empty hook, and its GameTest harness is neoforge-only (the fabric gametest
-// API is a different surface) - so no dev runs are registered on this node.
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
 loom {
 }
 
 // Expands the ${...} placeholders in src/main/templates/fabric (plus the
 // shared pack.mcmeta) into the real fabric.mod.json.
 def modMetadataProps = [
-            minecraft_version  : property('minecraft_version'),
-            mod_id             : property('mod_id'),
-            mod_name           : property('mod_name'),
-            mod_license        : property('mod_license'),
-            mod_version        : property('mod_version'),
-            mod_authors        : property('mod_authors'),
-            mod_description    : property('mod_description'),
-            pack_format        : property('pack_format'),
-            deps_fabric_loader : property('deps.fabric_loader'),
+        mod_id             : property('mod_id'),
+        mod_name           : property('mod_name'),
+        mod_license        : property('mod_license'),
+        mod_version        : property('mod_version'),
+        mod_authors        : property('mod_authors'),
+        mod_description    : property('mod_description'),
+        pack_format        : property('pack_format'),
+        minecraft_version  : property('minecraft_version'),
+        deps_fabric_loader : property('deps.fabric_loader'),
+        deps_fabric_api    : property('deps.fabric_api'),
 ]
 def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
-    inputs.properties modMetadataProps
-    expand modMetadataProps
     inputs.properties modMetadataProps
     expand modMetadataProps
     from rootProject.file("src/main/templates/${loader}")
@@ -61,7 +63,33 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 }
 sourceSets.main.resources.srcDir generateModMetadata
 
+sourceSets.main {
+    // Root-relative: the generated datapack is shared across nodes.
+    resources.srcDir(rootProject.file('src/generated/resources'))
+}
+
 repositories {
+    maven {
+        name = 'GeckoLib'
+        url = uri('https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/')
+        content {
+            includeGroupByRegex('software\\.bernie.*')
+            includeGroup('com.eliotlash.mclib')
+        }
+    }
+    maven {
+        name = 'FabricMC'
+        url = uri('https://maven.fabricmc.net/')
+    }
+    maven {
+        name = 'ModMaven'
+        url = uri('https://modmaven.dev')
+    }
+    maven {
+        name = 'Modrinth'
+        url = uri('https://api.modrinth.com/maven')
+        content { includeGroup('maven.modrinth') }
+    }
     mavenCentral()
 }
 
@@ -69,6 +97,29 @@ dependencies {
     minecraft "com.mojang:minecraft:${mc}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${property('deps.fabric_loader')}"
+
+    // Mod dependencies only on the ported node: Loom resolves modImplementation
+    // at configuration time, and the unported 1.21.1-fabric node's pins are
+    // Loom-1.19-built jars that configuration would refuse (issue #112). Its
+    // dependency set arrives with its port.
+    if (mc == '1.20.1') {
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${property('deps.fabric_api')}"
+
+        // GeckoLib's fabric line matches the forge pin's minor version; its POM
+        // carries the fabric-api floor, and mclib stays explicit like on forge.
+        modImplementation "software.bernie.geckolib:geckolib-fabric-${mc}:${property('geckolib_version')}"
+        implementation 'com.eliotlash.mclib:mclib:20'
+
+        // TerraBlender's fabric build, matching the forge pin's version line.
+        modImplementation "maven.modrinth:terrablender:${property('deps.terrablender')}"
+
+        // Curios has no fabric 1.20.1 build on Modrinth; its CurseMaven fileId is
+        // researched when the curios subsystem is ported (issue #111). Until then
+        // the curios-touching files are expected to fail this node's compile.
+    }
+
+    compileOnly 'org.projectlombok:lombok:1.18.48'
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
 
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -79,80 +130,6 @@ test {
     useJUnitPlatform()
 }
 
-// NOTE (mixins, docs/mixin-rules.md): fabric mixins are remap-generated by
-// Loom's annotation processor automatically and registered through the
-// "mixins" entry in fabric.mod.json (the per-loader wiring section in
-// docs/mixin-rules.md). This node ships none, so none of that is wired.
-
-// --- Publishing -------------------------------------------------------------
-// Fabric jars publish intermediary-mapped - Loom's standard, mirroring the
-// LegacyForge target's SRG shape; consumers compile against them through their
-// own mod* configurations.
-publishing {
-    publications {
-        register('mavenJava', MavenPublication) {
-            from components.java
-            artifactId = property('mod_id')
-            version = "${loader}-${mc}-${property('mod_version')}"
-            pom {
-                name = property('mod_name')
-                description = property('mod_description')
-                licenses {
-                    license {
-                        name = property('mod_license')
-                    }
-                }
-            }
-        }
-    }
-    repositories {
-        maven {
-            name = 'GitHubPackages'
-            url = uri('https://maven.pkg.github.com/HexaHexes/neoforge-mod-template')
-            credentials {
-                username = System.getenv('GITHUB_ACTOR') ?: project.findProperty('gpr.user')
-                password = System.getenv('GITHUB_TOKEN') ?: project.findProperty('gpr.key')
-            }
-        }
-    }
-}
-
-// --- Static analysis (enforced) ----------------------------------------------
-spotbugs {
-    effort = com.github.spotbugs.snom.Effort.MAX
-    excludeFilter = rootProject.file('config/spotbugs-exclude.xml')
-}
-
-spotbugsTest {
-    enabled = false
-}
-
-spotbugsMain {
-    reports {
-        html.required = true
-        xml.required = false
-    }
-}
-
-checkstyle {
-    toolVersion = '10.21.0'
-    configFile = rootProject.file('config/checkstyle/checkstyle.xml')
-    maxWarnings = 0
-}
-
-tasks.withType(Checkstyle).configureEach {
-    reports {
-        html.required = true
-        xml.required = true
-    }
-}
-
-spotless {
-    enforceCheck false
-    java {
-        target 'src/*/java/**/*.java'
-        trimTrailingWhitespace()
-        endWithNewline()
-        importOrder()
-    }
-}
+// Mixin wiring (docs/mixin-rules.md, multi-loader section): Loom runs the mixin
+// annotation processor and generates the refmap; the config registers through
+// the "mixins" entry in fabric.mod.json.

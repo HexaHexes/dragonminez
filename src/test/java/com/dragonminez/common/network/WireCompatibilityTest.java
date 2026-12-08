@@ -52,7 +52,7 @@ class WireCompatibilityTest {
 	private static final Path MODS_TOML = REPO_ROOT.resolve(Path.of("src", "main", "templates", "forge", "META-INF", "mods.toml"));
 
 	private static final Pattern PACKET = Pattern.compile(
-			"net\\.messageBuilder\\((\\w+)\\.class,\\s*id\\(\\),\\s*NetworkDirection\\.(\\w+)\\)");
+			"PacketTable\\.messageBuilder\\((\\w+)\\.class,\\s*id\\(\\),\\s*PacketTable\\.Direction\\.(\\w+)\\)");
 
 	@Test
 	void packetSetAndOrderStillMatchTheOfficialBuild() throws IOException {

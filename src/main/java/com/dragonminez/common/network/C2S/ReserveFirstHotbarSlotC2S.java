@@ -1,12 +1,15 @@
 package com.dragonminez.common.network.C2S;
 
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.nbt.CompoundTag;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class ReserveFirstHotbarSlotC2S {
 	public static final String PLAYER_DATA_KEY = "dmz_reserve_first_hotbar_slot";
@@ -24,15 +27,15 @@ public class ReserveFirstHotbarSlotC2S {
 		buffer.writeBoolean(this.enabled);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player == null) return;
 			CompoundTag persisted = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
 			persisted.putBoolean(PLAYER_DATA_KEY, this.enabled);
 			player.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted);
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 
 	public static boolean isReserved(Player player) {

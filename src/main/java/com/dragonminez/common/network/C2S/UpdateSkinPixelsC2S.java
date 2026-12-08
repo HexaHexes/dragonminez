@@ -9,12 +9,14 @@ import com.dragonminez.common.network.S2C.SkinPixelsSyncS2C;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.character.SkinPixels;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.nbt.CompoundTag;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class UpdateSkinPixelsC2S {
 	private static final long MIN_INTERVAL_TICKS = 10L;
@@ -37,9 +39,9 @@ public class UpdateSkinPixelsC2S {
 		return new UpdateSkinPixelsC2S(buf.readNbt());
 	}
 
-	public static void handle(UpdateSkinPixelsC2S msg, Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+	public static void handle(UpdateSkinPixelsC2S msg, PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player == null || msg.tag == null) return;
 
 			String playerName = player.getGameProfile().getName();
@@ -73,6 +75,6 @@ public class UpdateSkinPixelsC2S {
 				NetworkHandler.sendToTrackingEntityAndSelf(new SkinPixelsSyncS2C(player), player);
 			});
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

@@ -1,11 +1,12 @@
 package com.dragonminez.common.network.C2S;
 
 import com.dragonminez.server.events.players.combat.EvasionAttackHandler;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class EvasionCastC2S {
 
@@ -31,11 +32,11 @@ public class EvasionCastC2S {
 		buf.writeInt(this.targetId);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player != null) EvasionAttackHandler.cast(player, techniqueId, targetId);
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

@@ -2,10 +2,10 @@ package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.common.combat.logic.weapon.WeaponRegistry;
 import com.dragonminez.common.network.CompressionUtil;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class SyncWeaponRegistryS2C {
 
@@ -23,11 +23,11 @@ public class SyncWeaponRegistryS2C {
 		buffer.writeByteArray(this.compressedData);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> {
 			String json = CompressionUtil.decompress(this.compressedData);
 			WeaponRegistry.decodeRegistry(json);
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

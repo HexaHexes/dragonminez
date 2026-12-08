@@ -1,9 +1,9 @@
 package com.dragonminez.common.network.C2S;
 
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class TrainingRewardC2S {
 	private final String minigameId;
@@ -24,7 +24,7 @@ public class TrainingRewardC2S {
 		buf.writeInt(levelsCleared);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().setPacketHandled(true);
+	public void handle(PacketContext ctx) {
+		ctx.setPacketHandled(true);
 	}
 }

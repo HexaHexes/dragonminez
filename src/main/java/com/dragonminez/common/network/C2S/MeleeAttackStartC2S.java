@@ -6,12 +6,14 @@ import com.dragonminez.common.combat.util.SoundHelper;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.MeleeAnimationS2C;
 import com.dragonminez.common.training.MinigameSessionManager;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerLevel;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class MeleeAttackStartC2S {
 	private final int comboCount;
@@ -32,10 +34,10 @@ public class MeleeAttackStartC2S {
 		buffer.writeInt(this.selectedSlot);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
+	public void handle(PacketContext ctx) {
 		long arrivalNanos = System.nanoTime();
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player == null) return;
 			MinigameSessionManager.onPlayerAction(player, "melee");
 			if (this.selectedSlot != player.getInventory().selected) return;
@@ -51,6 +53,6 @@ public class MeleeAttackStartC2S {
 			float animSpeed = PlayerAttackHelper.getMeleeAnimationSpeed(PlayerAttackHelper.getAttackCooldownTicksCapped(player));
 			NetworkHandler.sendToTrackingEntity(new MeleeAnimationS2C(player.getId(), hand.attack().animation(), hand.isOffHand(), animSpeed), player);
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

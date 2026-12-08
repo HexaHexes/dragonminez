@@ -5,14 +5,18 @@ import com.dragonminez.common.network.StatsGroupsPacket;
 import com.dragonminez.common.stats.FusedData;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.nbt.CompoundTag;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
-import java.util.function.Supplier;
 
 public class ProgressionSyncS2C implements StatsGroupsPacket {
 	private final int playerId;
@@ -59,8 +63,8 @@ public class ProgressionSyncS2C implements StatsGroupsPacket {
 		return new ProgressionSyncS2C(buf.readInt(), buf.readNbt());
 	}
 
-	public static void handle(ProgressionSyncS2C msg, Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.handleStatsSyncPacket(msg.playerId, msg.nbt)));
-		ctx.get().setPacketHandled(true);
+	public static void handle(ProgressionSyncS2C msg, PacketContext ctx) {
+		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.handleStatsSyncPacket(msg.playerId, msg.nbt)));
+		ctx.setPacketHandled(true);
 	}
 }

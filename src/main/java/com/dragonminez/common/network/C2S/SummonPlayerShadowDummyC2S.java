@@ -11,17 +11,23 @@ import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.events.EntitiesEvents;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerLevel;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.EntityType;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
 import java.util.UUID;
-import java.util.function.Supplier;
 
 public class SummonPlayerShadowDummyC2S {
 	public static final String TAG_PLAYER_SHADOW = "dmz_player_shadow";
@@ -42,9 +48,9 @@ public class SummonPlayerShadowDummyC2S {
 		buf.writeInt(this.percent);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "summonplayershadowdummyc2s", player.level().getGameTime(), 40)) return;
 
@@ -92,7 +98,7 @@ public class SummonPlayerShadowDummyC2S {
 				NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 			});
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 
 	public static void clearPlayerShadowDummy(ServerPlayer player, StatsData data) {

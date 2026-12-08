@@ -13,20 +13,27 @@ import com.dragonminez.common.util.ITTeleportHelper;
 import com.dragonminez.common.util.TransformationsHelper;
 import com.dragonminez.server.events.players.combat.CombatEvent;
 import com.dragonminez.server.events.players.combat.DashHandler;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerLevel;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.effect.MobEffectInstance;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.LivingEntity;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.phys.AABB;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkEvent;
+import com.dragonminez.common.network.PacketContext;
 
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 public class InstantTransmissionTapC2S {
 	private final UUID targetId;
@@ -44,9 +51,9 @@ public class InstantTransmissionTapC2S {
 		if (targetId != null) buf.writeUUID(targetId);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
-		ctx.get().enqueueWork(() -> {
-			ServerPlayer player = ctx.get().getSender();
+	public void handle(PacketContext ctx) {
+		ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.getSender();
 			if (player == null) return;
 
 			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
@@ -125,7 +132,7 @@ public class InstantTransmissionTapC2S {
 				}
 			});
 		});
-		ctx.get().setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 
 	private static void fail(ServerPlayer player, String reason) {

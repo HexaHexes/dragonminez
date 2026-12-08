@@ -2,11 +2,13 @@ package com.dragonminez.common.network.C2S;
 
 import com.dragonminez.common.network.PacketRateLimiter;
 import com.dragonminez.server.world.worldboss.WorldBossManager;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.network.NetworkEvent;
 
-import java.util.function.Supplier;
 
 public class WorldBossReviveC2S {
 	private final int targetEntityId;
@@ -23,7 +25,7 @@ public class WorldBossReviveC2S {
 		buf.writeVarInt(targetEntityId);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> ctx) {
+	public void handle(PacketContext ctx) {
 		NetworkEvent.Context context = ctx.get();
 		context.enqueueWork(() -> {
 			ServerPlayer player = context.getSender();
