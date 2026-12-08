@@ -46,10 +46,10 @@ jobs:
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
 
-      - name: Set up JDK 17 Temurin
+      - name: Set up JDK 21 Temurin
         uses: actions/setup-java@v6
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: temurin
 
       - name: Setup Gradle
@@ -60,11 +60,12 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      # Stonecutter interim scope (issue #106): only versions/1.20.1-forge builds.
       - name: Generate data for jar
-        run: ./gradlew runData
+        run: ./gradlew :1.20.1-forge:runData
 
       - name: Build dev jar
-        run: ./gradlew build --build-cache
+        run: ./gradlew :1.20.1-forge:build --build-cache
 
       - name: Verify generated data
         shell: bash
@@ -74,7 +75,7 @@ jobs:
           # Vanilla datagen logs serialization failures but still exits 0 and even
           # writes the offending file (DFU partial results), so the jar would ship
           # broken JSON. Fail loudly instead.
-          log="run-data/logs/latest.log"
+          log="versions/1.20.1-forge/run-data/logs/latest.log"
           if [[ -f "$log" ]] && grep -F "Couldn't serialize element" "$log"; then
             echo "::error::Data generation logged serialization errors (see lines above)."
             exit 1
@@ -128,7 +129,7 @@ jobs:
           set -euo pipefail
 
           version="$(grep '^mod_version=' gradle.properties | cut -d= -f2-)"
-          artifact="build/libs/dragonminez-${version}.jar"
+          artifact="versions/1.20.1-forge/build/libs/dragonminez-forge-1.20.1-${version}.jar"
           if [[ ! -f "$artifact" ]]; then
             echo "::error::Expected dev jar does not exist: $artifact"
             exit 1

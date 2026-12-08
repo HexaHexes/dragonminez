@@ -1,0 +1,478 @@
+// Node build script: versions/1.20.1-forge - Minecraft 1.20.1 on Forge
+// (ModDevGradle LegacyForge, release 17). LegacyForge replaces ForgeGradle 6,
+// which is a Gradle 8 plugin and cannot ride this tree's Gradle 9.
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+def loader = property('loader_id')           // 'forge'
+def mc = property('minecraft_version')       // '1.20.1'
+
+version = property('mod_version')
+group = property('mod_group_id')
+
+base {
+    archivesName = "${property('mod_id')}-${loader}-${mc}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-Xlint:-deprecation', '-Xlint:-removal'])
+    // Minecraft 1.20.1's floor: release 17, compiled by the Java 21 toolchain.
+    options.release = 17
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+legacyForge {
+    // The version string is <mc>-<forge> (files.minecraftforge.net). The enable
+    // block pins disableRecompilation=false: MDGLF otherwise skips NFRT's
+    // decompile/recompile when the CI env var is set, and the resulting
+    // non-recompiled Minecraft jar carries colliding constructor parameter
+    // names that break javac's synthesized anonymous-class constructors
+    // (MainParticles, SagaOzaruEntity, DBSagasEntity - "variable o is already
+    // defined"). Recompiled artifacts have clean names, locally and on CI.
+    enable {
+        forgeVersion = "${mc}-${property('forge_version')}"
+        disableRecompilation = false
+    }
+
+    parchment {
+        minecraftVersion = property('parchment_minecraft_version')
+        mappingsVersion = property('parchment_mappings_version')
+    }
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            // No shorthand exists for this type (client/data/server only).
+            type = 'gameTestServer'
+            systemProperty 'forge.enabledGameTestNamespaces', property('mod_id')
+        }
+        data {
+            data()
+            gameDirectory = project.file('run-data')
+            // The shared sources live at the repo root in the stonecutter
+            // layout; project-relative paths would point into the node.
+            programArguments = [
+                    '--mod', property('mod_id'),
+                    '--all',
+                    '--output', rootProject.file('src/generated/resources').absolutePath,
+                    '--existing', rootProject.file('src/main/resources').absolutePath
+            ]
+        }
+    }
+
+    mods {
+        "${property('mod_id')}" {
+            sourceSet sourceSets.main
+        }
+    }
+
+    // The JUnit suite references Minecraft types (attributes, ResourceManager)
+    // without loading the game - FG6 put the modding classpath on test
+    // implicitly; ModDevGradle needs the opt-in.
+    addModdingDependenciesTo sourceSets.test
+}
+
+// Expands the ${...} placeholders in src/main/templates/forge (plus the shared
+// pack.mcmeta) into the real mods.toml - the 1.20.1 forge schema.
+def modMetadataProps = [
+        minecraft_version          : property('minecraft_version'),
+        minecraft_version_range    : property('minecraft_version_range'),
+        forge_version              : property('forge_version'),
+        forge_version_range        : property('forge_version_range'),
+        loader_version_range       : property('loader_version_range'),
+        mod_id                     : property('mod_id'),
+        mod_name                   : property('mod_name'),
+        mod_license                : property('mod_license'),
+        mod_version                : property('mod_version'),
+        mod_authors                : property('mod_authors'),
+        mod_credits                : property('mod_credits'),
+        mod_description            : property('mod_description'),
+        geckolib_version_range     : property('geckolib_version_range'),
+        terrablender_version_range : property('terrablender_version_range'),
+        curios_version_range       : property('curios_version_range'),
+        pack_format                : property('pack_format'),
+]
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    inputs.properties modMetadataProps
+    expand modMetadataProps
+    from rootProject.file("src/main/templates/${loader}")
+    from(rootProject.file('src/main/templates')) {
+        include 'pack.mcmeta'
+    }
+    into layout.buildDirectory.dir('generated/sources/modMetadata')
+}
+sourceSets.main.resources.srcDir generateModMetadata
+
+sourceSets.main {
+    // Root-relative: the generated datapack is shared across nodes.
+    resources.srcDir(rootProject.file('src/generated/resources'))
+}
+
+repositories {
+    maven {
+        name = 'GeckoLib'
+        url = uri('https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/')
+        content {
+            includeGroupByRegex('software\\.bernie.*')
+            includeGroup('com.eliotlash.mclib')
+        }
+    }
+    maven {
+        name = 'Jared'
+        url = uri('https://maven.blamejared.com/')
+    }
+    maven {
+        name = 'CurseMaven'
+        url = uri('https://cursemaven.com')
+        content { includeGroup('curse.maven') }
+    }
+    maven {
+        name = 'ModMaven'
+        url = uri('https://modmaven.dev')
+    }
+    maven {
+        name = 'IllusiveSoulworks'
+        url = uri('https://maven.theillusivec4.top/')
+    }
+    mavenCentral()
+}
+
+// Client/dev-only mods belong on the classpath only when a client is actually
+// launched. Keeping them out of every other task graph is critical for data
+// generation: codec-altering dev mods (e.g. Huge Structure Blocks' jigsaw
+// limit patch) would otherwise bake values into the generated JSON that
+// vanilla codecs reject at load time in production.
+def requestedTasks = gradle.startParameter.taskNames.collect { it.toLowerCase() }
+def clientRunRequested = requestedTasks.any { it.contains('runclient') }
+def includeClientOnlyDevMods = providers.gradleProperty('includeClientOnlyDevMods')
+        .map { it.toBoolean() }
+        .orElse(clientRunRequested)
+
+dependencies {
+    // Mixin annotation processor: forge 1.20.1 runs SRG names in production, so
+    // mixins need the refmap this writes (the mixin { } block names it, and the
+    // MixinConfigs manifest attribute loads the config).
+    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+
+    // Vulnerability corrections. Deliberately NO netty override: production
+    // always loaded the game's own netty (these implementation entries shadow
+    // the dev classpath only), and netty 4.2 is JPMS-modularized - the dev
+    // launcher resolves modules, and a 4.2 handler demanding io.netty.codec
+    // fails every run. Keeping the dev classpath on the game's netty also
+    // makes it match production, which is the point.
+    implementation('com.google.guava:guava:33.6.0-jre') { because 'Security/compat override requested.' }
+    implementation('org.apache.commons:commons-compress:1.27.1') { because 'Security/compat override requested.' }
+
+    // LogUtil builds runtime file appenders through log4j-core's builder APIs.
+    // The legacy pipeline resolved an older log4j than the 1.20.1 launcher
+    // ships (2.19.0); pin the launcher's version so compile time and the game
+    // agree on one.
+    implementation 'org.apache.logging.log4j:log4j-api:2.19.0'
+    implementation 'org.apache.logging.log4j:log4j-core:2.19.0'
+
+    // GeckoLib, Terrablender & Curios - the mod* configurations remap these
+    // SRG-published jars to the official mappings (fg.deobf's replacement;
+    // not transitive, so mclib is declared explicitly).
+    modImplementation "software.bernie.geckolib:geckolib-forge-1.20.1:${property('geckolib_version')}"
+    implementation 'com.eliotlash.mclib:mclib:20'
+    modImplementation "com.github.glitchfiend:TerraBlender-forge:${property('terrablender_version')}"
+    modCompileOnly "top.theillusivec4.curios:curios-forge:${property('curios_version')}:api"
+    modRuntimeOnly "top.theillusivec4.curios:curios-forge:${property('curios_version')}"
+
+    // Lukas' Weapon Levelling
+    modCompileOnly 'curse.maven:weapon-leveling-644704:8400008'
+
+    // Apotheosis
+    modCompileOnly 'curse.maven:placebo-283644:6274231'
+    modCompileOnly 'curse.maven:apothic-attributes-898963:5634071'
+    modCompileOnly 'curse.maven:apotheosis-313970:6461960'
+
+    // Source: https://mvnrepository.com/artifact/org.projectlombok/lombok
+    compileOnly 'org.projectlombok:lombok:1.18.48'
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
+
+    // Database drivers, bundled into the server jar via JarJar.
+    jarJar(implementation('org.mariadb.jdbc:mariadb-java-client')) {
+        version { strictly '[3.5.7,)'; prefer '3.5.9' }
+    }
+    jarJar(implementation('com.zaxxer:HikariCP')) {
+        version { strictly '[7.1.0,)'; prefer '7.1.0' }
+    }
+    compileOnly 'org.mariadb.jdbc:mariadb-java-client:3.5.9'
+    compileOnly 'com.zaxxer:HikariCP:7.1.0'
+
+    // Aligned on the org BOM (neoforge-mod-template): the explicit launcher below
+    // overrides Gradle's bundled junit-platform-launcher, which otherwise mismatches
+    // the engine version and every discovery run fails before a single test executes.
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Dev utility mods
+    modCompileOnly "mezz.jei:jei-${mc}-common-api:${property('jei_version')}"
+    modCompileOnly "mezz.jei:jei-${mc}-forge-api:${property('jei_version')}"
+    modRuntimeOnly 'curse.maven:worldedit-225608:4586218'
+    modRuntimeOnly 'curse.maven:cyanide-541676:5778405'
+    modRuntimeOnly 'curse.maven:spark-361579:4738952'
+
+    // Client-only visual/testing mods must stay off dedicated server and data runs.
+    // Huge Structure Blocks in particular mixes into JigsawStructure's codec and
+    // would poison generated structure JSON with out-of-vanilla-range values.
+    if (includeClientOnlyDevMods) {
+        modRuntimeOnly 'curse.maven:huge-structure-blocks-474114:4803547'
+        modRuntimeOnly "mezz.jei:jei-${mc}:${property('jei_version')}"
+        modRuntimeOnly 'curse.maven:xenon-564239:5752040'
+        modRuntimeOnly 'curse.maven:oculus-581495:6020952'
+        modRuntimeOnly 'curse.maven:free-cam-557076:4643128'
+    }
+
+    modRuntimeOnly 'curse.maven:cosmetic-armor-reworked-237307:4600191'
+}
+
+// Mixin: forge 1.20.1 runs SRG names in production - the annotation processor
+// above writes the refmap this names, and the MixinConfigs manifest attribute
+// (below) loads the config in production.
+mixin {
+    add sourceSets.main, 'dragonminez.refmap.json'
+    config 'dragonminez.mixins.json'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// The committed datapack drift gate (ci.yml) relies on build re-running
+// runData, exactly as the ForgeGradle tree did: processResources first, then
+// runData regenerates src/generated/resources, and the refresh overlay lands
+// the fresh output in build/resources/main before the jar is packed.
+def refreshGeneratedResources = tasks.register('refreshGeneratedResources', Copy) {
+    dependsOn tasks.named('runData')
+    from(rootProject.file('src/generated/resources')) {
+        exclude '.cache/**'
+    }
+    into(layout.buildDirectory.dir('resources/main'))
+}
+tasks.named('processResources') {
+    filteringCharset = 'UTF-8'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+tasks.named('refreshGeneratedResources') {
+    mustRunAfter tasks.named('processResources')
+}
+tasks.named('compileTestJava') {
+    mustRunAfter tasks.named('refreshGeneratedResources')
+}
+
+// ============================================================================
+// Resource optimization via PackSquash (https://github.com/ComunidadAylas/PackSquash)
+//
+// Optimizes bundled textures (.png), sounds (.ogg) and JSON in `build/resources/main`
+// before the jar is packed, so every produced jar (local, dev, release) is optimized
+// identically. Options live in `packsquash.toml`; this task injects the build paths.
+//
+// Opt-in: runs automatically on CI (env CI is set by GitHub Actions); locally it is
+// off by default to keep dev builds fast. Force on/off with -PoptimizeResources=true|false.
+// ============================================================================
+def packSquashVersion = 'v0.4.1'
+
+def optimizeResourcesEnabled = providers.gradleProperty('optimizeResources')
+        .map { it.toBoolean() }
+        .orElse(providers.environmentVariable('CI').map { it.equalsIgnoreCase('true') || it == '1' })
+        .orElse(true)
+
+def optimizeResources = tasks.register('optimizeResources') {
+    group = 'build'
+    description = 'Optimizes bundled resources (PNG/OGG/JSON) with PackSquash before packaging.'
+    dependsOn tasks.named('refreshGeneratedResources')
+    mustRunAfter tasks.named('processResources')
+    onlyIf { optimizeResourcesEnabled.get() }
+    // Mutates resources/main in place; never treat as up-to-date.
+    outputs.upToDateWhen { false }
+
+    def resourcesOutput = layout.buildDirectory.dir('resources/main')
+    def sourceResources = rootProject.file('src/main/resources')
+    def workDir = layout.buildDirectory.dir('packsquash')
+    def optionsFile = rootProject.file('packsquash.toml')
+    def version = packSquashVersion
+
+    doLast {
+        def resDir = resourcesOutput.get().asFile
+        if (!resDir.exists()) throw new GradleException("Resources output not found: $resDir")
+        def srcDir = sourceResources
+
+        def work = workDir.get().asFile
+        def stagingDir = new File(work, 'input')
+        def outputZip = new File(work, 'optimized.zip')
+        work.mkdirs()
+        if (stagingDir.exists()) stagingDir.deleteDir()
+        stagingDir.mkdirs()
+        outputZip.delete()
+
+        // 1) Stage PackSquash-friendly files. Textures/sounds/icons come from the
+        //    PRISTINE source (assets are not template-expanded, so this is identical
+        //    to the build output but guarantees idempotent re-runs - important so
+        //    lossy OGG re-encoding never compounds across repeated local builds).
+        //    Excluded on purpose: shaders/ (negligible savings, GLSL validator
+        //    rejects some non-standard cores), pack.mcmeta (expanded copy contains
+        //    literal control chars from section-mark escapes; zero optimization
+        //    value), data/ (mostly binary nbt/mca, skipped for speed).
+        project.copy {
+            from(srcDir) {
+                include 'assets/**'
+                include 'dmz_icon.png'
+                include 'dmz_logo.png'
+                exclude 'assets/**/shaders/**'
+            }
+            into(stagingDir)
+        }
+
+        // 2) Resolve (download + cache) the PackSquash binary for this OS/arch.
+        def osName = System.getProperty('os.name').toLowerCase()
+        def osArch = System.getProperty('os.arch').toLowerCase()
+        def asset, binaryName
+        if (osName.contains('win')) {
+            asset = 'packsquash.exe-x86_64-pc-windows-gnu.zip'; binaryName = 'packsquash.exe'
+        } else if (osName.contains('mac') || osName.contains('darwin')) {
+            asset = 'packsquash-universal2-apple-darwin.zip'; binaryName = 'packsquash'
+        } else if (osArch.contains('aarch64') || osArch.contains('arm64')) {
+            asset = 'packsquash-aarch64-unknown-linux-gnu.zip'; binaryName = 'packsquash'
+        } else {
+            asset = 'packsquash-x86_64-unknown-linux-gnu.zip'; binaryName = 'packsquash'
+        }
+        def toolDir = new File(work, "bin/$version")
+        def binary = new File(toolDir, binaryName)
+        if (!binary.exists()) {
+            toolDir.mkdirs()
+            def zipFile = new File(toolDir, asset)
+            def url = "https://github.com/ComunidadAylas/PackSquash/releases/download/$version/$asset"
+            logger.lifecycle("Downloading PackSquash $version ($asset)...")
+            // ant.get follows GitHub release-asset redirects; URL.openStream wrote
+            // 0-byte files on them.
+            zipFile.delete()
+            project.ant.get(src: url, dest: zipFile)
+            project.copy {
+                from(project.zipTree(zipFile))
+                into(toolDir)
+            }
+            if (!binary.exists()) {
+                def found = null
+                toolDir.traverse { f -> if (f.isFile() && f.name == binaryName) found = f }
+                if (found == null) throw new GradleException("PackSquash binary '$binaryName' not found in $asset")
+                binary.bytes = found.bytes
+            }
+            if (!osName.contains('win')) binary.setExecutable(true)
+        }
+
+        // 3) Compose the settings file: dynamic paths + committed options.
+        def tomlString = { value -> '"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"' }
+        def settings = new File(work, 'settings.toml')
+        settings.setText(
+                new StringBuilder()
+                        .append("pack_directory = ${tomlString(stagingDir.absolutePath)}").append('\n')
+                        .append("output_file_path = ${tomlString(outputZip.absolutePath)}").append('\n')
+                        .append('\n')
+                        .append(optionsFile.getText())
+                        .toString()
+        )
+
+        // 4) Run PackSquash. (Project.exec is gone in Gradle 9.) Output goes to
+        // a file, not inheritIO: under the Gradle daemon the child's stdout pipe
+        // backs up on its progress lines and the process blocks at zero CPU.
+        def packsquashLog = new File(work, 'packsquash.log')
+        def proc = new ProcessBuilder(binary.absolutePath, settings.absolutePath)
+                .redirectErrorStream(true)
+                .redirectOutput(ProcessBuilder.Redirect.to(packsquashLog))
+                .start()
+        proc.waitFor()
+        if (proc.exitValue() != 0) throw new GradleException("PackSquash failed with exit code ${proc.exitValue()} (log: $packsquashLog)")
+        if (!outputZip.exists()) throw new GradleException("PackSquash did not produce output: $outputZip")
+
+        // 5) Overlay optimized files back over resources/main. PackSquash drops file
+        //    types it does not recognize (.mca, .icns, ...); an overlay copy (no delete)
+        //    keeps those originals while replacing png/ogg/json/mcmeta with smaller ones.
+        def dirSize = { dir ->
+            long total = 0
+            dir.eachFileRecurse { if (it.isFile()) total += it.length() }
+            return total
+        }
+        def before = dirSize(resDir)
+        project.copy {
+            from(project.zipTree(outputZip))
+            into(resDir)
+        }
+        def after = dirSize(resDir)
+        logger.lifecycle("PackSquash: resources/main ${before / 1024} KiB -> ${after / 1024} KiB")
+    }
+}
+
+// Optional manifest timestamp. Enable with: -PincludeTimestamp=true
+def includeTimestamp = providers.gradleProperty('includeTimestamp')
+        .map { it.toBoolean() }
+        .orElse(false)
+
+// Property lookups live outside the configureEach closure: inside it the
+// closure delegate is the TASK (the remap task matches withType(Jar) too),
+// and property('...') against a task is an unknown-property failure.
+def manifestModId = property('mod_id')
+def manifestAuthors = property('mod_authors')
+def manifestModVersion = property('mod_version')
+tasks.withType(Jar).configureEach {
+    manifest {
+        def attrs = [
+                'Specification-Title'    : manifestModId,
+                'Specification-Vendor'   : manifestAuthors,
+                'Specification-Version'  : manifestModVersion,
+                'Implementation-Title'   : project.name,
+                'Implementation-Version' : project.version.toString(),
+                'Implementation-Vendor'  : manifestAuthors,
+                'MixinConfigs'           : 'dragonminez.mixins.json'
+        ]
+        if (includeTimestamp.get()) {
+            attrs['Implementation-Timestamp'] = OffsetDateTime.now().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+        }
+        attributes(attrs)
+    }
+}
+
+tasks.named('jar') {
+    dependsOn tasks.named('optimizeResources')
+}
+tasks.named('build') {
+    dependsOn tasks.named('optimizeResources')
+}
+
+// (Optional) Enable with: -PprintBuildInfo=true
+def printBuildInfoProp = providers.gradleProperty('printBuildInfo')
+        .map { it.toBoolean() }
+        .orElse(false)
+def printBuildInfo = tasks.register('printBuildInfo') {
+    onlyIf { printBuildInfoProp.get() }
+    doLast {
+        logger.lifecycle(
+                "Java: ${System.getProperty('java.version')}, " +
+                        "JVM: ${System.getProperty('java.vm.version')} (${System.getProperty('java.vendor')}), " +
+                        "Arch: ${System.getProperty('os.arch')}"
+        )
+    }
+}
+tasks.named('build') {
+    dependsOn printBuildInfo
+}

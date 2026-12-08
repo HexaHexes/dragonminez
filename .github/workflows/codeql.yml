@@ -39,7 +39,7 @@ jobs:
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
           cache: gradle
 
       - name: Initialize CodeQL
@@ -64,7 +64,7 @@ jobs:
 # (moddev unionfs cannot read /META-INF/versions there) and extraction
 # only needs classes. --no-build-cache forces javac to run: a FROM-CACHE
         # compiler and CodeQL fails with "no source code seen during build".
-        run: ./gradlew clean compileJava --no-build-cache --no-daemon --stacktrace
+        run: ./gradlew :1.20.1-forge:clean :1.20.1-forge:compileJava --no-build-cache --no-daemon --stacktrace
 
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@v4

@@ -36,13 +36,13 @@ jobs:
           fi
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           echo "stable=${stable}" >> "$GITHUB_OUTPUT"
-          echo "artifact=build/libs/dragonminez-${version}.jar" >> "$GITHUB_OUTPUT"
+          echo "artifact=versions/1.20.1-forge/build/libs/dragonminez-forge-1.20.1-${version}.jar" >> "$GITHUB_OUTPUT"
 
-      - name: Set up JDK 17 Temurin
+      - name: Set up JDK 21 Temurin
         if: steps.metadata.outputs.stable == 'true'
         uses: actions/setup-java@v6
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: temurin
 
       - name: Setup Gradle
@@ -50,6 +50,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           dependency-graph: generate-and-submit
+          # See dependency-submission.yml: only the mod's own graph.
+          dependency-graph-include-configurations: '^(compileClasspath|runtimeClasspath|annotationProcessor|jarJar|testCompileClasspath|testRuntimeClasspath)$'
           artifact-retention-days: 2
 
       - name: Make gradlew executable
@@ -58,7 +60,7 @@ jobs:
 
       - name: Build release jar
         if: steps.metadata.outputs.stable == 'true'
-        run: ./gradlew build
+        run: ./gradlew :1.20.1-forge:build
 
       - name: Build release manifest
         if: steps.metadata.outputs.stable == 'true'

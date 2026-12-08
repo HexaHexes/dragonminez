@@ -3,7 +3,8 @@ name: CI
 # Adapted from HexaHexes/neoforge-mod-template .github/workflows/ci.yml for the
 # forge-1.20.1 line (the full template lives there; this file keeps the junit
 # job and its two data gates, and records why the other jobs are absent):
-#   - JDK 17: this line's toolchain (AGENTS.md, Build environment).
+#   - JDK 21 runs Gradle; the node script pins options.release to 17 (this
+#     line's compile floor) and the Java 21 toolchain comes from the tree.
 #   - no gametest job: this line carries no GameTests, which is the AGENTS.md
 #     "repos without GameTests verify with ./gradlew build" case.
 #   - no static job yet: the SpotBugs/Checkstyle/Spotless baseline on inherited
@@ -11,8 +12,14 @@ name: CI
 #     as a sanctioned exception in agents/REPO.md. Never fake it with suppressions.
 #   - no version guards: the version-bump flow is not adopted on this line yet
 #     (agents/REPO.md).
-# The build re-runs runData (copyGeneratedResourcesToOutput dependsOn runData),
-# so the drift gate is a status check after the build rather than a second run.
+# Stonecutter interim scope (issue #106): only versions/1.20.1-forge builds -
+# the neoforge/fabric nodes are registered but their ports have not landed, so
+# a whole-tree `gradlew build` would fail on the shared sources. Everything
+# here targets that node explicitly; the scoping lifts node by node as the
+# ports land.
+# The build re-runs runData (build depends on runData via
+# refreshGeneratedResources), so the drift gate is a status check after the
+# build rather than a second run.
 
 on:
   pull_request:
@@ -34,29 +41,29 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
           cache: gradle
 
       - name: Build and run JUnit suite
         env:
           PACKAGE_READ_TOKEN: ${{ secrets.PACKAGE_READ_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.PACKAGE_READ_TOKEN || github.token }}
-        run: ./gradlew build --no-daemon --stacktrace
+        run: ./gradlew :1.20.1-forge:build --no-daemon --stacktrace
 
       # With no test sources :test is NO-SOURCE and build still reports SUCCESS,
       # so assert a non-zero count rather than trusting the exit code.
       - name: Assert the JUnit suite actually ran
         run: |
-          if [ ! -d build/test-results/test ]; then
+          if [ ! -d versions/1.20.1-forge/build/test-results/test ]; then
             echo "::error::No test results directory. :test was NO-SOURCE, so nothing ran."
             exit 1
           fi
 
-          TOTAL=$(grep -ho 'tests="[0-9]*"' build/test-results/test/TEST-*.xml 2>/dev/null \
+          TOTAL=$(grep -ho 'tests="[0-9]*"' versions/1.20.1-forge/build/test-results/test/TEST-*.xml 2>/dev/null \
                   | grep -o '[0-9]*' | awk '{s+=$1} END {print s+0}')
           FAILED=$(grep -ho 'failures="[0-9]*"' build/test-results/test/TEST-*.xml 2>/dev/null \
                    | grep -o '[0-9]*' | awk '{s+=$1} END {print s+0}')
@@ -115,7 +122,12 @@ jobs:
           fi
 
           MOD_ID=$(grep '^mod_id=' gradle.properties | cut -d= -f2 | tr -d '[:space:]')
-          JAR=$(ls build/libs/"$MOD_ID"-*.jar | head -1)
+          # Plain glob + grep: !(pattern) extglobs are off by default in bash.
+          JAR=$(ls versions/1.20.1-forge/build/libs/"$MOD_ID"-*.jar 2>/dev/null | grep -v -- '-sources' | head -1)
+          if [ -z "$JAR" ]; then
+            echo "::error::No jar found under versions/1.20.1-forge/build/libs."
+            exit 1
+          fi
           echo "jar: $JAR"
 
           unzip -l "$JAR" | awk '{print $NF}' | grep '^data/.*\.json$' | sort > jar_files.txt
@@ -135,6 +147,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: jar
-          path: build/libs/*.jar
+          path: versions/1.20.1-forge/build/libs/*.jar
           if-no-files-found: ignore
           retention-days: 7
