@@ -31,9 +31,25 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class WireCompatibilityTest {
 
-	private static final Path HANDLER = Path.of("src", "main", "java", "com", "dragonminez", "common", "network", "NetworkHandler.java");
-	private static final Path BASELINE = Path.of("src", "test", "resources", "compat", "wire-baseline.txt");
-	private static final Path MODS_TOML = Path.of("src", "main", "resources", "META-INF", "mods.toml");
+	/**
+	 * The repo root. The tests read real source-tree files (the network handler, the
+	 * baseline, the loader metadata), and the Stonecutter tree runs the test JVM with the
+	 * node's project directory ({@code versions/<node>}) as the working directory - so
+	 * root-relative paths are anchored by walking up to the owner of settings.gradle.kts.
+	 */
+	private static final Path REPO_ROOT = findRepoRoot();
+
+	private static Path findRepoRoot() {
+		for (Path dir = Path.of("").toAbsolutePath(); dir != null; dir = dir.getParent()) {
+			if (Files.exists(dir.resolve("settings.gradle.kts"))) return dir;
+		}
+		throw new IllegalStateException("Repo root not found: no settings.gradle.kts above "
+				+ Path.of("").toAbsolutePath());
+	}
+
+	private static final Path HANDLER = REPO_ROOT.resolve(Path.of("src", "main", "java", "com", "dragonminez", "common", "network", "NetworkHandler.java"));
+	private static final Path BASELINE = REPO_ROOT.resolve(Path.of("src", "test", "resources", "compat", "wire-baseline.txt"));
+	private static final Path MODS_TOML = REPO_ROOT.resolve(Path.of("src", "main", "templates", "forge", "META-INF", "mods.toml"));
 
 	private static final Pattern PACKET = Pattern.compile(
 			"net\\.messageBuilder\\((\\w+)\\.class,\\s*id\\(\\),\\s*NetworkDirection\\.(\\w+)\\)");

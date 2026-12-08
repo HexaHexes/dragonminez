@@ -91,7 +91,7 @@ jobs:
       - name: Set up JDK 17 Temurin
         uses: actions/setup-java@v6
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: temurin
 
       - name: Setup Gradle
@@ -104,7 +104,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build release jar
-        run: ./gradlew build
+        run: ./gradlew :1.20.1-forge:build
 
       - name: Verify approved artifact
         id: artifact
@@ -123,7 +123,7 @@ jobs:
             exit 1
           fi
 
-          artifact="build/libs/dragonminez-${version}.jar"
+          artifact="versions/1.20.1-forge/build/libs/dragonminez-forge-1.20.1-${version}.jar"
           if [[ ! -f "$artifact" ]]; then
             echo "::error::Expected release artifact does not exist: $artifact"
             exit 1
