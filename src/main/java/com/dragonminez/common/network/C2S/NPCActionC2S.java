@@ -44,7 +44,6 @@ import net.minecraft.world.item.ItemStack;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.phys.AABB;
 import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.network.NetworkEvent;
 
 import java.util.Set;
 
@@ -77,9 +76,8 @@ public class NPCActionC2S {
 	}
 
 	public static void handle(NPCActionC2S packet, PacketContext ctx) {
-		NetworkEvent.Context context = ctx.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+				ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.sender();
 			if (player == null || StorageManager.isLoadPending(player)) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "npc_action", player.level().getGameTime(), 4L)) {
 				reply(player, packet, false);
@@ -120,7 +118,7 @@ public class NPCActionC2S {
 				reply(player, packet, success);
 			});
 		});
-		context.setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 
 	private static boolean perform(ServerPlayer player, StatsData data, NPCActionC2S packet) {

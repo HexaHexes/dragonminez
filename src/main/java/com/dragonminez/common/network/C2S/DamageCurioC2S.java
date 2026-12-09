@@ -1,9 +1,11 @@
 package com.dragonminez.common.network.C2S;
 
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.NetworkEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.function.Supplier;
@@ -31,10 +33,9 @@ public class DamageCurioC2S {
 		buf.writeInt(this.damageAmount);
 	}
 
-	public boolean handle(Supplier<NetworkEvent.Context> supplier) {
-		NetworkEvent.Context context = supplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public boolean handle(PacketContext supplier) {
+				supplier.enqueueWork(() -> {
+			ServerPlayer player = supplier.sender();
 			if (player == null || slotId.isEmpty()) return;
 
 			if (damageAmount <= 0) return;
@@ -53,7 +54,7 @@ public class DamageCurioC2S {
 				}
 			});
 		});
-		context.setPacketHandled(true);
+		supplier.setPacketHandled(true);
 		return true;
 	}
 }

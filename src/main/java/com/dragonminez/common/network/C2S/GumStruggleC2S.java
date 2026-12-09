@@ -2,11 +2,11 @@ package com.dragonminez.common.network.C2S;
 
 import com.dragonminez.common.init.entities.ki.GumBindEntity;
 import com.dragonminez.common.network.PacketRateLimiter;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
-import java.util.function.Supplier;
 
 public class GumStruggleC2S {
 
@@ -19,14 +19,13 @@ public class GumStruggleC2S {
 	public void encode(FriendlyByteBuf buffer) {
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-		NetworkEvent.Context context = contextSupplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public void handle(PacketContext contextSupplier) {
+				contextSupplier.enqueueWork(() -> {
+			ServerPlayer player = contextSupplier.sender();
 			if (player == null || !player.isAlive()) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "gum_struggle", player.level().getGameTime(), 2L)) return;
 			GumBindEntity.struggle(player);
 		});
-		context.setPacketHandled(true);
+		contextSupplier.setPacketHandled(true);
 	}
 }

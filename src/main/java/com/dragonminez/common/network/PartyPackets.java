@@ -8,17 +8,19 @@ import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.util.TransformationsHelper;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 public final class PartyPackets {
 
@@ -65,13 +67,13 @@ public final class PartyPackets {
 
 		public void encode(FriendlyByteBuf buf) {}
 
-		public void handle(Supplier<NetworkEvent.Context> ctx) {
-			ctx.get().enqueueWork(() -> {
-				ServerPlayer player = ctx.get().getSender();
+		public void handle(PacketContext ctx) {
+			ctx.enqueueWork(() -> {
+				ServerPlayer player = ctx.sender();
 				if (player == null) return;
 				NetworkHandler.sendToPlayer(new StatsS2C(collect(player)), player);
 			});
-			ctx.get().setPacketHandled(true);
+			ctx.setPacketHandled(true);
 		}
 
 		private static List<MemberStats> collect(ServerPlayer viewer) {
@@ -127,10 +129,10 @@ public final class PartyPackets {
 			return new StatsS2C(members);
 		}
 
-		public static void handle(StatsS2C msg, Supplier<NetworkEvent.Context> ctx) {
-			ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+		public static void handle(StatsS2C msg, PacketContext ctx) {
+			ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 					() -> () -> PartyStatsCache.accept(msg.getMembers())));
-			ctx.get().setPacketHandled(true);
+			ctx.setPacketHandled(true);
 		}
 	}
 
@@ -226,10 +228,10 @@ public final class PartyPackets {
 			return new HudSyncS2C(members);
 		}
 
-		public static void handle(HudSyncS2C msg, Supplier<NetworkEvent.Context> ctx) {
-			ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+		public static void handle(HudSyncS2C msg, PacketContext ctx) {
+			ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 					() -> () -> PartyHudCache.accept(msg.members)));
-			ctx.get().setPacketHandled(true);
+			ctx.setPacketHandled(true);
 		}
 	}
 }

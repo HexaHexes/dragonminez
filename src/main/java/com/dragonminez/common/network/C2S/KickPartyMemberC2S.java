@@ -2,12 +2,12 @@ package com.dragonminez.common.network.C2S;
 
 import com.dragonminez.common.quest.PartyFeedback;
 import com.dragonminez.server.commands.DMZPermissions;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
 import java.util.UUID;
-import java.util.function.Supplier;
 
 public class KickPartyMemberC2S {
 	private final UUID targetId;
@@ -24,10 +24,9 @@ public class KickPartyMemberC2S {
 		buffer.writeUUID(targetId);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-		NetworkEvent.Context context = contextSupplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public void handle(PacketContext contextSupplier) {
+				contextSupplier.enqueueWork(() -> {
+			ServerPlayer player = contextSupplier.sender();
 			if (player == null || targetId == null) return;
 			if (!DMZPermissions.hasPermission(player.createCommandSourceStack(), DMZPermissions.PARTY_USE)) return;
 			ServerPlayer online = player.getServer().getPlayerList().getPlayer(targetId);
@@ -36,6 +35,6 @@ public class KickPartyMemberC2S {
 					: player.getServer().getProfileCache().get(targetId).map(profile -> profile.getName()).orElse(targetId.toString());
 			PartyFeedback.kick(player, targetId, name);
 		});
-		context.setPacketHandled(true);
+		contextSupplier.setPacketHandled(true);
 	}
 }

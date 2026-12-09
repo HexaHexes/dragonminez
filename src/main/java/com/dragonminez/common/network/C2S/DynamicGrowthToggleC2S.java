@@ -5,11 +5,11 @@ import com.dragonminez.common.network.StatsDeltaSync;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.extras.DynamicGrowthStat;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
-import java.util.function.Supplier;
 
 public class DynamicGrowthToggleC2S {
 
@@ -31,10 +31,9 @@ public class DynamicGrowthToggleC2S {
 		buffer.writeBoolean(enabled);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-		NetworkEvent.Context context = contextSupplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public void handle(PacketContext contextSupplier) {
+				contextSupplier.enqueueWork(() -> {
+			ServerPlayer player = contextSupplier.sender();
 			if (player == null) return;
 			if (!ConfigManager.getServerConfig().getDynamicGrowth().isEnabled()) return;
 
@@ -51,6 +50,6 @@ public class DynamicGrowthToggleC2S {
 				StatsDeltaSync.markDirty(player);
 			});
 		});
-		context.setPacketHandled(true);
+		contextSupplier.setPacketHandled(true);
 	}
 }

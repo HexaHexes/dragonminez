@@ -30,7 +30,7 @@ public class BeamClashInputC2S {
 
 	public static void handle(BeamClashInputC2S msg, PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "beam_clash_press", player.level().getGameTime(), 1L)) return;
 			BeamClashManager.handlePlayerPress(player, msg.pressTime, msg.marker);

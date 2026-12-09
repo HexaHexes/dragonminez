@@ -1,12 +1,13 @@
 package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.common.network.ClientPacketHandler;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
 
-import java.util.function.Supplier;
 
 public class StrikeRushS2C {
 	private final int playerId;
@@ -35,10 +36,9 @@ public class StrikeRushS2C {
 		buf.writeBoolean(connected);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-		NetworkEvent.Context context = contextSupplier.get();
-		context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+	public void handle(PacketContext contextSupplier) {
+				contextSupplier.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 				() -> () -> ClientPacketHandler.handleStrikeRush(playerId, ticks, targetId, connected)));
-		context.setPacketHandled(true);
+		contextSupplier.setPacketHandled(true);
 	}
 }

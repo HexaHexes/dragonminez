@@ -5,17 +5,23 @@ import com.dragonminez.common.init.entities.SpacePodEntity;
 import com.dragonminez.common.network.PacketRateLimiter;
 import com.dragonminez.common.spacepod.SpacePodDestinationDefinition;
 import com.dragonminez.common.spacepod.SpacePodDestinationRegistry;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.resources.ResourceKey;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerLevel;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.Entity;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.level.Level;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkEvent;
 
-import java.util.function.Supplier;
 
 public class TravelToPlanetC2S {
 	private final String destinationId;
@@ -32,9 +38,9 @@ public class TravelToPlanetC2S {
 		return new TravelToPlanetC2S(buf.readUtf(256));
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> context) {
-		context.get().enqueueWork(() -> {
-			ServerPlayer player = context.get().getSender();
+	public void handle(PacketContext context) {
+		context.enqueueWork(() -> {
+			ServerPlayer player = context.sender();
 			if (player == null || !player.isAlive()) return;
 			if (!(player.getVehicle() instanceof SpacePodEntity)) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "space_pod_travel", player.level().getGameTime(), 20L)) return;
@@ -72,6 +78,6 @@ public class TravelToPlanetC2S {
 				player.startRiding(newPod);
 			}
 		});
-		context.get().setPacketHandled(true);
+		context.setPacketHandled(true);
 	}
 }

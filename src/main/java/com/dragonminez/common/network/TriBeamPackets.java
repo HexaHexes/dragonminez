@@ -2,13 +2,15 @@ package com.dragonminez.common.network;
 
 import com.dragonminez.client.events.ClientStatsEvents;
 import com.dragonminez.server.events.players.combat.KiTechniqueHandler;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
 
-import java.util.function.Supplier;
 
 public final class TriBeamPackets {
 
@@ -29,10 +31,10 @@ public final class TriBeamPackets {
 			buf.writeVarInt(Math.max(0, windowTicks));
 		}
 
-		public void handle(Supplier<NetworkEvent.Context> ctx) {
-			ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+		public void handle(PacketContext ctx) {
+			ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 					() -> () -> ClientStatsEvents.setTriBeamFollowUpWindow(windowTicks)));
-			ctx.get().setPacketHandled(true);
+			ctx.setPacketHandled(true);
 		}
 	}
 
@@ -46,15 +48,14 @@ public final class TriBeamPackets {
 
 		public void encode(FriendlyByteBuf buf) {}
 
-		public void handle(Supplier<NetworkEvent.Context> ctx) {
-			NetworkEvent.Context context = ctx.get();
-			context.enqueueWork(() -> {
-				ServerPlayer player = context.getSender();
+		public void handle(PacketContext ctx) {
+						ctx.enqueueWork(() -> {
+				ServerPlayer player = ctx.sender();
 				if (player == null) return;
 				if (!PacketRateLimiter.allow(player.getUUID(), "tri_beam_follow_up", player.level().getGameTime(), 4L)) return;
 				KiTechniqueHandler.TriBeam.requestFollowUp(player);
 			});
-			context.setPacketHandled(true);
+			ctx.setPacketHandled(true);
 		}
 	}
 }

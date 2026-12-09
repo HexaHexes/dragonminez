@@ -37,7 +37,7 @@ public class MeleeAttackStartC2S {
 	public void handle(PacketContext ctx) {
 		long arrivalNanos = System.nanoTime();
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 			MinigameSessionManager.onPlayerAction(player, "melee");
 			if (this.selectedSlot != player.getInventory().selected) return;

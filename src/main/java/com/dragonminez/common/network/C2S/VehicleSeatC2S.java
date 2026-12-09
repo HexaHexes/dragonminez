@@ -2,12 +2,13 @@ package com.dragonminez.common.network.C2S;
 
 import com.dragonminez.common.init.entities.vehicle.VehicleEntity;
 import com.dragonminez.common.network.PacketRateLimiter;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
-import java.util.function.Supplier;
 
 public class VehicleSeatC2S {
 	private final int seat;
@@ -24,10 +25,9 @@ public class VehicleSeatC2S {
 		buffer.writeVarInt(seat);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-		NetworkEvent.Context context = contextSupplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public void handle(PacketContext contextSupplier) {
+				contextSupplier.enqueueWork(() -> {
+			ServerPlayer player = contextSupplier.sender();
 			if (player == null || !player.isAlive()) return;
 			if (!(player.getVehicle() instanceof VehicleEntity vehicle)) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "vehicle_seat", player.level().getGameTime(), 5L)) return;
@@ -36,6 +36,6 @@ public class VehicleSeatC2S {
 				player.displayClientMessage(Component.translatable("message.dragonminez.vehicle.seat_taken", seat + 1), true);
 			}
 		});
-		context.setPacketHandled(true);
+		contextSupplier.setPacketHandled(true);
 	}
 }

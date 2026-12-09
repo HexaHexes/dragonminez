@@ -7,7 +7,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
 import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.network.NetworkEvent;
 
 
 public class WorldBossReviveC2S {
@@ -26,13 +25,12 @@ public class WorldBossReviveC2S {
 	}
 
 	public void handle(PacketContext ctx) {
-		NetworkEvent.Context context = ctx.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+				ctx.enqueueWork(() -> {
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "worldboss_revive", player.level().getGameTime(), 10L)) return;
 			WorldBossManager.requestRevive(player, targetEntityId);
 		});
-		context.setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

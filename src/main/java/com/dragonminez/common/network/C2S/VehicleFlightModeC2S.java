@@ -2,11 +2,11 @@ package com.dragonminez.common.network.C2S;
 
 import com.dragonminez.common.init.entities.vehicle.VehicleEntity;
 import com.dragonminez.common.network.PacketRateLimiter;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
-import java.util.function.Supplier;
 
 public class VehicleFlightModeC2S {
 	private final boolean flying;
@@ -23,15 +23,14 @@ public class VehicleFlightModeC2S {
 		buffer.writeBoolean(flying);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-		NetworkEvent.Context context = contextSupplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public void handle(PacketContext contextSupplier) {
+				contextSupplier.enqueueWork(() -> {
+			ServerPlayer player = contextSupplier.sender();
 			if (player == null || !player.isAlive()) return;
 			if (!(player.getVehicle() instanceof VehicleEntity vehicle)) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "vehicle_flight_mode", player.level().getGameTime(), 2L)) return;
 			vehicle.receiveDriverFlightMode(player, flying);
 		});
-		context.setPacketHandled(true);
+		contextSupplier.setPacketHandled(true);
 	}
 }

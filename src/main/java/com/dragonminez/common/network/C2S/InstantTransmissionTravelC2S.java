@@ -44,7 +44,7 @@ public class InstantTransmissionTravelC2S {
 
 	public void handle(PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 
 			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {

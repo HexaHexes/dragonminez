@@ -34,7 +34,7 @@ public class EvasionCastC2S {
 
 	public void handle(PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player != null) EvasionAttackHandler.cast(player, techniqueId, targetId);
 		});
 		ctx.setPacketHandled(true);

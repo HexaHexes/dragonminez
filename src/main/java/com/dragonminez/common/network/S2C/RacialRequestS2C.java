@@ -1,15 +1,20 @@
 package com.dragonminez.common.network.S2C;
 
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.ChatFormatting;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.client.Minecraft;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.chat.ClickEvent;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
 
-import java.util.function.Supplier;
 
 public class RacialRequestS2C {
 	private final String requesterName;
@@ -30,10 +35,9 @@ public class RacialRequestS2C {
 		buf.writeVarInt(timeoutSeconds);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-		NetworkEvent.Context context = contextSupplier.get();
-		context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> show(requesterName, timeoutSeconds)));
-		context.setPacketHandled(true);
+	public void handle(PacketContext contextSupplier) {
+				contextSupplier.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> show(requesterName, timeoutSeconds)));
+		contextSupplier.setPacketHandled(true);
 	}
 
 	private static void show(String requesterName, int timeoutSeconds) {

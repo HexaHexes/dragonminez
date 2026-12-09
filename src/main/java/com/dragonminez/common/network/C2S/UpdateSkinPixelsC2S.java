@@ -41,7 +41,7 @@ public class UpdateSkinPixelsC2S {
 
 	public static void handle(UpdateSkinPixelsC2S msg, PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null || msg.tag == null) return;
 
 			String playerName = player.getGameProfile().getName();

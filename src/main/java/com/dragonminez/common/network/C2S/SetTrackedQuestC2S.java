@@ -7,14 +7,14 @@ import com.dragonminez.common.quest.QuestRegistry;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.storage.StorageManager;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Supplier;
 
 public class SetTrackedQuestC2S {
 	private static final Map<UUID, Long> LAST_UPDATE = new ConcurrentHashMap<>();
@@ -36,10 +36,9 @@ public class SetTrackedQuestC2S {
 		buffer.writeUtf(questId, 256);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-		NetworkEvent.Context context = contextSupplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public void handle(PacketContext contextSupplier) {
+				contextSupplier.enqueueWork(() -> {
+			ServerPlayer player = contextSupplier.sender();
 			if (player == null || StorageManager.isLoadPending(player)) return;
 			long now = player.level().getGameTime();
 			Long last = LAST_UPDATE.get(player.getUUID());
@@ -60,7 +59,7 @@ public class SetTrackedQuestC2S {
 				NetworkHandler.sendToPlayer(new ProgressionSyncS2C(player), player);
 			});
 		});
-		context.setPacketHandled(true);
+		contextSupplier.setPacketHandled(true);
 	}
 }
 

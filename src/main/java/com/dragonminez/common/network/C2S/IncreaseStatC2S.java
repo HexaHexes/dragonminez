@@ -46,7 +46,7 @@ public class IncreaseStatC2S {
 
 	public static void handle(IncreaseStatC2S msg, PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null || StorageManager.isLoadPending(player)) return;
 
 			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {

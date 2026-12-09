@@ -39,7 +39,7 @@ public class GravityDeviceUpdateC2S {
 
 	public void handle(PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 			if (!(player.containerMenu instanceof GravityDeviceMenu menu) || !menu.getBlockPos().equals(pos)) return;
 			if (!player.level().isLoaded(pos)) return;

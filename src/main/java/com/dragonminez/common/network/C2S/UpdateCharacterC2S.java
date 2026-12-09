@@ -140,7 +140,7 @@ public class UpdateCharacterC2S {
 
 	public static void handle(UpdateCharacterC2S msg, PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null || !player.isAlive()) return;
 			if (!ReCustomizeWish.consume(player)) return;
 

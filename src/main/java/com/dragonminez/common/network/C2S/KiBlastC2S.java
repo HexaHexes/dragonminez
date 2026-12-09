@@ -76,7 +76,7 @@ public class KiBlastC2S {
 
 	public static void handle(KiBlastC2S msg, PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 			if (player.isDeadOrDying() || player.isSpectator()) return;
 

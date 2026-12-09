@@ -9,9 +9,10 @@ import com.dragonminez.common.stats.techniques.EvasionAttackData;
 import com.dragonminez.common.stats.techniques.KiAttackData;
 import com.dragonminez.common.stats.techniques.StrikeAttackData;
 import com.dragonminez.common.stats.techniques.TechniqueData;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 import java.util.function.Supplier;
 
 public class UpgradeTechniqueC2S {
@@ -33,10 +34,9 @@ public class UpgradeTechniqueC2S {
 		buf.writeUtf(this.statType);
 	}
 
-	public boolean handle(Supplier<NetworkEvent.Context> supplier) {
-		NetworkEvent.Context context = supplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public boolean handle(PacketContext supplier) {
+				supplier.enqueueWork(() -> {
+			ServerPlayer player = supplier.sender();
 			if (player != null) {
 				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
 					TechniqueData tech = data.getTechniques().getUnlockedTechniques().get(techniqueId);
@@ -97,7 +97,7 @@ public class UpgradeTechniqueC2S {
 				});
 			}
 		});
-		context.setPacketHandled(true);
+		supplier.setPacketHandled(true);
 		return true;
 	}
 }

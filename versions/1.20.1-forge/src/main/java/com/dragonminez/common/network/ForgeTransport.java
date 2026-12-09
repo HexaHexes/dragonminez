@@ -1,5 +1,6 @@
 package com.dragonminez.common.network;
 
+import com.dragonminez.Reference;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -9,6 +10,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
+import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
 /**
@@ -49,13 +51,18 @@ public class ForgeTransport implements NetworkTransport {
 		NetworkDirection direction = entry.direction() == PacketTable.Direction.TO_SERVER
 				? NetworkDirection.PLAY_TO_SERVER
 				: NetworkDirection.PLAY_TO_CLIENT;
+		// Explicitly typed: Forge's consumerMainThread/consumerNetworkThread each have
+		// two overloads (BiConsumer and ToBooleanBiFunction), and an implicitly-typed
+		// lambda is ambiguous between them.
+		BiConsumer<T, Supplier<NetworkEvent.Context>> consumer =
+				(msg, ctx) -> entry.handler().accept(msg, forgeContext(ctx));
 		var builder = net.messageBuilder(entry.type(), entry.id(), direction)
 				.decoder(entry.decoder())
 				.encoder(entry.encoder());
 		if (entry.mainThread()) {
-			builder.consumerMainThread((msg, ctx) -> entry.handler().accept(msg, forgeContext(ctx)));
+			builder.consumerMainThread(consumer);
 		} else {
-			builder.consumerNetworkThread((msg, ctx) -> entry.handler().accept(msg, forgeContext(ctx)));
+			builder.consumerNetworkThread(consumer);
 		}
 		builder.add();
 	}
@@ -80,7 +87,7 @@ public class ForgeTransport implements NetworkTransport {
 
 			@Override
 			public boolean isClientSide() {
-				return ctx.get().getDirection().isClientSide();
+				return ctx.get().getDirection() == NetworkDirection.PLAY_TO_CLIENT;
 			}
 		};
 	}

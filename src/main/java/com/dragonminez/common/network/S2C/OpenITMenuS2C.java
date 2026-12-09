@@ -9,7 +9,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
 import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.network.NetworkEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,9 +33,8 @@ public class OpenITMenuS2C {
 	}
 
 	public void handle(PacketContext ctx) {
-		NetworkEvent.Context context = ctx.get();
-		context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+				ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 				() -> () -> ClientPacketHandler.handleOpenITMenu(entries)));
-		context.setPacketHandled(true);
+		ctx.setPacketHandled(true);
 	}
 }

@@ -26,7 +26,7 @@ public class StrikeAttackC2S {
 
 	public void handle(PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 			MinigameSessionManager.onPlayerAction(player, "strike");
 			StrikeAttackHandler.requestStrike(player, targetId);

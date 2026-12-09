@@ -8,12 +8,13 @@ import com.dragonminez.common.racial.RacialData;
 import com.dragonminez.common.racial.impl.MajinAbsorption;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
-import java.util.function.Supplier;
 
 public class RacialSlotActionC2S {
 
@@ -41,10 +42,9 @@ public class RacialSlotActionC2S {
 		buf.writeVarInt(index);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-		NetworkEvent.Context context = contextSupplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public void handle(PacketContext contextSupplier) {
+				contextSupplier.enqueueWork(() -> {
+			ServerPlayer player = contextSupplier.sender();
 			if (player == null) return;
 			StatsDeltaSync.invalidate(player, StatsDeltaSync.RACIAL_DATA);
 			if (!PacketRateLimiter.allow(player.getUUID(), "racial_slot_action", player.level().getGameTime(), 20L)) return;
@@ -70,6 +70,6 @@ public class RacialSlotActionC2S {
 				}
 			});
 		});
-		context.setPacketHandled(true);
+		contextSupplier.setPacketHandled(true);
 	}
 }

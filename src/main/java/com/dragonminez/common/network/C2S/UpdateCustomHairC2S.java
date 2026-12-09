@@ -49,7 +49,7 @@ public class UpdateCustomHairC2S {
 
 	public static void handle(UpdateCustomHairC2S msg, PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null || msg.customHair == null) return;
 
 			String playerName = player.getGameProfile().getName();

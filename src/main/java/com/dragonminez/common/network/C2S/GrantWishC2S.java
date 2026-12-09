@@ -9,18 +9,20 @@ import com.dragonminez.common.wish.Wish;
 import com.dragonminez.common.wish.WishManager;
 import io.netty.handler.codec.DecoderException;
 import com.dragonminez.server.storage.StorageManager;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerLevel;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.network.NetworkEvent;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 public class GrantWishC2S {
 	private static final int MAX_WISHES = 64;
@@ -63,9 +65,9 @@ public class GrantWishC2S {
 		return new GrantWishC2S(dragonEntityId, dragon, indices, targets);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> context) {
-		context.get().enqueueWork(() -> {
-			ServerPlayer player = context.get().getSender();
+	public void handle(PacketContext context) {
+		context.enqueueWork(() -> {
+			ServerPlayer player = context.sender();
 			if (player == null || StorageManager.isLoadPending(player)) return;
 			ServerLevel level = player.serverLevel();
 			Entity entity = level.getEntity(dragonEntityId);
@@ -101,7 +103,7 @@ public class GrantWishC2S {
 				else wish.grant(player);
 			}
 		});
-		context.get().setPacketHandled(true);
+		context.setPacketHandled(true);
 	}
 
 	private static List<ServerPlayer> resolveTargets(ServerPlayer wisher, Wish wish, List<UUID> requested) {

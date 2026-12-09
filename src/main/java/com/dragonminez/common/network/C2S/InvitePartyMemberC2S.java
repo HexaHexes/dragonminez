@@ -3,14 +3,14 @@ package com.dragonminez.common.network.C2S;
 import com.dragonminez.common.quest.PartyFeedback;
 import com.dragonminez.common.quest.PartyManager;
 import com.dragonminez.server.commands.DMZPermissions;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Supplier;
 
 public class InvitePartyMemberC2S {
     private static final Map<UUID, Long> LAST_INVITE_TICK = new ConcurrentHashMap<>();
@@ -42,10 +42,9 @@ public class InvitePartyMemberC2S {
         LAST_INVITE_TICK.remove(playerId);
     }
 
-    public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        context.enqueueWork(() -> {
-            ServerPlayer inviter = context.getSender();
+    public void handle(PacketContext contextSupplier) {
+                contextSupplier.enqueueWork(() -> {
+            ServerPlayer inviter = contextSupplier.sender();
             if (inviter == null) return;
             if (!DMZPermissions.hasPermission(inviter.createCommandSourceStack(), DMZPermissions.PARTY_USE)) return;
             if (!tryConsumeCooldown(inviter)) return;
@@ -59,6 +58,6 @@ public class InvitePartyMemberC2S {
             PartyManager.InviteRequestResult result = PartyManager.requestInvite(inviter, invitee);
             PartyFeedback.inviteRequest(inviter, invitee, result);
         });
-        context.setPacketHandled(true);
+        contextSupplier.setPacketHandled(true);
     }
 }

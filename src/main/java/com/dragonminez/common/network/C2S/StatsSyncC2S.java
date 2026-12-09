@@ -158,7 +158,7 @@ public class StatsSyncC2S {
 
 	public static void handle(StatsSyncC2S msg, PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "stats_sync", player.level().getGameTime(), 2)) return;
 

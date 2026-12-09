@@ -2,11 +2,11 @@ package com.dragonminez.common.network.C2S;
 
 import com.dragonminez.common.network.PacketRateLimiter;
 import com.dragonminez.server.events.players.KiShareService;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
-import java.util.function.Supplier;
 
 public class KiShareC2S {
 	private static final int NO_TARGET = -1;
@@ -37,10 +37,9 @@ public class KiShareC2S {
 		buffer.writeVarInt(targetId);
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-		NetworkEvent.Context context = contextSupplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public void handle(PacketContext contextSupplier) {
+				contextSupplier.enqueueWork(() -> {
+			ServerPlayer player = contextSupplier.sender();
 			if (player == null) return;
 			if (!start) {
 				KiShareService.requestStop(player);
@@ -49,6 +48,6 @@ public class KiShareC2S {
 			if (!PacketRateLimiter.allow(player.getUUID(), "kiShareStart", player.level().getGameTime(), 5L)) return;
 			KiShareService.requestStart(player, targetId);
 		});
-		context.setPacketHandled(true);
+		contextSupplier.setPacketHandled(true);
 	}
 }

@@ -157,7 +157,7 @@ public class CreateCharacterC2S {
 
 	public static void handle(CreateCharacterC2S msg, PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 
 			if (!ConfigManager.isRaceLoaded(msg.raceName)) {

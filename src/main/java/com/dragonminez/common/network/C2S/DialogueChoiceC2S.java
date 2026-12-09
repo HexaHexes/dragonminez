@@ -36,7 +36,7 @@ public class DialogueChoiceC2S {
 
 	public static void handle(DialogueChoiceC2S msg, PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer sender = ctx.getSender();
+			ServerPlayer sender = ctx.sender();
 			if (sender == null) return;
 			DialogueService.handleChoice(sender, msg.npcId, msg.entityId, msg.nodeId, msg.choiceIndex);
 		});

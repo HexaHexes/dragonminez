@@ -63,7 +63,7 @@ public class UpdateSkillC2S {
 
 	public void handle(PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player != null && !StorageManager.isLoadPending(player)) {
 				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
 					if (skillName == null || skillName.isBlank()) return;

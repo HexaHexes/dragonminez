@@ -39,7 +39,7 @@ public class RequestITTargetsC2S {
 
 	public void handle(PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "it_targets", player.level().getGameTime(), 10L)) return;
 

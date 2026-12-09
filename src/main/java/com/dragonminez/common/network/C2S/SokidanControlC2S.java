@@ -25,7 +25,7 @@ public class SokidanControlC2S {
 
     public void handle(PacketContext ctx) {
         ctx.enqueueWork(() -> {
-            ServerPlayer player = ctx.getSender();
+            ServerPlayer player = ctx.sender();
             if (player != null && player.level() != null
                     && PacketRateLimiter.allow(player.getUUID(), "sokidan_control", player.level().getGameTime(), 4L)) {
                 double searchRadius = 64.0;

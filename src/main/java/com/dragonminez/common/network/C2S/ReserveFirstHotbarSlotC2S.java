@@ -29,7 +29,7 @@ public class ReserveFirstHotbarSlotC2S {
 
 	public void handle(PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 			CompoundTag persisted = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
 			persisted.putBoolean(PLAYER_DATA_KEY, this.enabled);

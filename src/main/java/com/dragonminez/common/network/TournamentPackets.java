@@ -4,12 +4,16 @@ import com.dragonminez.client.gui.tournament.TournamentBracketScreen;
 import com.dragonminez.client.gui.tournament.TournamentOverlay;
 import com.dragonminez.server.world.tournament.Tournament;
 import lombok.Getter;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -17,7 +21,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 public final class TournamentPackets {
 
@@ -233,10 +236,10 @@ public final class TournamentPackets {
 					partyLeader, cooldown, npcId, push, stats, members, slotNames, activeSlot, rivalSlot, myState, myReady, rules);
 		}
 
-		public static void handle(OpenBracketS2C msg, Supplier<NetworkEvent.Context> ctx) {
-			ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+		public static void handle(OpenBracketS2C msg, PacketContext ctx) {
+			ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 					() -> () -> TournamentBracketScreen.open(msg)));
-			ctx.get().setPacketHandled(true);
+			ctx.setPacketHandled(true);
 		}
 	}
 
@@ -272,10 +275,10 @@ public final class TournamentPackets {
 					buf.readComponent(), buf.readComponent());
 		}
 
-		public static void handle(PhaseS2C msg, Supplier<NetworkEvent.Context> ctx) {
-			ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+		public static void handle(PhaseS2C msg, PacketContext ctx) {
+			ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 					() -> () -> TournamentOverlay.onPhase(msg)));
-			ctx.get().setPacketHandled(true);
+			ctx.setPacketHandled(true);
 		}
 	}
 
@@ -299,9 +302,9 @@ public final class TournamentPackets {
 			return new RivalS2C(buf.readBoolean() ? buf.readUUID() : null);
 		}
 
-		public static void handle(RivalS2C msg, Supplier<NetworkEvent.Context> ctx) {
-			ctx.get().enqueueWork(() -> clientRival = msg.rival);
-			ctx.get().setPacketHandled(true);
+		public static void handle(RivalS2C msg, PacketContext ctx) {
+			ctx.enqueueWork(() -> clientRival = msg.rival);
+			ctx.setPacketHandled(true);
 		}
 
 		public static boolean isClientRival(UUID id) {
@@ -341,13 +344,13 @@ public final class TournamentPackets {
 			buf.writeInt(this.npcEntityId);
 		}
 
-		public void handle(Supplier<NetworkEvent.Context> ctx) {
-			ctx.get().enqueueWork(() -> {
-				ServerPlayer player = ctx.get().getSender();
+		public void handle(PacketContext ctx) {
+			ctx.enqueueWork(() -> {
+				ServerPlayer player = ctx.sender();
 				if (player == null) return;
 				Tournament.Service.handleAction(player, this.action, this.npcEntityId);
 			});
-			ctx.get().setPacketHandled(true);
+			ctx.setPacketHandled(true);
 		}
 	}
 }

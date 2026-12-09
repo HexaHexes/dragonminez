@@ -8,10 +8,12 @@ import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.techniques.KiAttackData;
 import com.dragonminez.common.stats.techniques.Techniques;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
@@ -30,10 +32,9 @@ public class ImportTechniqueC2S {
 		buf.writeUtf(this.code, 262144);
 	}
 
-	public boolean handle(Supplier<NetworkEvent.Context> supplier) {
-		NetworkEvent.Context context = supplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public boolean handle(PacketContext supplier) {
+				supplier.enqueueWork(() -> {
+			ServerPlayer player = supplier.sender();
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "import_technique", player.level().getGameTime(), 20)) return;
 
@@ -65,7 +66,7 @@ public class ImportTechniqueC2S {
 				NetworkHandler.sendToPlayer(new TechniqueImportResultS2C(TechniqueImportResultS2C.Status.IMPORTED, tpCost), player);
 			});
 		});
-		context.setPacketHandled(true);
+		supplier.setPacketHandled(true);
 		return true;
 	}
 }

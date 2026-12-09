@@ -50,7 +50,7 @@ public class SummonPlayerShadowDummyC2S {
 
 	public void handle(PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "summonplayershadowdummyc2s", player.level().getGameTime(), 40)) return;
 

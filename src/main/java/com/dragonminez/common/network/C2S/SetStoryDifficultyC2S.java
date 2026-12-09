@@ -5,14 +5,14 @@ import com.dragonminez.common.quest.PartyManager;
 import com.dragonminez.common.quest.PlayerQuestData;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 public class SetStoryDifficultyC2S {
 	private static final long TOGGLE_COOLDOWN_MS = 500L;
@@ -33,10 +33,9 @@ public class SetStoryDifficultyC2S {
 		buffer.writeVarInt(difficulty.ordinal());
 	}
 
-	public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-		NetworkEvent.Context context = contextSupplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public void handle(PacketContext contextSupplier) {
+				contextSupplier.enqueueWork(() -> {
+			ServerPlayer player = contextSupplier.sender();
 			if (player == null) return;
 
 			if (PartyManager.isInParty(player) && !PartyManager.isPartyLeader(player)) {
@@ -63,6 +62,6 @@ public class SetStoryDifficultyC2S {
 				PartyManager.syncPartyDifficulty(controller);
 			});
 		});
-		context.setPacketHandled(true);
+		contextSupplier.setPacketHandled(true);
 	}
 }

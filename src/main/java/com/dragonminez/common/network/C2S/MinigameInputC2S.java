@@ -90,7 +90,7 @@ public class MinigameInputC2S {
 
 	public void handle(PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player != null) MinigameSessionManager.input(player, this);
 		});
 		ctx.setPacketHandled(true);

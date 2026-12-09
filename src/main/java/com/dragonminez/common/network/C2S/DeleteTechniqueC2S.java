@@ -5,10 +5,12 @@ import com.dragonminez.common.network.S2C.ProgressionSyncS2C;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.techniques.ReviveTechniqueData;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
@@ -27,10 +29,9 @@ public class DeleteTechniqueC2S {
 		buf.writeUtf(this.techniqueId);
 	}
 
-	public boolean handle(Supplier<NetworkEvent.Context> supplier) {
-		NetworkEvent.Context context = supplier.get();
-		context.enqueueWork(() -> {
-			ServerPlayer player = context.getSender();
+	public boolean handle(PacketContext supplier) {
+				supplier.enqueueWork(() -> {
+			ServerPlayer player = supplier.sender();
 			if (player != null) {
 				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
 					if (data.getStatus().isFused() || data.getStatus().getFusionPartnerUUID() != null) {
@@ -48,7 +49,7 @@ public class DeleteTechniqueC2S {
 				});
 			}
 		});
-		context.setPacketHandled(true);
+		supplier.setPacketHandled(true);
 		return true;
 	}
 }

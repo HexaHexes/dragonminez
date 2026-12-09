@@ -21,7 +21,7 @@ public class RequestReviveTargetsC2S {
 
 	public void handle(PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 			List<ReviveTargetsS2C.Entry> entries = new ArrayList<>();
 			for (ServerPlayer other : player.server.getPlayerList().getPlayers()) {

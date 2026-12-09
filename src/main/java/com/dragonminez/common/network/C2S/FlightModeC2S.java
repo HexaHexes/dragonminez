@@ -41,7 +41,7 @@ public class FlightModeC2S {
 
 	public static void handle(FlightModeC2S msg, PacketContext ctx) {
 		ctx.enqueueWork(() -> {
-			ServerPlayer player = ctx.getSender();
+			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "flightmodec2s", player.level().getGameTime(), 2)) return;
 

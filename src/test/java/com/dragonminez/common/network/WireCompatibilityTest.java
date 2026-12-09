@@ -92,7 +92,15 @@ class WireCompatibilityTest {
 	private static List<String> registeredPackets(String source) {
 		List<String> packets = new ArrayList<>();
 		Matcher matcher = PACKET.matcher(source);
-		while (matcher.find()) packets.add(packets.size() + "|" + matcher.group(1) + "|" + matcher.group(2));
+		while (matcher.find()) {
+			// The loader-neutral table renamed the direction constants (TO_SERVER/TO_CLIENT);
+			// the wire direction they map to is unchanged, so normalize back to the official
+			// names the baseline pins.
+			String direction = matcher.group(2)
+					.replace("TO_SERVER", "PLAY_TO_SERVER")
+					.replace("TO_CLIENT", "PLAY_TO_CLIENT");
+			packets.add(packets.size() + "|" + matcher.group(1) + "|" + direction);
+		}
 		return packets;
 	}
 }
