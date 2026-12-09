@@ -4,11 +4,17 @@ import com.dragonminez.Reference;
 import com.dragonminez.common.datagen.builder.PatternRecipeBuilder;
 import com.dragonminez.common.init.MainItems;
 import com.dragonminez.server.recipes.PatternRecipe;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.data.recipes.FinishedRecipe;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Item;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Items;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.ItemLike;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.*;
@@ -625,7 +631,7 @@ public class DMZPatternRecipeProvider {
 				"WS  SW");
 	}
 
-	protected void build(RegistryObject<Item> pattern, ItemLike blankPattern, String... rows) {
+	protected void build(ModHolder<Item> pattern, ItemLike blankPattern, String... rows) {
 		String name = pattern.getId().getPath();
 		if (rows.length != PatternRecipe.MAX_SIZE) {
 			throw new IllegalStateException("Pattern recipe " + name + " must have " + PatternRecipe.MAX_SIZE + " rows");

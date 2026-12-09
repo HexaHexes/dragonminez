@@ -57,54 +57,103 @@ import com.dragonminez.server.world.structure.helper.DMZStructures;
 import com.dragonminez.server.world.structure.helper.StructureLocator;
 import com.mojang.brigadier.ParseResults;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.commands.CommandSourceStack;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.registries.Registries;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceKey;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.level.ServerLevel;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.packs.resources.ResourceManager;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundEvents;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundSource;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.tags.DamageTypeTags;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.util.profiling.ProfilerFiller;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.*;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.npc.VillagerTrades;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.player.Player;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ArmorItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ItemStack;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Items;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.GameType;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.Level;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.chunk.LevelChunk;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.phys.AABB;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.MinecraftForge;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.*;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.village.VillagerTradesEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.entity.living.*;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.entity.player.CriticalHitEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.level.BlockEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.level.ChunkEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.level.LevelEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.server.ServerStartedEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.server.ServerStartingEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.server.ServerStoppingEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.eventbus.api.Event;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.fml.common.Mod;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.ForgeRegistries;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.*;
@@ -381,14 +430,14 @@ public class ForgeCommonEvents {
 			}
 
 			if (isCrit) {
-				RegistryObject<SoundEvent>[] sonidosCritico = new RegistryObject[]{
+				ModHolder<SoundEvent>[] sonidosCritico = new RegistryObject[]{
 						MainSounds.CRITICO1, MainSounds.CRITICO2
 				};
 				int indiceRandom = level.random.nextInt(sonidosCritico.length);
 				SoundEvent sonidoCritico = sonidosCritico[indiceRandom].get();
 				attacker.playNotifySound(sonidoCritico, SoundSource.PLAYERS, 1.0F, 1.0F);
 			} else if (attacker.getMainHandItem() == ItemStack.EMPTY || attacker.getMainHandItem().is(Items.AIR)) {
-				RegistryObject<SoundEvent>[] sonidosGolpe = new RegistryObject[]{
+				ModHolder<SoundEvent>[] sonidosGolpe = new RegistryObject[]{
 						MainSounds.GOLPE1,
 						MainSounds.GOLPE2,
 						MainSounds.GOLPE3,

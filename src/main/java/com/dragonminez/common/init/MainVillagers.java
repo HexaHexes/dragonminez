@@ -2,13 +2,21 @@ package com.dragonminez.common.init;
 
 import com.dragonminez.Reference;
 import com.google.common.collect.ImmutableSet;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundEvents;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.npc.VillagerProfession;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.state.BlockState;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.eventbus.api.IEventBus;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.DeferredRegister;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.ForgeRegistries;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.Set;
@@ -29,11 +37,11 @@ public final class MainVillagers {
 			DeferredRegister.create(ForgeRegistries.VILLAGER_PROFESSIONS, Reference.MOD_ID);
 
 	/** POI asociado a todos los blockstates del fuel generator. */
-	public static final RegistryObject<PoiType> CAPSULE_CORP_POI = POI_TYPES.register("capsule_corp",
+	public static final ModHolder<PoiType> CAPSULE_CORP_POI = POI_TYPES.register("capsule_corp",
 			() -> new PoiType(fuelGeneratorStates(), 1, 1));
 
 	/** El oficio en sí. Usa el POI de arriba como sitio de trabajo. */
-	public static final RegistryObject<VillagerProfession> CAPSULE_CORP_ASSISTANT =
+	public static final ModHolder<VillagerProfession> CAPSULE_CORP_ASSISTANT =
 			PROFESSIONS.register("capsule_corp_assistant",
 					() -> new VillagerProfession(
 							"capsule_corp_assistant",

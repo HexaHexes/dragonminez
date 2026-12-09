@@ -3,11 +3,17 @@ package com.dragonminez.common.datagen;
 import com.dragonminez.Reference;
 import com.dragonminez.common.init.MainItems;
 import com.dragonminez.common.datagen.builder.KikonoRecipeBuilder;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.data.recipes.FinishedRecipe;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ArmorItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Item;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Items;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.Map;
@@ -114,14 +120,14 @@ public class DMZKikonoRecipeProvider {
 		);
 	}
 
-	protected void buildFullArmorSet(String name, Map<ArmorItem.Type, RegistryObject<Item>> armorSet, Item pattern) {
+	protected void buildFullArmorSet(String name, Map<ArmorItem.Type, ModHolder<Item>> armorSet, Item pattern) {
 		buildHelmetRecipes(name, armorSet.get(ArmorItem.Type.HELMET).get(), pattern);
 		buildChestplateRecipes(name, armorSet.get(ArmorItem.Type.CHESTPLATE).get(), pattern);
 		buildLeggingsRecipes(name, armorSet.get(ArmorItem.Type.LEGGINGS).get(), pattern);
 		buildBootsRecipes(name, armorSet.get(ArmorItem.Type.BOOTS).get(), pattern);
 	}
 
-	protected void buildArmorNoHelmetSet(String name, Map<ArmorItem.Type, RegistryObject<Item>> armorSet, Item pattern) {
+	protected void buildArmorNoHelmetSet(String name, Map<ArmorItem.Type, ModHolder<Item>> armorSet, Item pattern) {
 		buildChestplateRecipes(name, armorSet.get(ArmorItem.Type.CHESTPLATE).get(), pattern);
 		buildLeggingsRecipes(name, armorSet.get(ArmorItem.Type.LEGGINGS).get(), pattern);
 		buildBootsRecipes(name, armorSet.get(ArmorItem.Type.BOOTS).get(), pattern);

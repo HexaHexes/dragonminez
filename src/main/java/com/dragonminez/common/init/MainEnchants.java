@@ -2,15 +2,25 @@ package com.dragonminez.common.init;
 
 import com.dragonminez.Reference;
 import com.dragonminez.common.init.item.weapons.WeaponItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.EquipmentSlot;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.AxeItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ItemStack;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.SwordItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.enchantment.Enchantment;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.eventbus.api.IEventBus;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.DeferredRegister;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.ForgeRegistries;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 public class MainEnchants {
@@ -20,33 +30,33 @@ public class MainEnchants {
 			EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
 	};
 
-	public static final RegistryObject<Enchantment> VITALITY_RECOVERY = ENCHANTMENTS.register("vitality_recovery",
+	public static final ModHolder<Enchantment> VITALITY_RECOVERY = ENCHANTMENTS.register("vitality_recovery",
 			() -> new RecoveryEnchantment(Enchantment.Rarity.UNCOMMON, ARMOR_SLOTS, "vitality"));
 
-	public static final RegistryObject<Enchantment> RESISTANCE_RECOVERY = ENCHANTMENTS.register("resistance_recovery",
+	public static final ModHolder<Enchantment> RESISTANCE_RECOVERY = ENCHANTMENTS.register("resistance_recovery",
 			() -> new RecoveryEnchantment(Enchantment.Rarity.UNCOMMON, ARMOR_SLOTS, "resistance"));
 
-	public static final RegistryObject<Enchantment> ENERGY_RECOVERY = ENCHANTMENTS.register("energy_recovery",
+	public static final ModHolder<Enchantment> ENERGY_RECOVERY = ENCHANTMENTS.register("energy_recovery",
 			() -> new RecoveryEnchantment(Enchantment.Rarity.UNCOMMON, ARMOR_SLOTS, "energy"));
 
-	public static final RegistryObject<Enchantment> DEFENSE_PENETRATION = ENCHANTMENTS.register("defense_penetration",
+	public static final ModHolder<Enchantment> DEFENSE_PENETRATION = ENCHANTMENTS.register("defense_penetration",
 			() -> new WeaponPenetrationEnchantment(Enchantment.Rarity.RARE, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND));
 
-	public static final RegistryObject<Enchantment> HEALING_REDUCTION = ENCHANTMENTS.register("healing_reduction",
+	public static final ModHolder<Enchantment> HEALING_REDUCTION = ENCHANTMENTS.register("healing_reduction",
 			() -> new HealingReductionEnchantment(Enchantment.Rarity.RARE, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND));
 
-	public static final RegistryObject<Enchantment> CRIT_CHANCE = ENCHANTMENTS.register("critical_chance",
+	public static final ModHolder<Enchantment> CRIT_CHANCE = ENCHANTMENTS.register("critical_chance",
 			() -> new CriticalStatEnchantment(Enchantment.Rarity.UNCOMMON, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND));
 
-	public static final RegistryObject<Enchantment> CRIT_DAMAGE = ENCHANTMENTS.register("critical_damage",
+	public static final ModHolder<Enchantment> CRIT_DAMAGE = ENCHANTMENTS.register("critical_damage",
 			() -> new CriticalStatEnchantment(Enchantment.Rarity.UNCOMMON, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND));
 
 	// --- Bulma's Gete-tech "special" armor enchantments ---
 	// Quest-only (not discoverable): granted by bulma_gete_enhancements as enchanted books.
-	public static final RegistryObject<Enchantment> KI_CONDUCTIVITY = ENCHANTMENTS.register("ki_conductivity",
+	public static final ModHolder<Enchantment> KI_CONDUCTIVITY = ENCHANTMENTS.register("ki_conductivity",
 			() -> new GeteArmorEnchantment(Enchantment.Rarity.RARE, 4));
 
-	public static final RegistryObject<Enchantment> GRAVITY_FORGED = ENCHANTMENTS.register("gravity_forged",
+	public static final ModHolder<Enchantment> GRAVITY_FORGED = ENCHANTMENTS.register("gravity_forged",
 			() -> new GeteArmorEnchantment(Enchantment.Rarity.RARE, 4));
 
 

@@ -4,10 +4,15 @@ package com.dragonminez.common.dragonball;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceKey;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.Level;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.Block;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.Collections;
@@ -28,7 +33,7 @@ public class DragonBallSetDefinition {
 	private final String assetDefinitionId;
 	private final String displayName;
 	private final boolean naturalSpawn;
-	private final Map<Integer, RegistryObject<Block>> registeredBlocksByStar = new LinkedHashMap<>();
+	private final Map<Integer, ModHolder<Block>> registeredBlocksByStar = new LinkedHashMap<>();
 
 	public DragonBallSetDefinition(String id,
 			Set<ResourceLocation> validDimensions,
@@ -83,11 +88,11 @@ public class DragonBallSetDefinition {
 	public Optional<String> getDisplayName() { return Optional.ofNullable(displayName); }
 	public boolean isNaturalSpawn() { return naturalSpawn; }
 	public DragonBallSetAssetDefinition resolveAssetDefinition() { return assetDefinitionId == null ? null : DragonBallDefinitions.getBallSetAsset(assetDefinitionId); }
-	public void setRegisteredBlock(int star, RegistryObject<Block> block) { registeredBlocksByStar.put(star, block); }
-	public RegistryObject<Block> getRegisteredBlockObjectForStar(int star) { return registeredBlocksByStar.get(star); }
-	public Block getBlockForStar(int star) { RegistryObject<Block> registryObject = registeredBlocksByStar.get(star); return registryObject == null ? null : registryObject.get(); }
+	public void setRegisteredBlock(int star, ModHolder<Block> block) { registeredBlocksByStar.put(star, block); }
+	public ModHolder<Block> getRegisteredBlockObjectForStar(int star) { return registeredBlocksByStar.get(star); }
+	public Block getBlockForStar(int star) { ModHolder<Block> registryObject = registeredBlocksByStar.get(star); return registryObject == null ? null : registryObject.get(); }
 	public Integer getStarForBlock(Block block) {
-		for (Map.Entry<Integer, RegistryObject<Block>> entry : registeredBlocksByStar.entrySet()) {
+		for (Map.Entry<Integer, ModHolder<Block>> entry : registeredBlocksByStar.entrySet()) {
 			if (entry.getValue().get() == block) return entry.getKey();
 		}
 		return null;

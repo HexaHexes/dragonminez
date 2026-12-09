@@ -5,16 +5,27 @@ import com.dragonminez.common.dragonball.DragonBallDefinitions;
 import com.dragonminez.common.dragonball.DragonBallSetAssetDefinition;
 import com.dragonminez.common.dragonball.DragonBallSetDefinition;
 import com.dragonminez.common.init.MainBlocks;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.Direction;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.data.PackOutput;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.*;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.client.model.generators.BlockModelBuilder;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.client.model.generators.ModelFile;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.data.ExistingFileHelper;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.ForgeRegistries;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 public class DMZBlockStateProvider extends BlockStateProvider {
@@ -67,7 +78,7 @@ public class DMZBlockStateProvider extends BlockStateProvider {
 		saplingBlock(MainBlocks.NAMEK_AJISSA_SAPLING);
 		saplingBlock(MainBlocks.NAMEK_SACRED_SAPLING);
 
-		for (RegistryObject<Block> crop : MainBlocks.STAT_CROPS) {
+		for (ModHolder<Block> crop : MainBlocks.STAT_CROPS) {
 			cropBlock(crop);
 		}
 
@@ -176,7 +187,7 @@ public class DMZBlockStateProvider extends BlockStateProvider {
 			DragonBallSetAssetDefinition assets = setDefinition.resolveAssetDefinition();
 			for (var entry : MainBlocks.getDragonBallBlocks(setDefinition.getId()).entrySet()) {
 				int star = entry.getKey();
-				RegistryObject<Block> block = entry.getValue();
+				ModHolder<Block> block = entry.getValue();
 				if (assets != null && assets.getFlatTexturePathForStar(star).isPresent()) {
 					ResourceLocation texture = ResourceLocation.parse(assets.getFlatTexturePathForStar(star).get());
 					simpleBlockWithItem(block.get(), models().cubeAll(ForgeRegistries.BLOCKS.getKey(block.get()).getPath(), texture));
@@ -187,11 +198,11 @@ public class DMZBlockStateProvider extends BlockStateProvider {
 		}
 	}
 
-	private void blockWithItem(RegistryObject<Block> blockRegistryObject) {
+	private void blockWithItem(ModHolder<Block> blockRegistryObject) {
 		simpleBlockWithItem(blockRegistryObject.get(), cubeAll(blockRegistryObject.get()));
 	}
 	
-	private void grassBlock(RegistryObject<Block> blockRegistryObject) {
+	private void grassBlock(ModHolder<Block> blockRegistryObject) {
 		String path = ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get()).getPath();
 		ResourceLocation bottom = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path + "_down");
 		ResourceLocation top = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path + "_top");
@@ -201,15 +212,15 @@ public class DMZBlockStateProvider extends BlockStateProvider {
 			models().cubeBottomTop(path, side, bottom, top));
 	}
 	
-	private void blockItem(RegistryObject<Block> blockRegistryObject) {
+	private void blockItem(ModHolder<Block> blockRegistryObject) {
 		simpleBlockItem(blockRegistryObject.get(), new ModelFile.UncheckedModelFile(Reference.MOD_ID +
 				":block/" + ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get()).getPath()));
 	}
-	private void leavesBlock(RegistryObject<Block> blockRegistryObject) {
+	private void leavesBlock(ModHolder<Block> blockRegistryObject) {
 		simpleBlockWithItem(blockRegistryObject.get(), models().singleTexture(ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get()).getPath(),
 				ResourceLocation.parse("minecraft:block/leaves"), "all", blockTexture(blockRegistryObject.get())).renderType("cutout"));
 	}
-	private void rootBlock(RegistryObject<Block> blockRegistryObject) {
+	private void rootBlock(ModHolder<Block> blockRegistryObject) {
 		String path = ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get()).getPath();
 		ResourceLocation side = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path);
 		ResourceLocation end = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path + "_top");
@@ -228,7 +239,7 @@ public class DMZBlockStateProvider extends BlockStateProvider {
 		simpleBlockWithItem(blockRegistryObject.get(), model);
 	}
 
-	private void fruitBlock(RegistryObject<Block> blockRegistryObject) {
+	private void fruitBlock(ModHolder<Block> blockRegistryObject) {
 		String path = ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get()).getPath();
 		ResourceLocation skin = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path);
 		ResourceLocation top = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path + "_top");
@@ -251,14 +262,14 @@ public class DMZBlockStateProvider extends BlockStateProvider {
 		simpleBlock(blockRegistryObject.get(), model);
 	}
 
-	private void saplingBlock(RegistryObject<Block> blockRegistryObject) {
+	private void saplingBlock(ModHolder<Block> blockRegistryObject) {
 		simpleBlock(blockRegistryObject.get(),
 				models().cross(ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get()).getPath(), blockTexture(blockRegistryObject.get())).renderType("cutout"));
 	}
 
 	private static final int CROP_STAGES = 3;
 
-	private void cropBlock(RegistryObject<Block> cropRegistryObject) {
+	private void cropBlock(ModHolder<Block> cropRegistryObject) {
 		CropBlock crop = (CropBlock) cropRegistryObject.get();
 		String path = ForgeRegistries.BLOCKS.getKey(crop).getPath();
 		getVariantBuilder(crop).forAllStates(state -> {

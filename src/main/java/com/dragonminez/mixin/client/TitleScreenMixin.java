@@ -3,26 +3,47 @@ package com.dragonminez.mixin.client;
 import com.dragonminez.client.gui.buttons.DiscordTitleButton;
 import com.dragonminez.client.gui.buttons.IconButton;
 import com.dragonminez.common.init.MainSounds;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.Util;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.Minecraft;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.gui.Font;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.gui.GuiGraphics;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.gui.components.Button;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.gui.components.Tooltip;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.gui.screens.ConfirmScreen;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.gui.screens.Screen;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.gui.screens.TitleScreen;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.sounds.SoundManager;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.chat.CommonComponents;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundSource;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.util.FormattedCharSequence;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.internal.BrandingControl;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -42,7 +63,7 @@ public abstract class TitleScreenMixin extends Screen {
 	@Unique
 	private static final ResourceLocation dragonminez$PATREON_LOGO = ResourceLocation.fromNamespaceAndPath("minecraft", "textures/gui/title/patreon_logo.png");
 	@Unique
-	private static final List<RegistryObject<SoundEvent>> dragonminez$MENU_PLAYLIST = List.of(
+	private static final List<ModHolder<SoundEvent>> dragonminez$MENU_PLAYLIST = List.of(
 			MainSounds.MENU_MUSIC_1,
 			MainSounds.MENU_MUSIC_2,
 			MainSounds.MENU_MUSIC_3,

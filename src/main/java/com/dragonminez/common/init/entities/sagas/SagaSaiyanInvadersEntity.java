@@ -6,26 +6,47 @@ import com.dragonminez.common.init.MainEntities;
 import com.dragonminez.common.init.MainItems;
 import com.dragonminez.common.init.MainSounds;
 import com.dragonminez.common.init.entities.ki.KiBlastEntity;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.BlockPos;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.nbt.CompoundTag;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.syncher.EntityDataSerializers;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.syncher.SynchedEntityData;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.level.ServerLevel;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.util.RandomSource;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.EntityDimensions;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.EntityType;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.LivingEntity;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.monster.Monster;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ArmorItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Item;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ItemStack;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.Level;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.phys.AABB;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.phys.Vec3;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
@@ -41,9 +62,9 @@ public final class SagaSaiyanInvadersEntity {
 	private static final int[] SKIN_TONES = {0xFFD3C9, 0xF4C7AE, 0xE8B593, 0xD9A07B, 0xC48A64};
 	private static final int[] HAIR_TONES = {0x222629, 0x1C1F24, 0x26222A, 0x201C1F, 0x2A2628, 0x191C21};
 
-	private static final List<Map<ArmorItem.Type, RegistryObject<Item>>> ARMOR_SETS = List.of(
+	private static final List<Map<ArmorItem.Type, ModHolder<Item>>> ARMOR_SETS = List.of(
 			MainItems.VEGETA_SAIYAN_ARMOR, MainItems.RADITZ_ARMOR, MainItems.TURLES_ARMOR, MainItems.BARDOCK_DBZ_ARMOR);
-	private static final List<RegistryObject<Item>> SCOUTERS = List.of(
+	private static final List<ModHolder<Item>> SCOUTERS = List.of(
 			MainItems.GREEN_SCOUTER, MainItems.RED_SCOUTER, MainItems.BLUE_SCOUTER, MainItems.PURPLE_SCOUTER);
 
 	private SagaSaiyanInvadersEntity() {}
@@ -83,7 +104,7 @@ public final class SagaSaiyanInvadersEntity {
 		}
 
 		public ItemStack armorPiece(ArmorItem.Type type) {
-			RegistryObject<Item> item = ARMOR_SETS.get(Math.floorMod(this.armor, ARMOR_SETS.size())).get(type);
+			ModHolder<Item> item = ARMOR_SETS.get(Math.floorMod(this.armor, ARMOR_SETS.size())).get(type);
 			return item != null ? new ItemStack(item.get()) : ItemStack.EMPTY;
 		}
 

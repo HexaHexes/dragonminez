@@ -18,23 +18,41 @@ import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.events.players.combat.KnockbackHelper;
 import com.dragonminez.server.events.players.combat.MomentumImpactHandler;
 import com.dragonminez.server.events.players.combat.StrikeAttackHandler;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.BlockPos;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.particles.ParticleTypes;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.level.ServerLevel;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundSource;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.util.Mth;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.damagesource.DamageSource;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.LivingEntity;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.player.Player;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.phys.AABB;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.phys.Vec3;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.TickEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.level.LevelEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.fml.common.Mod;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
@@ -69,7 +87,7 @@ public final class StrikeClash implements BeamClashManager.ExternalClash {
 	private static final String POSE_ANIM = "skp.strike_clash";
 
 	@SuppressWarnings("unchecked")
-	private static final RegistryObject<SoundEvent>[] PUNCH_SOUNDS = new RegistryObject[]{
+	private static final ModHolder<SoundEvent>[] PUNCH_SOUNDS = new RegistryObject[]{
 			MainSounds.GOLPE1, MainSounds.GOLPE2, MainSounds.GOLPE3,
 			MainSounds.GOLPE4, MainSounds.GOLPE5, MainSounds.GOLPE6
 	};

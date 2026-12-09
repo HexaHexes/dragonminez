@@ -5,14 +5,23 @@ import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Item;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ItemStack;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.RecordItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.storage.loot.LootContext;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.loot.IGlobalLootModifier;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.loot.LootModifier;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.function.Supplier;
@@ -46,7 +55,7 @@ public class AddMusicDiscModifier extends LootModifier {
 		if (!hasVanillaDisc) return loot;
 		if (context.getRandom().nextFloat() >= chance) return loot;
 
-		RegistryObject<Item> disc = MainItems.MUSIC_DISCS.get(context.getRandom().nextInt(MainItems.MUSIC_DISCS.size()));
+		ModHolder<Item> disc = MainItems.MUSIC_DISCS.get(context.getRandom().nextInt(MainItems.MUSIC_DISCS.size()));
 		loot.add(new ItemStack(disc.get()));
 		return loot;
 	}

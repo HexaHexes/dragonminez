@@ -7,37 +7,69 @@ import com.dragonminez.server.world.gen.ColumnCache;
 import com.dragonminez.server.world.gen.DemonRealmGeneration;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.BlockPos;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.Holder;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.HolderGetter;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.registries.Registries;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.data.worldgen.BootstapContext;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceKey;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.util.ExtraCodecs;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.util.KeyDispatchDataCodec;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.util.Mth;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.util.RandomSource;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.util.valueproviders.UniformInt;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.WorldGenLevel;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.Blocks;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.LightBlock;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.state.BlockState;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.placement.*;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.eventbus.api.IEventBus;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.DeferredRegister;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
@@ -48,27 +80,27 @@ public class DemonRealmFeatures {
 	public static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_MODIFIERS = DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, Reference.MOD_ID);
 	public static final DeferredRegister<Codec<? extends DensityFunction>> DENSITY_FUNCTIONS = DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, Reference.MOD_ID);
 
-	public static final RegistryObject<Feature<NoneFeatureConfiguration>> SEA = FEATURES.register("demon_realm_sea",
+	public static final ModHolder<Feature<NoneFeatureConfiguration>> SEA = FEATURES.register("demon_realm_sea",
 			() -> new SeaFeature(NoneFeatureConfiguration.CODEC));
-	public static final RegistryObject<Feature<NoneFeatureConfiguration>> TUNNEL_SHIELD = FEATURES.register("demon_realm_tunnel_shield",
+	public static final ModHolder<Feature<NoneFeatureConfiguration>> TUNNEL_SHIELD = FEATURES.register("demon_realm_tunnel_shield",
 			() -> new TunnelShieldFeature(NoneFeatureConfiguration.CODEC));
-	public static final RegistryObject<Feature<NoneFeatureConfiguration>> GAS_VENT = FEATURES.register("demon_realm_gas_vent",
+	public static final ModHolder<Feature<NoneFeatureConfiguration>> GAS_VENT = FEATURES.register("demon_realm_gas_vent",
 			() -> new GasVentFeature(NoneFeatureConfiguration.CODEC));
-	public static final RegistryObject<Feature<NoneFeatureConfiguration>> MAKAI_BUSH = FEATURES.register("demon_realm_makai_bush",
+	public static final ModHolder<Feature<NoneFeatureConfiguration>> MAKAI_BUSH = FEATURES.register("demon_realm_makai_bush",
 			() -> new MakaiBushFeature(NoneFeatureConfiguration.CODEC));
-	public static final RegistryObject<Feature<NoneFeatureConfiguration>> ROCK_SPIRE = FEATURES.register("demon_realm_rock_spire",
+	public static final ModHolder<Feature<NoneFeatureConfiguration>> ROCK_SPIRE = FEATURES.register("demon_realm_rock_spire",
 			() -> new RockSpireFeature(NoneFeatureConfiguration.CODEC));
-	public static final RegistryObject<Feature<NoneFeatureConfiguration>> AMBIENT_LIGHT = FEATURES.register("demon_realm_ambient_light",
+	public static final ModHolder<Feature<NoneFeatureConfiguration>> AMBIENT_LIGHT = FEATURES.register("demon_realm_ambient_light",
 			() -> new AmbientLightFeature(NoneFeatureConfiguration.CODEC));
-	public static final RegistryObject<Feature<NoneFeatureConfiguration>> CRYSTAL_SPIRE = FEATURES.register("demon_realm_crystal_spire",
+	public static final ModHolder<Feature<NoneFeatureConfiguration>> CRYSTAL_SPIRE = FEATURES.register("demon_realm_crystal_spire",
 			() -> new CrystalSpireFeature(NoneFeatureConfiguration.CODEC));
 
-	public static final RegistryObject<PlacementModifierType<SurfaceInBand>> SURFACE_IN_BAND = PLACEMENT_MODIFIERS.register("surface_in_band",
+	public static final ModHolder<PlacementModifierType<SurfaceInBand>> SURFACE_IN_BAND = PLACEMENT_MODIFIERS.register("surface_in_band",
 			() -> () -> SurfaceInBand.CODEC);
 
-	public static final RegistryObject<Codec<TunnelDistance>> TUNNEL_DISTANCE = DENSITY_FUNCTIONS.register("tunnel_distance",
+	public static final ModHolder<Codec<TunnelDistance>> TUNNEL_DISTANCE = DENSITY_FUNCTIONS.register("tunnel_distance",
 			TunnelDistance.CODEC::codec);
-	public static final RegistryObject<Codec<ColumnCache>> COLUMN_CACHE = DENSITY_FUNCTIONS.register("column_cache",
+	public static final ModHolder<Codec<ColumnCache>> COLUMN_CACHE = DENSITY_FUNCTIONS.register("column_cache",
 			ColumnCache.CODEC::codec);
 
 	public static final ResourceKey<ConfiguredFeature<?, ?>> SEA_CONFIGURED = configuredKey("demon_realm_sea");

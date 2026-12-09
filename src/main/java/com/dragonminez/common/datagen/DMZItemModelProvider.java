@@ -8,14 +8,23 @@ import com.dragonminez.common.dragonball.DragonRadarDefinition;
 import com.dragonminez.common.dragonball.DragonBallSetAssetDefinition;
 import com.dragonminez.common.init.MainBlocks;
 import com.dragonminez.common.init.MainItems;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.data.PackOutput;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ArmorItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Item;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.Block;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.data.ExistingFileHelper;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.ForgeRegistries;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.Map;
@@ -36,7 +45,7 @@ public class DMZItemModelProvider extends ItemModelProvider {
 		//Items (MainItems)
 		for (DragonRadarDefinition radarDefinition : DragonBallDefinitions.getRadars()) {
 			DragonRadarAssetDefinition assets = radarDefinition.resolveAssetDefinition();
-			RegistryObject<Item> item = MainItems.getDragonRadarItemOrThrow(radarDefinition.getId());
+			ModHolder<Item> item = MainItems.getDragonRadarItemOrThrow(radarDefinition.getId());
 			// Varios radares comparten la misma asset definition (y por tanto la misma textura).
 			// Si existe un icono propio con el nombre de registro del item, ese manda.
 			ResourceLocation ownTexture = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "item/" + item.getId().getPath());
@@ -104,9 +113,9 @@ public class DMZItemModelProvider extends ItemModelProvider {
 		simpleItem(MainItems.ZENKAI_LOTUS);
 		for (DragonBallSetDefinition setDefinition : DragonBallDefinitions.getBallSets()) {
 			DragonBallSetAssetDefinition assets = setDefinition.resolveAssetDefinition();
-			for (Map.Entry<Integer, RegistryObject<Item>> entry : MainItems.getDragonBallBlockItems(setDefinition.getId()).entrySet()) {
+			for (Map.Entry<Integer, ModHolder<Item>> entry : MainItems.getDragonBallBlockItems(setDefinition.getId()).entrySet()) {
 				int star = entry.getKey();
-				RegistryObject<Item> item = entry.getValue();
+				ModHolder<Item> item = entry.getValue();
 				if (assets != null && assets.getInventoryTexturePathForStar(star).isPresent()) {
 					withExistingParent(item.getId().getPath(), mcLoc("item/generated")).texture("layer0", ResourceLocation.parse(assets.getInventoryTexturePathForStar(star).get()));
 				} else {
@@ -487,64 +496,64 @@ public class DMZItemModelProvider extends ItemModelProvider {
 
 	}
 
-	private void simpleItem(RegistryObject<Item> item) {
+	private void simpleItem(ModHolder<Item> item) {
 		withExistingParent(item.getId().getPath(),
 				ResourceLocation.parse("item/generated")).texture("layer0",
 				ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "item/" + item.getId().getPath()));
 	}
-	private void armorItem(RegistryObject<Item> item) {
+	private void armorItem(ModHolder<Item> item) {
 		withExistingParent(item.getId().getPath(),
 				ResourceLocation.parse("item/generated")).texture("layer0",
 				ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "item/armors/" + item.getId().getPath()));
 	}
-	private void patternItem(RegistryObject<Item> item) {
+	private void patternItem(ModHolder<Item> item) {
 		withExistingParent(item.getId().getPath(),
 				ResourceLocation.parse("item/generated")).texture("layer0",
 				ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "item/patterns/" + item.getId().getPath()));
 	}
-	private void blockItem(RegistryObject<Block> item) {
+	private void blockItem(ModHolder<Block> item) {
 		withExistingParent(item.getId().getPath(),
 				ResourceLocation.parse("item/generated")).texture("layer0",
 				ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + item.getId().getPath()));
 	}
-	private void blockAsItem(RegistryObject<Block> item) {
+	private void blockAsItem(ModHolder<Block> item) {
 		withExistingParent(item.getId().getPath(),
 				ResourceLocation.parse("item/generated")).texture("layer0",
 				ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "item/" + item.getId().getPath()));
 	}
-	public void simpleBlockItem(RegistryObject<Block> block) {
+	public void simpleBlockItem(ModHolder<Block> block) {
 		this.withExistingParent(Reference.MOD_ID + ":" + ForgeRegistries.BLOCKS.getKey(block.get()).getPath(),
 				modLoc("block/" + ForgeRegistries.BLOCKS.getKey(block.get()).getPath()));
 	}
-	public void trapdoorItem(RegistryObject<Block> block) {
+	public void trapdoorItem(ModHolder<Block> block) {
 		this.withExistingParent(ForgeRegistries.BLOCKS.getKey(block.get()).getPath(),
 				modLoc("block/" + ForgeRegistries.BLOCKS.getKey(block.get()).getPath() + "_bottom"));
 	}
 
-	public void fenceItem(RegistryObject<Block> block, RegistryObject<Block> baseBlock) {
+	public void fenceItem(ModHolder<Block> block, ModHolder<Block> baseBlock) {
 		this.withExistingParent(ForgeRegistries.BLOCKS.getKey(block.get()).getPath(), mcLoc("block/fence_inventory"))
 				.texture("texture",  ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + ForgeRegistries.BLOCKS.getKey(baseBlock.get()).getPath()));
 	}
 
-	public void buttonItem(RegistryObject<Block> block, RegistryObject<Block> baseBlock) {
+	public void buttonItem(ModHolder<Block> block, ModHolder<Block> baseBlock) {
 		this.withExistingParent(ForgeRegistries.BLOCKS.getKey(block.get()).getPath(), mcLoc("block/button_inventory"))
 				.texture("texture",  ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + ForgeRegistries.BLOCKS.getKey(baseBlock.get()).getPath()));
 	}
-	public void wallItem(RegistryObject<Block> block, RegistryObject<Block> baseBlock) {
+	public void wallItem(ModHolder<Block> block, ModHolder<Block> baseBlock) {
 		this.withExistingParent(ForgeRegistries.BLOCKS.getKey(block.get()).getPath(), mcLoc("block/wall_inventory"))
 				.texture("wall",  ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + ForgeRegistries.BLOCKS.getKey(baseBlock.get()).getPath()));
 	}
-	private void saplingItem(RegistryObject<Block> item) {
+	private void saplingItem(ModHolder<Block> item) {
 		withExistingParent(item.getId().getPath(),
 				ResourceLocation.parse("item/generated")).texture("layer0",
 				ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + item.getId().getPath()));
 	}
-	private void generateArmorSetModels(Map<ArmorItem.Type, RegistryObject<Item>> armorSet) {
-		for (RegistryObject<Item> piece : armorSet.values()) {
+	private void generateArmorSetModels(Map<ArmorItem.Type, ModHolder<Item>> armorSet) {
+		for (ModHolder<Item> piece : armorSet.values()) {
 			armorItem(piece);
 		}
 	}
-	private void handheldItem(RegistryObject<Item> item) {
+	private void handheldItem(ModHolder<Item> item) {
 		withExistingParent(item.getId().getPath(),
 				ResourceLocation.parse("item/handheld")).texture("layer0",
 				ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "item/" + item.getId().getPath()));

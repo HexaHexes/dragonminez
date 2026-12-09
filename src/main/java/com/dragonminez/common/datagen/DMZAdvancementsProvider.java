@@ -8,25 +8,45 @@ import com.dragonminez.server.world.dimension.HTCDimension;
 import com.dragonminez.server.world.dimension.NamekDimension;
 import com.dragonminez.server.world.dimension.OtherworldDimension;
 import com.dragonminez.server.world.dimension.SacredKaiDimension;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.advancements.Advancement;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.advancements.AdvancementRewards;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.advancements.FrameType;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.advancements.RequirementsStrategy;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.advancements.critereon.*;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.HolderLookup;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.registries.Registries;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.data.PackOutput;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.data.advancements.AdvancementProvider;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.data.advancements.AdvancementSubProvider;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceKey;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.level.ServerLevel;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.EntityType;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ArmorItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Item;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Items;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.Blocks;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
@@ -910,7 +930,7 @@ public class DMZAdvancementsProvider extends AdvancementProvider {
 									ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, id))));
 		}
 
-		private static InventoryChangeTrigger.TriggerInstance armorOf(Map<ArmorItem.Type, RegistryObject<Item>> set) {
+		private static InventoryChangeTrigger.TriggerInstance armorOf(Map<ArmorItem.Type, ModHolder<Item>> set) {
 			return InventoryChangeTrigger.TriggerInstance.hasItems(
 					set.get(ArmorItem.Type.CHESTPLATE).get(),
 					set.get(ArmorItem.Type.LEGGINGS).get(),

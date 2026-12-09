@@ -2,11 +2,17 @@ package com.dragonminez.common.wish.wishes;
 
 import com.dragonminez.common.util.types.items.GenericItemDTO;
 import com.dragonminez.common.wish.Wish;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.item.ItemEntity;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ArmorItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Item;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ItemStack;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
@@ -27,11 +33,11 @@ public class ItemListWish extends Wish {
 		this.items = items;
 	}
 
-	public ItemListWish(String name, String description, RegistryObject<? extends Item> item) {
+	public ItemListWish(String name, String description, ModHolder<? extends Item> item) {
 		this(name, description, item, 1);
 	}
 
-	public ItemListWish(String name, String description, RegistryObject<? extends Item> item, int count) {
+	public ItemListWish(String name, String description, ModHolder<? extends Item> item, int count) {
 		super(name, description, WISH_TYPE);
 		this.items = List.of(new GenericItemDTO(item.getId(), count));
 	}
@@ -42,11 +48,11 @@ public class ItemListWish extends Wish {
 	 * varies between JVM runs; datagen output has to be byte-stable, so the order is
 	 * pinned here.
 	 */
-	public ItemListWish(String name, String description, Map<ArmorItem.Type, RegistryObject<Item>> armorSet) {
+	public ItemListWish(String name, String description, Map<ArmorItem.Type, ModHolder<Item>> armorSet) {
 		super(name, description, WISH_TYPE);
 		List<GenericItemDTO> pieces = new ArrayList<>();
 		for (ArmorItem.Type type : ArmorItem.Type.values()) {
-			RegistryObject<Item> piece = armorSet.get(type);
+			ModHolder<Item> piece = armorSet.get(type);
 			if (piece != null) {
 				pieces.add(new GenericItemDTO(piece.getId(), 1));
 			}

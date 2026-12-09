@@ -6,19 +6,33 @@ import com.dragonminez.common.init.MainSounds;
 import com.dragonminez.common.init.entities.ki.AbstractKiProjectile;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.BeamClashStateS2C;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.level.ServerLevel;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundSource;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.Entity;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.LivingEntity;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.player.Player;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.phys.Vec3;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.TickEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.eventbus.api.EventPriority;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
@@ -286,7 +300,7 @@ public class BeamClashManager {
     }
 
     @SuppressWarnings("unchecked")
-    private static final RegistryObject<SoundEvent>[] PUNCH_SOUNDS = new RegistryObject[]{
+    private static final ModHolder<SoundEvent>[] PUNCH_SOUNDS = new RegistryObject[]{
             MainSounds.GOLPE1, MainSounds.GOLPE2, MainSounds.GOLPE3,
             MainSounds.GOLPE4, MainSounds.GOLPE5, MainSounds.GOLPE6
     };

@@ -1,16 +1,27 @@
 package com.dragonminez.common.init;
 
 import com.dragonminez.Reference;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.registries.Registries;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ArmorItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.BlockItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.CreativeModeTab;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ItemStack;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Items;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.LiquidBlock;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.eventbus.api.IEventBus;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.DeferredRegister;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 @SuppressWarnings("unused")
@@ -20,7 +31,7 @@ public final class MainTabs {
 	public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS_REGISTER =
 			DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Reference.MOD_ID);
 
-	public static final RegistryObject<CreativeModeTab> BLOQUES_TAB = CREATIVE_TABS_REGISTER.register("dragonminez_blocks_tab",
+	public static final ModHolder<CreativeModeTab> BLOQUES_TAB = CREATIVE_TABS_REGISTER.register("dragonminez_blocks_tab",
 			() -> CreativeModeTab.builder().icon(() -> new ItemStack(MainBlocks.DBALL4_BLOCK.get()))
 
 					.title(Component.translatable("itemGroup.dragonminez.blocks"))
@@ -44,7 +55,7 @@ public final class MainTabs {
 					})).build()
 	);
 
-	public static final RegistryObject<CreativeModeTab> NAMEK_TAB = CREATIVE_TABS_REGISTER.register("dragonminez_namek_tab",
+	public static final ModHolder<CreativeModeTab> NAMEK_TAB = CREATIVE_TABS_REGISTER.register("dragonminez_namek_tab",
 			() -> CreativeModeTab.builder().icon(() -> new ItemStack(MainBlocks.NAMEK_GRASS_BLOCK.get()))
 
 					.title(Component.translatable("itemGroup.dragonminez.namek"))
@@ -61,7 +72,7 @@ public final class MainTabs {
 					})).build()
 	);
 
-	public static final RegistryObject<CreativeModeTab> ITEMS_TAB = CREATIVE_TABS_REGISTER.register("dragonminez_items_tab",
+	public static final ModHolder<CreativeModeTab> ITEMS_TAB = CREATIVE_TABS_REGISTER.register("dragonminez_items_tab",
 			() -> CreativeModeTab.builder().icon(() -> new ItemStack(MainItems.POTHALA_RIGHT.get()))
 
 					.title(Component.translatable("itemGroup.dragonminez.items"))
@@ -74,7 +85,7 @@ public final class MainTabs {
 					})).build()
 	);
 
-	public static final RegistryObject<CreativeModeTab> ARMORS_TAB =  CREATIVE_TABS_REGISTER.register("dragonminez_armors_tab",
+	public static final ModHolder<CreativeModeTab> ARMORS_TAB =  CREATIVE_TABS_REGISTER.register("dragonminez_armors_tab",
 			() -> CreativeModeTab.builder().icon(() -> new ItemStack(MainItems.BARDOCK_DBZ_ARMOR.get(ArmorItem.Type.CHESTPLATE).get()))
 
 					.title(Component.translatable("itemGroup.dragonminez.armors"))
@@ -87,7 +98,7 @@ public final class MainTabs {
 					})).build()
 	);
 
-	public static final RegistryObject<CreativeModeTab> ORES_TAB = CREATIVE_TABS_REGISTER.register("dragonminez_ores_tab",
+	public static final ModHolder<CreativeModeTab> ORES_TAB = CREATIVE_TABS_REGISTER.register("dragonminez_ores_tab",
 			() -> CreativeModeTab.builder().icon(() -> new ItemStack(MainBlocks.GETE_ORE.get()))
 
 					.title(Component.translatable("itemGroup.dragonminez.ores"))

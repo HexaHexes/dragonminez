@@ -47,33 +47,61 @@ import com.dragonminez.common.init.particles.*;
 import com.dragonminez.server.world.dimension.CustomSpecialEffects;
 import com.mojang.blaze3d.platform.MacosUtil;
 import com.mojang.blaze3d.platform.NativeImage;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.Minecraft;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.gui.screens.MenuScreens;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.renderer.BiomeColors;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.renderer.RenderType;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.GrassColor;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.client.renderer.item.ItemProperties;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.packs.resources.ResourceManager;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.util.profiling.ProfilerFiller;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.packs.PackType;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.packs.repository.Pack;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.packs.repository.PackSource;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.Entity;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.EntityType;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.client.event.*;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.AddPackFindersEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.fml.common.Mod;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.glfw.GLFWImage;
@@ -353,8 +381,8 @@ public class ModClientEvents {
     }
 
     @SafeVarargs
-    private static <T extends Entity> void regRender(EntityRenderersEvent.RegisterRenderers event, EntityRendererProvider<T> provider, RegistryObject<? extends EntityType<? extends T>>... entities) {
-        for (RegistryObject<? extends EntityType<? extends T>> reg : entities) {
+    private static <T extends Entity> void regRender(EntityRenderersEvent.RegisterRenderers event, EntityRendererProvider<T> provider, ModHolder<? extends EntityType<? extends T>>... entities) {
+        for (ModHolder<? extends EntityType<? extends T>> reg : entities) {
             event.registerEntityRenderer(reg.get(), provider);
         }
     }

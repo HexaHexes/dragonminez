@@ -14,16 +14,24 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.EntityType;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.fml.loading.FMLEnvironment;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.fml.loading.FMLPaths;
 import com.dragonminez.common.network.CompressionUtil;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.SyncServerConfigS2C;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.packs.resources.ResourceManager;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.server.ServerLifecycleHooks;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.io.IOException;
@@ -1078,7 +1086,7 @@ public class ConfigManager {
 		return config;
 	}
 
-	private static void addDefaultEntityStats(Map<String, EntitiesConfig.EntityStats> map, RegistryObject<? extends EntityType<?>> entityType, double health, double meleeDamage, double kiDamage) {
+	private static void addDefaultEntityStats(Map<String, EntitiesConfig.EntityStats> map, ModHolder<? extends EntityType<?>> entityType, double health, double meleeDamage, double kiDamage) {
 		EntitiesConfig.EntityStats stats = new EntitiesConfig.EntityStats();
 		stats.setHealth(health);
 		stats.setMeleeDamage(meleeDamage);

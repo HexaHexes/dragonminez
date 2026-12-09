@@ -6,46 +6,87 @@ import com.dragonminez.common.init.CapsuleCorpMapTrade;
 import com.dragonminez.common.init.MainItems;
 import com.dragonminez.common.init.entities.worldboss.WorldBossEntity;
 import com.dragonminez.server.world.worldboss.WorldBossManager;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.BlockPos;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.nbt.CompoundTag;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.syncher.EntityDataSerializers;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.syncher.SynchedEntityData;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.level.ServerLevel;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundEvents;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.stats.Stats;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.util.RandomSource;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.InteractionHand;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.InteractionResult;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.damagesource.DamageSource;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.AgeableMob;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.EntityType;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.Mob;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.goal.InteractGoal;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.goal.LookAtTradingPlayerGoal;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.goal.TradeWithPlayerGoal;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.npc.AbstractVillager;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.player.Player;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ArmorItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Item;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ItemStack;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Items;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.MapItem;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.trading.MerchantOffer;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.trading.MerchantOffers;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.Level;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
@@ -61,7 +102,7 @@ public final class DemonVillagersEntity {
 	public static final int PATROLLER_HAIR = 0xF2C2FF;
 	private static final int[] VILLAGER_HAIR = {0xF2C2FF, 0xF0F0CC, 0xCCEDF0};
 
-	private static final List<Map<ArmorItem.Type, RegistryObject<Item>>> OUTFITS = List.of(
+	private static final List<Map<ArmorItem.Type, ModHolder<Item>>> OUTFITS = List.of(
 			MainItems.AGE1000_ARMOR, MainItems.WARRIOR_CLAN_ARMOR, MainItems.WONDER_MAJIN_ARMOR,
 			MainItems.DRAGON_CLAN_ARMOR, MainItems.MIGHTY_MAJIN_ARMOR, MainItems.MYSTIC_ARMOR);
 	private static final int PATROLLER_OUTFIT = 0;
@@ -79,7 +120,7 @@ public final class DemonVillagersEntity {
 
 	private DemonVillagersEntity() {}
 
-	private record BugTrade(RegistryObject<Item> item, int emeralds, int maxUses) {}
+	private record BugTrade(ModHolder<Item> item, int emeralds, int maxUses) {}
 
 	public record Look(int hairId, int hairColor, int outfit, boolean female) {
 		public static final Look DEFAULT = new Look(1, PATROLLER_HAIR, 1, false);
@@ -114,7 +155,7 @@ public final class DemonVillagersEntity {
 		}
 
 		public ItemStack armorPiece(ArmorItem.Type type) {
-			RegistryObject<Item> item = OUTFITS.get(Math.floorMod(this.outfit, OUTFITS.size())).get(type);
+			ModHolder<Item> item = OUTFITS.get(Math.floorMod(this.outfit, OUTFITS.size())).get(type);
 			return item != null ? new ItemStack(item.get()) : ItemStack.EMPTY;
 		}
 

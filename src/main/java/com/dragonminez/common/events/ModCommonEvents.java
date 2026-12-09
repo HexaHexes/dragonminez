@@ -22,30 +22,55 @@ import com.dragonminez.common.stats.techniques.PredefinedTechniques;
 import com.dragonminez.server.world.data.DragonBallSavedData;
 import com.dragonminez.server.world.gen.OverworldSurfaceRules;
 import com.dragonminez.server.world.region.OverworldRegion;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.packs.PackType;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.packs.repository.Pack;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.packs.repository.PackSource;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.EntityType;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.LivingEntity;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ItemStack;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Items;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.alchemy.PotionUtils;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.alchemy.Potions;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.crafting.Ingredient;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.Blocks;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.FlowerPotBlock;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.brewing.BrewingRecipe;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.crafting.StrictNBTIngredient;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.AddPackFindersEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.fml.common.Mod;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 import terrablender.api.Regions;
 import terrablender.api.SurfaceRuleManager;
@@ -214,8 +239,8 @@ public class ModCommonEvents {
 	}
 
     @SafeVarargs
-    private static <T extends LivingEntity> void regAttr(EntityAttributeCreationEvent event, AttributeSupplier attributes, RegistryObject<? extends EntityType<? extends T>>... entities) {
-        for (RegistryObject<? extends EntityType<? extends T>> reg : entities) {
+    private static <T extends LivingEntity> void regAttr(EntityAttributeCreationEvent event, AttributeSupplier attributes, ModHolder<? extends EntityType<? extends T>>... entities) {
+        for (ModHolder<? extends EntityType<? extends T>> reg : entities) {
             event.put(reg.get(), attributes);
         }
     }
