@@ -17,11 +17,6 @@ import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.RegistryObject;
 
 public class MainRecipes {
-	public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
-			DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, Reference.MOD_ID);
-	public static final DeferredRegister<RecipeType<?>> TYPES =
-			DeferredRegister.create(ForgeRegistries.RECIPE_TYPES, Reference.MOD_ID);
-
 	public static final ModHolder<RecipeSerializer<KikonoRecipe>> KIKONO_SERIALIZER =
 			SERIALIZERS.register("kikono_crafting", () -> KikonoRecipe.Serializer.INSTANCE);
 
@@ -44,8 +39,6 @@ public class MainRecipes {
 				}
 			});
 
-	public static void register(IEventBus eventBus) {
-		SERIALIZERS.register(eventBus);
-		TYPES.register(eventBus);
+	public static void register() {
 	}
 }

@@ -30,7 +30,7 @@ public class ForgeRegistrar implements ModRegistrar {
 	public <T> ModHolder<T> register(ResourceKey<Registry<T>> registryKey, String name, Supplier<T> factory) {
 		@SuppressWarnings("unchecked")
 		DeferredRegister<T> dr = (DeferredRegister<T>) deferred.computeIfAbsent(registryKey,
-				key -> DeferredRegister.create(key, com.dragonminez.Reference.MOD_ID));
+				key -> DeferredRegister.create(key.location(), com.dragonminez.Reference.MOD_ID));
 		if (!wired.getOrDefault(registryKey, false)) {
 			dr.register(FMLJavaModLoadingContext.get().getModEventBus());
 			wired.put(registryKey, true);

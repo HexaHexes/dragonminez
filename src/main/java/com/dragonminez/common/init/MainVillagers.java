@@ -30,12 +30,6 @@ import java.util.Set;
  */
 public final class MainVillagers {
 
-	public static final DeferredRegister<PoiType> POI_TYPES =
-			DeferredRegister.create(ForgeRegistries.POI_TYPES, Reference.MOD_ID);
-
-	public static final DeferredRegister<VillagerProfession> PROFESSIONS =
-			DeferredRegister.create(ForgeRegistries.VILLAGER_PROFESSIONS, Reference.MOD_ID);
-
 	/** POI asociado a todos los blockstates del fuel generator. */
 	public static final ModHolder<PoiType> CAPSULE_CORP_POI = POI_TYPES.register("capsule_corp",
 			() -> new PoiType(fuelGeneratorStates(), 1, 1));
@@ -55,9 +49,7 @@ public final class MainVillagers {
 		return ImmutableSet.copyOf(MainBlocks.FUEL_GENERATOR.get().getStateDefinition().getPossibleStates());
 	}
 
-	public static void register(IEventBus modEventBus) {
-		POI_TYPES.register(modEventBus);
-		PROFESSIONS.register(modEventBus);
+	public static void register() {
 	}
 
 	private MainVillagers() {

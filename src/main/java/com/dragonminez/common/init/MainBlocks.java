@@ -33,13 +33,9 @@ import net.minecraft.world.level.material.MapColor;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.material.PushReaction;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.eventbus.api.IEventBus;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.DeferredRegister;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.ForgeRegistries;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -49,7 +45,6 @@ import java.util.function.ToIntFunction;
 @SuppressWarnings("unused")
 public final class MainBlocks {
 
-	public static final DeferredRegister<Block> BLOCK_REGISTER = DeferredRegister.create(ForgeRegistries.BLOCKS, Reference.MOD_ID);
 
 	private static ToIntFunction<BlockState> litBlockEmission(int pLightValue) {
 		return (IsThisOn) -> (Boolean) IsThisOn.getValue(BlockStateProperties.LIT) ? pLightValue : 0;
@@ -372,7 +367,7 @@ public final class MainBlocks {
 	public static final ModHolder<Block> GRAVITY_DEVICE = registerGravityDevice();
 
 	private static ModHolder<Block> registerPatternStation() {
-		ModHolder<Block> block = BLOCK_REGISTER.register("pattern_station",
+		ModHolder<Block> block = REGISTRAR.block("pattern_station",
 				() -> new PatternStationBlock(BlockBehaviour.Properties.copy(Blocks.CRAFTING_TABLE)
 						.mapColor(MapColor.QUARTZ).noOcclusion()));
 		MainItems.ITEM_REGISTER.register("pattern_station",
@@ -381,7 +376,7 @@ public final class MainBlocks {
 	}
 
 	private static ModHolder<Block> registerGravityDevice() {
-		ModHolder<Block> block = BLOCK_REGISTER.register("gravity_device",
+		ModHolder<Block> block = REGISTRAR.block("gravity_device",
 				() -> new GravityDeviceBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)
 						.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F).noOcclusion()));
 		MainItems.ITEM_REGISTER.register("gravity_device",
@@ -504,10 +499,10 @@ public final class MainBlocks {
 			SENZU_BLUE_CROP, SENZU_RED_CROP, SENZU_YELLOW_CROP);
 
 	//LIQUIDOS
-	public static final ModHolder<LiquidBlock> HEALING_LIQUID = BLOCK_REGISTER.register("healing_liquid_block",
+	public static final ModHolder<LiquidBlock> HEALING_LIQUID = REGISTRAR.block("healing_liquid_block",
 			() -> new LiquidBlock(MainFluids.SOURCE_HEALING, BlockBehaviour.Properties.copy(Blocks.WATER).noLootTable().liquid().replaceable()));
 
-    public static final ModHolder<LiquidBlock> NAMEK_WATER_LIQUID = BLOCK_REGISTER.register("namek_water_liquid_block",
+    public static final ModHolder<LiquidBlock> NAMEK_WATER_LIQUID = REGISTRAR.block("namek_water_liquid_block",
             () -> new LiquidBlock(MainFluids.SOURCE_NAMEK, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WATER)
                     .noCollission()
@@ -588,16 +583,15 @@ public final class MainBlocks {
 	}
 
 	private static ModHolder<Block> registerBlock(String name, Supplier<Block> supplier) {
-		ModHolder<Block> registeredObject = BLOCK_REGISTER.register(name, supplier);
+		ModHolder<Block> registeredObject = REGISTRAR.block(name, supplier);
 		MainItems.ITEM_REGISTER.register(name, () -> new BlockItem(registeredObject.get(), new Item.Properties()));
 		return registeredObject;
 	}
 
 	private static ModHolder<Block> registerBlockOnly(String name, Supplier<Block> supplier) {
-		return BLOCK_REGISTER.register(name, supplier);
+		return REGISTRAR.block(name, supplier);
 	}
 
-	public static void register(IEventBus bus) {
-		BLOCK_REGISTER.register(bus);
+	public static void register() {
 	}
 }

@@ -15,48 +15,43 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.eventbus.api.IEventBus;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.DeferredRegister;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.ForgeRegistries;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 public class MainEnchants {
-	public static final DeferredRegister<Enchantment> ENCHANTMENTS = DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, Reference.MOD_ID);
 
 	private static final EquipmentSlot[] ARMOR_SLOTS = new EquipmentSlot[] {
 			EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
 	};
 
-	public static final ModHolder<Enchantment> VITALITY_RECOVERY = ENCHANTMENTS.register("vitality_recovery",
+	public static final ModHolder<Enchantment> VITALITY_RECOVERY = REGISTRAR.enchantment("vitality_recovery",
 			() -> new RecoveryEnchantment(Enchantment.Rarity.UNCOMMON, ARMOR_SLOTS, "vitality"));
 
-	public static final ModHolder<Enchantment> RESISTANCE_RECOVERY = ENCHANTMENTS.register("resistance_recovery",
+	public static final ModHolder<Enchantment> RESISTANCE_RECOVERY = REGISTRAR.enchantment("resistance_recovery",
 			() -> new RecoveryEnchantment(Enchantment.Rarity.UNCOMMON, ARMOR_SLOTS, "resistance"));
 
-	public static final ModHolder<Enchantment> ENERGY_RECOVERY = ENCHANTMENTS.register("energy_recovery",
+	public static final ModHolder<Enchantment> ENERGY_RECOVERY = REGISTRAR.enchantment("energy_recovery",
 			() -> new RecoveryEnchantment(Enchantment.Rarity.UNCOMMON, ARMOR_SLOTS, "energy"));
 
-	public static final ModHolder<Enchantment> DEFENSE_PENETRATION = ENCHANTMENTS.register("defense_penetration",
+	public static final ModHolder<Enchantment> DEFENSE_PENETRATION = REGISTRAR.enchantment("defense_penetration",
 			() -> new WeaponPenetrationEnchantment(Enchantment.Rarity.RARE, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND));
 
-	public static final ModHolder<Enchantment> HEALING_REDUCTION = ENCHANTMENTS.register("healing_reduction",
+	public static final ModHolder<Enchantment> HEALING_REDUCTION = REGISTRAR.enchantment("healing_reduction",
 			() -> new HealingReductionEnchantment(Enchantment.Rarity.RARE, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND));
 
-	public static final ModHolder<Enchantment> CRIT_CHANCE = ENCHANTMENTS.register("critical_chance",
+	public static final ModHolder<Enchantment> CRIT_CHANCE = REGISTRAR.enchantment("critical_chance",
 			() -> new CriticalStatEnchantment(Enchantment.Rarity.UNCOMMON, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND));
 
-	public static final ModHolder<Enchantment> CRIT_DAMAGE = ENCHANTMENTS.register("critical_damage",
+	public static final ModHolder<Enchantment> CRIT_DAMAGE = REGISTRAR.enchantment("critical_damage",
 			() -> new CriticalStatEnchantment(Enchantment.Rarity.UNCOMMON, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND));
 
 	// --- Bulma's Gete-tech "special" armor enchantments ---
 	// Quest-only (not discoverable): granted by bulma_gete_enhancements as enchanted books.
-	public static final ModHolder<Enchantment> KI_CONDUCTIVITY = ENCHANTMENTS.register("ki_conductivity",
+	public static final ModHolder<Enchantment> KI_CONDUCTIVITY = REGISTRAR.enchantment("ki_conductivity",
 			() -> new GeteArmorEnchantment(Enchantment.Rarity.RARE, 4));
 
-	public static final ModHolder<Enchantment> GRAVITY_FORGED = ENCHANTMENTS.register("gravity_forged",
+	public static final ModHolder<Enchantment> GRAVITY_FORGED = REGISTRAR.enchantment("gravity_forged",
 			() -> new GeteArmorEnchantment(Enchantment.Rarity.RARE, 4));
 
 
@@ -157,5 +152,4 @@ public class MainEnchants {
 		}
 	}
 
-	public static void register(IEventBus eventBus) { ENCHANTMENTS.register(eventBus); }
 }

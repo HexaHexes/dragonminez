@@ -6,18 +6,11 @@ import net.minecraft.resources.ResourceLocation;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundEvent;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.eventbus.api.IEventBus;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.DeferredRegister;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.ForgeRegistries;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 public final class MainSounds {
-
-	public static final DeferredRegister<SoundEvent> SOUND_EVENTS_REGISTER =
-			DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Reference.MOD_ID);
 
 	public static final ModHolder<SoundEvent> GOLPE1 = registerSoundEvent("punch1");
 	public static final ModHolder<SoundEvent> MINIGAME_SONG_ILL_FORGET = registerSoundEvent("minigame.ill_forget_about_you_in_time");
@@ -207,10 +200,9 @@ public final class MainSounds {
 	private static ModHolder<SoundEvent> registerSoundEvent(String name) {
 		ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name);
 
-		return SOUND_EVENTS_REGISTER.register(name, () -> SoundEvent.createVariableRangeEvent(id));
+		return REGISTRAR.sound(name, () -> SoundEvent.createVariableRangeEvent(id));
 	}
 
-	public static void register(IEventBus busEvent) {
-		SOUND_EVENTS_REGISTER.register(busEvent);
+	public static void register() {
 	}
 }

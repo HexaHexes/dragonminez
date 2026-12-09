@@ -12,20 +12,13 @@ import net.minecraft.world.inventory.MenuType;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.eventbus.api.IEventBus;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.network.IContainerFactory;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.DeferredRegister;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.ForgeRegistries;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 public class MainMenus {
-	public static final DeferredRegister<MenuType<?>> MENUS =
-			DeferredRegister.create(ForgeRegistries.MENU_TYPES, Reference.MOD_ID);
-
 	public static final ModHolder<MenuType<FuelGeneratorMenu>> FUEL_GENERATOR_MENU =
 			registerMenuType("fuel_generator_menu", FuelGeneratorMenu::new);
 
@@ -39,10 +32,9 @@ public class MainMenus {
 			registerMenuType("gravity_device_menu", GravityDeviceMenu::new);
 
 	private static <T extends AbstractContainerMenu> ModHolder<MenuType<T>> registerMenuType(String name, IContainerFactory<T> factory) {
-		return MENUS.register(name, () -> IForgeMenuType.create(factory));
+		return REGISTRAR.menu(name, () -> IForgeMenuType.create(factory));
 	}
 
-	public static void register(IEventBus eventBus) {
-		MENUS.register(eventBus);
+	public static void register() {
 	}
 }

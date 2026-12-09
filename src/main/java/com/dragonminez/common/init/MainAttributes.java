@@ -3,19 +3,15 @@ package com.dragonminez.common.init;
 import com.dragonminez.Reference;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.init.registry.ModHolder;
+import com.dragonminez.common.init.registry.ModRegistrar;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.DeferredRegister;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.ForgeRegistries;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 public class MainAttributes {
-    public static final DeferredRegister<Attribute> ATTRIBUTES =
-        DeferredRegister.create(ForgeRegistries.ATTRIBUTES, Reference.MOD_ID);
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
+
+    
 
     public static final ModHolder<Attribute> STRENGTH = registerMainStat("strength", "attribute.dragonminez.strength", 0.0);
     public static final ModHolder<Attribute> STRIKE_POWER = registerMainStat("strike_power", "attribute.dragonminez.strike_power", 0.0);
@@ -47,7 +43,7 @@ public class MainAttributes {
     }
 
     private static ModHolder<Attribute> register(String registryName, String translationKey, double defaultValue, double min, double max) {
-        return ATTRIBUTES.register(registryName,
+        return REGISTRAR.attribute(registryName,
             () -> new RangedAttribute(translationKey, defaultValue, min, max).setSyncable(true));
     }
 }
