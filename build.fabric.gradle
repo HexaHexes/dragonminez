@@ -109,6 +109,9 @@ dependencies {
         // carries the fabric-api floor, and mclib stays explicit like on forge.
         modImplementation "software.bernie.geckolib:geckolib-fabric-${mc}:${property('geckolib_version')}"
         implementation 'com.eliotlash.mclib:mclib:20'
+        // GeckoLib's POM carries jsr305 at runtime only; the shared sources'
+        // javax.annotation.Nullable needs it at compile time too.
+        compileOnly 'com.google.code.findbugs:jsr305:3.0.1'
 
         // TerraBlender's fabric build, matching the forge pin's version line.
         modImplementation "maven.modrinth:terrablender:${property('deps.terrablender')}"
