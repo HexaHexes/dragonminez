@@ -91,7 +91,7 @@ public class KiBarrierRenderer extends EntityRenderer<KiBarrierEntity> {
         }
         if (anchor == null) return 1.0f;
 
-        var statsOpt = StatsProvider.get(StatsCapability.INSTANCE, anchor).resolve();
+        var statsOpt = StatsProvider.get(anchor);
         if (statsOpt.isEmpty()) return 1.0f;
 
         float[] resolved = FormVisualTransition.modelScale(statsOpt.get());

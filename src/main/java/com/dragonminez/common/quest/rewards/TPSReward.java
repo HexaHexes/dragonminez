@@ -26,7 +26,7 @@ public class TPSReward extends QuestReward {
 	public void giveReward(ServerPlayer player, double rewardMultiplier) {
 		int scaled = scaledAmount(rewardMultiplier);
 		if (scaled <= 0) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> data.getResources().addTrainingPoints(scaled, false));
+		StatsProvider.get(player).ifPresent(data -> data.getResources().addTrainingPoints(scaled, false));
 	}
 
 	public int scaledAmount(double rewardMultiplier) {

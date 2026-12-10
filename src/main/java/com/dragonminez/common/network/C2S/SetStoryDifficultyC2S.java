@@ -52,7 +52,7 @@ public class SetStoryDifficultyC2S {
 			ServerPlayer controller = PartyManager.resolveDifficultyOwner(player);
 			if (controller == null) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, controller).ifPresent(data -> {
+			StatsProvider.get(controller).ifPresent(data -> {
 				PlayerQuestData pqd = data.getPlayerQuestData();
 				if (pqd.isDifficultyChosen()) {
 					return;

@@ -33,7 +33,7 @@ public class DeleteMasterC2S {
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "deletemasterc2s", player.level().getGameTime(), 4)) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				data.getCharacter().removeInteractedMaster(masterId);
 				NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 			});

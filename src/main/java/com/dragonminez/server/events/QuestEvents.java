@@ -74,7 +74,7 @@ public class QuestEvents {
 			return;
 		}
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			boolean timingChanged = primeStartRequirementTimers(player, data);
 			processTickObjectives(player, data);
 			handleQuestTimeLimits(player, data);
@@ -93,7 +93,7 @@ public class QuestEvents {
 
 	public static void onPlayerDataReady(ServerPlayer player) {
 		PartyManager.reconcile(player);
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (QuestDataMigrations.run(player, data.getPlayerQuestData())) {
 				NetworkHandler.sendToPlayer(new ProgressionSyncS2C(player), player);
 			}
@@ -144,7 +144,7 @@ public class QuestEvents {
 	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public static void onSparDeath(LivingDeathEvent event) {
 		if (!(event.getEntity() instanceof ServerPlayer player)) return;
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null || !tryKnockOutSpar(player, data, event.getSource())) return;
 		event.setCanceled(true);
 		player.setHealth(1.0F);
@@ -324,7 +324,7 @@ public class QuestEvents {
 
 		String finalNpcId = interactedNpcId;
 		if (finalNpcId != null) {
-			StatsProvider.get(StatsCapability.INSTANCE, interactor).ifPresent(data ->
+			StatsProvider.get(interactor).ifPresent(data ->
 					processAcceptedQuests(interactor, data, (questKey, quest, pqd) ->
 							processDeliveries(interactor, pqd, questKey, quest, finalNpcId)));
 		}
@@ -789,7 +789,7 @@ public class QuestEvents {
 		}
 		Set<String> actorQuests = actorData.getAcceptedQuestIds();
 		for (ServerPlayer member : QuestParty.nearbyMembers(actor)) {
-			StatsProvider.get(StatsCapability.INSTANCE, member).ifPresent(data ->
+			StatsProvider.get(member).ifPresent(data ->
 					processAcceptedQuests(member, data, (questKey, quest, pqd) -> {
 						if (member == actor || actorQuests.contains(questKey)) {
 							processor.process(member, questKey, quest, pqd);

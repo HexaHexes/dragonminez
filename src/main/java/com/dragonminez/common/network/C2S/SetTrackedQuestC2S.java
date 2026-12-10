@@ -45,7 +45,7 @@ public class SetTrackedQuestC2S {
 			if (last != null && now >= last && now - last < 5L) return;
 			LAST_UPDATE.put(player.getUUID(), now);
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				PlayerQuestData pqd = data.getPlayerQuestData();
 
 				if (questId.isBlank()) {

@@ -300,7 +300,7 @@ public class SkillsMenuScreen extends BaseMenuScreen {
 	private void updateStatsData() {
 		var player = Minecraft.getInstance().player;
 		if (player != null) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				this.statsData = data;
 			});
 		}
@@ -1681,7 +1681,7 @@ public class SkillsMenuScreen extends BaseMenuScreen {
 		boolean androidUpgradedOverridden = false;
 
 		if (isFormPreview && selectedFormName != null && selectedFormGroup != null) {
-			var stats = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			var stats = StatsProvider.get(player).orElse(null);
 			if (stats != null) {
 				character = stats.getCharacter();
 				activeFormGroupO = character.getActiveFormGroup();

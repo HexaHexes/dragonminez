@@ -68,7 +68,7 @@ public abstract class MinecraftMixin implements Minecraft_DMZ {
 		if (player == null || screen != null) return;
 
 		boolean[] isDmzBlocking = {false};
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> isDmzBlocking[0] = data.getStatus().isBlocking());
+		StatsProvider.get(player).ifPresent(data -> isDmzBlocking[0] = data.getStatus().isBlocking());
 		if (player.isBlocking() || isDmzBlocking[0] || PlayerAttackHelper.isChargingTechnique(player) || !PlayerAttackHelper.canAttack(player)) {
 			cir.cancel();
 			cir.setReturnValue(false);

@@ -113,7 +113,7 @@ public final class MinigameSessionManager {
 			return;
 		}
 
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null || !data.getStatus().isHasCreatedCharacter() || !MinigameLogics.isValidId(id)) {
 			reject(player, id, origin, challengeStage, "gui.dragonminez.minigame.reject.unavailable");
 			return;
@@ -297,7 +297,7 @@ public final class MinigameSessionManager {
 	}
 
 	private static void sendProgress(ServerPlayer player, Session session) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			MinigameLogic logic = session.logic;
 			int tp = (int) Math.floor(computeReward(data, session));
 			NetworkHandler.sendToPlayer(new MinigameResultS2C(session.id, false, false, tp, logic.levelsCleared(), logic.tickCount(),
@@ -326,7 +326,7 @@ public final class MinigameSessionManager {
 		stopAnimation(player);
 		session.logic.forceFinish();
 
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null) return;
 		TrainingConfig config = ConfigManager.getTrainingConfig();
 		MinigameLogic logic = session.logic;

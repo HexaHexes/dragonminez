@@ -43,7 +43,7 @@ public class RequestITTargetsC2S {
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "it_targets", player.level().getGameTime(), 10L)) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				int skillLevel = data.getSkills().getSkillLevel("instant_transmission");
 				if (skillLevel < MENU_SKILL_LEVEL) return;
 
@@ -65,7 +65,7 @@ public class RequestITTargetsC2S {
 
 				for (ServerPlayer member : PartyManager.getAllPartyMembers(player)) {
 					if (member.getUUID().equals(player.getUUID())) continue;
-					StatsData memberData = StatsProvider.get(StatsCapability.INSTANCE, member).orElse(null);
+					StatsData memberData = StatsProvider.get(member).orElse(null);
 					if (memberData == null || !memberData.getStatus().isHasCreatedCharacter()) continue;
 					if (TransformationsHelper.hasAntiKiCloak(member)) continue;
 					if (TransformationsHelper.isInstantTransmissionBlocked(data, memberData)) continue;
@@ -80,7 +80,7 @@ public class RequestITTargetsC2S {
 
 				for (ServerPlayer other : player.server.getPlayerList().getPlayers()) {
 					if (other.getUUID().equals(player.getUUID()) || listedPlayers.contains(other.getUUID())) continue;
-					StatsData otherData = StatsProvider.get(StatsCapability.INSTANCE, other).orElse(null);
+					StatsData otherData = StatsProvider.get(other).orElse(null);
 					if (otherData == null || !otherData.getStatus().isHasCreatedCharacter()) continue;
 					if (!isValidExternalTarget(player, data, selfBp, other, otherData, maxRange)) continue;
 

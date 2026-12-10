@@ -50,7 +50,7 @@ public class InstantTransmissionTravelToPlayerC2S {
 			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				int skillLevel = data.getSkills().getSkillLevel("instant_transmission");
 				if (skillLevel < MENU_SKILL_LEVEL) return;
 				if (data.getStatus().isStunned()) return;
@@ -61,7 +61,7 @@ public class InstantTransmissionTravelToPlayerC2S {
 					return;
 				}
 
-				StatsData targetData = StatsProvider.get(StatsCapability.INSTANCE, target).orElse(null);
+				StatsData targetData = StatsProvider.get(target).orElse(null);
 				if (targetData == null || !targetData.getStatus().isHasCreatedCharacter()) {
 					fail(player, "not_found");
 					return;

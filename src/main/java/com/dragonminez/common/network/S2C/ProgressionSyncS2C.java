@@ -25,7 +25,7 @@ public class ProgressionSyncS2C implements StatsGroupsPacket {
 	public ProgressionSyncS2C(ServerPlayer player) {
 		this.playerId = player.getId();
 		this.nbt = new CompoundTag();
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			this.nbt.put("Stats", data.getStats().save());
 			this.nbt.put("BonusStats", data.getBonusStats().save());
 			this.nbt.put("Skills", data.getBaseSkills().save());

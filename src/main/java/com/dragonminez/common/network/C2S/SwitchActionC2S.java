@@ -33,7 +33,7 @@ public class SwitchActionC2S {
 			ServerPlayer player = contextSupplier.sender();
 			if (player != null) {
 				if (player.hasEffect(MainEffects.STUN.get())) return;
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+				StatsProvider.get(player).ifPresent(data -> {
 					if (data.getStatus().isKnockedDown()) return;
 					ActionMode newMode;
 					if (data.getStatus().getSelectedAction() != mode) {

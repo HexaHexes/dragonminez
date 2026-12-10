@@ -39,7 +39,7 @@ public class HaloCommand {
 		boolean log = ConfigManager.getServerConfig().getGameplay().getCommandOutputOnConsole();
 		String state = enabled ? "on" : "off";
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				data.getStatus().setForceHalo(enabled);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ResourceSyncS2C(player), player);
 			});

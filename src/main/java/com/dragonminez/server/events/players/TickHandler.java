@@ -176,7 +176,7 @@ public class TickHandler {
 			return;
 		}
 
-		StatsProvider.get(StatsCapability.INSTANCE, serverPlayer).ifPresent(data -> {
+		StatsProvider.get(serverPlayer).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 
 			if (serverPlayer.tickCount % AURA_LIGHT_INTERVAL == 0) updateAuraLight(serverPlayer, data);
@@ -326,7 +326,7 @@ public class TickHandler {
 				if (pairId != 0) {
 					for (ServerPlayer other : serverPlayer.level().getEntitiesOfClass(ServerPlayer.class,
 							serverPlayer.getBoundingBox().inflate(20.0D), p -> p != serverPlayer)) {
-						StatsData otherData = StatsProvider.get(StatsCapability.INSTANCE, other).orElse(null);
+						StatsData otherData = StatsProvider.get(other).orElse(null);
 						if (otherData == null || otherData.getStatus().getPotaraPoseTimer() > 0
 								|| otherData.getStatus().isFused() || otherData.getStatus().getFusionPartnerUUID() != null) continue;
 						if (serverPlayer.distanceTo(other) > 20.0f) continue;
@@ -369,7 +369,7 @@ public class TickHandler {
 					if (data.getStatus().isPotaraLeader() && (dist < 1.4 || elapsed > 200)) {
 						boolean beetle = data.getStatus().isPotaraBeetle();
 						FusionLogic.clearPotaraPose(data);
-						StatsData partnerData = StatsProvider.get(StatsCapability.INSTANCE, potaraPartner).orElse(null);
+						StatsData partnerData = StatsProvider.get(potaraPartner).orElse(null);
 						if (partnerData != null) {
 							FusionLogic.clearPotaraPose(partnerData);
 							if (beetle) FusionLogic.executeBeetle(serverPlayer, potaraPartner, data, partnerData);
@@ -627,7 +627,7 @@ public class TickHandler {
         CHARGING_CACHE.remove(serverPlayer.getUUID());
         otherworldTpGraceByPlayer.remove(serverPlayer.getUUID());
 
-        StatsProvider.get(StatsCapability.INSTANCE, serverPlayer).ifPresent(data -> {
+        StatsProvider.get(serverPlayer).ifPresent(data -> {
             data.getStatus().setChargingKi(false);
             data.getStatus().setActionCharging(false);
             data.getResources().setActionCharge(0);

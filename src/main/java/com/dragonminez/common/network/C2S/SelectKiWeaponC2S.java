@@ -34,7 +34,7 @@ public class SelectKiWeaponC2S {
 			if (player == null) return;
 			if (player.hasEffect(MainEffects.STUN.get())) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (!data.getSkills().hasSkill("kimanipulation")) return;
 				List<String> types = ConfigManager.getCombatConfig().getKiWeaponTypes();
 				if (type.isEmpty() || !types.contains(type.toLowerCase())) return;

@@ -383,7 +383,7 @@ public class KiDiskEntity extends AbstractKiProjectile {
         if (this.level().isClientSide) return;
         if (!(targetEntity instanceof ServerPlayer targetPlayer)) return;
 
-        StatsData data = StatsProvider.get(StatsCapability.INSTANCE, targetPlayer).orElse(null);
+        StatsData data = StatsProvider.get(targetPlayer).orElse(null);
         if (data == null) return;
 
         Character character = data.getCharacter();

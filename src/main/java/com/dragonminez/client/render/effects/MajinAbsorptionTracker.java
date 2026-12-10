@@ -87,7 +87,7 @@ public final class MajinAbsorptionTracker {
 		for (AbsorbState state : ACTIVE.values()) state.seenThisTick = false;
 
 		for (Player player : mc.level.players()) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData data = StatsProvider.get(player).orElse(null);
 			if (data == null) continue;
 			if (!data.getStatus().isActionCharging()) continue;
 			if (data.getStatus().getSelectedAction() != ActionMode.RACIAL) continue;

@@ -1057,7 +1057,7 @@ public final class QuestService {
 	}
 
 	private static StatsData stats(ServerPlayer player) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player).resolve().orElse(null);
+		return StatsProvider.get(player).orElse(null);
 	}
 
 	private static Component unavailable() {

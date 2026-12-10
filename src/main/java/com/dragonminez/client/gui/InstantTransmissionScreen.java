@@ -204,7 +204,7 @@ public class InstantTransmissionScreen extends ScaledScreen {
 		var player = Minecraft.getInstance().player;
 		if (player == null) return false;
 		if (player.isCreative() || player.isSpectator()) return true;
-		return StatsProvider.get(StatsCapability.INSTANCE, player)
+		return StatsProvider.get(player)
 				.map(data -> data.getResources().getCurrentEnergy() >= entry.kiCost).orElse(false);
 	}
 

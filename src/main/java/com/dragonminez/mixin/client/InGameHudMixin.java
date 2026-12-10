@@ -71,7 +71,7 @@ public abstract class InGameHudMixin {
 	private static boolean dragonminez$isBlocking() {
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (player == null) return false;
-		return StatsProvider.get(StatsCapability.INSTANCE, player)
+		return StatsProvider.get(player)
 				.map(data -> data.getStatus().isBlocking())
 				.orElse(false);
 	}

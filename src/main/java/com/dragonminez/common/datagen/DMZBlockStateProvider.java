@@ -26,7 +26,6 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.ForgeRegistries;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 public class DMZBlockStateProvider extends BlockStateProvider {
 	public DMZBlockStateProvider(PackOutput output, ExistingFileHelper existingFileHelper) {

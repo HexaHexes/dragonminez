@@ -75,7 +75,7 @@ public class EffectsCommand {
 		int durationInTicks = duration == -1 ? -1 : duration * 20;
 		boolean isMutant = effectName.equalsIgnoreCase(MutantManager.EFFECT_NAME);
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (isMutant) MutantManager.grant(player, data);
 				else {
 					data.getEffects().addEffect(effectName, power, durationInTicks);
@@ -98,7 +98,7 @@ public class EffectsCommand {
 		boolean log = ConfigManager.getServerConfig().getGameplay().getCommandOutputOnConsole();
 		boolean isMutant = effectName.equalsIgnoreCase(MutantManager.EFFECT_NAME);
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (effectName.equalsIgnoreCase(KNOCKOUT_EFFECT)) {
 					player.removeEffect(MainEffects.KNOCKOUT.get());
 					CombatEvent.releaseKnockdown(player, data);
@@ -124,7 +124,7 @@ public class EffectsCommand {
 	private static int clearEffects(CommandSourceStack source, Collection<ServerPlayer> targets) {
 		boolean log = ConfigManager.getServerConfig().getGameplay().getCommandOutputOnConsole();
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (data.getEffects().hasEffect(MutantManager.EFFECT_NAME)) {
 					MutantManager.revoke(player, data);
 				}
@@ -145,7 +145,7 @@ public class EffectsCommand {
 				if (partnerUUID != null) {
 					ServerPlayer partner = player.getServer().getPlayerList().getPlayer(partnerUUID);
 					if (partner != null) {
-						StatsProvider.get(StatsCapability.INSTANCE, partner).ifPresent(partnerData -> {
+						StatsProvider.get(partner).ifPresent(partnerData -> {
 							clearPotaraPose(partnerData);
 							FusionLogic.breakPothala(partner);
 							clearFusionCooldown(partner, partnerData);

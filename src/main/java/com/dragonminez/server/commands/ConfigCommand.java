@@ -106,7 +106,7 @@ public class ConfigCommand {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				ConfigManager.sendConfigSync(player);
 
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+				StatsProvider.get(player).ifPresent(data -> {
 					String raceName = data.getCharacter().getRaceName();
 					if (raceName != null && !raceName.isEmpty()) data.updateTransformationSkillLimits(raceName);
 					else data.getSkills().refreshNonFormSkillMaxLevels();

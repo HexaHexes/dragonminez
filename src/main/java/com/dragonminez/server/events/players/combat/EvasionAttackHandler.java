@@ -135,7 +135,7 @@ public class EvasionAttackHandler {
 	public static void cast(ServerPlayer player, String techniqueId, int targetId) {
 		if (player.level().isClientSide || techniqueId == null || techniqueId.isEmpty()) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			if (!stats.getStatus().isHasCreatedCharacter()) return;
 			if (stats.getStatus().isStunned()) return;
 			if (stats.getStatus().isFused() && !stats.getStatus().isFusionLeader()) return;
@@ -484,7 +484,7 @@ public class EvasionAttackHandler {
 	private static void fireGumBind(ServerPlayer caster, LivingEntity aim) {
 		if (!(caster.level() instanceof ServerLevel level)) return;
 
-		int color = StatsProvider.get(StatsCapability.INSTANCE, caster)
+		int color = StatsProvider.get(caster)
 				.map(stats -> packColor(stats.getCharacter().getRgbBodyColor()))
 				.orElse(0xF4A0B6);
 		Vec3 from = GumBindEntity.hand(caster.position(), caster.getYRot(), caster.getBbHeight() / 1.8F);
@@ -595,7 +595,7 @@ public class EvasionAttackHandler {
 	}
 
 	private static void rageScreamPulse(ServerPlayer caster, EvasionAttackData technique) {
-		StatsProvider.get(StatsCapability.INSTANCE, caster).ifPresent(stats -> {
+		StatsProvider.get(caster).ifPresent(stats -> {
 			float hitbox = Math.max(caster.getBbWidth(), caster.getBbHeight());
 			double range = RAGE_SCREAM_BASE_RANGE * (hitbox / DEFAULT_HITBOX);
 
@@ -684,7 +684,7 @@ public class EvasionAttackHandler {
 				active.ticksSincePulse++;
 				if (active.ticksSincePulse >= RAGE_SCREAM_PULSE_INTERVAL_TICKS) {
 					active.ticksSincePulse = 0;
-					StatsProvider.get(StatsCapability.INSTANCE, caster).ifPresent(stats -> {
+					StatsProvider.get(caster).ifPresent(stats -> {
 						TechniqueData unlocked = stats.getTechniques().getUnlockedTechniques().get("rage_scream");
 						if (unlocked instanceof EvasionAttackData technique) {
 							rageScreamPulse(caster, technique);
@@ -695,7 +695,7 @@ public class EvasionAttackHandler {
 
 			active.ticksRemaining--;
 			if (active.ticksRemaining <= 0) {
-				StatsProvider.get(StatsCapability.INSTANCE, caster).ifPresent(stats -> {
+				StatsProvider.get(caster).ifPresent(stats -> {
 					stats.getStatus().setEvasionLockTicks(0);
 					stats.getStatus().setSleepRecovering(false);
 					NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(caster), caster);
@@ -727,7 +727,7 @@ public class EvasionAttackHandler {
 		if (active == null || !"sleep_recovery".equals(active.techniqueId)) return;
 
 		ACTIVE.remove(player.getUUID());
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			stats.getStatus().setEvasionLockTicks(0);
 			stats.getStatus().setSleepRecovering(false);
 			NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
@@ -740,7 +740,7 @@ public class EvasionAttackHandler {
 	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
 		if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
 		if (ACTIVE.containsKey(player.getUUID())) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			if (!stats.getStatus().isSleepRecovering()) return;
 			stats.getStatus().setSleepRecovering(false);
 			stats.getStatus().setEvasionLockTicks(0);
@@ -750,7 +750,7 @@ public class EvasionAttackHandler {
 
 	public static boolean isSleepRecovering(Player player) {
 		if (player == null) return false;
-		return StatsProvider.get(StatsCapability.INSTANCE, player)
+		return StatsProvider.get(player)
 				.map(stats -> stats.getStatus().isSleepRecovering())
 				.orElse(false);
 	}
@@ -790,7 +790,7 @@ public class EvasionAttackHandler {
 		Player player = event.getEntity();
 		BLINDED_MOBS.remove(player);
 		if (ACTIVE.remove(player.getUUID()) != null) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+			StatsProvider.get(player).ifPresent(stats -> {
 				stats.getStatus().setEvasionLockTicks(0);
 				stats.getStatus().setSleepRecovering(false);
 			});

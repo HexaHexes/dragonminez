@@ -58,9 +58,9 @@ public class GlindDivinity implements RacialAbility {
 
 	public static boolean isHiddenFrom(Entity target, Player viewer) {
 		if (!(target instanceof Player targetPlayer) || targetPlayer == viewer) return false;
-		StatsData targetData = StatsProvider.get(StatsCapability.INSTANCE, targetPlayer).orElse(null);
+		StatsData targetData = StatsProvider.get(targetPlayer).orElse(null);
 		if (!hasDivineKi(targetData)) return false;
-		StatsData viewerData = viewer != null ? StatsProvider.get(StatsCapability.INSTANCE, viewer).orElse(null) : null;
+		StatsData viewerData = viewer != null ? StatsProvider.get(viewer).orElse(null) : null;
 		return !canPerceiveDivineKi(viewer, viewerData);
 	}
 
@@ -81,11 +81,11 @@ public class GlindDivinity implements RacialAbility {
 
 	public static double alignmentDamageMultiplier(Player attacker, LivingEntity victim) {
 		if (attacker == null || victim == null || attacker == victim) return 1.0;
-		StatsData attackerData = StatsProvider.get(StatsCapability.INSTANCE, attacker).orElse(null);
+		StatsData attackerData = StatsProvider.get(attacker).orElse(null);
 		if (!isActive(attackerData)) return 1.0;
 		GeneralServerConfig.GlindRacialConfig config = config();
 		if (!(victim instanceof Player victimPlayer)) return 1.0 + config.getNpcDamageBonus();
-		StatsData victimData = StatsProvider.get(StatsCapability.INSTANCE, victimPlayer).orElse(null);
+		StatsData victimData = StatsProvider.get(victimPlayer).orElse(null);
 		if (victimData == null || !opposesAlignment(attackerData, victimData, config)) return 1.0;
 		return 1.0 + playerDamageBonus(victimData, config);
 	}

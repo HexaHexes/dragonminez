@@ -47,7 +47,6 @@ import net.minecraft.world.phys.AABB;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.phys.Vec3;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
 import java.util.Map;

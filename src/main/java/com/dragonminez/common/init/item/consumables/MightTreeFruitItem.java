@@ -46,7 +46,7 @@ public class MightTreeFruitItem extends Item {
     @Override
     public @NonNull ItemStack finishUsingItem(@NonNull ItemStack pStack, Level pLevel, @NonNull LivingEntity pLivingEntity) {
         if (!pLevel.isClientSide && pLivingEntity instanceof ServerPlayer player) {
-            StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+            StatsProvider.get(player).ifPresent(data -> {
                 double effectPower = ConfigManager.getServerConfig().getGameplay().getMightFruitPower();
                 data.getEffects().addEffect("mightfruit", effectPower, EFFECT_DURATION_TICKS);
             });

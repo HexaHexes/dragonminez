@@ -14,6 +14,6 @@ public class PassiveResetWish extends Wish {
 
 	@Override
 	public void grant(ServerPlayer player) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> RacialReset.reset(player, data));
+		StatsProvider.get(player).ifPresent(data -> RacialReset.reset(player, data));
 	}
 }

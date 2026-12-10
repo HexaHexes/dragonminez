@@ -47,7 +47,6 @@ import net.minecraft.world.item.Items;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.Blocks;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
 import java.util.Map;

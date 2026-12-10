@@ -58,7 +58,7 @@ public class UpdateSkinPixelsC2S {
 				return;
 			}
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (data.getStatus().isHasCreatedCharacter() && !ReCustomizeWish.isPending(player)) {
 					LogUtil.warn(Env.SERVER, "Rejected skin pixel update from {}: character already created and no recustomize wish pending", playerName);
 					return;

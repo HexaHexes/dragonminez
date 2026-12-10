@@ -79,7 +79,7 @@ public final class FusionDanceAligner {
 	private static boolean partnerStillDancing(ServerPlayer player, Slot slot) {
 		ServerPlayer partner = player.server.getPlayerList().getPlayer(slot.partner);
 		if (partner == null || partner.level() != player.level() || partner.distanceToSqr(player) > PAIR_RANGE_SQ) return false;
-		StatsData partnerData = StatsProvider.get(StatsCapability.INSTANCE, partner).orElse(null);
+		StatsData partnerData = StatsProvider.get(partner).orElse(null);
 		return partnerData != null && isDancing(partnerData);
 	}
 
@@ -91,7 +91,7 @@ public final class FusionDanceAligner {
 			if (other == player || SLOTS.containsKey(other.getUUID())) continue;
 			double distance = other.distanceToSqr(player);
 			if (distance > best) continue;
-			StatsData otherData = StatsProvider.get(StatsCapability.INSTANCE, other).orElse(null);
+			StatsData otherData = StatsProvider.get(other).orElse(null);
 			if (otherData == null || !isDancing(otherData)) continue;
 			best = distance;
 			partner = other;

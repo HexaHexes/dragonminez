@@ -1,7 +1,5 @@
 package com.dragonminez.common.init.registry;
 
-import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
@@ -23,17 +21,17 @@ import java.util.function.Supplier;
  */
 public class ForgeRegistrar implements ModRegistrar {
 
-	private final Map<ResourceKey<?>, DeferredRegister<?>> deferred = new HashMap<>();
-	private final Map<ResourceKey<?>, Boolean> wired = new HashMap<>();
+	private final Map<ResourceLocation, DeferredRegister<?>> deferred = new HashMap<>();
+	private final Map<ResourceLocation, Boolean> wired = new HashMap<>();
 
 	@Override
-	public <T> ModHolder<T> register(ResourceKey<Registry<T>> registryKey, String name, Supplier<T> factory) {
+	public <T> ModHolder<T> register(ResourceLocation registryId, String name, Supplier<T> factory) {
 		@SuppressWarnings("unchecked")
-		DeferredRegister<T> dr = (DeferredRegister<T>) deferred.computeIfAbsent(registryKey,
-				key -> DeferredRegister.create(key.location(), com.dragonminez.Reference.MOD_ID));
-		if (!wired.getOrDefault(registryKey, false)) {
+		DeferredRegister<T> dr = (DeferredRegister<T>) deferred.computeIfAbsent(registryId,
+				key -> DeferredRegister.create(key, com.dragonminez.Reference.MOD_ID));
+		if (!wired.getOrDefault(registryId, false)) {
 			dr.register(FMLJavaModLoadingContext.get().getModEventBus());
-			wired.put(registryKey, true);
+			wired.put(registryId, true);
 		}
 		RegistryObject<T> ro = dr.register(name, factory);
 		ResourceLocation id = new ResourceLocation(com.dragonminez.Reference.MOD_ID, name);

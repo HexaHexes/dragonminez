@@ -130,7 +130,7 @@ public final class QuestFieldSessions {
 									 SurviveWavesObjective objective, WaveSession session) {
 		EntityType<?> entityType = objective.resolveEntityType();
 		if (entityType == null) return false;
-		Difficulty waveDifficulty = StatsProvider.get(StatsCapability.INSTANCE, player).resolve()
+		Difficulty waveDifficulty = StatsProvider.get(player)
 				.map(d -> d.getPlayerQuestData().getDifficulty()).orElse(Difficulty.NORMAL);
 
 		session.dimension = player.level().dimension();

@@ -32,7 +32,7 @@ public final class MeleeWindupTracker {
 
 	public static boolean canStrike(ServerPlayer player) {
 		if (player.isBlocking()) return false;
-		return StatsProvider.get(StatsCapability.INSTANCE, player)
+		return StatsProvider.get(player)
 				.map(stats -> !stats.getStatus().isStunned() && !stats.getStatus().isBlocking())
 				.orElse(false);
 	}

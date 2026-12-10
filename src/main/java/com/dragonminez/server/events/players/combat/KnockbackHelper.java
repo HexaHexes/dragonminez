@@ -27,7 +27,7 @@ public final class KnockbackHelper {
 	}
 
 	private static void syncFlight(ServerPlayer serverPlayer, Vec3 velocity) {
-		boolean flying = StatsProvider.get(StatsCapability.INSTANCE, serverPlayer)
+		boolean flying = StatsProvider.get(serverPlayer)
 				.map(data -> data.getSkills().isSkillActive("fly"))
 				.orElse(false);
 		if (!flying) return;

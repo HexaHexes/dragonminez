@@ -56,7 +56,7 @@ public final class NpcDispositionService {
 		String npcKey = resolveNpcKey(target);
 		String hostilityKey = resolveHostilityKey(target);
 		StatsData stats = player instanceof ServerPlayer serverPlayer
-				? StatsProvider.get(StatsCapability.INSTANCE, serverPlayer).orElse(null)
+				? StatsProvider.get(serverPlayer).orElse(null)
 				: null;
 
 		if (stats != null && stats.getPlayerQuestData().isNpcHostile(hostilityKey)) {
@@ -90,14 +90,14 @@ public final class NpcDispositionService {
 
 	@Nullable
 	public static Component getDialogueBlocker(ServerPlayer player, Entity npc) {
-		if (player == null || npc == null || StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null) == null) {
+		if (player == null || npc == null || StatsProvider.get(player).orElse(null) == null) {
 			return Component.translatable("message.dragonminez.npc.unavailable");
 		}
 		return null;
 	}
 
 	public static boolean dislikes(ServerPlayer player, @Nullable Entity npc, String npcId) {
-		StatsData data = player != null ? StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null) : null;
+		StatsData data = player != null ? StatsProvider.get(player).orElse(null) : null;
 		if (data == null) {
 			return false;
 		}
@@ -134,7 +134,7 @@ public final class NpcDispositionService {
 			return Component.translatable("message.dragonminez.npc.unavailable");
 		}
 
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null) {
 			return Component.translatable("message.dragonminez.npc.unavailable");
 		}
@@ -149,7 +149,7 @@ public final class NpcDispositionService {
 		if (npc instanceof MastersEntity) {
 			return;
 		}
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> data.getPlayerQuestData().markNpcHostile(resolveHostilityKey(npc)));
+		StatsProvider.get(player).ifPresent(data -> data.getPlayerQuestData().markNpcHostile(resolveHostilityKey(npc)));
 	}
 
 	@Nullable

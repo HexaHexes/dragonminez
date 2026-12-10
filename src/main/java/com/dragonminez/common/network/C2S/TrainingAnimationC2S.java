@@ -36,7 +36,7 @@ public class TrainingAnimationC2S {
 
 			if (active) {
 				if (!PacketRateLimiter.allow(player.getUUID(), "training_animation", player.level().getGameTime(), 10L)) return;
-				boolean canTrain = StatsProvider.get(StatsCapability.INSTANCE, player)
+				boolean canTrain = StatsProvider.get(player)
 						.map(data -> data.getStatus().isHasCreatedCharacter())
 						.orElse(false);
 				if (!canTrain) return;

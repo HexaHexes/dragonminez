@@ -61,7 +61,7 @@ public class SpeedDodgeHandler {
 		if (!(source.getEntity() instanceof LivingEntity attacker)) return;
 		if (attacker == defender) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, defender).ifPresent(data -> {
+		StatsProvider.get(defender).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 			if (data.getStatus().isStunned()) return;
 			if (defender.hasEffect(MainEffects.STUN.get())) return;
@@ -113,7 +113,7 @@ public class SpeedDodgeHandler {
 
 	private static double dodgeChance(StatsData data, LivingEntity attacker, int meditationLevel, CombatConfig config) {
 		if (attacker instanceof Player player) {
-			StatsData attackerData = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData attackerData = StatsProvider.get(player).orElse(null);
 			if (attackerData != null && attackerData.getStatus().isHasCreatedCharacter()) {
 				return speedChance(data.getSpeed(), attackerData.getSpeed(), meditationLevel, true, config);
 			}

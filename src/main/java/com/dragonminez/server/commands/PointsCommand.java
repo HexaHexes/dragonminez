@@ -62,7 +62,7 @@ public class PointsCommand {
 		Float normalizedAmount = parseIntegerLikeAmount(source, amountStr);
 		if (normalizedAmount == null) return 0;
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				data.getResources().setTrainingPointsExact(normalizedAmount);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ResourceSyncS2C(player), player);
 			});
@@ -81,7 +81,7 @@ public class PointsCommand {
 		Float normalizedAmount = parseIntegerLikeAmount(source, amountStr);
 		if (normalizedAmount == null) return 0;
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				double currentPoints = data.getResources().getTrainingPointsExact();
 				double newPoints = currentPoints + normalizedAmount;
 				data.getResources().setTrainingPointsExact(newPoints);
@@ -102,7 +102,7 @@ public class PointsCommand {
 		Float normalizedAmount = parseIntegerLikeAmount(source, amountStr);
 		if (normalizedAmount == null) return 0;
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				double currentPoints = data.getResources().getTrainingPointsExact();
 				double newPoints = Math.max(0, currentPoints - normalizedAmount);
 				data.getResources().setTrainingPointsExact(newPoints);

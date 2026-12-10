@@ -39,7 +39,7 @@ public class CombatFlyImpulseC2S {
 			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (!data.getStatus().isHasCreatedCharacter()) return;
 				if (!data.getSkills().isSkillActive("fly")) return;
 				if (data.getStatus().getFlightMode() != Status.FLIGHT_COMBAT) return;

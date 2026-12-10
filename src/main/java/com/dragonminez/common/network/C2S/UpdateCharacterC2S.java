@@ -144,7 +144,7 @@ public class UpdateCharacterC2S {
 			if (player == null || !player.isAlive()) return;
 			if (!ReCustomizeWish.consume(player)) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				Character c = data.getCharacter();
 				RaceStatsConfig raceConfig = ConfigManager.getRaceStats(c.getRaceName());
 				if (raceConfig != null && raceConfig.hasClass(msg.className)) {

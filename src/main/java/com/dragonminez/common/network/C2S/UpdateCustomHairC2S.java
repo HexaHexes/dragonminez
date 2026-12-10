@@ -63,7 +63,7 @@ public class UpdateCustomHairC2S {
 				return;
 			}
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				boolean allowed = !data.getStatus().isHasCreatedCharacter() || ReCustomizeWish.isPending(player)
 						|| NPCActionC2S.isNpcInRange(player, "popo");
 				if (!allowed) {

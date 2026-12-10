@@ -37,7 +37,7 @@ public final class AndroidBarrier {
 	}
 
 	public static boolean isActive(Player player) {
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		return data != null && isActive(data);
 	}
 

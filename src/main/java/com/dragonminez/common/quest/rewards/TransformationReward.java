@@ -32,7 +32,7 @@ public class TransformationReward extends QuestReward {
 
 	@Override
 	public void giveReward(ServerPlayer player) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			Character character = data.getCharacter();
 
 			grantFormSkill(data, character.getRaceName());

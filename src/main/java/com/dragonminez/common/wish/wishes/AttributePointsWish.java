@@ -22,7 +22,7 @@ public class AttributePointsWish extends Wish {
 	@Override
 	public void grant(ServerPlayer player) {
 		if (amount <= 0) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			data.getResources().addPendingAttributePoints(amount);
 			NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 		});

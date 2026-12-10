@@ -120,7 +120,7 @@ public class GrantWishC2S {
 	}
 
 	public static boolean isRevivable(ServerPlayer player) {
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		return data != null && data.getStatus().isHasCreatedCharacter() && !data.getStatus().isAlive();
 	}
 }

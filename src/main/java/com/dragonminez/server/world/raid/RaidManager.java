@@ -42,7 +42,7 @@ public final class RaidManager {
 		return raid;
 	}
 	private static Difficulty resolveDifficulty(ServerPlayer initiator) {
-		return StatsProvider.get(StatsCapability.INSTANCE, initiator)
+		return StatsProvider.get(initiator)
 				.map(data -> data.getPlayerQuestData().getDifficulty())
 				.orElse(Difficulty.NORMAL);
 	}

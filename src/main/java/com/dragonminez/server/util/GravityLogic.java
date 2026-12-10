@@ -76,7 +76,7 @@ public class GravityLogic {
 
 	private static double getResistance(Player player) {
 		GeneralServerConfig.GravityConfig config = cfg();
-		return StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> {
+		return StatsProvider.get(player).map(data -> {
 			int maxStats = ConfigManager.getServerConfig().getGameplay().getMaxValue();
 			double div = Math.max(1.0, maxStats * config.getResistanceStatDivisorRatio());
 			return (avgEffectiveStats(data) / div) * config.getResistanceScale();
@@ -100,7 +100,7 @@ public class GravityLogic {
 		}
 		if (base <= 0.0) return 0.0;
 
-		double powerNorm = StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> {
+		double powerNorm = StatsProvider.get(player).map(data -> {
 			double div = Math.max(1.0, ConfigManager.getServerConfig().getGameplay().getMaxValue());
 			return Math.max(0.0, avgEffectiveStats(data) / div);
 		}).orElse(0.0);
@@ -212,7 +212,7 @@ public class GravityLogic {
 	public static int getIdealWeight(Player player) {
 		GeneralServerConfig.GravityConfig config = cfg();
 		if (!config.getTpEnabled()) return 0;
-		return StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> {
+		return StatsProvider.get(player).map(data -> {
 			double capacity = computeRelativeLevel(data) / config.getTpIdealBaseDivisor();
 			return (int) Math.max(0, Math.round(capacity));
 		}).orElse(0);
@@ -403,7 +403,7 @@ public class GravityLogic {
 	}
 
 	private static void applyStatReduction(ServerPlayer player, GeneralServerConfig.GravityConfig config) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			String[] stats = config.getAffectedStats();
 			double reduction = getStatReduction(player);
 

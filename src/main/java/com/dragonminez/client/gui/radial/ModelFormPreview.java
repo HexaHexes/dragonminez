@@ -65,7 +65,7 @@ public final class ModelFormPreview {
 		if (player == null) return baseScale;
 
 		final float[] inverseScale = {1.0f};
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			Float[] resolved = stats.getCharacter().getResolvedModelScaling();
 			float currentScale = (resolved[0] + resolved[1]) / 2.0f;
 			if (currentScale > 1.0f) inverseScale[0] = 0.9375f / currentScale;
@@ -79,7 +79,7 @@ public final class ModelFormPreview {
 		var player = Minecraft.getInstance().player;
 		if (player == null || preview == null) return empty();
 
-		var cap = StatsProvider.get(StatsCapability.INSTANCE, player).resolve();
+		var cap = StatsProvider.get(player);
 		if (cap.isEmpty()) return empty();
 
 		Character character = cap.get().getCharacter();

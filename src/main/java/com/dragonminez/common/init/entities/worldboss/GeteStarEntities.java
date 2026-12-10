@@ -245,7 +245,7 @@ public final class GeteStarEntities {
         }
 
         private void tickEnergy(ServerLevel level, AllWorldBossesEntity.MetalCoolerCore core, ServerPlayer victim) {
-            StatsData data = StatsProvider.get(StatsCapability.INSTANCE, victim).orElse(null);
+            StatsData data = StatsProvider.get(victim).orElse(null);
             if (data == null) return;
             Vec3 center = victim.position().add(0.0D, victim.getBbHeight() * 0.55D, 0.0D);
             Vec3 torso = core.position().add(0.0D, 7.0D, 0.0D);
@@ -266,7 +266,7 @@ public final class GeteStarEntities {
 
         private static boolean isDown(ServerPlayer victim) {
             if (victim.isCreative() || victim.isSpectator()) return true;
-            return StatsProvider.get(StatsCapability.INSTANCE, victim).map(data -> data.getStatus().isKnockedDown()).orElse(false);
+            return StatsProvider.get(victim).map(data -> data.getStatus().isKnockedDown()).orElse(false);
         }
 
         public void release(boolean escaped) {

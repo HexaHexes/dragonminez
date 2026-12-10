@@ -1169,7 +1169,7 @@ public class CharacterCustomizationScreen extends ScaledScreen {
 				&& this.minecraft.player != null
 				&& ConfigManager.getServerConfig().getGameplay().getForceCharacterCreation()) {
 			final boolean[] creationRequired = {false};
-			StatsProvider.get(StatsCapability.INSTANCE, this.minecraft.player).ifPresent(data -> {
+			StatsProvider.get(this.minecraft.player).ifPresent(data -> {
 				if (!data.getStatus().isHasCreatedCharacter()) creationRequired[0] = true;
 			});
 			if (creationRequired[0]) {
@@ -1711,7 +1711,7 @@ public class CharacterCustomizationScreen extends ScaledScreen {
 
 	private float getCurrentVisualModelScale(LivingEntity player) {
 		final float[] currentVisualScale = {0.9375f};
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			Character localCharacter = stats.getCharacter();
 
 			Float[] resolved = localCharacter.getResolvedModelScaling();
@@ -1762,7 +1762,7 @@ public class CharacterCustomizationScreen extends ScaledScreen {
 
 	private ActiveFormSnapshot captureLocalPlayerFormSnapshot(LivingEntity player) {
 		final ActiveFormSnapshot[] snapshot = new ActiveFormSnapshot[1];
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			Character currentCharacter = stats.getCharacter();
 			snapshot[0] = new ActiveFormSnapshot(
 					currentCharacter.getActiveFormGroup(),
@@ -1778,7 +1778,7 @@ public class CharacterCustomizationScreen extends ScaledScreen {
 	private boolean applyPreviewTransformationToPlayer(LivingEntity player) {
 		if (previewFormIndex < 0 || previewFormIndex >= previewFormOptions.size()) return false;
 		PreviewFormOption option = previewFormOptions.get(previewFormIndex);
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			Character currentCharacter = stats.getCharacter();
 			currentCharacter.clearActiveForm();
 			currentCharacter.clearActiveStackForm();
@@ -1796,7 +1796,7 @@ public class CharacterCustomizationScreen extends ScaledScreen {
 	}
 
 	private void restoreLocalPlayerFormSnapshot(LivingEntity player, ActiveFormSnapshot snapshot) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			Character currentCharacter = stats.getCharacter();
 			currentCharacter.setActiveForm(snapshot.activeFormGroup, snapshot.activeForm);
 			currentCharacter.setActiveStackForm(snapshot.activeStackFormGroup, snapshot.activeStackForm);
@@ -1807,7 +1807,7 @@ public class CharacterCustomizationScreen extends ScaledScreen {
 	private void clearLocalPlayerTransformState() {
 		var mc = Minecraft.getInstance();
 		if (mc.player == null) return;
-		StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(stats -> clearAllTransformSelections(stats.getCharacter()));
+		StatsProvider.get(mc.player).ifPresent(stats -> clearAllTransformSelections(stats.getCharacter()));
 	}
 
 	private void clearAllTransformSelections(Character targetCharacter) {
@@ -1954,7 +1954,7 @@ public class CharacterCustomizationScreen extends ScaledScreen {
 		boolean[] hadTailState = {false};
 		boolean[] oldTailVisible = {true};
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			hadTailState[0] = true;
 			oldTailVisible[0] = stats.getStatus().isTailVisible();
 			stats.getStatus().setTailVisible(false);
@@ -2102,7 +2102,7 @@ public class CharacterCustomizationScreen extends ScaledScreen {
 		player.tickCount = tickCountO;
 		player.setDeltaMovement(oldDeltaMovement);
 		SaiyanTailRules.wrapFrozen = false;
-		if (hadTailState[0]) StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> stats.getStatus().setTailVisible(oldTailVisible[0]));
+		if (hadTailState[0]) StatsProvider.get(player).ifPresent(stats -> stats.getStatus().setTailVisible(oldTailVisible[0]));
 
 		character.setGender(originalGender);
 		character.setBodyType(originalBody);

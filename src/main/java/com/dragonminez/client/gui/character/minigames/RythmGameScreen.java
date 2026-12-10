@@ -158,7 +158,7 @@ public class RythmGameScreen extends BaseMinigameScreen {
 		}
 		Minecraft mc = Minecraft.getInstance();
 		Set<String> learned = mc.player == null ? Set.of()
-				: StatsProvider.get(StatsCapability.INSTANCE, mc.player).map(d -> (Set<String>) new HashSet<>(d.getCharacter().getLearnedSongs())).orElse(Set.of());
+				: StatsProvider.get(mc.player).map(d -> (Set<String>) new HashSet<>(d.getCharacter().getLearnedSongs())).orElse(Set.of());
 		Map<String, Track> discs = new LinkedHashMap<>();
 		boolean requireDisc = ConfigManager.getTrainingConfig().getRhythm().isRequireDiscInInventory();
 		if (requireDisc && mc.player != null) {

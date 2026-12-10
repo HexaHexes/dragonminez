@@ -121,14 +121,14 @@ public class MinigamesScreen extends BaseMenuScreen {
 		if (settings.isUnlockedByDefault()) return true;
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return false;
-		return StatsProvider.get(StatsCapability.INSTANCE, mc.player)
+		return StatsProvider.get(mc.player)
 				.map(d -> d.getCharacter().isMinigameKnown(id)).orElse(false);
 	}
 
 	private boolean hasShadowDummyAccess() {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return false;
-		return StatsProvider.get(StatsCapability.INSTANCE, mc.player).map(d ->
+		return StatsProvider.get(mc.player).map(d ->
 				d.getStatus().getShadowDummyKillCount() > 0
 				&& d.getSkills().hasSkill("kicontrol")
 				&& d.getSkills().getSkillLevel("kimanipulation") >= 5
@@ -303,25 +303,25 @@ public class MinigamesScreen extends BaseMenuScreen {
 	private int clientLearnRuns(String minigameId) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return 0;
-		return StatsProvider.get(StatsCapability.INSTANCE, mc.player).map(d -> d.getCharacter().getLearnRunsFor(minigameId)).orElse(0);
+		return StatsProvider.get(mc.player).map(d -> d.getCharacter().getLearnRunsFor(minigameId)).orElse(0);
 	}
 
 	private int clientShadowDummyKillCount() {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return 0;
-		return StatsProvider.get(StatsCapability.INSTANCE, mc.player).map(d -> d.getStatus().getShadowDummyKillCount()).orElse(0);
+		return StatsProvider.get(mc.player).map(d -> d.getStatus().getShadowDummyKillCount()).orElse(0);
 	}
 
 	private boolean clientHasSkill(String skill) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return false;
-		return StatsProvider.get(StatsCapability.INSTANCE, mc.player).map(d -> d.getSkills().hasSkill(skill)).orElse(false);
+		return StatsProvider.get(mc.player).map(d -> d.getSkills().hasSkill(skill)).orElse(false);
 	}
 
 	private int clientSkillLevel(String skill) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return 0;
-		return StatsProvider.get(StatsCapability.INSTANCE, mc.player).map(d -> d.getSkills().getSkillLevel(skill)).orElse(0);
+		return StatsProvider.get(mc.player).map(d -> d.getSkills().getSkillLevel(skill)).orElse(0);
 	}
 
 	private void renderDescription(GuiGraphics graphics, int panelX, int panelY, int viewportHeight, int mouseX, int mouseY) {

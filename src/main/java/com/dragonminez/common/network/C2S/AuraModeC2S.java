@@ -39,7 +39,7 @@ public class AuraModeC2S {
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "auraMode", player.level().getGameTime(), 5L)) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				var character = data.getCharacter();
 				String previousType = character.getAura3DType();
 				character.setAura3DType(aura3DType);

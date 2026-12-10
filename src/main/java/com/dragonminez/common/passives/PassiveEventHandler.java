@@ -31,7 +31,7 @@ public class PassiveEventHandler {
 		if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
 		if (!(event.player instanceof ServerPlayer player)) return;
 
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null || !data.getStatus().isHasCreatedCharacter()) return;
 
 		IClassPassive passive = ClassPassives.get(data);
@@ -55,14 +55,14 @@ public class PassiveEventHandler {
 
 	@SubscribeEvent
 	public static void onCritChance(DMZEvent.CritChanceEvent event) {
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, event.getPlayer()).orElse(null);
+		StatsData data = StatsProvider.get(event.getPlayer()).orElse(null);
 		if (data == null) return;
 		event.setChance(event.getChance() + ClassPassives.get(data).critChanceBonus(data));
 	}
 
 	@SubscribeEvent
 	public static void onDamageModify(DMZEvent.DamageModifyEvent event) {
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, event.getAttacker()).orElse(null);
+		StatsData data = StatsProvider.get(event.getAttacker()).orElse(null);
 		if (data == null) return;
 		IClassPassive p = ClassPassives.get(data);
 
@@ -78,7 +78,7 @@ public class PassiveEventHandler {
 	public static void onDamageDealt(DMZEvent.DamageDealtEvent event) {
 		if (event.getSourceType() != DMZEvent.DamageSourceType.MELEE) return;
 		if (!(event.getAttacker() instanceof ServerPlayer attacker)) return;
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, attacker).orElse(null);
+		StatsData data = StatsProvider.get(attacker).orElse(null);
 		if (data == null) return;
 
 		boolean blocked = event.isBlocked() || event.isParried();
@@ -164,7 +164,7 @@ public class PassiveEventHandler {
 	}
 
 	private static StatsData paladinData(ServerPlayer paladin) {
-		return StatsProvider.get(StatsCapability.INSTANCE, paladin).orElse(null);
+		return StatsProvider.get(paladin).orElse(null);
 	}
 
 	private static ServerPlayer findPartyPaladin(ServerPlayer member, ServerPlayer exclude) {
@@ -176,7 +176,7 @@ public class PassiveEventHandler {
 			if (!candidate.isAlive() || candidate.level() != member.level()) continue;
 			if (candidate.distanceToSqr(member) > 2500.0) continue;
 
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, candidate).orElse(null);
+			StatsData data = StatsProvider.get(candidate).orElse(null);
 			if (data != null && ClassPassives.is(data, "paladin")) return candidate;
 		}
 		return null;
@@ -188,7 +188,7 @@ public class PassiveEventHandler {
 		if (HealContext.isPassiveHealingBonusSuppressed()) return;
 		if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null || !data.getStatus().isHasCreatedCharacter()) return;
 
 		double mult = ClassPassives.get(data).healingReceivedMultiplier(data);

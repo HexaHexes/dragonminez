@@ -36,7 +36,7 @@ public class StatsSyncS2C implements StatsGroupsPacket {
         this.playerId = player.getId();
         this.nbt = new CompoundTag();
 
-        StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+        StatsProvider.get(player).ifPresent(data -> {
             this.nbt.merge(data.save());
             this.nbt.getCompound("Character").remove(SkinPixels.NBT_KEY);
         });

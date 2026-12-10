@@ -252,7 +252,7 @@ public final class WorldBossSession {
 	}
 
 	private void join(ServerLevel level, ServerPlayer player, GeneralServerConfig.WorldBossConfig config) {
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null || !data.getStatus().isHasCreatedCharacter()) return;
 
 		Participant participant = new Participant(player.getUUID(), player.getGameProfile().getName(), config.getLives());
@@ -269,7 +269,7 @@ public final class WorldBossSession {
 	}
 
 	private void uninstallRevive(ServerPlayer player) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (data.getTechniques().uninstallRevive()) {
 				NetworkHandler.sendToTrackingEntityAndSelf(new ProgressionSyncS2C(player), player);
 			}
@@ -390,7 +390,7 @@ public final class WorldBossSession {
 		for (Participant participant : participants.values()) {
 			ServerPlayer player = level.getServer().getPlayerList().getPlayer(participant.id);
 			if (player == null || player.level() != level) continue;
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+			StatsProvider.get(player).ifPresent(stats -> {
 				if (!stats.getTechniques().hasRevive()) installRevive(player, stats, config);
 				if (!participant.knockedOut) return;
 				if (stats.getStatus().isKnockedDown() && stats.getCooldowns().hasCooldown(Cooldowns.KNOCKDOWN_DURATION)) return;
@@ -401,7 +401,7 @@ public final class WorldBossSession {
 	}
 
 	private void revive(ServerLevel level, ServerPlayer target, Participant participant, boolean consumeLife) {
-		StatsData stats = StatsProvider.get(StatsCapability.INSTANCE, target).orElse(null);
+		StatsData stats = StatsProvider.get(target).orElse(null);
 		participant.knockedOut = false;
 		if (consumeLife) participant.livesLeft = Math.max(0, participant.livesLeft - 1);
 		if (stats != null) {
@@ -425,7 +425,7 @@ public final class WorldBossSession {
 		if (casterEntry == null || casterEntry.knockedOut || casts.containsKey(caster.getUUID())) return;
 		if (caster.isSpectator() || !caster.isAlive()) return;
 
-		StatsData casterStats = StatsProvider.get(StatsCapability.INSTANCE, caster).orElse(null);
+		StatsData casterStats = StatsProvider.get(caster).orElse(null);
 		if (casterStats == null || casterStats.getStatus().isStunned()) return;
 		if (!casterStats.getTechniques().hasRevive()) return;
 		if (casterStats.getCooldowns().hasCooldown(cooldownKey())) return;
@@ -505,7 +505,7 @@ public final class WorldBossSession {
 				cancelCast(cast, caster, target, false);
 				continue;
 			}
-			StatsData casterStats = StatsProvider.get(StatsCapability.INSTANCE, caster).orElse(null);
+			StatsData casterStats = StatsProvider.get(caster).orElse(null);
 			if (casterStats == null || casterStats.getStatus().isStunned() || caster.hasEffect(MainEffects.STUN.get()) || !caster.isAlive()) {
 				cancelCast(cast, caster, target, true);
 				continue;
@@ -577,7 +577,7 @@ public final class WorldBossSession {
 			Participant casterEntry = participants.get(cast.caster);
 			if (caster == null || casterEntry == null) continue;
 			casterNames.add(casterEntry.name);
-			StatsProvider.get(StatsCapability.INSTANCE, caster).ifPresent(stats ->
+			StatsProvider.get(caster).ifPresent(stats ->
 					stats.getCooldowns().setCooldown(cooldownKey(), config.getReviveCooldownSeconds() * 20));
 			NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(caster), caster);
 			caster.displayClientMessage(Component.translatable("worldboss.dragonminez.revive.done", targetEntry.name).withStyle(ChatFormatting.GREEN), true);
@@ -593,7 +593,7 @@ public final class WorldBossSession {
 		if (caster != null) {
 			Participant casterEntry = participants.get(cast.caster);
 			if (penalize) {
-				StatsProvider.get(StatsCapability.INSTANCE, caster).ifPresent(stats -> {
+				StatsProvider.get(caster).ifPresent(stats -> {
 					stats.getCooldowns().setCooldown(cooldownKey(), config().getReviveInterruptCooldownSeconds() * 20);
 					NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(caster), caster);
 				});
@@ -676,7 +676,7 @@ public final class WorldBossSession {
 			ServerPlayer player = level.getServer().getPlayerList().getPlayer(participant.id);
 			if (player == null) continue;
 			participant.knockedOut = false;
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> clearKnockoutState(player, stats));
+			StatsProvider.get(player).ifPresent(stats -> clearKnockoutState(player, stats));
 			player.sendSystemMessage(Component.translatable("worldboss.dragonminez.wipe").withStyle(ChatFormatting.DARK_RED));
 			player.kill();
 		}

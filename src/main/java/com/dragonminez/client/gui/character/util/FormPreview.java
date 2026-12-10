@@ -84,7 +84,7 @@ public final class FormPreview {
 	public Snapshot apply(LivingEntity player) {
 		Snapshot[] snapshot = new Snapshot[1];
 		Option option = current();
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			Character character = stats.getCharacter();
 			snapshot[0] = new Snapshot(character.getActiveFormGroup(), character.getActiveForm(), character.getActiveStackFormGroup(), character.getActiveStackForm(), stats.getStatus().isAndroidUpgraded());
 			character.clearActiveForm();
@@ -102,7 +102,7 @@ public final class FormPreview {
 
 	public void restore(LivingEntity player, Snapshot snapshot) {
 		if (snapshot == null) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			Character character = stats.getCharacter();
 			character.setActiveForm(snapshot.formGroup(), snapshot.form());
 			character.setActiveStackForm(snapshot.stackGroup(), snapshot.stackForm());

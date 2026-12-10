@@ -357,7 +357,7 @@ public abstract class WorldBossEntity extends DBSagasEntity {
 
     protected boolean isEligible(Player player) {
         if (!player.isAlive() || player.isSpectator() || player.isCreative()) return false;
-        return !StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
+        return !StatsProvider.get(player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
     }
 
     public void returnToSleep() {

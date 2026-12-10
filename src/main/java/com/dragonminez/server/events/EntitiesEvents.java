@@ -338,7 +338,7 @@ public class EntitiesEvents {
 	public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
 		if (!event.getLevel().isClientSide && event.getTarget() instanceof MastersEntity master) {
 			ServerPlayer player = (ServerPlayer) event.getEntity();
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				// Only players who know Instant Transmission can memorize a master's Ki signature.
 				if (data.getSkills().getSkillLevel("instant_transmission") < 1) return;
 

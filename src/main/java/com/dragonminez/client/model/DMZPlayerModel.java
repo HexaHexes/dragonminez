@@ -128,7 +128,7 @@ public class DMZPlayerModel<T extends AbstractClientPlayer & GeoAnimatable> exte
             return CANDY_MODEL;
         }
 
-        return StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> {
+        return StatsProvider.get(player).map(data -> {
             Character character = data.getCharacter();
             ResourceLocation current = resolveModel(player, data, character.getActiveForm(), customModelOf(character.getActiveFormData(), character.getActiveStackFormData()));
             return ModelMorph.select(player, data, current, look -> resolveModel(player, data, look.form(), customModelOf(look.formData(), look.stackData())));
@@ -345,7 +345,7 @@ public class DMZPlayerModel<T extends AbstractClientPlayer & GeoAnimatable> exte
     public void setCustomAnimations(T animatable, long instanceId, AnimationState<T> animationState) {
         super.setCustomAnimations(animatable, instanceId, animationState);
         boolean transfAnimPlaying = animatable instanceof IPlayerAnimatable pa && pa.dragonminez$getCurrentPlayingAnimation().startsWith("transf.");
-        boolean actuallyTransforming = StatsProvider.get(StatsCapability.INSTANCE, animatable)
+        boolean actuallyTransforming = StatsProvider.get(animatable)
                 .map(data -> data.getStatus().isActionCharging()).orElse(false);
         String playingAnim = animatable instanceof IPlayerAnimatable playing ? playing.dragonminez$getCurrentPlayingAnimation() : "";
         String kiAnim = animatable instanceof IPlayerAnimatable playing ? playing.dragonminez$getCurrentKiAnimation() : "";
@@ -408,7 +408,7 @@ public class DMZPlayerModel<T extends AbstractClientPlayer & GeoAnimatable> exte
             if (leftArm != null) RenderUtil.animateHand(animatable, leftArm, partialTick, ageInTicks);
         } catch (Exception ignored) {}
 
-        StatsProvider.get(StatsCapability.INSTANCE, animatable).ifPresent(data -> {
+        StatsProvider.get(animatable).ifPresent(data -> {
             if (SaiyanTailRules.hasTail(data.getCharacter())) {
                 SaiyanTailRules.applyWrapCurl(animatable, data.getStatus().isTailVisible(), this.getAnimationProcessor()::getBone);
             }
@@ -446,7 +446,7 @@ public class DMZPlayerModel<T extends AbstractClientPlayer & GeoAnimatable> exte
         CoreGeoBone boobas = this.getAnimationProcessor().getBone("boobas");
         if (boobas == null) return;
 
-        float factor = StatsProvider.get(StatsCapability.INSTANCE, animatable).map(data -> {
+        float factor = StatsProvider.get(animatable).map(data -> {
             Character c = data.getCharacter();
             String gender = c.getGender() != null ? c.getGender().toLowerCase() : "";
             boolean isFemale = gender.equals(Character.GENDER_FEMALE) || c.getBodyType() == 1;
@@ -479,7 +479,7 @@ public class DMZPlayerModel<T extends AbstractClientPlayer & GeoAnimatable> exte
         super.applyMolangQueries(animatable, animTime);
         boolean headAnimPlaying = animatable instanceof IPlayerAnimatable pa && (pa.dragonminez$getCurrentPlayingAnimation().startsWith("transf.")
                 || pa.dragonminez$getCurrentPlayingAnimation().startsWith("ki."));
-        boolean actuallyBusy = StatsProvider.get(StatsCapability.INSTANCE, animatable)
+        boolean actuallyBusy = StatsProvider.get(animatable)
                 .map(data -> data.getStatus().isActionCharging() || data.getStatus().isChargingKi()).orElse(false)
                 || (animatable instanceof IPlayerAnimatable pa2 && pa2.dragonminez$isShootingKi());
         boolean skipHead = headAnimPlaying && actuallyBusy;

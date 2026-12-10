@@ -177,7 +177,7 @@ public class DMZPlayerRenderer<T extends AbstractClientPlayer & GeoAnimatable> e
 			return;
 		}
 
-		var statsCap = StatsProvider.get(StatsCapability.INSTANCE, entity);
+		var statsCap = StatsProvider.get(entity);
 		var stats = statsCap.orElse(new StatsData(entity));
 		float[] resolved = FormVisualTransition.modelScale(stats);
 		float scalingX = resolved[0];

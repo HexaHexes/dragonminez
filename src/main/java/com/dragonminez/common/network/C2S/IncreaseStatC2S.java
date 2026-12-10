@@ -49,7 +49,7 @@ public class IncreaseStatC2S {
 			ServerPlayer player = ctx.sender();
 			if (player == null || StorageManager.isLoadPending(player)) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				String statNameStr = msg.statType.name();
 
 				int pendingAP = data.getResources().getPendingAttributePoints();

@@ -37,7 +37,7 @@ public class AuraLoopSound extends AbstractTickableSoundInstance {
             return;
         }
 
-        var stats = StatsProvider.get(StatsCapability.INSTANCE, this.player).orElse(null);
+        var stats = StatsProvider.get(this.player).orElse(null);
 
         if (stats == null || !(stats.getStatus().isAuraActive() || stats.getStatus().isPermanentAura() || stats.getStatus().isForcedAura())) {
             this.stop();

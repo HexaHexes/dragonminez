@@ -172,7 +172,7 @@ public final class WorldBossRewards {
 		if (reward instanceof SkillReward skill) {
 			TechniqueData technique = PredefinedTechniques.copyOf(skill.getSkill());
 			if (technique != null) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+				StatsProvider.get(player).ifPresent(data -> {
 					if (!data.getBaseTechniques().getUnlockedTechniques().containsKey(technique.getId())) data.grantTechnique(technique);
 				});
 			}

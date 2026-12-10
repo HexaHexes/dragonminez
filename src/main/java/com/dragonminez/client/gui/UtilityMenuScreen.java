@@ -110,7 +110,7 @@ public class UtilityMenuScreen extends ScaledScreen {
 		super.init();
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player != null) {
-			StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> this.statsData = data);
+			StatsProvider.get(mc.player).ifPresent(data -> this.statsData = data);
 		}
 		buildBaseNodes();
 		UtilityMenuBlur.start();
@@ -897,7 +897,7 @@ public class UtilityMenuScreen extends ScaledScreen {
 		super.tick();
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player != null) {
-			StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> this.statsData = data);
+			StatsProvider.get(mc.player).ifPresent(data -> this.statsData = data);
 		}
 		if (closing && System.currentTimeMillis() - closeStartTime >= ANIMATION_DURATION) forceClose();
 	}

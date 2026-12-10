@@ -627,7 +627,7 @@ public final class TechniquePreview {
 	}
 
 	private static StatsData stats(LocalPlayer player) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player).resolve().orElse(null);
+		return StatsProvider.get(player).orElse(null);
 	}
 
 	@SubscribeEvent

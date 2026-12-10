@@ -27,7 +27,7 @@ public class AttributesWish extends Wish {
 	@Override
 	public void grant(ServerPlayer player) {
 		if (amount <= 0) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			data.grantAttributeReward(amount);
 			NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 		});

@@ -31,7 +31,7 @@ public class SetFlightSpeedLimitC2S {
 			ServerPlayer player = contextSupplier.sender();
 			if (player == null) return;
 			if (player.hasEffect(MainEffects.STUN.get())) return;
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				int maxFlightSpeed = 100;
 
 				int newFlightSpeed = flightSpeed <= 0 ? maxFlightSpeed : Math.max(5, Math.min(maxFlightSpeed, (flightSpeed / 5) * 5));

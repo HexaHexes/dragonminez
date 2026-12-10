@@ -29,7 +29,7 @@ public class AttributePointsReward extends QuestReward {
 	public void giveReward(ServerPlayer player, double rewardMultiplier) {
 		int scaled = scaledAmount(rewardMultiplier);
 		if (scaled <= 0) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player)
+		StatsProvider.get(player)
 				.ifPresent(data -> data.getResources().addPendingAttributePoints(scaled));
 	}
 

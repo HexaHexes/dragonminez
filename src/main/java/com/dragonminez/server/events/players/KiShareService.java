@@ -488,7 +488,7 @@ public final class KiShareService {
 
 	private static boolean isLocked(Player player) {
 		if (player == null) return false;
-		return StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> data.getStatus().isKiShareLocked()).orElse(false);
+		return StatsProvider.get(player).map(data -> data.getStatus().isKiShareLocked()).orElse(false);
 	}
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)
@@ -599,7 +599,7 @@ public final class KiShareService {
 	}
 
 	private static StatsData stats(Player player) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		return StatsProvider.get(player).orElse(null);
 	}
 
 	private static void sync(ServerPlayer player) {

@@ -81,7 +81,7 @@ public class MajinAbsorption implements RacialAbility {
 		LivingEntity target = RacialCapture.findTarget(player, 8.0);
 		if (target == null || !isEligibleTarget(target, player, config)) return true;
 
-		boolean knockedDown = target instanceof ServerPlayer targetPlayer && StatsProvider.get(StatsCapability.INSTANCE, targetPlayer)
+		boolean knockedDown = target instanceof ServerPlayer targetPlayer && StatsProvider.get(targetPlayer)
 				.map(tData -> tData.getStatus().isKnockedDown())
 				.orElse(false);
 
@@ -126,7 +126,7 @@ public class MajinAbsorption implements RacialAbility {
 		Map<String, Integer> grantedStats = new HashMap<>();
 
 		if (target instanceof ServerPlayer targetPlayer) {
-			StatsProvider.get(StatsCapability.INSTANCE, targetPlayer).ifPresent(targetData -> {
+			StatsProvider.get(targetPlayer).ifPresent(targetData -> {
 				for (String stat : config.getAbsorptionBoosts()) {
 					int bonus = RacialCapture.cappedAbsorptionBonus(RacialStatUtil.getStat(targetData, stat), ratio, absorptionCap);
 					data.getBonusStats().addBonusSplit(stat, bonusName, "+", bonus, true);

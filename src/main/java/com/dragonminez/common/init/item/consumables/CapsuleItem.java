@@ -65,7 +65,7 @@ public class CapsuleItem extends Item {
 		ItemStack capsule = pPlayer.getItemInHand(pUsedHand);
 		pLevel.playSound(null, pPlayer.getX(), pPlayer.getY(), pPlayer.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 1.5F, 1.0F);
 		if (!pLevel.isClientSide) {
-			StatsProvider.get(StatsCapability.INSTANCE, pPlayer).ifPresent(data -> {
+			StatsProvider.get(pPlayer).ifPresent(data -> {
 				if (data.getStatus().isHasCreatedCharacter()) {
 					String separator = ConfigManager.getServerConfig().getGameplay().getCapsules().getStatSeparator();
 					CapsuleValues values = ConfigManager.getServerConfig().getGameplay().getCapsules().getCapsuleValues(type);

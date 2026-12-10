@@ -123,7 +123,7 @@ public class ClientStatsEvents {
 	@SubscribeEvent
 	public static void onMouseScroll(InputEvent.MouseScrollingEvent event) {
 		if (Minecraft.getInstance().player == null) return;
-		StatsProvider.get(StatsCapability.INSTANCE, Minecraft.getInstance().player).ifPresent(data -> {
+		StatsProvider.get(Minecraft.getInstance().player).ifPresent(data -> {
 			boolean isChargingTechnique = data.getTechniques().isTechniqueCharging() || data.getTechniques().isTechniqueChargeActive();
 			if (isChargingTechnique) event.setCanceled(true);
 		});
@@ -145,7 +145,7 @@ public class ClientStatsEvents {
 
 		if (mc.level != null && !mc.isPaused()) {
 			for (var player : mc.level.players()) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+				StatsProvider.get(player).ifPresent(data -> {
 					BioSwellRenderState.tick(player, data);
 					if (data.getStatus().isSleepRecovering()) spawnSleepZ(mc, player);
 					if (player != localPlayer && data.getStatus().isActionCharging() && data.getStatus().getSelectedAction() == ActionMode.FUSION) {
@@ -156,7 +156,7 @@ public class ClientStatsEvents {
 			FormVisualTransition.tick(mc.level.players());
 		}
 
-		StatsProvider.get(StatsCapability.INSTANCE, localPlayer).ifPresent(data -> {
+		StatsProvider.get(localPlayer).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) {
 				lastActionMode = null;
 				return;
@@ -173,7 +173,7 @@ public class ClientStatsEvents {
 
 		if (mc.level != null && !mc.isPaused()) {
 			for (Player player : mc.level.players()) {
-				var stats = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+				var stats = StatsProvider.get(player).orElse(null);
 				if (stats == null || !stats.getStatus().isHasCreatedCharacter()) continue;
 
 				float bioSwell = BioSwellRenderState.swell(player);
@@ -208,7 +208,7 @@ public class ClientStatsEvents {
 
 		localActionChargeReleased = false;
 		if (mc.screen != null) {
-			StatsProvider.get(StatsCapability.INSTANCE, localPlayer).ifPresent(data -> {
+			StatsProvider.get(localPlayer).ifPresent(data -> {
 				if (data.getStatus().isBlocking()) {
 					data.getStatus().setBlocking(false);
 					blockLockTicks = Math.max(blockLockTicks, BLOCK_REACTIVATION_LOCK_TICKS);
@@ -218,7 +218,7 @@ public class ClientStatsEvents {
 			return;
 		}
 
-		StatsProvider.get(StatsCapability.INSTANCE, localPlayer).ifPresent(data -> {
+		StatsProvider.get(localPlayer).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 
 			if (data.getTechniques().getSelectedSlot() >= TECHNIQUE_VISIBLE_SLOTS) {
@@ -602,7 +602,7 @@ public class ClientStatsEvents {
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (player == null) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 			boolean isStunned = data.getStatus().isStunned() || data.getStatus().isSharingKi();
 			if (TechniqueDispatcher.isMovementRestrictedKiAttack(player, data) || isStunned) return;
@@ -683,7 +683,7 @@ public class ClientStatsEvents {
 
 	@SubscribeEvent
 	public static void onMovementInput(MovementInputUpdateEvent event) {
-		StatsProvider.get(StatsCapability.INSTANCE, event.getEntity()).ifPresent(data -> {
+		StatsProvider.get(event.getEntity()).ifPresent(data -> {
 			if (TechniqueDispatcher.isMovementRestrictedKiAttack(event.getEntity(), data) || data.getStatus().isStunned()
 					|| FlySkillEvent.isStrikeClashHeld()
 					|| com.dragonminez.client.systems.worldboss.ClientWorldBossState.Player.isCasting()
@@ -706,7 +706,7 @@ public class ClientStatsEvents {
 	public static void onInteractionKey(InputEvent.InteractionKeyMappingTriggered event) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return;
-		StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+		StatsProvider.get(mc.player).ifPresent(data -> {
 			if (!data.getStatus().isSleepRecovering()) return;
 			event.setSwingHand(false);
 			event.setCanceled(true);

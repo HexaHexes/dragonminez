@@ -368,7 +368,7 @@ public final class TransformationPostShaderManager {
 
 	@Nullable
 	private static ResolvedShaderConfig resolveActiveShaderConfig(Player player) {
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null) return null;
 		Character character = data.getCharacter();
 		if (character == null) return null;

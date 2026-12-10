@@ -27,7 +27,7 @@ public final class QuestUnlocks {
 	/** Whether {@code player} has completed the quest with the given id (false if stats unavailable). */
 	public static boolean isCompleted(Player player, String questId) {
 		if (player == null) return false;
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		return data != null && data.getPlayerQuestData().isQuestCompleted(questId);
 	}
 }

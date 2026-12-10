@@ -85,7 +85,7 @@ public class SkillsCommand {
 		}
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				data.getSkills().setSkillLevel(lowerName, level);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ProgressionSyncS2C(player), player);
 			});
@@ -107,7 +107,7 @@ public class SkillsCommand {
 		}
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				for (String skill : skills) data.getSkills().setSkillLevel(skill, level);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ProgressionSyncS2C(player), player);
 			});
@@ -134,7 +134,7 @@ public class SkillsCommand {
 		}
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (data.getSkills().hasSkill(lowerName)) {
 					data.getSkills().removeSkill(lowerName);
 					NetworkHandler.sendToTrackingEntityAndSelf(new ProgressionSyncS2C(player), player);
@@ -158,7 +158,7 @@ public class SkillsCommand {
 		}
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				for (String skill : skills) if (data.getSkills().hasSkill(skill)) data.getSkills().removeSkill(skill);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ProgressionSyncS2C(player), player);
 			});

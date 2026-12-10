@@ -112,7 +112,7 @@ public class KiSenseOverlay {
 
 	private static void drawView(GuiGraphics guiGraphics, Minecraft mc, View view, float tickTime, float seconds) {
 		LivingEntity entity = view.entity;
-		StatsData data = entity instanceof Player target ? StatsProvider.get(StatsCapability.INSTANCE, target).orElse(null) : null;
+		StatsData data = entity instanceof Player target ? StatsProvider.get(target).orElse(null) : null;
 		boolean full = data != null && data.getStatus().isHasCreatedCharacter();
 		float bottom = full ? PLAYER_BOTTOM : NPC_BOTTOM;
 

@@ -15,7 +15,7 @@ public class TPSWish extends Wish {
 
 	@Override
 	public void grant(ServerPlayer player) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> data.getResources().addTrainingPoints(amount));
+		StatsProvider.get(player).ifPresent(data -> data.getResources().addTrainingPoints(amount));
 	}
 
 }

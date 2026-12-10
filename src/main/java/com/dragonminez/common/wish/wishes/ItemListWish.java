@@ -13,7 +13,6 @@ import net.minecraft.world.item.Item;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ItemStack;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.List;

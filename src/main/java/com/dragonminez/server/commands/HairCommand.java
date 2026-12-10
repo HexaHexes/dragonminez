@@ -51,7 +51,7 @@ public class HairCommand {
 	private static int reset(CommandSourceStack source, Collection<ServerPlayer> targets) {
 		int count = 0;
 		for (ServerPlayer player : targets) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData data = StatsProvider.get(player).orElse(null);
 			if (data == null) continue;
 
 			Character character = data.getCharacter();

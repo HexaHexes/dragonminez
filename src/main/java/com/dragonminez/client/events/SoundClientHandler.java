@@ -47,7 +47,7 @@ public class SoundClientHandler {
     private static void updatePlayerAuraSound(Player player, Minecraft mc) {
         UUID playerId = player.getUUID();
 
-        var statsCap = StatsProvider.get(StatsCapability.INSTANCE, player);
+        var statsCap = StatsProvider.get(player);
         var stats = statsCap.orElse(null);
 
         if (stats == null) return;

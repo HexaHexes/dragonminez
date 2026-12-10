@@ -47,7 +47,7 @@ public class MinecraftHUD {
 		if (HudStyle.current() != HudStyle.VANILLA) return;
 		if (mc.player.isSpectator()) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+		StatsProvider.get(mc.player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 
 			HudPlayerState state = HudPlayerState.of(mc.player, data);

@@ -106,7 +106,7 @@ public final class MutantManager {
 
 		List<ServerPlayer> candidates = new ArrayList<>();
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData data = StatsProvider.get(player).orElse(null);
 			if (data == null) continue;
 			if (!data.getStatus().isHasCreatedCharacter()) continue;
 			if (saved.isHolder(player.getUUID()) || isMutant(data)) continue;
@@ -122,7 +122,7 @@ public final class MutantManager {
 			if (saved.count() >= maxHolders) break;
 			ServerPlayer chosen = candidates.get(i);
 			if (server.overworld().getRandom().nextDouble() < chance) {
-				StatsProvider.get(StatsCapability.INSTANCE, chosen).ifPresent(data -> grant(chosen, data));
+				StatsProvider.get(chosen).ifPresent(data -> grant(chosen, data));
 			}
 		}
 	}

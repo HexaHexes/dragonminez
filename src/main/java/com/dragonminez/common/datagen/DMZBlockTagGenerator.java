@@ -20,7 +20,6 @@ import net.minecraftforge.common.data.BlockTagsProvider;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;

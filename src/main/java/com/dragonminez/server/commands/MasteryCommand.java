@@ -111,7 +111,7 @@ public class MasteryCommand {
 
 	private static List<String> suggestionRaces(CommandSourceStack source) {
 		if (source.getEntity() instanceof ServerPlayer player) {
-			String race = StatsProvider.get(StatsCapability.INSTANCE, player)
+			String race = StatsProvider.get(player)
 					.map(data -> data.getCharacter().getRaceName())
 					.orElse(null);
 			if (race != null && !race.isEmpty()) return List.of(race);
@@ -127,7 +127,7 @@ public class MasteryCommand {
 		boolean log = ConfigManager.getServerConfig().getGameplay().getCommandOutputOnConsole();
 
 		for (ServerPlayer target : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, target).ifPresent(data -> apply(target, data, group, form, value, add, stack));
+			StatsProvider.get(target).ifPresent(data -> apply(target, data, group, form, value, add, stack));
 		}
 
 		String modeKey = add ? "add" : "set";
@@ -149,7 +149,7 @@ public class MasteryCommand {
 		int applied = 0;
 
 		for (ServerPlayer target : targets) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, target).orElse(null);
+			StatsData data = StatsProvider.get(target).orElse(null);
 			if (data == null) continue;
 			Character character = data.getCharacter();
 			boolean hasActive = stack ? character.hasActiveStackForm() : character.hasActiveForm();
@@ -175,7 +175,7 @@ public class MasteryCommand {
 		boolean log = ConfigManager.getServerConfig().getGameplay().getCommandOutputOnConsole();
 
 		for (ServerPlayer target : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, target).ifPresent(data -> {
+			StatsProvider.get(target).ifPresent(data -> {
 				if (doForms) {
 					var masteries = data.getCharacter().getFormMasteries();
 					for (var groupEntry : ConfigManager.getAllFormsForRace(data.getCharacter().getRaceName()).entrySet()) {

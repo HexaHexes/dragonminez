@@ -20,7 +20,7 @@ public final class FormVisualTransition {
 	public static void tick(List<? extends Player> players) {
 		Player local = Minecraft.getInstance().player;
 		for (Player player : players) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				FormTransition transition = data.getFormTransition();
 				transition.setLocallyReleased(player == local && ClientStatsEvents.isLocalActionChargeReleased());
 				transition.tick(data, player.tickCount);

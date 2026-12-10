@@ -56,7 +56,7 @@ public class DMZCustomArmorLayer<T extends AbstractClientPlayer & GeoAnimatable>
         ItemStack stack = resolveChestArmorStack(animatable);
         if (stack.isEmpty() || !(stack.getItem() instanceof ArmorItem)) return;
 
-        StatsData stats = StatsProvider.get(StatsCapability.INSTANCE, animatable).orElse(new StatsData(animatable));
+        StatsData stats = StatsProvider.get(animatable).orElse(new StatsData(animatable));
         if (stats.getCharacter().getArmored()) return;
 
         ArmorRenderContext ctx = resolveArmorContext(stats, stack);

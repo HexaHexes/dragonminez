@@ -28,7 +28,7 @@ public class DMZWeaponsLayer<T extends AbstractClientPlayer & GeoAnimatable> ext
         if (!"right_arm".equals(playerBone.getName()) && !"left_arm".equals(playerBone.getName())) return;
         if (animatable.isSpectator()) return;
 
-        var stats = StatsProvider.get(StatsCapability.INSTANCE, animatable).orElse(null);
+        var stats = StatsProvider.get(animatable).orElse(null);
         boolean forcedBlade = KiWeaponRenderer.forcesBlade(animatable);
         if (stats == null || (!forcedBlade && !stats.getSkills().isSkillActive("kimanipulation"))) return;
 

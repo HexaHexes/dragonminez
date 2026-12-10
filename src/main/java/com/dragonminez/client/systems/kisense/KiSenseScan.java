@@ -62,7 +62,7 @@ public final class KiSenseScan {
 
 	public static boolean canTarget(LivingEntity target, StatsData myData) {
 		if (!(target instanceof Player targetPlayer)) return true;
-		StatsData targetData = StatsProvider.get(StatsCapability.INSTANCE, targetPlayer).orElse(null);
+		StatsData targetData = StatsProvider.get(targetPlayer).orElse(null);
 		if (targetData == null) return true;
 		if (isCloaked(targetPlayer)) return false;
 		if (isKiSuppressed(targetData)) return false;
@@ -180,7 +180,7 @@ public final class KiSenseScan {
 		try {
 			if (entity instanceof Player player) {
 				if (isCloaked(player)) return 0f;
-				return StatsProvider.get(StatsCapability.INSTANCE, player).map(StatsData::getBattlePower).orElse(0f);
+				return StatsProvider.get(player).map(StatsData::getBattlePower).orElse(0f);
 			}
 			if (entity instanceof IBattlePower bpEntity) {
 				float entityBp = (float) bpEntity.getBattlePower();

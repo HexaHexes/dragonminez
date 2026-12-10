@@ -17,7 +17,7 @@ public final class AuraFxState {
 	private AuraFxState() {}
 
 	public static StatsData stats(Player player) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		return StatsProvider.get(player).orElse(null);
 	}
 
 	public static boolean isSurging(StatsData stats) {

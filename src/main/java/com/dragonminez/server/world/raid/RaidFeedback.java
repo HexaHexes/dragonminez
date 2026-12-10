@@ -67,7 +67,7 @@ public final class RaidFeedback {
 	}
 
 	private static void applyAlignment(ServerPlayer player, int amount) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			int before = data.getResources().getAlignment();
 			data.getResources().addAlignment(amount);
 			int change = data.getResources().getAlignment() - before;

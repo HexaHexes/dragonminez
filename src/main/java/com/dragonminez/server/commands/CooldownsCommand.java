@@ -46,7 +46,7 @@ public class CooldownsCommand {
 		AtomicInteger applied = new AtomicInteger();
 		String[] lastPlayer = new String[1];
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				Techniques techniques = data.getTechniques();
 				String techId = techniques.getEquippedSlots()[slotIndex];
 				if (techId == null || techId.isEmpty()) return;

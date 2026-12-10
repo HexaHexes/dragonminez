@@ -50,7 +50,7 @@ public class DMZThirdPartyLayerForwarder<T extends AbstractClientPlayer & GeoAni
 	public void renderForBone(PoseStack poseStack, T animatable, GeoBone bone, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
 		if (!"root".equals(bone.getName())) return;
 		if (animatable instanceof DMZRendererCache.NpcPuppet) return;
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, animatable).orElse(new StatsData(animatable));
+		var stats = StatsProvider.get(animatable).orElse(new StatsData(animatable));
 		if (stats.getCharacter().isOozaruCached()) return;
 
 		var dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();

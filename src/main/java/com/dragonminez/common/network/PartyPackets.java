@@ -89,7 +89,7 @@ public final class PartyPackets {
 					continue;
 				}
 
-				StatsData data = StatsProvider.get(StatsCapability.INSTANCE, member).orElse(null);
+				StatsData data = StatsProvider.get(member).orElse(null);
 				if (data == null) {
 					roster.add(MemberStats.offline(id, member.getGameProfile().getName(), leader));
 					continue;
@@ -168,12 +168,12 @@ public final class PartyPackets {
 		List<ServerPlayer> party = PartyManager.getAllPartyMembers(viewer);
 		if (party.size() <= 1) return;
 
-		StatsData viewerData = StatsProvider.get(StatsCapability.INSTANCE, viewer).orElse(null);
+		StatsData viewerData = StatsProvider.get(viewer).orElse(null);
 		double markerRange = ConfigManager.getServerConfig().getGameplay().getPartyMarkerRange();
 		List<HudMember> members = new ArrayList<>();
 		for (ServerPlayer member : party) {
 			if (member == viewer) continue;
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, member).orElse(null);
+			StatsData data = StatsProvider.get(member).orElse(null);
 			boolean sameDimension = member.level() == viewer.level();
 			float distance = sameDimension ? member.distanceTo(viewer) : Float.MAX_VALUE;
 			float energy = data != null ? data.getResources().getCurrentEnergy() : 0.0f;

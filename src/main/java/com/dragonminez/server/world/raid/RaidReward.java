@@ -46,7 +46,7 @@ public final class RaidReward {
 		float points = rewards.trainingPointsOr(0.0F);
 		if (points <= 0.0F) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(
+		StatsProvider.get(player).ifPresent(
 				data -> data.getResources().addTrainingPoints(points, false));
 		line(summary, Component.translatable("raid.dragonminez.rewards.tp", (int) points));
 	}

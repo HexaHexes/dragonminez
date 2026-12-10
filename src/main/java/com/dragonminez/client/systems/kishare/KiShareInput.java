@@ -52,7 +52,7 @@ public final class KiShareInput {
 			reset();
 			return;
 		}
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null || !data.getStatus().isHasCreatedCharacter()) return;
 
 		if (data.getStatus().isKiShareLocked()) player.setSprinting(false);
@@ -108,7 +108,7 @@ public final class KiShareInput {
 	public static void onInteraction(InputEvent.InteractionKeyMappingTriggered event) {
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (player == null) return;
-		boolean locked = StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> data.getStatus().isKiShareLocked()).orElse(false);
+		boolean locked = StatsProvider.get(player).map(data -> data.getStatus().isKiShareLocked()).orElse(false);
 		boolean blockUse = event.isUseItem() && (locked || isChordDown());
 		boolean blockAttack = event.isAttack() && locked;
 		if (!blockUse && !blockAttack) return;

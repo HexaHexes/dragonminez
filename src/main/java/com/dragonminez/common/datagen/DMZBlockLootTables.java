@@ -45,7 +45,6 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.Set;
 
@@ -327,6 +326,6 @@ public class DMZBlockLootTables extends BlockLootSubProvider {
 
 	@Override
 	protected Iterable<Block> getKnownBlocks() {
-		return MainBlocks.BLOCK_REGISTER.getEntries().stream().map(RegistryObject::get)::iterator;
+		return MainBlocks.REGISTERED_BLOCKS.stream().map(ModHolder::get)::iterator;
 	}
 }

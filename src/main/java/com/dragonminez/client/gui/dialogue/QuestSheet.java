@@ -192,13 +192,13 @@ final class QuestSheet {
 	private static StatsData statsData() {
 		Minecraft minecraft = Minecraft.getInstance();
 		if (minecraft.player == null) return null;
-		return StatsProvider.get(StatsCapability.INSTANCE, minecraft.player).orElse(null);
+		return StatsProvider.get(minecraft.player).orElse(null);
 	}
 
 	private static PlayerQuestData questData() {
 		Minecraft minecraft = Minecraft.getInstance();
 		if (minecraft.player == null) return null;
-		return StatsProvider.get(StatsCapability.INSTANCE, minecraft.player).map(StatsData::getPlayerQuestData).orElse(null);
+		return StatsProvider.get(minecraft.player).map(StatsData::getPlayerQuestData).orElse(null);
 	}
 
 	private static String statusKey(DialogueQuest.Status status) {

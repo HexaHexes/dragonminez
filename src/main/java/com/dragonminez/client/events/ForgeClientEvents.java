@@ -86,7 +86,7 @@ public class ForgeClientEvents {
 		TextureCounter.clearCache();
 		if (Minecraft.getInstance().player == null) return;
 		NetworkHandler.sendToServer(new ReserveFirstHotbarSlotC2S(ConfigManager.getUserConfig().isReserveFirstHotbarSlot()));
-		StatsProvider.get(StatsCapability.INSTANCE, Minecraft.getInstance().player).ifPresent(data -> {
+		StatsProvider.get(Minecraft.getInstance().player).ifPresent(data -> {
 			isHasCreatedCharacterCache = data.getStatus().isHasCreatedCharacter();
 		});
 	}
@@ -100,7 +100,7 @@ public class ForgeClientEvents {
 			if (mc.screen instanceof BaseMenuScreen) return;
 			if (mc.screen != null) return;
 			if (!BaseMenuScreen.isStatsMenuReopenBlocked()) {
-				StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+				StatsProvider.get(mc.player).ifPresent(data -> {
 					if (data.getStatus().isHasCreatedCharacter()) {
 						mc.setScreen(new CharacterStatsScreen());
 					} else {
@@ -133,7 +133,7 @@ public class ForgeClientEvents {
 
 	private static void openMenuTab(Minecraft mc, Screen screen) {
 		if (BaseMenuScreen.isStatsMenuReopenBlocked()) return;
-		StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+		StatsProvider.get(mc.player).ifPresent(data -> {
 			if (data.getStatus().isHasCreatedCharacter()) {
 				mc.setScreen(screen);
 			} else {
@@ -167,7 +167,7 @@ public class ForgeClientEvents {
 		if (isHasCreatedCharacterCache) return false;
 		if (characterCreationOpenCooldownTicks > 0) return false;
 		final boolean[] opened = {false};
-		StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+		StatsProvider.get(mc.player).ifPresent(data -> {
 			if (!data.isDataLoaded()) return;
 			if (data.getStatus().isHasCreatedCharacter()) return;
 			if (isCharacterCreationScreen(mc.screen)) return;
@@ -193,7 +193,7 @@ public class ForgeClientEvents {
 
 		if (pendingCharacterCreationReopen && mc.screen == null) {
 			if (isHasCreatedCharacterCache) pendingCharacterCreationReopen = false;
-			StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+			StatsProvider.get(mc.player).ifPresent(data -> {
 				if (data.getStatus().isHasCreatedCharacter()) {
 					isHasCreatedCharacterCache = true;
 					pendingCharacterCreationReopen = false;
@@ -218,7 +218,7 @@ public class ForgeClientEvents {
 		tickCounter++;
 		if (tickCounter >= UPDATE_INTERVAL) {
 			tickCounter = 0;
-			StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+			StatsProvider.get(mc.player).ifPresent(data -> {
 				if (isHasCreatedCharacterCache != data.getStatus().isHasCreatedCharacter()) {
 					isHasCreatedCharacterCache = data.getStatus().isHasCreatedCharacter();
 				}
@@ -241,7 +241,7 @@ public class ForgeClientEvents {
 		if (mc.screen != null) return;
 		if (UtilityMenuScreen.isUtilityMenuReopenBlocked()) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+		StatsProvider.get(mc.player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 			mc.setScreen(new UtilityMenuScreen());
 			mc.player.playSound(MainSounds.UI_MENU_SWITCH.get());

@@ -68,7 +68,7 @@ public class SagaBabidiSoldiersEntity {
 
             if (hurt && target instanceof ServerPlayer serverPlayer) {
 
-                StatsProvider.get(StatsCapability.INSTANCE, serverPlayer).ifPresent(data -> {
+                StatsProvider.get(serverPlayer).ifPresent(data -> {
                     if (!data.getStatus().isHasCreatedCharacter()) return;
 
                     double currentKi = data.getResources().getCurrentEnergy();

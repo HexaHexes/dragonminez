@@ -33,7 +33,7 @@ public class ReviveCommand {
 		int successCount = 0;
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> BabaReviveService.reviveFully(player, data));
+			StatsProvider.get(player).ifPresent(data -> BabaReviveService.reviveFully(player, data));
 			successCount++;
 		}
 

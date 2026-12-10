@@ -12,7 +12,6 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.DeferredRegister;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 public class SacredKaiFeatures {
 	public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, Reference.MOD_ID);

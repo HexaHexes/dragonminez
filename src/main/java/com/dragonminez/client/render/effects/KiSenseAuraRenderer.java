@@ -72,7 +72,7 @@ public final class KiSenseAuraRenderer {
 	}
 
 	private static void renderAuras(Minecraft mc, RenderLevelStageEvent event, boolean iris) {
-		StatsData myData = StatsProvider.get(StatsCapability.INSTANCE, mc.player).orElse(null);
+		StatsData myData = StatsProvider.get(mc.player).orElse(null);
 		if (myData == null) return;
 
 		ShaderInstance shader = DMZShaders.auraShader;

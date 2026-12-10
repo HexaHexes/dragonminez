@@ -303,7 +303,7 @@ public class WishesScreen extends ScaledScreen {
 			extraLines.add(tr("gui.dragonminez.wishes.revive_nobody").withStyle(net.minecraft.ChatFormatting.RED));
 		}
 		if (Minecraft.getInstance().player != null) {
-			StatsProvider.get(StatsCapability.INSTANCE, Minecraft.getInstance().player)
+			StatsProvider.get(Minecraft.getInstance().player)
 					.ifPresent(data -> extraLines.addAll(wish.getTooltipExtras(data)));
 		}
 		List<Component> extras = extraLines.isEmpty() ? null : extraLines;

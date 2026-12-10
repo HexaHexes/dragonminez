@@ -15,7 +15,6 @@ import net.minecraft.world.item.Items;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.ItemLike;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.*;
 import java.util.function.Consumer;

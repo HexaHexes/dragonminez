@@ -70,7 +70,7 @@ public class DMZRenderHand extends LivingEntityRenderer<AbstractClientPlayer, Pl
 	}
 
 	public void renderRightHand(PoseStack pPoseStack, MultiBufferSource pBuffer, int pCombinedLight, AbstractClientPlayer pPlayer) {
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, pPlayer).orElse(new StatsData(pPlayer));
+		var stats = StatsProvider.get(pPlayer).orElse(new StatsData(pPlayer));
 
 		if (stats.getStatus().isBlocking()) {
 			pPoseStack.pushPose();
@@ -95,7 +95,7 @@ public class DMZRenderHand extends LivingEntityRenderer<AbstractClientPlayer, Pl
 	}
 
 	public void renderLeftHand(PoseStack pPoseStack, MultiBufferSource pBuffer, int pCombinedLight, AbstractClientPlayer pPlayer) {
-		var statsCap = StatsProvider.get(StatsCapability.INSTANCE, pPlayer);
+		var statsCap = StatsProvider.get(pPlayer);
 		var stats = statsCap.orElse(new StatsData(pPlayer));
 
 		if (stats.getStatus().isBlocking()) {
@@ -125,7 +125,7 @@ public class DMZRenderHand extends LivingEntityRenderer<AbstractClientPlayer, Pl
 	}
 
 	private void renderHand(PoseStack pPoseStack, MultiBufferSource pBuffer, int pCombinedLight, AbstractClientPlayer pPlayer, ModelPart pRendererArm, ModelPart pRendererArmwear) {
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, pPlayer).orElse(new StatsData(pPlayer));
+		var stats = StatsProvider.get(pPlayer).orElse(new StatsData(pPlayer));
 		FormConfig.FormData tintForm = DMZSkinLayer.resolveTintForm(stats);
 		final float[] formTintColor = tintForm != null ? tintForm.getRgbTintColor() : null;
 		final float formTintIntensity = tintForm != null ? (float) tintForm.getTintIntensity() : 0.0f;

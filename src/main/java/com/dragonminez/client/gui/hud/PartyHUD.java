@@ -54,7 +54,7 @@ public class PartyHUD {
 		boolean preview = HudLayout.isPreview();
 		if (!box.visible() && !preview) return;
 
-		StatsData localData = StatsProvider.get(StatsCapability.INSTANCE, mc.player).orElse(null);
+		StatsData localData = StatsProvider.get(mc.player).orElse(null);
 		if (localData == null || !localData.getStatus().isHasCreatedCharacter()) return;
 
 		List<UUID> partyIds = localData.getPlayerQuestData().getPartyMemberIds();
@@ -116,7 +116,7 @@ public class PartyHUD {
 	private static void drawMember(GuiGraphics guiGraphics, Minecraft mc, MemberView view, float appear, float partialTicks, float tickTime, boolean mirrored) {
 		PartyPackets.HudMember member = view.member;
 		Player entity = mc.level.getPlayerByUUID(member.id());
-		StatsData data = entity != null ? StatsProvider.get(StatsCapability.INSTANCE, entity).orElse(null) : null;
+		StatsData data = entity != null ? StatsProvider.get(entity).orElse(null) : null;
 
 		float health = member.health();
 		float maxHealth = member.maxHealth();

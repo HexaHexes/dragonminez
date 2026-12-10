@@ -154,7 +154,6 @@ import net.minecraftforge.fml.common.Mod;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.ForgeRegistries;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.*;
 
@@ -267,7 +266,7 @@ public class ForgeCommonEvents {
 			NetworkHandler.sendToPlayer(new SyncWishesS2C(WishManager.getAllWishes()), player);
 			DragonBallsHandler.syncRadar(player.serverLevel());
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (ConfigManager.getCombatConfig().getKillPlayersOnCombatLogout()) {
 					if (data.getCooldowns().hasCooldown(Cooldowns.COMBAT)) player.kill();
 				}
@@ -293,7 +292,7 @@ public class ForgeCommonEvents {
 			com.dragonminez.common.wish.wishes.ReCustomizeWish.clear(player.getUUID());
 			com.dragonminez.server.util.BeetleFusionTracker.clear(player.getUUID());
 			com.dragonminez.server.world.worldboss.WorldBossManager.onPlayerLogout(player);
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (ConfigManager.getCombatConfig().getKillPlayersOnCombatLogout()) {
 					if (data.getCooldowns().hasCooldown(Cooldowns.COMBAT)) player.kill();
 				}
@@ -308,7 +307,7 @@ public class ForgeCommonEvents {
 	public static void onPlayerDeath(LivingDeathEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player) {
 			DragonBallsHandler.syncRadar(player.serverLevel());
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				endFusionIfNeeded(player);
 
 				data.getStatus().setDeathCount(data.getStatus().getDeathCount() + 1);
@@ -353,14 +352,14 @@ public class ForgeCommonEvents {
 	@SubscribeEvent
 	public static void onGamemodeChange(PlayerEvent.PlayerChangeGameModeEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player && event.getNewGameMode() != GameType.SPECTATOR) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> endFusionIfNeeded(player));
+			StatsProvider.get(player).ifPresent(data -> endFusionIfNeeded(player));
 		}
 	}
 
 	@SubscribeEvent
 	public static void onBlockBreak(BlockEvent.BreakEvent event) {
 		if (event.getPlayer() instanceof ServerPlayer player) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (data.getStatus().isBlocking()) event.setCanceled(true);
 			});
 		}
@@ -411,7 +410,7 @@ public class ForgeCommonEvents {
 
 			boolean isValidTarget = false;
 			if (target instanceof ServerPlayer targetPlayer) {
-				isValidTarget = StatsProvider.get(StatsCapability.INSTANCE, targetPlayer)
+				isValidTarget = StatsProvider.get(targetPlayer)
 						.map(targetData -> !targetData.getStatus().isBlocking() && !targetPlayer.isCreative())
 						.orElse(false);
 			} else if (!(target instanceof MastersEntity) && !target.isInvulnerable() && !(target instanceof PunchMachineEntity)) {
@@ -430,14 +429,14 @@ public class ForgeCommonEvents {
 			}
 
 			if (isCrit) {
-				ModHolder<SoundEvent>[] sonidosCritico = new RegistryObject[]{
+				ModHolder<SoundEvent>[] sonidosCritico = new ModHolder[]{
 						MainSounds.CRITICO1, MainSounds.CRITICO2
 				};
 				int indiceRandom = level.random.nextInt(sonidosCritico.length);
 				SoundEvent sonidoCritico = sonidosCritico[indiceRandom].get();
 				attacker.playNotifySound(sonidoCritico, SoundSource.PLAYERS, 1.0F, 1.0F);
 			} else if (attacker.getMainHandItem() == ItemStack.EMPTY || attacker.getMainHandItem().is(Items.AIR)) {
-				ModHolder<SoundEvent>[] sonidosGolpe = new RegistryObject[]{
+				ModHolder<SoundEvent>[] sonidosGolpe = new ModHolder[]{
 						MainSounds.GOLPE1,
 						MainSounds.GOLPE2,
 						MainSounds.GOLPE3,
@@ -520,7 +519,7 @@ public class ForgeCommonEvents {
 	}
 
 	private static String fusionDisplayName(Player player) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player)
+		return StatsProvider.get(player)
 				.map(data -> data.getStatus().isFused() ? data.getStatus().getFusionName() : "")
 				.filter(name -> name != null && !name.isEmpty())
 				.orElse(null);
@@ -733,7 +732,7 @@ public class ForgeCommonEvents {
 
 		ItemStack newStack = event.getTo();
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 
 			boolean shouldBeArmored = false;
 
@@ -791,19 +790,19 @@ public class ForgeCommonEvents {
 		if (!ConfigManager.getServerConfig().getGameplay().getForceCharacterCreation()) return false;
 		if (!(entity instanceof ServerPlayer player)) return false;
 		final boolean[] protectedPlayer = {false};
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) protectedPlayer[0] = true;
 		});
 		return protectedPlayer[0];
 	}
 
 	public static void endFusionIfNeeded(ServerPlayer player) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (data.getStatus().isFused() || data.getStatus().getFusionPartnerUUID() != null) {
 				UUID partnerUUID = data.getStatus().getFusionPartnerUUID();
 				if (partnerUUID != null) {
 					ServerPlayer partner = player.getServer().getPlayerList().getPlayer(partnerUUID);
-					StatsData partnerData = partner != null ? StatsProvider.get(StatsCapability.INSTANCE, partner).orElse(null) : null;
+					StatsData partnerData = partner != null ? StatsProvider.get(partner).orElse(null) : null;
 					boolean linked = partnerData != null && player.getUUID().equals(partnerData.getStatus().getFusionPartnerUUID());
 					if (linked) {
 						if (!partner.isDeadOrDying()) partner.kill();

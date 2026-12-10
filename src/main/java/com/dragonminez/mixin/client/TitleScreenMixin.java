@@ -44,7 +44,6 @@ import net.minecraft.util.FormattedCharSequence;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.internal.BrandingControl;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;

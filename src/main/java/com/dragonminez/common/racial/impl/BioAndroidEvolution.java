@@ -427,7 +427,7 @@ public class BioAndroidEvolution implements RacialAbility {
 		} else {
 			int knockdownTicks = config.getExplodeKnockdownSeconds() * 20;
 			player.setHealth(Math.max(1.0F, player.getMaxHealth() * EXPLODE_SURVIVAL_HEALTH_RATIO));
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(playerData -> {
+			StatsProvider.get(player).ifPresent(playerData -> {
 				playerData.getStatus().setKnockedDown(true);
 				playerData.getCooldowns().setCooldown(Cooldowns.KNOCKDOWN_DURATION, knockdownTicks);
 				playerData.getCooldowns().setCooldown(Cooldowns.KNOCKDOWN_INVULN, knockdownTicks);
@@ -516,7 +516,7 @@ public class BioAndroidEvolution implements RacialAbility {
 		ServerPlayer owner = serverLevel.getServer().getPlayerList().getPlayer(ownerId);
 		if (owner == null) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, owner).ifPresent(data -> {
+		StatsProvider.get(owner).ifPresent(data -> {
 			boolean removed = data.getRacialData().getCellJrs().remove(jr.getUUID());
 			if (!removed) return;
 

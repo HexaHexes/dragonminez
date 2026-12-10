@@ -261,7 +261,7 @@ public class StrikeAttackHandler {
 
 	public static void requestStrike(ServerPlayer player, int preferredTargetId) {
 		if (player.level().isClientSide) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			if (!stats.getStatus().isHasCreatedCharacter()) return;
 			if (stats.getStatus().isStunned()) return;
 			if (PENDING.containsKey(player.getUUID()) || ACTIVE.containsKey(player.getUUID())) return;
@@ -404,7 +404,7 @@ public class StrikeAttackHandler {
 
 	private static void releaseOrphanedStrikeLock(ServerPlayer player) {
 		UUID id = player.getUUID();
-		boolean locked = StatsProvider.get(StatsCapability.INSTANCE, player).map(stats -> stats.getStatus().isStrikeLocked()).orElse(false);
+		boolean locked = StatsProvider.get(player).map(stats -> stats.getStatus().isStrikeLocked()).orElse(false);
 		if (!locked || isStrikeLockOwned(player)) {
 			ORPHANED_LOCK_TICKS.remove(id);
 			return;
@@ -456,7 +456,7 @@ public class StrikeAttackHandler {
 	@SubscribeEvent
 	public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
 		if (!(event.getEntity() instanceof ServerPlayer player)) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			if (stats.getStatus().isStrikeLocked()) {
 				stats.getStatus().setStrikeLocked(false);
 				NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
@@ -555,7 +555,7 @@ public class StrikeAttackHandler {
 	}
 
 	public static double clashStrikeDamage(ServerPlayer player, LivingEntity target, String techniqueId) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player).map(stats -> {
+		return StatsProvider.get(player).map(stats -> {
 			if (!(stats.getTechniques().getUnlockedTechniques().get(techniqueId) instanceof StrikeAttackData strike)) return 0.0;
 			double damage = stats.getStrikeDamage() * strike.getDamageMultiplier() * Math.max(0.0,
 					ConfigManager.getTechniqueConfig().getStrikeConfig(strike.getId()).getDamageMultiplier());
@@ -565,7 +565,7 @@ public class StrikeAttackHandler {
 	}
 
 	public static void settleClashCooldown(ServerPlayer player, ClashRush rush, float ratio) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			String cooldownKey = getTechniqueCooldownKey(rush.techniqueId());
 			if (ratio <= 0.0f) {
 				stats.getCooldowns().removeCooldown(cooldownKey);
@@ -589,7 +589,7 @@ public class StrikeAttackHandler {
 
 	private static void endRushVisuals(ServerPlayer player, boolean connected) {
 		NetworkHandler.sendToTrackingEntityAndSelf(new StrikeRushS2C(player.getId(), 0, -1, connected), player);
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> stats.getStatus().setAuraActive(false));
+		StatsProvider.get(player).ifPresent(stats -> stats.getStatus().setAuraActive(false));
 	}
 
 	private static LivingEntity resolveRushLockTarget(ServerPlayer player, int targetId) {
@@ -712,7 +712,7 @@ public class StrikeAttackHandler {
 		}
 
 		boolean stunned = player.hasEffect(MainEffects.STUN.get())
-				|| StatsProvider.get(StatsCapability.INSTANCE, player)
+				|| StatsProvider.get(player)
 				.map(stats -> stats.getStatus().isKnockedDown())
 				.orElse(false);
 		if (stunned) {
@@ -1267,7 +1267,7 @@ public class StrikeAttackHandler {
 
 		if ("kaioken_attack".equals(active.techniqueId())) {
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+			StatsProvider.get(player).ifPresent(stats -> {
 				stats.getStatus().setAuraActive(true);
 
 				if (active.ticksElapsed() % 10 == 0) {
@@ -1358,7 +1358,7 @@ public class StrikeAttackHandler {
 			else if (nextTick >= 50) {
 				grantKillXpIfNeeded(player, target, active.techniqueId());
 
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+				StatsProvider.get(player).ifPresent(stats -> {
 					stats.getStatus().setAuraActive(false);
 					NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 				});
@@ -1455,7 +1455,7 @@ public class StrikeAttackHandler {
 	}
 
 	private static void startStrike(ServerPlayer player, LivingEntity target, PendingStrike pending) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			TechniqueData tech = stats.getTechniques().getUnlockedTechniques().get(pending.techniqueId());
 			if (!(tech instanceof StrikeAttackData strike)) {
 				failPending(player, pending);
@@ -1641,7 +1641,7 @@ public class StrikeAttackHandler {
 		LivingEntity target = active.targetId() == null ? null : resolveLiving(player, active.targetId());
 
 		boolean stunned = player.hasEffect(MainEffects.STUN.get())
-				|| StatsProvider.get(StatsCapability.INSTANCE, player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
+				|| StatsProvider.get(player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
 		if (!player.isAlive() || stunned) {
 			endStrike(player, target, active, true);
 			return;
@@ -1672,7 +1672,7 @@ public class StrikeAttackHandler {
 		LivingEntity target = active.targetId() == null ? null : resolveLiving(player, active.targetId());
 
 		boolean stunned = player.hasEffect(MainEffects.STUN.get())
-				|| StatsProvider.get(StatsCapability.INSTANCE, player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
+				|| StatsProvider.get(player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
 		if (!player.isAlive() || stunned) {
 			endStrike(player, target, active, true);
 			return;
@@ -1703,7 +1703,7 @@ public class StrikeAttackHandler {
 		LivingEntity target = active.targetId() == null ? null : resolveLiving(player, active.targetId());
 
 		boolean stunned = player.hasEffect(MainEffects.STUN.get())
-				|| StatsProvider.get(StatsCapability.INSTANCE, player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
+				|| StatsProvider.get(player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
 		if (!player.isAlive() || stunned) {
 			endStrike(player, target, active, true);
 			return;
@@ -1753,7 +1753,7 @@ public class StrikeAttackHandler {
 		@Override
 		public float kiBudget() {
 			double configMultiplier = Math.max(0.0, ConfigManager.getTechniqueConfig().getStrikeConfig(EYE_BEAM_ID).getDamageMultiplier());
-			return StatsProvider.get(StatsCapability.INSTANCE, this.player)
+			return StatsProvider.get(this.player)
 					.map(stats -> (float) (stats.getKiDamage() * EYE_BEAM_KI_RATIO * configMultiplier)).orElse(0.0F);
 		}
 
@@ -1765,7 +1765,7 @@ public class StrikeAttackHandler {
 
 		@Override
 		public void kiHit(LivingEntity victim, float amount, boolean lethal) {
-			double modifier = StatsProvider.get(StatsCapability.INSTANCE, this.player).map(stats -> stats.getKiAttackDamageModifier()).orElse(1.0);
+			double modifier = StatsProvider.get(this.player).map(stats -> stats.getKiAttackDamageModifier()).orElse(1.0);
 			float damage = (float) (amount * modifier);
 			if (!lethal && victim.getHealth() - damage <= 1.0F) damage = Math.max(0.01F, victim.getHealth() - 1.0F);
 			if (damage <= 0.0F) return;
@@ -1779,7 +1779,7 @@ public class StrikeAttackHandler {
 		LivingEntity target = active.targetId() == null ? null : resolveLiving(player, active.targetId());
 
 		boolean stunned = player.hasEffect(MainEffects.STUN.get())
-				|| StatsProvider.get(StatsCapability.INSTANCE, player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
+				|| StatsProvider.get(player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
 		if (!player.isAlive() || stunned) {
 			endStrike(player, target, active, true);
 			return;
@@ -1805,7 +1805,7 @@ public class StrikeAttackHandler {
 		LivingEntity target = active.targetId() == null ? null : resolveLiving(player, active.targetId());
 
 		boolean stunned = player.hasEffect(MainEffects.STUN.get())
-				|| StatsProvider.get(StatsCapability.INSTANCE, player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
+				|| StatsProvider.get(player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
 		if (!player.isAlive() || stunned) {
 			endStrike(player, target, active, true);
 			return;
@@ -1831,7 +1831,7 @@ public class StrikeAttackHandler {
 		LivingEntity target = active.targetId() == null ? null : resolveLiving(player, active.targetId());
 
 		boolean stunned = player.hasEffect(MainEffects.STUN.get())
-				|| StatsProvider.get(StatsCapability.INSTANCE, player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
+				|| StatsProvider.get(player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
 		if (!player.isAlive() || stunned) {
 			endStrike(player, target, active, true);
 			return;
@@ -1956,7 +1956,7 @@ public class StrikeAttackHandler {
 		LivingEntity target = active.targetId() == null ? null : resolveLiving(player, active.targetId());
 
 		boolean stunned = player.hasEffect(MainEffects.STUN.get())
-				|| StatsProvider.get(StatsCapability.INSTANCE, player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
+				|| StatsProvider.get(player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
 		if (!player.isAlive() || stunned) {
 			endStrike(player, target, active, true);
 			return;
@@ -2006,7 +2006,7 @@ public class StrikeAttackHandler {
 		@Override
 		public float kiBudget() {
 			double configMultiplier = Math.max(0.0, ConfigManager.getTechniqueConfig().getStrikeConfig(ANDROID_COMBO_ID).getDamageMultiplier());
-			return StatsProvider.get(StatsCapability.INSTANCE, this.player)
+			return StatsProvider.get(this.player)
 					.map(stats -> (float) (stats.getKiDamage() * ANDROID_COMBO_KI_RATIO * configMultiplier)).orElse(0.0F);
 		}
 
@@ -2018,7 +2018,7 @@ public class StrikeAttackHandler {
 
 		@Override
 		public void kiHit(LivingEntity victim, float amount, boolean lethal) {
-			double modifier = StatsProvider.get(StatsCapability.INSTANCE, this.player).map(stats -> stats.getKiAttackDamageModifier()).orElse(1.0);
+			double modifier = StatsProvider.get(this.player).map(stats -> stats.getKiAttackDamageModifier()).orElse(1.0);
 			float damage = (float) (amount * modifier);
 			if (!lethal && victim.getHealth() - damage <= 1.0F) damage = Math.max(0.01F, victim.getHealth() - 1.0F);
 			if (damage <= 0.0F) return;
@@ -2032,7 +2032,7 @@ public class StrikeAttackHandler {
 		LivingEntity target = active.targetId() == null ? null : resolveLiving(player, active.targetId());
 
 		boolean stunned = player.hasEffect(MainEffects.STUN.get())
-				|| StatsProvider.get(StatsCapability.INSTANCE, player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
+				|| StatsProvider.get(player).map(stats -> stats.getStatus().isKnockedDown()).orElse(false);
 		if (!player.isAlive() || stunned) {
 			endStrike(player, target, active, true);
 			return;
@@ -2081,7 +2081,7 @@ public class StrikeAttackHandler {
 
 		@Override
 		public int bladeColor() {
-			return StatsProvider.get(StatsCapability.INSTANCE, this.player).map(stats -> {
+			return StatsProvider.get(this.player).map(stats -> {
 				var character = stats.getCharacter();
 				float[] kiColor = character.getRgbAuraColor();
 				if (character.hasActiveForm() && character.getActiveFormData() != null) {
@@ -2097,7 +2097,7 @@ public class StrikeAttackHandler {
 
 		@Override
 		public float modelScale() {
-			return StatsProvider.get(StatsCapability.INSTANCE, this.player).map(stats -> {
+			return StatsProvider.get(this.player).map(stats -> {
 				Float[] scaling = stats.getCharacter().getResolvedModelScaling();
 				return scaling != null && scaling.length > 1 && scaling[1] != null ? scaling[1] : 0.9375F;
 			}).orElse(0.9375F);
@@ -2166,7 +2166,7 @@ public class StrikeAttackHandler {
 		@Override
 		public float kiBudget() {
 			double configMultiplier = Math.max(0.0, ConfigManager.getTechniqueConfig().getStrikeConfig(METEOR_BURST_ID).getDamageMultiplier());
-			return StatsProvider.get(StatsCapability.INSTANCE, this.player)
+			return StatsProvider.get(this.player)
 					.map(stats -> (float) (stats.getKiDamage() * METEOR_BURST_KI_RATIO * configMultiplier)).orElse(0.0F);
 		}
 
@@ -2178,7 +2178,7 @@ public class StrikeAttackHandler {
 
 		@Override
 		public void kiHit(LivingEntity victim, float amount, boolean lethal) {
-			double modifier = StatsProvider.get(StatsCapability.INSTANCE, this.player).map(stats -> stats.getKiAttackDamageModifier()).orElse(1.0);
+			double modifier = StatsProvider.get(this.player).map(stats -> stats.getKiAttackDamageModifier()).orElse(1.0);
 			float damage = (float) (amount * modifier);
 			if (!lethal && victim.getHealth() - damage <= 1.0F) damage = Math.max(0.01F, victim.getHealth() - 1.0F);
 			if (damage <= 0.0F) return;
@@ -2501,7 +2501,7 @@ public class StrikeAttackHandler {
 
 	private static void processDimensionalPunch(ServerPlayer player, ActiveStrike active) {
 		boolean stunned = player.hasEffect(MainEffects.STUN.get())
-				|| StatsProvider.get(StatsCapability.INSTANCE, player)
+				|| StatsProvider.get(player)
 				.map(stats -> stats.getStatus().isKnockedDown())
 				.orElse(false);
 		if (!player.isAlive() || stunned) {
@@ -2558,7 +2558,7 @@ public class StrikeAttackHandler {
 
 	private static void processDimensionalSlash(ServerPlayer player, ActiveStrike active) {
 		boolean stunned = player.hasEffect(MainEffects.STUN.get())
-				|| StatsProvider.get(StatsCapability.INSTANCE, player)
+				|| StatsProvider.get(player)
 				.map(stats -> stats.getStatus().isKnockedDown())
 				.orElse(false);
 		if (!player.isAlive() || stunned) {
@@ -2611,7 +2611,7 @@ public class StrikeAttackHandler {
 
 	private static void processSlam(ServerPlayer player, ActiveStrike active) {
 		boolean stunned = player.hasEffect(MainEffects.STUN.get())
-				|| StatsProvider.get(StatsCapability.INSTANCE, player)
+				|| StatsProvider.get(player)
 				.map(stats -> stats.getStatus().isKnockedDown())
 				.orElse(false);
 		if (!player.isAlive() || stunned) {
@@ -2772,7 +2772,7 @@ public class StrikeAttackHandler {
 		releasePerfectRush(player.getUUID());
 		releaseSpiritBreaker(player.getUUID());
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			String cooldownKey = getTechniqueCooldownKey(active.techniqueId());
 			int cooldown = interrupted
 					? Math.max(1, active.cooldownTicks() / 2)
@@ -2788,7 +2788,7 @@ public class StrikeAttackHandler {
 		StrikeCinematics.stop(player);
 		STRIKE_ANCHOR_PART.remove(player.getUUID());
 		endRushVisuals(player, false);
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			String cooldownKey = getTechniqueCooldownKey(pending.techniqueId());
 			int halfCooldown = Math.max(1, pending.cooldownTicks() / 2);
 			stats.getCooldowns().setCooldown(cooldownKey, halfCooldown);
@@ -3016,7 +3016,7 @@ public class StrikeAttackHandler {
 		RECENTLY_DAMAGED.put(player.getUUID(), new RecentHit(target.getUUID(), System.currentTimeMillis()));
 
 		double finalDamage = damage;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			TechniqueData tech = stats.getTechniques().getUnlockedTechniques().get(techniqueId);
 			if (tech instanceof StrikeAttackData strike) {
 				int xpGain = RacialStatUtil.applyTechniqueXpBonus(stats, strike.getXpGainPerHit());
@@ -3062,7 +3062,7 @@ public class StrikeAttackHandler {
 
 	private static void grantKillXpIfNeeded(ServerPlayer player, LivingEntity target, String techniqueId) {
 		if (target == null || target.isAlive()) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			TechniqueData tech = stats.getTechniques().getUnlockedTechniques().get(techniqueId);
 			if (tech instanceof StrikeAttackData strike) {
 				int xpGain = RacialStatUtil.applyTechniqueXpBonus(stats, strike.getXpGainPerKill());
@@ -3229,7 +3229,7 @@ public class StrikeAttackHandler {
 
 	public static void setStrikeLocked(LivingEntity entity, boolean locked) {
 		if (entity instanceof ServerPlayer serverPlayer) {
-			StatsProvider.get(StatsCapability.INSTANCE, serverPlayer).ifPresent(stats -> {
+			StatsProvider.get(serverPlayer).ifPresent(stats -> {
 				stats.getStatus().setStrikeLocked(locked);
 				NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(serverPlayer), serverPlayer);
 			});

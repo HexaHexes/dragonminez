@@ -145,7 +145,7 @@ public class ScouterHUD {
 		try {
 			if (entity instanceof Player player) {
 				if (isCloaked(player)) return 0;
-				var cap = StatsProvider.get(StatsCapability.INSTANCE, player);
+				var cap = StatsProvider.get(player);
 				if (cap.isPresent()) return cap.map(StatsData::getBattlePower).orElse(0.0f);
 			}
 			if (entity instanceof IBattlePower bpEntity) return bpEntity.getBattlePower();

@@ -49,7 +49,7 @@ public final class DMZTextPlaceholders {
 
 	public static String apply(String text, Player player) {
 		if (text == null || player == null || text.indexOf('%') < 0) return text;
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).resolve().orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		String result = text;
 		for (Map.Entry<String, BiFunction<Player, StatsData, String>> entry : PLACEHOLDERS.entrySet()) {
 			String token = "%" + entry.getKey() + "%";

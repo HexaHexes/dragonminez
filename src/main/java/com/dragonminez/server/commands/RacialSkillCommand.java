@@ -54,7 +54,7 @@ public class RacialSkillCommand {
 	private static int resetRacialSkills(CommandSourceStack source, Collection<ServerPlayer> targets) {
 		boolean log = ConfigManager.getServerConfig().getGameplay().getCommandOutputOnConsole();
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				RacialReset.reset(player, data);
 				NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 			});

@@ -19,7 +19,7 @@ public class SkillWish extends Wish {
 
 	@Override
 	public void grant(ServerPlayer player) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 			if (data.getBaseSkills().getSkillLevel(skill) >= level) return;
 			data.grantSkillLevel(skill, level);

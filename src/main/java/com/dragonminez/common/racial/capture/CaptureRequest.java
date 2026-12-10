@@ -18,7 +18,7 @@ public final class CaptureRequest {
 	}
 
 	public static void send(ServerPlayer requester, ServerPlayer target, int timeoutSeconds) {
-		StatsProvider.get(StatsCapability.INSTANCE, target).ifPresent(targetData -> {
+		StatsProvider.get(target).ifPresent(targetData -> {
 			long expiresAt = System.currentTimeMillis() + (long) timeoutSeconds * 1000L;
 			targetData.getRacialData().setPendingCaptureRequest(
 					new PendingCapture(requester.getUUID(), requester.getGameProfile().getName(), expiresAt));
@@ -30,7 +30,7 @@ public final class CaptureRequest {
 	}
 
 	public static void reply(ServerPlayer target, boolean accepted) {
-		StatsProvider.get(StatsCapability.INSTANCE, target).ifPresent(targetData -> {
+		StatsProvider.get(target).ifPresent(targetData -> {
 			PendingCapture pending = targetData.getRacialData().getPendingCaptureRequest();
 			targetData.getRacialData().setPendingCaptureRequest(null);
 			if (pending == null) return;
@@ -52,7 +52,7 @@ public final class CaptureRequest {
 			if (!requester.isAlive() || !target.isAlive() || requester.level() != target.level()
 					|| requester.distanceToSqr(target) > MAX_ACCEPT_DISTANCE * MAX_ACCEPT_DISTANCE) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, requester).ifPresent(requesterData -> {
+			StatsProvider.get(requester).ifPresent(requesterData -> {
 				int maxAssimilations = ConfigManager.getServerConfig().getRacialSkills().getNamekian().getAssimilationAmount();
 				if (requesterData.getRacialData().getAssimilations().size() >= maxAssimilations) return;
 				NamekAssimilation.applyAssimilation(requester, requesterData, target);

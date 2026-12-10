@@ -43,7 +43,7 @@ public class MasteryCapsuleItem extends Item {
 			return InteractionResultHolder.fail(capsule);
 		}
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) {
 				player.displayClientMessage(Component.translatable("error.dmz.createcharacter").withStyle(ChatFormatting.RED), true);
 				return;

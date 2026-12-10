@@ -29,7 +29,7 @@ public final class MainTabs {
 			() -> CreativeModeTab.builder().icon(() -> new ItemStack(MainBlocks.DBALL4_BLOCK.get()))
 
 					.title(Component.translatable("itemGroup.dragonminez.blocks"))
-					.displayItems((parameters, output) -> MainBlocks.BLOCK_REGISTER.getEntries().forEach((block) -> {
+					.displayItems((parameters, output) -> MainBlocks.REGISTERED_BLOCKS.forEach((block) -> {
 						if (block.getId().getPath().endsWith("_crop")) return; // cultivos sin item propio
 						if (block.get().asItem() == Items.AIR) return;
 						if (!block.getId().getPath().startsWith("namek_")) {

@@ -115,7 +115,7 @@ public class DMZHairLayer<T extends AbstractClientPlayer & GeoAnimatable> extend
 	private boolean prepare(T animatable) {
 		if (!shouldRenderHair(animatable)) return false;
 		if (!SkinPaintContext.showHair()) return false;
-		StatsData stats = StatsProvider.get(StatsCapability.INSTANCE, animatable).orElse(null);
+		StatsData stats = StatsProvider.get(animatable).orElse(null);
 		if (stats == null) return false;
 		Character character = stats.getCharacter();
 		if (!character.rendersHair()) return false;

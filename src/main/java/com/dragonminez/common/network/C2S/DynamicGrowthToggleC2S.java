@@ -44,7 +44,7 @@ public class DynamicGrowthToggleC2S {
 				return;
 			}
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (data.getDynamicGrowth().isGrowthEnabled(parsed) == enabled) return;
 				data.getDynamicGrowth().setGrowthEnabled(parsed, enabled);
 				StatsDeltaSync.markDirty(player);

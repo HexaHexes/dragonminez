@@ -49,7 +49,7 @@ public class AlternativeHUD {
 		HudLayout.Box stmBox = HudLayout.resolve(HudElement.L2_STAMINA, width, height);
 		boolean preview = HudLayout.isPreview();
 
-		StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+		StatsProvider.get(mc.player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 
 			HudPlayerState state = HudPlayerState.of(mc.player, data);

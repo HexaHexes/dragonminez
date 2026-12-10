@@ -27,7 +27,7 @@ public final class BabaReviveEvents {
 	public static void onPlayerDeath(LivingDeathEvent event) {
 		if (!(event.getEntity() instanceof ServerPlayer player) || player.level().isClientSide) return;
 		if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
-		StatsData stats = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData stats = StatsProvider.get(player).orElse(null);
 		if (stats == null || !BabaReviveService.tryKnockOut(player, stats, event.getSource())) return;
 		event.setCanceled(true);
 		player.setHealth(1.0F);
@@ -36,7 +36,7 @@ public final class BabaReviveEvents {
 	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public static void onHeal(LivingHealEvent event) {
 		if (!(event.getEntity() instanceof Player player) || player.level().isClientSide) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (BabaReviveService.isHealingBlocked(data)) event.setCanceled(true);
 		});
 	}
@@ -64,7 +64,7 @@ public final class BabaReviveEvents {
 	public static void onChangeTarget(LivingChangeTargetEvent event) {
 		LivingEntity newTarget = event.getNewTarget();
 		if (!(newTarget instanceof ServerPlayer player)) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (BabaReviveService.isHiddenFromMobs(data)) event.setCanceled(true);
 		});
 	}

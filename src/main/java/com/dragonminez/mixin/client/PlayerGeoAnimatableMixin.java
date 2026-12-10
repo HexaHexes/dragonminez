@@ -181,7 +181,7 @@ public abstract class PlayerGeoAnimatableMixin implements GeoAnimatable, IPlayer
 		double bestSq = Double.MAX_VALUE;
 		for (var other : player.level().players()) {
 			if (other == player || !(other instanceof AbstractClientPlayer candidate)) continue;
-			boolean otherFusing = StatsProvider.get(StatsCapability.INSTANCE, other)
+			boolean otherFusing = StatsProvider.get(other)
 					.map(d -> d.getStatus().isActionCharging() && d.getStatus().getSelectedAction() == ActionMode.FUSION)
 					.orElse(false);
 			if (!otherFusing) continue;
@@ -317,7 +317,7 @@ public abstract class PlayerGeoAnimatableMixin implements GeoAnimatable, IPlayer
 		boolean movedRecently = dragonminez$isActuallyMoving(player);
 		dragonminez$currentPoseAnim = CombatAnimationResolver.resolvePlayerPose(player);
 
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null) return state.setAndContinue(IDLE);
 
 		if (data.getStatus().getPotaraPoseTimer() > 0) {
@@ -487,7 +487,7 @@ public abstract class PlayerGeoAnimatableMixin implements GeoAnimatable, IPlayer
 
 		if (player.isSwimming() || player.isVisuallyCrawling() || player.isPassenger()) return PlayState.STOP;
 
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data != null && (data.getStatus().isBlocking() || data.getStatus().isChargingKi() || dragonminez$isStunned(data)
 				|| data.getStatus().isKiShareLocked())) return PlayState.STOP;
 
@@ -503,7 +503,7 @@ public abstract class PlayerGeoAnimatableMixin implements GeoAnimatable, IPlayer
 	private <T extends GeoAnimatable> PlayState tailpredicate(AnimationState<T> state) {
 		AbstractClientPlayer player = (AbstractClientPlayer) (Object) this;
 
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null) return PlayState.STOP;
 
 		String race = data.getCharacter().getRaceName().toLowerCase();
@@ -615,7 +615,7 @@ public abstract class PlayerGeoAnimatableMixin implements GeoAnimatable, IPlayer
 		AbstractClientPlayer player = (AbstractClientPlayer) (Object) this;
 		AnimationController<T> ctl = state.getController();
 
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data != null && data.getStatus().isBlocking()) {
 			if (ctl.getAnimationState() == AnimationController.State.STOPPED || !ctl.getCurrentRawAnimation().equals(BLOCK)) {
 				ctl.setAnimation(BLOCK);
@@ -743,7 +743,7 @@ public abstract class PlayerGeoAnimatableMixin implements GeoAnimatable, IPlayer
 
 	@Unique
 	private static boolean isBlocking(AbstractClientPlayer player) {
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		return data != null && data.getStatus().isBlocking();
 	}
 

@@ -31,7 +31,7 @@ public class SetReleaseLimitC2S {
 			ServerPlayer player = contextSupplier.sender();
 			if (player == null) return;
 			if (player.hasEffect(MainEffects.STUN.get())) return;
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				int maxRelease = data.getMaxPowerRelease();
 
 				int newLimit;

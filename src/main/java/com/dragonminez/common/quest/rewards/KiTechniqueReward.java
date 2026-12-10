@@ -19,7 +19,7 @@ public class KiTechniqueReward extends QuestReward {
 	}
 
 	public boolean canGrant(ServerPlayer player) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> {
+		return StatsProvider.get(player).map(data -> {
 			var unlocked = data.getBaseTechniques().getUnlockedTechniques();
 			return unlocked.containsKey(template.getId()) || unlocked.size() < Techniques.MAX_UNLOCKED_TECHNIQUES;
 		}).orElse(false);
@@ -27,7 +27,7 @@ public class KiTechniqueReward extends QuestReward {
 
 	@Override
 	public void giveReward(ServerPlayer player) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (data.getBaseTechniques().getUnlockedTechniques().containsKey(template.getId())) return;
 			KiAttackData copy = new KiAttackData();
 			copy.load(template.save());

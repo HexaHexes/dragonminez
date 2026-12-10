@@ -37,7 +37,7 @@ public class KiBatteryItem extends Item {
 				SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0f, 1.4f);
 
 		if (!level.isClientSide) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (!data.getStatus().isHasCreatedCharacter()) return;
 				data.getResources().addEnergy(data.getMaxEnergy() * RESTORE_FRACTION);
 				if (player instanceof ServerPlayer serverPlayer) {

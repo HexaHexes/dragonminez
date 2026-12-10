@@ -69,7 +69,7 @@ public class MinigameCommand {
 		}
 		int opened = 0;
 		for (ServerPlayer player : targets) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData data = StatsProvider.get(player).orElse(null);
 			if (data == null || !data.getStatus().isHasCreatedCharacter()) continue;
 			MinigameSessionManager.grantCommandSession(player, id, masterBonus);
 			opened++;
@@ -95,7 +95,7 @@ public class MinigameCommand {
 		List<String> ids = all ? MinigameLogics.IDS : List.of(id);
 		int changed = 0;
 		for (ServerPlayer player : targets) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData data = StatsProvider.get(player).orElse(null);
 			if (data == null) continue;
 			for (String game : ids) {
 				data.getCharacter().addKnownMinigame(game);

@@ -52,7 +52,7 @@ public class TailCommand {
 
 		if (targets.size() == 1) {
 			ServerPlayer player = targets.iterator().next();
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData data = StatsProvider.get(player).orElse(null);
 			if (data == null) return 0;
 			if (!canHaveTail(data)) {
 				source.sendFailure(Component.translatable("command.dragonminez.tail.no_race", player.getName().getString()));
@@ -74,7 +74,7 @@ public class TailCommand {
 
 		int success = 0;
 		for (ServerPlayer player : targets) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData data = StatsProvider.get(player).orElse(null);
 			if (data == null || !canHaveTail(data)) continue;
 			Character character = data.getCharacter();
 			if (character.isHasSaiyanTail() == grow) continue;

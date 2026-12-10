@@ -39,7 +39,7 @@ public class MovementSkillsHandler {
 		final boolean[] isStunned = {false};
 		final boolean[] isFlying = {false};
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 
 			isStunned[0] = data.getStatus().isStunned();

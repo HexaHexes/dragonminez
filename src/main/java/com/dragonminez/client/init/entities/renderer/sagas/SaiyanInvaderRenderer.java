@@ -289,7 +289,7 @@ public class SaiyanInvaderRenderer<T extends DBSagasEntity & SagaSaiyanInvadersE
 		}
 
 		private void sync(DBSagasEntity owner) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, this).orElse(null);
+			StatsData data = StatsProvider.get(this).orElse(null);
 			if (data == null) return;
 
 			boolean oozaru = owner instanceof SagaSaiyanInvadersEntity.Oozaru;

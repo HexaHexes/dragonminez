@@ -201,7 +201,7 @@ public class DMZPlayerItemInHandLayer<T extends AbstractClientPlayer & GeoAnimat
 	}
 
 	private float resolveItemScale(T animatable) {
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, animatable).orElse(null);
+		var stats = StatsProvider.get(animatable).orElse(null);
 		if (stats == null) return 1.0F;
 
 		if (stats.getCharacter() == null) return 1.0F;

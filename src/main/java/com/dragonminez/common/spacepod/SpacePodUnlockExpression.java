@@ -98,7 +98,7 @@ public interface SpacePodUnlockExpression {
 	}
 
 	private static StatsData getStatsData(Player player) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		return StatsProvider.get(player).orElse(null);
 	}
 
 	final class Primitive implements SpacePodUnlockExpression {
@@ -119,7 +119,7 @@ public interface SpacePodUnlockExpression {
 				case NEVER -> false;
 				case KAIO_UNLOCKED -> {
 					final boolean[] unlocked = {false};
-					StatsProvider.get(StatsCapability.INSTANCE, player)
+					StatsProvider.get(player)
 							.ifPresent(cap -> unlocked[0] = cap.getStatus().isInKaioPlanet());
 					yield unlocked[0];
 				}

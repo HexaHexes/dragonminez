@@ -71,7 +71,7 @@ public class NamekAssimilation implements RacialAbility {
 		if (TargetHelper.getRelation(player, target) == TargetHelper.Relation.FRIENDLY) return false;
 
 		if (target instanceof ServerPlayer targetPlayer) {
-			return StatsProvider.get(StatsCapability.INSTANCE, targetPlayer)
+			return StatsProvider.get(targetPlayer)
 					.map(tData -> tData.getCharacter().getRaceName().equals("namekian"))
 					.orElse(false);
 		}
@@ -100,7 +100,7 @@ public class NamekAssimilation implements RacialAbility {
 		data.getCooldowns().setCooldown(Cooldowns.ASSIMILATION, config.getAssimilationCooldownSeconds() * 20);
 
 		if (target instanceof ServerPlayer targetPlayer) {
-			boolean knockedDown = StatsProvider.get(StatsCapability.INSTANCE, targetPlayer)
+			boolean knockedDown = StatsProvider.get(targetPlayer)
 					.map(tData -> tData.getStatus().isKnockedDown())
 					.orElse(false);
 

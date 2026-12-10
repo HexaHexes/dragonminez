@@ -68,7 +68,7 @@ public class FlightSoundInstance extends AbstractTickableSoundInstance {
 	}
 
 	private boolean isFlying(LocalPlayer player) {
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, player).resolve();
+		var stats = StatsProvider.get(player);
 		return stats.isPresent() && stats.get().getSkills().isSkillActive("fly") && !player.onGround() && !player.isInWater();
 	}
 }

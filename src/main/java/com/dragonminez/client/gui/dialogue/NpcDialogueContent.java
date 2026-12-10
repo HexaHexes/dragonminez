@@ -452,7 +452,7 @@ final class NpcDialogueContent {
 
 	static StatsData stats() {
 		LocalPlayer player = Minecraft.getInstance().player;
-		return player == null ? null : StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		return player == null ? null : StatsProvider.get(player).orElse(null);
 	}
 
 	static Component playerName() {

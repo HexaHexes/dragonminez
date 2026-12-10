@@ -7,11 +7,11 @@ import java.util.function.Supplier;
 
 /**
  * The loader-neutral holder a registered object is exposed through - the shared
- * replacement for Forge's {@code RegistryObject} (issue HexaHexes/dragonminez#111).
+ * replacement for Forge's {@code ModHolder} (issue HexaHexes/dragonminez#111).
  *
- * <p>Lifecycle matches {@code RegistryObject} on both loaders: the holder is created
+ * <p>Lifecycle matches {@code ModHolder} on both loaders: the holder is created
  * during class-load, and the value resolves only once the underlying registration has
- * fired. On forge the resolution delegates to the wrapped {@code RegistryObject}; on
+ * fired. On forge the resolution delegates to the wrapped {@code ModHolder}; on
  * fabric the instance is registered immediately at declaration time.
  *
  * <p>Covers the API surface the codebase actually uses on holders: {@code get()},

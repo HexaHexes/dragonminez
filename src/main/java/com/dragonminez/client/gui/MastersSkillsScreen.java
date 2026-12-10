@@ -113,7 +113,7 @@ public class MastersSkillsScreen extends BaseMenuScreen {
 	private void updateStatsData() {
 		var player = Minecraft.getInstance().player;
 		if (player != null) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> this.statsData = data);
+			StatsProvider.get(player).ifPresent(data -> this.statsData = data);
 		}
 	}
 

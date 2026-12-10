@@ -23,7 +23,6 @@ import net.minecraft.world.entity.player.Player;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.phys.Vec3;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.event.TickEvent;
 import com.dragonminez.common.init.registry.ModHolder;
@@ -300,7 +299,7 @@ public class BeamClashManager {
     }
 
     @SuppressWarnings("unchecked")
-    private static final ModHolder<SoundEvent>[] PUNCH_SOUNDS = new RegistryObject[]{
+    private static final ModHolder<SoundEvent>[] PUNCH_SOUNDS = new ModHolder[]{
             MainSounds.GOLPE1, MainSounds.GOLPE2, MainSounds.GOLPE3,
             MainSounds.GOLPE4, MainSounds.GOLPE5, MainSounds.GOLPE6
     };

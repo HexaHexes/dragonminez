@@ -1568,7 +1568,7 @@ public class QuestTreeScreen extends BaseMenuScreen {
 		var player = Minecraft.getInstance().player;
 		if (player == null) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			this.statsData = data;
 			if (availableSagas.isEmpty()) return;
 			if (currentSagaIndex >= availableSagas.size()) {

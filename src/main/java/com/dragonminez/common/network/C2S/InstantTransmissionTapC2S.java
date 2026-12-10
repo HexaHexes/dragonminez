@@ -56,7 +56,7 @@ public class InstantTransmissionTapC2S {
 			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (data.getStatus().isStunned()) return;
 				int skillLevel = data.getSkills().getSkillLevel("instant_transmission");
 				if (skillLevel <= 0) return;
@@ -160,7 +160,7 @@ public class InstantTransmissionTapC2S {
 
 	private static double entityPower(LivingEntity entity) {
 		if (entity instanceof ServerPlayer sp) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, sp).orElse(null);
+			StatsData data = StatsProvider.get(sp).orElse(null);
 			if (data != null) return data.getBattlePowerExact();
 		}
 		return (long) entity.getMaxHealth();
@@ -168,7 +168,7 @@ public class InstantTransmissionTapC2S {
 
 	private static boolean isBlockedPlayer(StatsData requesterData, LivingEntity entity) {
 		if (!(entity instanceof ServerPlayer targetPlayer)) return false;
-		StatsData targetData = StatsProvider.get(StatsCapability.INSTANCE, targetPlayer).orElse(null);
+		StatsData targetData = StatsProvider.get(targetPlayer).orElse(null);
 		return targetData != null && TransformationsHelper.isInstantTransmissionBlocked(requesterData, targetData);
 	}
 }

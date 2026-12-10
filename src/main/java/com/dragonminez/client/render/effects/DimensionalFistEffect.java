@@ -306,7 +306,7 @@ public final class DimensionalFistEffect {
 			placement.scaleY = scale;
 			placement.scaleZ = scale;
 		} else if (owner instanceof AbstractClientPlayer player) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+			StatsProvider.get(player).ifPresent(stats -> {
 				float[] resolved = FormVisualTransition.modelScale(stats);
 				if (resolved == null || resolved.length < 3) return;
 				placement.scaleX = resolved[0];
@@ -425,7 +425,7 @@ public final class DimensionalFistEffect {
 	private static float lengthScaleOf(Entity entity) {
 		if (entity instanceof DBSagasEntity saga) return saga.getScale();
 		if (entity instanceof AbstractClientPlayer player) {
-			return StatsProvider.get(StatsCapability.INSTANCE, player).map(stats -> {
+			return StatsProvider.get(player).map(stats -> {
 				float[] resolved = FormVisualTransition.modelScale(stats);
 				return resolved != null && resolved.length >= 3 ? resolved[2] : 1.0F;
 			}).orElse(1.0F);

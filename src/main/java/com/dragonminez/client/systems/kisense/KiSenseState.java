@@ -57,7 +57,7 @@ public final class KiSenseState {
 		Player player = Minecraft.getInstance().player;
 		if (player == null) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			Skill kiSense = data.getSkills().getSkill("kisense");
 			if (kiSense == null || kiSense.getLevel() <= 0) return;
 

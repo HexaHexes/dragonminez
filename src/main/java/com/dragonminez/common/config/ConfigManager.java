@@ -32,7 +32,6 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.io.IOException;
 import java.io.InputStream;

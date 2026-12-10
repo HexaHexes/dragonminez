@@ -405,7 +405,7 @@ public abstract class BaseMenuScreen extends ScaledScreen {
 		if (player == null) return baseScale;
 
 		final float[] inverseScale = {1.0f};
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			var character = stats.getCharacter();
 
 			Float[] resolved = character.getResolvedModelScaling();

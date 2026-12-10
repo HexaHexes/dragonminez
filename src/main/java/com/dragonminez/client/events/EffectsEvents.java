@@ -40,14 +40,14 @@ public class EffectsEvents {
 		if (player == null) return;
 
 		if (player.hasEffect(MainEffects.STUN.get())) {
-			isBioAndroidDrainingCache = StatsProvider.get(StatsCapability.INSTANCE, player)
+			isBioAndroidDrainingCache = StatsProvider.get(player)
 					.map(data -> "bioandroid".equals(data.getCharacter().getRaceName()) && data.getStatus().getDrainingTargetId() != -1)
 					.orElse(false);
 		} else isBioAndroidDrainingCache = false;
 
-		isChargingFormCache = StatsProvider.get(StatsCapability.INSTANCE, player)
+		isChargingFormCache = StatsProvider.get(player)
 				.map(data -> (data.getStatus().isAuraActive() && !data.getStatus().isPermanentAura() && !data.getStatus().isForcedAura())).orElse(false);
-		isOverchargingCache = StatsProvider.get(StatsCapability.INSTANCE, player)
+		isOverchargingCache = StatsProvider.get(player)
 				.map(data -> data.getStatus().isChargingKi() && (data.getStatus().isKiBurstArmed() || data.getStatus().isSurgeActive())).orElse(false);
 	}
 

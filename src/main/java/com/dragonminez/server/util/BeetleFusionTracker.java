@@ -22,7 +22,7 @@ public final class BeetleFusionTracker {
 	}
 
 	public static void onBeetleEaten(ServerPlayer player, int pairId) {
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null) return;
 		if (!canFuse(data)) {
 			player.displayClientMessage(Component.translatable("message.dragonminez.fusion.beetle.unavailable"), true);
@@ -62,7 +62,7 @@ public final class BeetleFusionTracker {
 			Pending theirs = PENDING.get(other.getUUID());
 			if (theirs == null || theirs.pairId() != mine.pairId() || now > theirs.expiresAt()) continue;
 			if (player.distanceTo(other) > PAIR_RANGE) continue;
-			StatsData otherData = StatsProvider.get(StatsCapability.INSTANCE, other).orElse(null);
+			StatsData otherData = StatsProvider.get(other).orElse(null);
 			if (otherData == null || !canFuse(otherData)) continue;
 
 			PENDING.remove(player.getUUID());

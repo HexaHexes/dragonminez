@@ -241,7 +241,7 @@ public final class KiSurgeService {
 
 	private static double battlePowerOf(LivingEntity entity) {
 		if (entity instanceof Player player) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData data = StatsProvider.get(player).orElse(null);
 			if (data != null) return data.getBattlePowerExact();
 		}
 		if (entity instanceof IBattlePower battlePower) return battlePower.getBattlePower();

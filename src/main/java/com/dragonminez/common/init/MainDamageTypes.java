@@ -60,7 +60,7 @@ public class MainDamageTypes {
 	private static Component resolveCustomName(Entity owner, String techId) {
 		if (!(owner instanceof Player player)) return null;
 		Component[] result = {null};
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			TechniqueData tech = stats.getTechniques().getUnlockedTechniques().get(techId);
 			if (tech != null && tech.getName() != null && !tech.getName().isEmpty()) {
 				result[0] = Component.literal(tech.getName());

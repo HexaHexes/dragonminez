@@ -109,7 +109,7 @@ public class CombatEvent {
 		if (!ConfigManager.getCombatConfig().getCombatFlyAutoSwitchOnDamage()) return;
 		if (!(player instanceof ServerPlayer serverPlayer)) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, serverPlayer).ifPresent(data -> {
+		StatsProvider.get(serverPlayer).ifPresent(data -> {
 			if (!data.getSkills().isSkillActive("fly")) return;
 
 			int lockTicks = ConfigManager.getCombatConfig().getCombatFlyLockSeconds() * 20;
@@ -139,7 +139,7 @@ public class CombatEvent {
 		}
 
 		if (event.getEntity() instanceof Player victim) {
-			StatsProvider.get(StatsCapability.INSTANCE, victim).ifPresent(victimData -> {
+			StatsProvider.get(victim).ifPresent(victimData -> {
 				if (victimData.getCooldowns().hasCooldown(Cooldowns.ZENKAI_KNOCKOUT)) {
 					event.setCanceled(true);
 					return;
@@ -147,7 +147,7 @@ public class CombatEvent {
 				if (victimData.getStatus().isKnockedDown()) {
 					if (source.getEntity() instanceof Player attacker) {
 						boolean isSamePartyPvp = PartyManager.areInSameParty(attacker, victim) && PartyManager.isPartyPvpEnabled(attacker);
-						boolean isFriendlyFist = StatsProvider.get(StatsCapability.INSTANCE, attacker)
+						boolean isFriendlyFist = StatsProvider.get(attacker)
 								.map(data -> data.getStatus().isFriendlyFistEnabled())
 								.orElse(false);
 
@@ -188,7 +188,7 @@ public class CombatEvent {
 
 			boolean isPunchMachine = event.getEntity() instanceof PunchMachineEntity;
 
-			StatsProvider.get(StatsCapability.INSTANCE, attacker).ifPresent(attackerData -> {
+			StatsProvider.get(attacker).ifPresent(attackerData -> {
 				if (!attackerData.getStatus().isHasCreatedCharacter()) return;
 				if (attackerData.getStatus().isBlocking()) {
 					event.setCanceled(true);
@@ -372,7 +372,7 @@ public class CombatEvent {
 				double skillHealReduction = 0.0;
 				StatsData attackerStats = null;
 				if (sourceLiving instanceof Player sourcePlayer) {
-					attackerStats = StatsProvider.get(StatsCapability.INSTANCE, sourcePlayer).orElse(null);
+					attackerStats = StatsProvider.get(sourcePlayer).orElse(null);
 					if (attackerStats != null) {
 						skillHealReduction = attackerStats.getSkills().getSkillLevel("healing_reduction") * 0.02;
 					}
@@ -385,7 +385,7 @@ public class CombatEvent {
 			final double finalHealingReduction = healingReduction;
 
 
-			StatsProvider.get(StatsCapability.INSTANCE, victim).ifPresent(victimData -> {
+			StatsProvider.get(victim).ifPresent(victimData -> {
 				if (victimData.getStatus().isHasCreatedCharacter()) {
 					victimData.getStatus().setLastHurtTime(System.currentTimeMillis());
 
@@ -672,7 +672,7 @@ public class CombatEvent {
 
 	private static void applyStrikeCounterGuardBreak(Entity sourceEntity) {
 		if (!(sourceEntity instanceof Player attacker)) return;
-		StatsProvider.get(StatsCapability.INSTANCE, attacker).ifPresent(attackerData -> {
+		StatsProvider.get(attacker).ifPresent(attackerData -> {
 			doGuardBreak(attacker, attackerData, false);
 
 			attacker.removeEffect(MainEffects.STUN.get());
@@ -729,7 +729,7 @@ public class CombatEvent {
 	private static double computeDefensePenetration(LivingEntity sourceLiving, DamageSource source, double passiveDefensePen) {
 		double skillPen = 0.0;
 		if (sourceLiving instanceof Player sourcePlayer) {
-			var attackerStats = StatsProvider.get(StatsCapability.INSTANCE, sourcePlayer).orElse(null);
+			var attackerStats = StatsProvider.get(sourcePlayer).orElse(null);
 			if (attackerStats != null) skillPen = attackerStats.getSkills().getSkillLevel("defense_penetration") * 0.025;
 		}
 
@@ -752,7 +752,7 @@ public class CombatEvent {
 		if (!(projectile.getOwner() instanceof Player owner)) return 0.0;
 		String techId = projectile.getTechniqueId();
 		if (techId == null || techId.isEmpty()) return 0.0;
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, owner).orElse(null);
+		var stats = StatsProvider.get(owner).orElse(null);
 		if (stats == null) return 0.0;
 		TechniqueData tech = stats.getTechniques().getUnlockedTechniques().get(techId);
 		return tech instanceof KiAttackData kiData ? kiData.getActualArmorPenetration() / 100.0 : 0.0;
@@ -763,7 +763,7 @@ public class CombatEvent {
 		if (!(event.getEntity() instanceof Player victim) || victim.level().isClientSide) return;
 		if (HealContext.isAllyTechniqueHeal()) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, victim).ifPresent(data -> {
+		StatsProvider.get(victim).ifPresent(data -> {
 			if (BioAndroidEvolution.isExplosionRecovering(data)) event.setCanceled(true);
 		});
 	}
@@ -773,7 +773,7 @@ public class CombatEvent {
 		if (!(event.getEntity() instanceof Player victim) || victim.level().isClientSide) return;
 		if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, victim).ifPresent(data -> {
+		StatsProvider.get(victim).ifPresent(data -> {
 			if (data.getStatus().isKnockedDown() && data.getCooldowns().hasCooldown(Cooldowns.KNOCKDOWN_INVULN)) {
 				event.setCanceled(true);
 			}
@@ -784,7 +784,7 @@ public class CombatEvent {
 	public static void onKnockoutEffectRemoved(MobEffectEvent.Remove event) {
 		if (event.getEffect() != MainEffects.KNOCKOUT.get()) return;
 		if (!(event.getEntity() instanceof ServerPlayer player)) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> releaseKnockdown(player, data));
+		StatsProvider.get(player).ifPresent(data -> releaseKnockdown(player, data));
 	}
 
 	public static void releaseKnockdown(ServerPlayer player, StatsData data) {
@@ -807,7 +807,7 @@ public class CombatEvent {
 		Entity shooter = event.getProjectile().getOwner();
 		if (shooter != null && shooter.is(victim)) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, victim).ifPresent(data -> {
+		StatsProvider.get(victim).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 
 			if (AndroidBarrier.isActive(data)) {
@@ -860,7 +860,7 @@ public class CombatEvent {
 				double defensePenetration = victim.getPersistentData().contains("dmz_defense_pen") ?
 						victim.getPersistentData().getDouble("dmz_defense_pen") : 0.0;
 
-				StatsProvider.get(StatsCapability.INSTANCE, victim).ifPresent(stats -> {
+				StatsProvider.get(victim).ifPresent(stats -> {
 					boolean isGuardBroken = stats.getStatus().isStunEffect() && stats.getResources().getCurrentPoise() <= 0;
 					double postMitigation = stats.calculatePostMitigationDamage(rawDamage, isGuardBroken, defensePenetration);
 					boolean defenseFullyNegated = postMitigation <= 0.0;
@@ -943,7 +943,7 @@ public class CombatEvent {
 							if (damageSource instanceof Player attacker) {
 								boolean isSamePartyPvp = PartyManager.areInSameParty(attacker, victim)
 										&& (PartyManager.isPartyPvpEnabled(attacker) || Tournament.Manager.arePvpRivals(attacker.getUUID(), victim.getUUID()));
-								boolean isFriendlyFist = StatsProvider.get(StatsCapability.INSTANCE, attacker)
+								boolean isFriendlyFist = StatsProvider.get(attacker)
 										.map(data -> data.getStatus().isFriendlyFistEnabled())
 										.orElse(false);
 								captureKnockdown = RacialCapture.forcesKnockdown(attacker) && !stats.getStatus().isKnockedDown();

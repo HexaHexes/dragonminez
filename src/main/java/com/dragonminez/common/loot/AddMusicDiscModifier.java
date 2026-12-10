@@ -22,7 +22,6 @@ import net.minecraftforge.common.loot.IGlobalLootModifier;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.loot.LootModifier;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.function.Supplier;
 

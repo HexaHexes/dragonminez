@@ -62,7 +62,7 @@ public class LockOnEvent {
 			return;
 		}
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (!data.getSkills().hasSkill("kisense")) return;
 
 			int level = data.getSkills().getSkillLevel("kisense");
@@ -95,7 +95,7 @@ public class LockOnEvent {
 		Player player = mc.player;
 		if (target == null || player == null || lockedTarget != null || target.level() != mc.level) return;
 		if (TaiyokenBlindState.isActive()) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (isLockValid(player, target, data)) lockedTarget = target;
 		});
 	}
@@ -139,7 +139,7 @@ public class LockOnEvent {
 				return;
 			}
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (!isLockValid(player, lockedTarget, data)) unlock();
 			});
 		}
@@ -307,7 +307,7 @@ public class LockOnEvent {
 
 	public static boolean canTarget(LivingEntity target, StatsData myData) {
 		if (!(target instanceof Player targetPlayer)) return true;
-		StatsData targetData = StatsProvider.get(StatsCapability.INSTANCE, targetPlayer).orElse(null);
+		StatsData targetData = StatsProvider.get(targetPlayer).orElse(null);
 		if (targetData == null) return true;
 		if (KiSenseScan.isCloaked(targetPlayer)) return false;
 		if (KiSenseScan.isKiSuppressed(targetData)) return false;

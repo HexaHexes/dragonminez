@@ -30,7 +30,7 @@ public class SelectTechniqueSlotC2S {
 				supplier.enqueueWork(() -> {
 			ServerPlayer player = supplier.sender();
 			if (player != null) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+				StatsProvider.get(player).ifPresent(data -> {
 					data.getTechniques().selectSlot(slotIndex);
 					NetworkHandler.sendToPlayer(new ProgressionSyncS2C(player), player);
 				});

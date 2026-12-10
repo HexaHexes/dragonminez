@@ -65,7 +65,7 @@ public class UpdateSkillC2S {
 		ctx.enqueueWork(() -> {
 			ServerPlayer player = ctx.sender();
 			if (player != null && !StorageManager.isLoadPending(player)) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+				StatsProvider.get(player).ifPresent(data -> {
 					if (skillName == null || skillName.isBlank()) return;
 					String skillName = this.skillName.toLowerCase(Locale.ROOT);
 					if (action != SkillAction.TOGGLE && (data.getStatus().isFused() || data.getStatus().getFusionPartnerUUID() != null)) {

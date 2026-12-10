@@ -111,7 +111,7 @@ public class StatsCommand {
 
 		int successCount = 0;
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				float oldHealthBonus = data.getHealthBonus();
 				float oldMaxEnergy = data.getMaxEnergy();
 				float oldMaxStamina = data.getMaxStamina();
@@ -193,7 +193,7 @@ public class StatsCommand {
 		final Integer finalKeepPercentage = keepPercentage;
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				data.resetPlayerProgress(player, finalKeepPercentage, keepSkills, false);
 				NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 			});
@@ -212,7 +212,7 @@ public class StatsCommand {
 
 		int successCount = 0;
 		for (ServerPlayer player : targets) {
-			var result = StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> {
+			var result = StatsProvider.get(player).map(data -> {
 				int gained = data.relocateStats(player);
 				NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 				return gained;

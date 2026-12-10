@@ -47,7 +47,7 @@ public final class KiSharePose {
 	}
 
 	public static void apply(AbstractClientPlayer player, CoreGeoBone rightArm, CoreGeoBone leftArm, float partialTick) {
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null || !data.getStatus().isKiShareLocked()) return;
 		Aim aim = resolve(player, data, partialTick);
 		if (aim == null) return;
@@ -78,7 +78,7 @@ public final class KiSharePose {
 		Player center = donor.level().getPlayerByUUID(anchor);
 		List<Player> donors = new ArrayList<>();
 		for (Player other : donor.level().players()) {
-			StatsData otherData = StatsProvider.get(StatsCapability.INSTANCE, other).orElse(null);
+			StatsData otherData = StatsProvider.get(other).orElse(null);
 			if (otherData == null || otherData.getStatus().getGodRitualRole() != Status.GOD_RITUAL_DONOR) continue;
 			if (anchor.equals(otherData.getStatus().getGodRitualAnchor())) donors.add(other);
 		}

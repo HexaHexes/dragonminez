@@ -110,7 +110,7 @@ public final class HeldVictim {
 		if (this.entity.distanceToSqr(holder) > maxDistance * maxDistance) return false;
 		if (this.entity instanceof Player player) {
 			if (player.isSpectator() || player.isCreative()) return false;
-			return !StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
+			return !StatsProvider.get(player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
 		}
 		return true;
 	}

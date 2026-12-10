@@ -399,7 +399,7 @@ public abstract class AbstractKiProjectile extends Projectile {
             } else {
                 if (!this.level().isClientSide && this.getOwner() instanceof Player ownerPlayer) {
                     float[] mod = { amount };
-                    StatsProvider.get(StatsCapability.INSTANCE, ownerPlayer).ifPresent(stats -> {
+                    StatsProvider.get(ownerPlayer).ifPresent(stats -> {
                         mod[0] *= (float) stats.getKiAttackDamageModifier();
                         double bonusDmg = ownerPlayer.getPersistentData().getDouble("dmz_human_ki_bonus_dmg");
                         if (bonusDmg > 0.0) {
@@ -474,9 +474,9 @@ public abstract class AbstractKiProjectile extends Projectile {
 
     protected static float resolveMajinKiHealBonus(Entity owner, LivingEntity target, float amount) {
         if (!(owner instanceof Player casterPlayer)) return amount;
-        var casterData = StatsProvider.get(StatsCapability.INSTANCE, casterPlayer).resolve().orElse(null);
+        var casterData = StatsProvider.get(casterPlayer).orElse(null);
         var targetData = target instanceof Player targetPlayer
-                ? StatsProvider.get(StatsCapability.INSTANCE, targetPlayer).resolve().orElse(null)
+                ? StatsProvider.get(targetPlayer).orElse(null)
                 : null;
         return (float) com.dragonminez.common.racial.impl.MajinAbsorption.applyKiHealBonus(casterData, targetData, amount);
     }
@@ -570,7 +570,7 @@ public abstract class AbstractKiProjectile extends Projectile {
         if (!this.level().isClientSide && this.getOwner() instanceof net.minecraft.world.entity.player.Player player) {
             String techId = this.getTechniqueId();
             if (techId != null && !techId.isEmpty()) {
-                StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+                StatsProvider.get(player).ifPresent(stats -> {
                     TechniqueData tech = stats.getTechniques().getUnlockedTechniques().get(techId);
                     if (tech instanceof KiAttackData kiAttackData) {
                         if (kiAttackData.getKiType() == KiAttackData.KiType.BARRAGE) {
@@ -594,7 +594,7 @@ public abstract class AbstractKiProjectile extends Projectile {
         if (!(this.getOwner() instanceof Player player)) return;
         String techId = this.getTechniqueId();
         if (techId == null || techId.isEmpty()) return;
-        StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+        StatsProvider.get(player).ifPresent(stats -> {
             TechniqueData tech = stats.getTechniques().getUnlockedTechniques().get(techId);
             if (tech instanceof KiAttackData kiAttackData) {
                 this.applySecondaryEffect(target, kiAttackData, stats);
@@ -616,7 +616,7 @@ public abstract class AbstractKiProjectile extends Projectile {
         double durationMult = ClassPassives.get(casterStats).secondaryDurationMultiplier(casterStats, kiAttack);
         int durationTicks = Math.max(1, (int) Math.round(kiAttack.getSecondaryDuration() * 20 * durationMult));
 
-        var targetStatsOpt = StatsProvider.get(StatsCapability.INSTANCE, living).resolve();
+        var targetStatsOpt = StatsProvider.get(living);
         if (targetStatsOpt.isPresent()) {
             var effects = targetStatsOpt.get().getSecondaryStatEffects();
             if (isBuff && effects.hasOtherActiveBuff(affected.name())) return;
@@ -693,7 +693,7 @@ public abstract class AbstractKiProjectile extends Projectile {
             if (whole > 0) {
                 this.kiDrainAccumulator -= whole;
                 final int drain = whole;
-                StatsProvider.get(StatsCapability.INSTANCE, ownerPlayer)
+                StatsProvider.get(ownerPlayer)
                         .ifPresent(stats -> stats.getResources().removeEnergy(drain));
             }
         }
@@ -875,7 +875,7 @@ public abstract class AbstractKiProjectile extends Projectile {
         if (!this.level().isClientSide && this.getOwner() instanceof ServerPlayer sp) {
             String techId = this.getTechniqueId();
             if (techId != null && !techId.isEmpty()) {
-                StatsProvider.get(StatsCapability.INSTANCE, sp).ifPresent(data -> {
+                StatsProvider.get(sp).ifPresent(data -> {
                     TechniqueData tech = data.getTechniques().getUnlockedTechniques().get(techId);
                     if (tech instanceof KiAttackData kiData) {
                         if ("_cast".equals(suffix) && kiData.getKiType() == KiAttackData.KiType.LASER) return;

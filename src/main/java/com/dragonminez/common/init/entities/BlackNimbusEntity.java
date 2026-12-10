@@ -40,7 +40,7 @@ public class BlackNimbusEntity extends VehicleEntity {
 
     @Override
     protected boolean canBeMountedBy(Player player) {
-        int alignment = StatsProvider.get(StatsCapability.INSTANCE, player)
+        int alignment = StatsProvider.get(player)
                 .map(data -> data.getResources().getAlignment())
                 .orElse(100);
         if (alignment < 67) return true;

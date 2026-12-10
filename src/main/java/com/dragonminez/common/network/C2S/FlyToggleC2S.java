@@ -41,7 +41,7 @@ public class FlyToggleC2S {
             if (player == null) return;
             if (!PacketRateLimiter.allow(player.getUUID(), "flytogglec2s", player.level().getGameTime(), 2)) return;
 
-            StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+            StatsProvider.get(player).ifPresent(data -> {
                 if (data.getStatus().isStunned()) return;
                 Skill flySkill = data.getSkills().getSkill("fly");
                 if (flySkill == null || flySkill.getLevel() <= 0) return;

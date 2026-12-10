@@ -82,7 +82,7 @@ public class KiBlastC2S {
 
 			if (msg.isShooting) {
 				MinigameSessionManager.onPlayerAction(player, "ki blast");
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+				StatsProvider.get(player).ifPresent(data -> {
 					if (ACTIVE_VOLLEYS.containsKey(player.getUUID())) return;
 					if (data.getCooldowns().hasCooldown(Cooldowns.KI_BLAST_CD)) return;
 					if (data.getStatus().isStunned()) return;

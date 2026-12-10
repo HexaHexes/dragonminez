@@ -77,7 +77,7 @@ public final class WorldBossCombatEvents {
 	public static void onPlayerDeath(LivingDeathEvent event) {
 		if (!(event.getEntity() instanceof ServerPlayer player) || player.level().isClientSide) return;
 		if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
-		StatsData stats = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData stats = StatsProvider.get(player).orElse(null);
 		if (stats == null || !WorldBossManager.tryKnockOut(player, stats, event.getSource())) return;
 		event.setCanceled(true);
 		player.setHealth(1.0F);

@@ -22,7 +22,7 @@ public abstract class EntityMixin {
 		Entity self = (Entity) (Object) this;
 		if (!(self instanceof Player player)) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			FormTransition transition = data.getFormTransition();
 			float currentScaleY = transition.isReady()
 					? transition.modelScale(data.getCharacter(), transition.now())[1]

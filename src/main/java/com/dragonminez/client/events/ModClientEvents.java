@@ -102,7 +102,6 @@ import net.minecraftforge.fml.common.Mod;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.glfw.GLFWImage;
 import org.lwjgl.system.MemoryStack;

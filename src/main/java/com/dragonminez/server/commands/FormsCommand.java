@@ -80,7 +80,7 @@ public class FormsCommand {
 		}
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				data.getSkills().setSkillLevel(lowerName, level);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ProgressionSyncS2C(player), player);
 			});
@@ -101,7 +101,7 @@ public class FormsCommand {
 		allForms.addAll(config.getStackSkills());
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				for (String form : allForms) {
 					data.getSkills().setSkillLevel(form, level);
 				}
@@ -129,7 +129,7 @@ public class FormsCommand {
 		}
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (data.getSkills().hasSkill(lowerName)) {
 					data.getSkills().removeSkill(lowerName);
 					NetworkHandler.sendToTrackingEntityAndSelf(new ProgressionSyncS2C(player), player);

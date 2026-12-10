@@ -856,7 +856,7 @@ public class ComboManager {
             user.heal(drain);
             user.getCombatBrain().onAbsorb(drain);
             if (target instanceof ServerPlayer sp) {
-                StatsProvider.get(StatsCapability.INSTANCE, sp).ifPresent(data -> {
+                StatsProvider.get(sp).ifPresent(data -> {
                     double currentEnergy = data.getResources().getCurrentEnergy();
                     data.getResources().setCurrentEnergy((float) Math.max(0, currentEnergy - (data.getMaxEnergy() * 0.05)));
                 });

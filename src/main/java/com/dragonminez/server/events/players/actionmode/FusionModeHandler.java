@@ -36,7 +36,7 @@ public class FusionModeHandler implements IActionModeHandler {
                 player.getBoundingBox().inflate(5.0), p -> p != player);
 
         for (ServerPlayer target : nearby) {
-            StatsProvider.get(StatsCapability.INSTANCE, target).ifPresent(targetData -> {
+            StatsProvider.get(target).ifPresent(targetData -> {
                 if (targetData.getStatus().getSelectedAction() == ActionMode.FUSION && targetData.getResources().getActionCharge() >= 50 && targetData.getStatus().isActionCharging()) {
                     if (data.getResources().getActionCharge() >= 100) {
                         if (FusionLogic.executeMetamoru(player, target, data, targetData)) {

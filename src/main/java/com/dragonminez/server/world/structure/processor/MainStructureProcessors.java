@@ -10,7 +10,6 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.DeferredRegister;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 public class MainStructureProcessors {
 	public static final DeferredRegister<StructureProcessorType<?>> PROCESSORS =

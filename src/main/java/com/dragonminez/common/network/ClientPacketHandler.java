@@ -50,7 +50,7 @@ public class ClientPacketHandler {
 	public static void handleOpenITMenu(List<com.dragonminez.common.network.ITTargetEntry> entries) {
 		var player = Minecraft.getInstance().player;
 		if (player == null) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			var skill = data.getSkills().getSkill("instant_transmission");
 			if (skill == null || skill.getLevel() < 5) return;
 			Minecraft.getInstance().setScreen(new InstantTransmissionScreen(entries, skill.getLevel()));
@@ -92,7 +92,7 @@ public class ClientPacketHandler {
 
 		var entity = clientLevel.getEntity(playerId);
 		if (entity instanceof Player player) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				try {
 					data.load(nbt);
 				} catch (ClassNotFoundException e) {
@@ -110,7 +110,7 @@ public class ClientPacketHandler {
 		if (clientLevel == null) return;
 		if (!(clientLevel.getEntity(playerId) instanceof Player player)) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			CompoundTag groups = new CompoundTag();
 			for (String key : nbt.getAllKeys()) {
 				if (key.equals(StatsDeltaS2C.CHARACTER_PATCH) || key.equals(StatsDeltaS2C.CHARACTER_REMOVED)) continue;
@@ -137,7 +137,7 @@ public class ClientPacketHandler {
 		var clientLevel = Minecraft.getInstance().level;
 		if (clientLevel == null) return;
 		if (clientLevel.getEntity(playerId) instanceof Player player) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> data.getCharacter().getSkinPixels().load(tag));
+			StatsProvider.get(player).ifPresent(data -> data.getCharacter().getSkinPixels().load(tag));
 		}
 	}
 
@@ -145,7 +145,7 @@ public class ClientPacketHandler {
 		var clientLevel = Minecraft.getInstance().level;
 		if (clientLevel == null) return;
 		if (clientLevel.getEntity(playerId) instanceof Player player) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				data.getTechniques().setTechniqueChargePercent(percent);
 				data.getTechniques().setTechniqueCharging(charging);
 			});
@@ -166,7 +166,7 @@ public class ClientPacketHandler {
 	public static void handleOpenRecustomizePacket() {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player != null) {
-			StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+			StatsProvider.get(mc.player).ifPresent(data -> {
 				mc.setScreen(new CharacterCustomizationScreen(null, data.getCharacter()));
 			});
 		}
@@ -293,7 +293,7 @@ public class ClientPacketHandler {
 		if (player == null) return;
 
 		Vec3 knockback = new Vec3(x, y, z);
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (!data.getSkills().isSkillActive("fly")) return;
 			if (data.getStatus().getFlightMode() == Status.FLIGHT_COMBAT) {
 				CombatFlightHandler.injectKnockback(knockback);

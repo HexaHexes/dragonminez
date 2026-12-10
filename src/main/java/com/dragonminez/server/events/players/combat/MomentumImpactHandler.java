@@ -70,7 +70,7 @@ public class MomentumImpactHandler {
 		boolean wasOnGround = player.getPersistentData().getBoolean("dmz_was_grounded");
 		boolean isGrounded = player.onGround();
 
-		boolean isFlying = StatsProvider.get(StatsCapability.INSTANCE, player)
+		boolean isFlying = StatsProvider.get(player)
 				.map(data -> data.getSkills().isSkillActive("fly"))
 				.orElse(false);
 

@@ -176,7 +176,7 @@ public class ConfigMenuScreen extends BaseMenuScreen {
 		if (this.minecraft == null || this.minecraft.player == null) return;
 		if (!ConfigManager.getServerConfig().getDynamicGrowth().isEnabled()) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, this.minecraft.player).ifPresent(data -> {
+		StatsProvider.get(this.minecraft.player).ifPresent(data -> {
 			for (DynamicGrowthStat stat : DynamicGrowthStat.values()) {
 				toggle(Category.GAMEPLAY, "config.dynamicGrowthFor" + stat.key(), data.getDynamicGrowth().isGrowthEnabled(stat), enabled -> {
 					data.getDynamicGrowth().setGrowthEnabled(stat, enabled);
@@ -422,7 +422,7 @@ public class ConfigMenuScreen extends BaseMenuScreen {
 	private static boolean godAuraAllowed() {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return false;
-		return StatsProvider.get(StatsCapability.INSTANCE, mc.player)
+		return StatsProvider.get(mc.player)
 				.map(data -> GlindDivinity.grantsGodAura(data.getCharacter().getRaceName())).orElse(false);
 	}
 

@@ -1397,7 +1397,7 @@ public final class Tournament {
 		}
 
 		public static void setFrozen(ServerPlayer player, boolean frozen) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+			StatsProvider.get(player).ifPresent(stats -> {
 				if (stats.getStatus().isMatchFrozen() == frozen) return;
 				stats.getStatus().setMatchFrozen(frozen);
 				NetworkHandler.sendToPlayer(new ResourceSyncS2C(player), player);
@@ -2061,7 +2061,7 @@ public final class Tournament {
 			int alignment = rewards.alignmentOr(0);
 
 			if (trainingPoints > 0 || alignment != 0) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+				StatsProvider.get(player).ifPresent(data -> {
 					if (trainingPoints > 0) data.getResources().addTrainingPoints(trainingPoints, false);
 					if (alignment != 0) data.getResources().addAlignment(alignment);
 				});

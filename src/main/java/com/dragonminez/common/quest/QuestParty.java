@@ -29,7 +29,7 @@ public final class QuestParty {
 
 	public static PlayerQuestData questData(ServerPlayer player) {
 		if (player == null || StorageManager.isLoadPending(player)) return null;
-		return StatsProvider.get(StatsCapability.INSTANCE, player).resolve()
+		return StatsProvider.get(player)
 				.map(StatsData::getPlayerQuestData).orElse(null);
 	}
 

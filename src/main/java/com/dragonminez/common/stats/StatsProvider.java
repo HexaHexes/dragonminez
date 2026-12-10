@@ -1,63 +1,36 @@
 package com.dragonminez.common.stats;
 
-import com.dragonminez.Env;
-import com.dragonminez.LogUtil;
-import com.dragonminez.Reference;
-import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.common.util.INBTSerializable;
-import net.minecraftforge.common.util.LazyOptional;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-public class StatsProvider implements ICapabilityProvider, INBTSerializable<CompoundTag> {
-    public static final ResourceLocation ID = ResourceLocation.parse(Reference.MOD_ID);
+import java.util.Optional;
+import java.util.ServiceLoader;
 
-    private final StatsData data;
-    private final LazyOptional<StatsData> optional;
+/**
+ * The loader-neutral access point for {@link StatsData} (issue
+ * HexaHexes/dragonminez#111).
+ *
+ * <p>The 2,894 call sites read {@code StatsProvider.get(entity).ifPresent(data -> ...)} —
+ * the same shape they've always used, minus the Forge {@code Capability} token parameter.
+ * The storage mechanism is behind {@link StatsStorage}, discovered per node:
+ * the forge node delegates to the capability system, the fabric node to a UUID-keyed map.
+ */
+public class StatsProvider {
 
-    public StatsProvider(Player player) {
-        this.data = new StatsData(player);
-        this.optional = LazyOptional.of(() -> data);
-    }
+	private static StatsStorage storage;
 
-    @NotNull
-    @Override
-    public <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        if (cap == StatsCapability.INSTANCE) {
-            return this.optional.cast();
-        }
-        return LazyOptional.empty();
-    }
+	/**
+	 * Returns the stats data for the entity, or empty if it hasn't been attached/loaded.
+	 */
+	public static Optional<StatsData> get(Entity entity) {
+		return storage().get(entity);
+	}
 
-    public static @NotNull <T> LazyOptional<T> get(Capability<T> cap, Entity entity) {
-        return entity.getCapability(cap);
-    }
-
-    void invalidate() {
-        this.optional.invalidate();
-    }
-
-    @Override
-    public CompoundTag serializeNBT() {
-        return data.save();
-    }
-
-    @Override
-    public void deserializeNBT(CompoundTag nbt) {
-		try {
-			data.load(nbt);
-		} catch (ClassNotFoundException e) {
-			// Contain it at the boundary: the load already applied what it could and the missing
-			// section keeps its defaults, so rethrowing as a RuntimeException only widened one
-			// bad field into a total player-record failure.
-			LogUtil.error(Env.COMMON, "Player data contained unloadable quest sections: {}", e.getMessage());
+	private static synchronized StatsStorage storage() {
+		if (storage == null) {
+			storage = ServiceLoader.load(StatsStorage.class).findFirst()
+					.orElseThrow(() -> new IllegalStateException(
+							"No StatsStorage on the classpath - the node's glue sources are missing"));
 		}
+		return storage;
 	}
 }
-

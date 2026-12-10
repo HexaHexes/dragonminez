@@ -25,7 +25,6 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.DeferredRegister;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 public class MainStructureTypes {
 	public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES =

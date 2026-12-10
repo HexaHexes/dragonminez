@@ -13,7 +13,6 @@ import net.minecraft.world.level.Level;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.block.Block;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -90,7 +89,7 @@ public class DragonBallSetDefinition {
 	public DragonBallSetAssetDefinition resolveAssetDefinition() { return assetDefinitionId == null ? null : DragonBallDefinitions.getBallSetAsset(assetDefinitionId); }
 	public void setRegisteredBlock(int star, ModHolder<Block> block) { registeredBlocksByStar.put(star, block); }
 	public ModHolder<Block> getRegisteredBlockObjectForStar(int star) { return registeredBlocksByStar.get(star); }
-	public Block getBlockForStar(int star) { ModHolder<Block> registryObject = registeredBlocksByStar.get(star); return registryObject == null ? null : registryObject.get(); }
+	public Block getBlockForStar(int star) { ModHolder<Block> ModHolder = registeredBlocksByStar.get(star); return ModHolder == null ? null : ModHolder.get(); }
 	public Integer getStarForBlock(Block block) {
 		for (Map.Entry<Integer, ModHolder<Block>> entry : registeredBlocksByStar.entrySet()) {
 			if (entry.getValue().get() == block) return entry.getKey();

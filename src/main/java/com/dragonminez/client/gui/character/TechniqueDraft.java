@@ -268,6 +268,6 @@ public class TechniqueDraft {
 	static StatsData localStats() {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return null;
-		return StatsProvider.get(StatsCapability.INSTANCE, mc.player).resolve().orElse(null);
+		return StatsProvider.get(mc.player).orElse(null);
 	}
 }

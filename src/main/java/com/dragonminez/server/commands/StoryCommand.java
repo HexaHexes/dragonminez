@@ -217,7 +217,7 @@ public class StoryCommand {
 		try {
 			ServerPlayer player = targetPlayer != null ? targetPlayer : context.getSource().getPlayerOrException();
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				PlayerQuestData pqd = data.getPlayerQuestData();
 				List<Map.Entry<String, Quest>> quests = new ArrayList<>(QuestRegistry.getAllQuests().entrySet());
 				quests.sort(Map.Entry.comparingByKey(Comparator.naturalOrder()));
@@ -342,7 +342,7 @@ public class StoryCommand {
 
 			int successCount = 0;
 			for (ServerPlayer player : targets) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+				StatsProvider.get(player).ifPresent(stats -> {
 					PlayerQuestData pqd = stats.getPlayerQuestData();
 					int partySize = PartyManager.getAllPartyMembers(player).size();
 					for (Map.Entry<String, Quest> entry : questsToStart) {
@@ -397,7 +397,7 @@ public class StoryCommand {
 
 			int successCount = 0;
 			for (ServerPlayer player : targets) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+				StatsProvider.get(player).ifPresent(stats -> {
 					PlayerQuestData pqd = stats.getPlayerQuestData();
 					for (Map.Entry<String, Quest> entry : questsToFinish) {
 						completeQuest(pqd, entry.getKey(), entry.getValue(), player);
@@ -440,7 +440,7 @@ public class StoryCommand {
 
 			int successCount = 0;
 			for (ServerPlayer player : targets) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+				StatsProvider.get(player).ifPresent(stats -> {
 					PlayerQuestData pqd = stats.getPlayerQuestData();
 					if ("all".equalsIgnoreCase(questKey)) {
 						for (String key : new ArrayList<>(pqd.getAcceptedQuestIds())) {
@@ -496,7 +496,7 @@ public class StoryCommand {
 
 			int successCount = 0;
 			for (ServerPlayer player : targets) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+				StatsProvider.get(player).ifPresent(stats -> {
 					PlayerQuestData pqd = stats.getPlayerQuestData();
 					if ("all".equalsIgnoreCase(questKey)) {
 						for (String acceptedQuestKey : pqd.getAcceptedQuestIds()) {
@@ -551,7 +551,7 @@ public class StoryCommand {
 
 			int successCount = 0;
 			for (ServerPlayer player : targets) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+				StatsProvider.get(player).ifPresent(stats -> {
 					stats.getPlayerQuestData().setTrackedQuestId(questKey);
 					QuestService.syncQuestState(player);
 				});
@@ -590,7 +590,7 @@ public class StoryCommand {
 
 			int successCount = 0;
 			for (ServerPlayer player : targets) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+				StatsProvider.get(player).ifPresent(stats -> {
 					PlayerQuestData pqd = stats.getPlayerQuestData();
 					int partySize = PartyManager.getAllPartyMembers(player).size();
 					String prefix = "all".equalsIgnoreCase(sagaId) ? null : sagaId + ":";
@@ -640,7 +640,7 @@ public class StoryCommand {
 
 			int successCount = 0;
 			for (ServerPlayer player : targets) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+				StatsProvider.get(player).ifPresent(stats -> {
 					PlayerQuestData pqd = stats.getPlayerQuestData();
 					String prefix = "all".equalsIgnoreCase(sagaId) ? null : sagaId + ":";
 					for (Map.Entry<String, Quest> entry : QuestRegistry.getAllQuests().entrySet()) {
@@ -687,7 +687,7 @@ public class StoryCommand {
 
 			int successCount = 0;
 			for (ServerPlayer player : targets) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+				StatsProvider.get(player).ifPresent(stats -> {
 					PlayerQuestData pqd = stats.getPlayerQuestData();
 					if ("all".equalsIgnoreCase(sagaId)) {
 						for (String acceptedQuestKey : pqd.getAcceptedQuestIds()) {
@@ -729,7 +729,7 @@ public class StoryCommand {
 
 	private static int showDifficulty(CommandContext<CommandSourceStack> context, Collection<ServerPlayer> targets) {
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, PartyManager.resolveDifficultyOwner(player)).ifPresent(data ->
+			StatsProvider.get(PartyManager.resolveDifficultyOwner(player)).ifPresent(data ->
 					context.getSource().sendSystemMessage(Component.translatable("command.dragonminez.quest.difficulty.current",
 							player.getName(), difficultyName(data.getPlayerQuestData().getDifficulty()))));
 		}
@@ -750,7 +750,7 @@ public class StoryCommand {
 		for (ServerPlayer player : targets) {
 			ServerPlayer controller = PartyManager.resolveDifficultyOwner(player);
 			if (!handledControllers.add(controller.getUUID())) continue;
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, controller).orElse(null);
+			StatsData data = StatsProvider.get(controller).orElse(null);
 			if (data == null) continue;
 
 			PlayerQuestData pqd = data.getPlayerQuestData();

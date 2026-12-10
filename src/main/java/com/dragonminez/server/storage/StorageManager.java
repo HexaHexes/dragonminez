@@ -177,7 +177,7 @@ public class StorageManager {
 	private static void applyLoadedData(ServerPlayer player, CompoundTag loadedData) {
 		MinecraftForge.EVENT_BUS.post(new DMZEvent.PlayerDataLoadEvent(player, loadedData));
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			try {
 				stats.load(loadedData);
 			} catch (ClassNotFoundException e) {
@@ -202,7 +202,7 @@ public class StorageManager {
 
 		if (pendingLoads.containsKey(player.getUUID()) || failedLoads.contains(player.getUUID())) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			if (!stats.isDataLoaded() && !stats.getStatus().isHasCreatedCharacter()) return;
 			CompoundTag dataToSave = stats.save();
 

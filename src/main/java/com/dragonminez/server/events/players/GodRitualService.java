@@ -581,7 +581,7 @@ public final class GodRitualService {
 	}
 
 	private static StatsData stats(Player player) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		return StatsProvider.get(player).orElse(null);
 	}
 
 	private static void sync(ServerPlayer player) {

@@ -15,7 +15,7 @@ public class ResetStoryWish extends Wish {
 
 	@Override
 	public void grant(ServerPlayer player) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			data.getPlayerQuestData().resetAll();
 			data.getPlayerQuestData().markStoryReset();
 			NetworkHandler.sendToPlayer(new ProgressionSyncS2C(player), player);

@@ -14,7 +14,6 @@ import net.minecraft.world.item.Item;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Items;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.Map;
 import java.util.function.Consumer;

@@ -102,7 +102,7 @@ public class CreateTechniqueC2S {
 			ServerPlayer player = supplier.sender();
 			if (player == null) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (data.getStatus().isFused() || data.getStatus().getFusionPartnerUUID() != null) {
 					player.displayClientMessage(Component.translatable("message.dragonminez.fusion.action_blocked"), true);
 					NetworkHandler.sendToPlayer(new ProgressionSyncS2C(player), player);

@@ -262,7 +262,7 @@ public class QuestNPCEntity extends MastersEntity {
 		if (!this.level().isClientSide && pPlayer instanceof ServerPlayer serverPlayer) {
 			String npcId = getNpcId();
 
-			StatsProvider.get(StatsCapability.INSTANCE, serverPlayer).ifPresent(data -> {
+			StatsProvider.get(serverPlayer).ifPresent(data -> {
 				if (!data.getStatus().isHasCreatedCharacter()) {
 					serverPlayer.displayClientMessage(
 							Component.translatable("gui.dragonminez.lines.generic.createcharacter"), true);

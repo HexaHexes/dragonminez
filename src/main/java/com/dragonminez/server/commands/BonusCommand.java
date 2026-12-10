@@ -37,7 +37,7 @@ public class BonusCommand {
 			ServerPlayer player = ctx.getSource().getPlayerOrException();
 			String stat = StringArgumentType.getString(ctx, "stat").toUpperCase();
 
-			return StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> {
+			return StatsProvider.get(player).map(data -> {
 				CompoundTag tag = data.getBonusStats().save();
 				List<String> bonusNames = new ArrayList<>();
 
@@ -108,7 +108,7 @@ public class BonusCommand {
 
 		for (ServerPlayer player : targets) {
 			final String finalOp = operation;
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (finalStat.equals("ALL")) {
 					for (String s : new String[]{"STR", "SKP", "DEF", "STM", "VIT", "PWR", "ENE"}) data.getBonusStats().addBonus(s, bonusName, finalOp, value, applyMultipliers);
 				} else data.getBonusStats().addBonusSplit(finalStat, bonusName, finalOp, value, applyMultipliers);
@@ -131,7 +131,7 @@ public class BonusCommand {
 		}
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				data.getBonusStats().removeBonusSplit(finalStat, bonusName);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ProgressionSyncS2C(player), player);
 			});
@@ -153,7 +153,7 @@ public class BonusCommand {
 		}
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (finalStat.equals("ALL")) data.getBonusStats().clearAllStats();
 				else data.getBonusStats().clearAllSplit(finalStat);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ProgressionSyncS2C(player), player);

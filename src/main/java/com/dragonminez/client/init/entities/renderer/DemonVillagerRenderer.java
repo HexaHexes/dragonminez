@@ -168,7 +168,7 @@ public class DemonVillagerRenderer<T extends DemonVillagersEntity.Resident> exte
 		}
 
 		private void sync(DemonVillagersEntity.Resident owner) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, this).orElse(null);
+			StatsData data = StatsProvider.get(this).orElse(null);
 			if (data == null) return;
 
 			DemonVillagersEntity.Look look = owner.getLook();

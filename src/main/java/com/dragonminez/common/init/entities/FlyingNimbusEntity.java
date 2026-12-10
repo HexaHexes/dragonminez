@@ -38,7 +38,7 @@ public class FlyingNimbusEntity extends VehicleEntity {
 
     @Override
     protected boolean canBeMountedBy(Player player) {
-        int alignment = StatsProvider.get(StatsCapability.INSTANCE, player)
+        int alignment = StatsProvider.get(player)
                 .map(data -> data.getResources().getAlignment())
                 .orElse(0);
         if (alignment > 66) return true;

@@ -84,7 +84,7 @@ public class NPCActionC2S {
 				return;
 			}
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				boolean shadowDummySpar = "popo".equals(packet.npcName) && packet.actionId == 1;
 
 				if (shadowDummySpar) {

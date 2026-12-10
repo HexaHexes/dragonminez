@@ -164,12 +164,12 @@ public class StatsSyncC2S {
 
 			if (!ConfigManager.isRaceLoaded(msg.raceName)) {
 				LogUtil.warn(com.dragonminez.Env.COMMON, "Rejected StatsSyncC2S from '{}': unknown race '{}'", player.getGameProfile().getName(), msg.raceName);
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data ->
+				StatsProvider.get(player).ifPresent(data ->
 						NetworkHandler.sendToPlayer(new StatsSyncS2C(player), player));
 				return;
 			}
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				var character = data.getCharacter();
 				boolean created = data.getStatus().isHasCreatedCharacter();
 				boolean fullAppearance = !created || ReCustomizeWish.isPending(player);

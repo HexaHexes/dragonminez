@@ -30,7 +30,7 @@ public class FirstPersonManager {
 
 		final float[][] scaling = {{BASE_SCALE, BASE_SCALE, BASE_SCALE}};
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			float[] resolved = FormVisualTransition.modelScale(data);
 			if (resolved != null && resolved.length >= 2) {
 				scaling[0][0] = resolved[0];

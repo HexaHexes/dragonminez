@@ -163,7 +163,6 @@ import net.minecraft.world.phys.HitResult;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.phys.Vec3;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 import org.joml.Vector3f;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
@@ -1748,7 +1747,7 @@ public class AllWorldBossesEntity {
 
         private static boolean eligible(Player player) {
             if (!player.isAlive() || player.isSpectator() || player.isCreative()) return false;
-            return !StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
+            return !StatsProvider.get(player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
         }
 
         private boolean inChamber(Vec3 pos) {
@@ -2336,7 +2335,7 @@ public class AllWorldBossesEntity {
                     victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, COPY_SLOW_AMPLIFIER, false, false, true));
                 }
                 if (this.tickCount % 20 != 0) continue;
-                StatsProvider.get(StatsCapability.INSTANCE, victim).ifPresent(data -> {
+                StatsProvider.get(victim).ifPresent(data -> {
                     float ratio = COPY_DRAIN_RATIO * count;
                     data.getResources().removeEnergy(data.getMaxEnergy() * ratio, false);
                     data.getResources().removeStamina(data.getMaxStamina() * ratio);
@@ -2590,7 +2589,7 @@ public class AllWorldBossesEntity {
             private static void exhaust(ServerPlayer player) {
                 player.removeEffect(MainEffects.STUN.get());
                 player.addEffect(new MobEffectInstance(MainEffects.STUN.get(), EXHAUST_TICKS, 0, false, false, true));
-                StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+                StatsProvider.get(player).ifPresent(data -> {
                     data.getStatus().setStunEffect(true);
                     data.getStatus().setBlocking(false);
                 });
@@ -2871,7 +2870,7 @@ public class AllWorldBossesEntity {
         private void tickLatch() {
             Entity found = this.level().getEntity(this.latchedId());
             if (!(found instanceof ServerPlayer victim) || !victim.isAlive() || ++this.latchTicks > LATCH_TICKS || !HeldVictim.canHold(this, victim)
-                    || StatsProvider.get(StatsCapability.INSTANCE, victim).map(data -> data.getStatus().isKnockedDown()).orElse(false)) {
+                    || StatsProvider.get(victim).map(data -> data.getStatus().isKnockedDown()).orElse(false)) {
                 this.release(found instanceof LivingEntity living ? living : null);
                 return;
             }
@@ -5998,7 +5997,7 @@ public class AllWorldBossesEntity {
             BlockPos anchor = this.getAnchor();
             for (ServerPlayer player : level.players()) {
                 if (player.isCreative() || player.isSpectator() || !player.blockPosition().closerThan(anchor, LEASH_RADIUS)) continue;
-                boolean down = StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
+                boolean down = StatsProvider.get(player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
                 if (!down) {
                     this.downed.remove(player.getUUID());
                 } else if (this.downed.add(player.getUUID())) {

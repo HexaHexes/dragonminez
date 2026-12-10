@@ -46,7 +46,7 @@ public class XenoverseHUD {
 		if (!box.visible() && !HudLayout.isPreview()) return;
 		HudSprites.XenoverseSkin skin = HudSprites.XENOVERSE;
 
-		StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+		StatsProvider.get(mc.player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 
 			HudPlayerState state = HudPlayerState.of(mc.player, data);

@@ -51,7 +51,7 @@ public class UpdateStatC2S {
             ServerPlayer player = ctx.sender();
             if (player == null) return;
 
-            StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+            StatsProvider.get(player).ifPresent(data -> {
                     boolean locked = player.hasEffect(MainEffects.STUN.get()) || data.getStatus().isKiShareLocked();
                     if (locked && (msg.statusKey != StatAction.BLOCK || data.getStatus().isKiShareLocked())) {
                       if (msg.statusKey == StatAction.BLOCK && data.getStatus().isBlocking()) data.getStatus().setBlocking(false);

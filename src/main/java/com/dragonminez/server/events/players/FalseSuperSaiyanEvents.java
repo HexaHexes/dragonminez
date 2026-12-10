@@ -50,7 +50,7 @@ public class FalseSuperSaiyanEvents {
 		DamageSource source = event.getSource();
 
 		if (victim instanceof ServerPlayer hurt) {
-			StatsProvider.get(StatsCapability.INSTANCE, hurt).ifPresent(data -> {
+			StatsProvider.get(hurt).ifPresent(data -> {
 				if (!canGain(hurt, data)) return;
 				double fraction = amount / Math.max(1.0f, hurt.getMaxHealth());
 				if (fraction < cfg.getSignificantDamageTakenRatio()) return;
@@ -59,7 +59,7 @@ public class FalseSuperSaiyanEvents {
 		}
 
 		if (source.getEntity() instanceof ServerPlayer attacker && attacker != victim) {
-			StatsProvider.get(StatsCapability.INSTANCE, attacker).ifPresent(data -> {
+			StatsProvider.get(attacker).ifPresent(data -> {
 				if (!canGain(attacker, data)) return;
 				if (!isWorthyTarget(attacker, victim, event.getAmount(), cfg)) return;
 				double fraction = amount / Math.max(1.0f, victim.getMaxHealth());
@@ -83,7 +83,7 @@ public class FalseSuperSaiyanEvents {
 		GeneralServerConfig.FalseSuperSaiyanConfig cfg = config();
 		if (cfg == null) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			boolean active = FalseSuperSaiyanHelper.isActiveForm(data);
 
 			if (!active && !FalseSuperSaiyanHelper.meetsBaseRequirements(data)) {
@@ -219,7 +219,7 @@ public class FalseSuperSaiyanEvents {
 	@SubscribeEvent
 	public static void onDeath(LivingDeathEvent event) {
 		if (!(event.getEntity() instanceof ServerPlayer player)) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (!FalseSuperSaiyanHelper.isActiveForm(data) && !FalseSuperSaiyanHelper.meetsBaseRequirements(data)) return;
 			data.getResources().setRage(0.0f);
 			data.getStatus().setRageActive(false);

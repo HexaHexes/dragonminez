@@ -19,7 +19,7 @@ public class KiWeaponNode extends AbstractRadialNode {
 		this.type = type;
 		StatsData stats = null;
 		if (Minecraft.getInstance().player != null)
-			stats = StatsProvider.get(StatsCapability.INSTANCE, Minecraft.getInstance().player).orElse(null);
+			stats = StatsProvider.get(Minecraft.getInstance().player).orElse(null);
 
 		if (stats != null) {
 			if (stats.getCharacter().hasActiveStackForm() && stats.getCharacter().getActiveStackFormData() != null) {

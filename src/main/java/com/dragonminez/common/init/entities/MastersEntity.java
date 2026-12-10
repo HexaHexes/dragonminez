@@ -227,7 +227,7 @@ public class MastersEntity extends PathfinderMob implements GeoEntity {
 		if (pHand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
 
 		if (!this.level().isClientSide && pPlayer instanceof ServerPlayer serverPlayer && masterName != null) {
-			StatsProvider.get(StatsCapability.INSTANCE, serverPlayer).ifPresent(data -> {
+			StatsProvider.get(serverPlayer).ifPresent(data -> {
 				if (!data.getStatus().isHasCreatedCharacter()) {
 					serverPlayer.displayClientMessage(
 							Component.translatable("gui.dragonminez.lines.generic.createcharacter"), true);

@@ -37,7 +37,7 @@ public final class GravityStateSync {
 	}
 
 	private static Snapshot build(ServerPlayer player) {
-		double tpGravityMult = StatsProvider.get(StatsCapability.INSTANCE, player)
+		double tpGravityMult = StatsProvider.get(player)
 				.map(StatsData::getTpGravityMultiplier).orElse(1.0);
 		return new Snapshot(
 				(float) GravityLogic.getMachineGravity(player),

@@ -36,7 +36,7 @@ public class DashHandler {
 	}
 
 	public static void handleDash(ServerPlayer player, float xInput, float zInput, boolean isDoubleDash) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 			if (player.hasEffect(MainEffects.STUN.get())) return;
 			if (data.getStatus().isStunned()) return;

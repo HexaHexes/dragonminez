@@ -59,7 +59,7 @@ public class TechniqueHotbarHUD {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.options.renderDebug || mc.player == null) return;
 
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, mc.player).orElse(null);
+		StatsData data = StatsProvider.get(mc.player).orElse(null);
 		if (data == null || !data.getStatus().isHasCreatedCharacter()) return;
 
 		boolean preview = HudLayout.isPreview();

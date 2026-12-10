@@ -90,14 +90,14 @@ public class PartyMenuScreen extends BaseMenuScreen {
 
 	private boolean isInParty() {
 		if (Minecraft.getInstance().player == null) return false;
-		return StatsProvider.get(StatsCapability.INSTANCE, Minecraft.getInstance().player)
+		return StatsProvider.get(Minecraft.getInstance().player)
 				.map(data -> data.getPlayerQuestData().getActivePartyId() != null)
 				.orElse(false);
 	}
 
 	private List<PlayerQuestData.PartyInviteData> pendingInvites() {
 		if (Minecraft.getInstance().player == null) return List.of();
-		return StatsProvider.get(StatsCapability.INSTANCE, Minecraft.getInstance().player)
+		return StatsProvider.get(Minecraft.getInstance().player)
 				.map(data -> data.getPlayerQuestData().getPendingPartyInvites())
 				.orElse(List.of());
 	}
@@ -160,7 +160,7 @@ public class PartyMenuScreen extends BaseMenuScreen {
 						true, true, invite.getPartyId()));
 			}
 		} else if (currentView == View.CREATE) {
-			List<UUID> currentMembers = StatsProvider.get(StatsCapability.INSTANCE, Minecraft.getInstance().player)
+			List<UUID> currentMembers = StatsProvider.get(Minecraft.getInstance().player)
 					.map(data -> data.getPlayerQuestData().getPartyMemberIds())
 					.orElse(List.of());
 			onlinePlayers.sort((p1, p2) -> p1.getProfile().getName().compareToIgnoreCase(p2.getProfile().getName()));
@@ -170,7 +170,7 @@ public class PartyMenuScreen extends BaseMenuScreen {
 				displayList.add(new PartyEntry(p.getProfile().getId(), p.getProfile().getName(), true, false, null));
 			}
 		} else {
-			StatsProvider.get(StatsCapability.INSTANCE, Minecraft.getInstance().player).ifPresent(data -> {
+			StatsProvider.get(Minecraft.getInstance().player).ifPresent(data -> {
 				List<UUID> partyIds = data.getPlayerQuestData().getPartyMemberIds();
 				UUID leaderId = data.getPlayerQuestData().getPartyLeaderId();
 
@@ -283,7 +283,7 @@ public class PartyMenuScreen extends BaseMenuScreen {
 
 	private Difficulty ownDifficulty() {
 		if (Minecraft.getInstance().player == null) return Difficulty.NORMAL;
-		return StatsProvider.get(StatsCapability.INSTANCE, Minecraft.getInstance().player)
+		return StatsProvider.get(Minecraft.getInstance().player)
 				.map(data -> data.getPlayerQuestData().getDifficulty())
 				.orElse(Difficulty.NORMAL);
 	}
@@ -392,7 +392,7 @@ public class PartyMenuScreen extends BaseMenuScreen {
 	private boolean isLocalPartyOwner() {
 		Player player = Minecraft.getInstance().player;
 		if (player == null) return false;
-		return StatsProvider.get(StatsCapability.INSTANCE, player)
+		return StatsProvider.get(player)
 				.map(data -> data.getPlayerQuestData().isPartyOwner(player.getUUID()))
 				.orElse(false);
 	}
@@ -626,7 +626,7 @@ public class PartyMenuScreen extends BaseMenuScreen {
 		}
 
 		if (targetPlayer != null && targetEntry.isOnline()) {
-			StatsProvider.get(StatsCapability.INSTANCE, targetPlayer).ifPresent(data ->
+			StatsProvider.get(targetPlayer).ifPresent(data ->
 					renderStatBlock(graphics, panelX, startY,
 							data.getCharacter().getRaceName(), data.getCharacter().getCharacterClass(), data.getLevel(),
 							data.getStats().getStrength(), data.getStats().getStrikePower(),

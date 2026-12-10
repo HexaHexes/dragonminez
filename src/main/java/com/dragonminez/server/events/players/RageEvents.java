@@ -119,7 +119,7 @@ public class RageEvents {
 		GeneralServerConfig.RageConfig cfg = config();
 		if (cfg == null) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			var resources = data.getResources();
 			var status = data.getStatus();
 
@@ -211,7 +211,7 @@ public class RageEvents {
 	@SubscribeEvent
 	public static void onDeath(LivingDeathEvent event) {
 		if (!(event.getEntity() instanceof ServerPlayer player)) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			data.getResources().setRage(0.0f);
 			data.getStatus().setRageActive(false);
 		});
@@ -232,7 +232,7 @@ public class RageEvents {
 	}
 
 	private static void withMutant(ServerPlayer player, java.util.function.Consumer<StatsData> action) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (MutantManager.isMutant(data) && data.getStatus().isHasCreatedCharacter()) action.accept(data);
 		});
 	}

@@ -45,7 +45,7 @@ public final class PlayerRead {
 
     public static PlayerRead of(LivingEntity entity) {
         if (!(entity instanceof ServerPlayer sp)) return NONE;
-        StatsData data = StatsProvider.get(StatsCapability.INSTANCE, sp).resolve().orElse(null);
+        StatsData data = StatsProvider.get(sp).orElse(null);
         if (data == null) return NONE;
         boolean casting = data.getTechniques().isTechniqueCharging();
         KiAttackData.KiType chargingType = TechniqueDispatcher.getChargingKiType(data);

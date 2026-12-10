@@ -23,7 +23,7 @@ public class KiReserveHUD {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.options.renderDebug || mc.player == null) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+		StatsProvider.get(mc.player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 			boolean applicable = "frostdemon".equalsIgnoreCase(data.getCharacter().getRaceName());
 

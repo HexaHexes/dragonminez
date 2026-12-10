@@ -35,7 +35,7 @@ public class AttributesReward extends QuestReward {
 	public void giveReward(ServerPlayer player, double rewardMultiplier) {
 		int scaled = scaledAmount(rewardMultiplier);
 		if (scaled <= 0) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> data.grantAttributeReward(scaled));
+		StatsProvider.get(player).ifPresent(data -> data.grantAttributeReward(scaled));
 	}
 
 	@Override

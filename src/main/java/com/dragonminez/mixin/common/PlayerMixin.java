@@ -54,7 +54,7 @@ public abstract class PlayerMixin implements Player_DMZ, PlayerAttackProperties 
 	private float dragonminez$floorAttackDamageForDmz(float attackDamage) {
 		if (attackDamage > 0.0F) return attackDamage;
 		Player self = (Player) (Object) this;
-		boolean created = StatsProvider.get(StatsCapability.INSTANCE, self)
+		boolean created = StatsProvider.get(self)
 				.map(data -> data.getStatus().isHasCreatedCharacter())
 				.orElse(false);
 		return created ? 0.1F : attackDamage;

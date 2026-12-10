@@ -40,7 +40,7 @@ public final class NotificationFeeds {
 	private static NotificationHUD.Content tutorialHint() {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.screen != null || !TutorialManager.isEnabled()) return null;
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, mc.player).orElse(null);
+		StatsData data = StatsProvider.get(mc.player).orElse(null);
 		if (data == null || !data.isDataLoaded() || data.getStatus().isHasCreatedCharacter()) return null;
 		Component key = KeyBinds.STATS_MENU.getTranslatedKeyMessage().copy().withStyle(ChatFormatting.BOLD);
 		return NotificationHUD.Content.of(
@@ -53,7 +53,7 @@ public final class NotificationFeeds {
 	private static NotificationHUD.Content trackedQuest() {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return null;
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, mc.player).orElse(null);
+		StatsData data = StatsProvider.get(mc.player).orElse(null);
 		if (data == null) return null;
 
 		PlayerQuestData pqd = data.getPlayerQuestData();

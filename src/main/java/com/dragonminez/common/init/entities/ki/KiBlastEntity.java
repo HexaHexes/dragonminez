@@ -274,7 +274,7 @@ public class KiBlastEntity extends AbstractKiProjectile {
     private float soulPunisherDamage(Entity target, float baseDamage) {
         boolean reduced = false;
         if (target instanceof Player targetPlayer) {
-            var resolved = StatsProvider.get(StatsCapability.INSTANCE, targetPlayer).resolve();
+            var resolved = StatsProvider.get(targetPlayer);
             if (resolved.isPresent() && resolved.get().getResources().getAlignment() >= 41) reduced = true;
         }
         if (!reduced && this.getOwner() instanceof Player ownerPlayer
@@ -287,7 +287,7 @@ public class KiBlastEntity extends AbstractKiProjectile {
     private static boolean isPurifiable(LivingEntity target) {
         if (target instanceof DBSagasEntity) return true;
         if (!(target instanceof Player player)) return false;
-        return StatsProvider.get(StatsCapability.INSTANCE, player).resolve()
+        return StatsProvider.get(player)
                 .map(data -> AlignmentBand.fromValue(data.getResources().getAlignment()) == AlignmentBand.EVIL)
                 .orElse(false);
     }

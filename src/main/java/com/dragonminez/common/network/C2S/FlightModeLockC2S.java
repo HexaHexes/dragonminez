@@ -30,7 +30,7 @@ public class FlightModeLockC2S {
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "flightmodelockc2s", player.level().getGameTime(), 2)) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (!data.getStatus().isHasCreatedCharacter() || data.getStatus().isStunned()) return;
 
 				Skill fly = data.getSkills().getSkill("fly");

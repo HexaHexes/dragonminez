@@ -734,7 +734,7 @@ public final class PartyManager {
     }
 
     private static StatsData getStatsData(Player player) {
-        return StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+        return StatsProvider.get(player).orElse(null);
     }
 
     public static class PendingInvite {

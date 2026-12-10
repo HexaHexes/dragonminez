@@ -771,7 +771,7 @@ public class SagaZFightersEntity {
         }
 
         private static boolean hasEvilAlignment(Player player) {
-            StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+            StatsData data = StatsProvider.get(player).orElse(null);
             if (data == null) return false;
 
             return AlignmentBand.fromValue(data.getResources().getAlignment()) == AlignmentBand.EVIL;

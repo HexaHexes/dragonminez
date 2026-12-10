@@ -68,7 +68,7 @@ public class TechCommand {
 		ServerPlayer player = ctx.getSource().getPlayer();
 		if (player == null) return builder.buildFuture();
 		java.util.List<String> ids = new java.util.ArrayList<>();
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data ->
+		StatsProvider.get(player).ifPresent(data ->
 				ids.addAll(data.getTechniques().getUnlockedTechniques().keySet()));
 		return SharedSuggestionProvider.suggest(ids, builder);
 	};
@@ -127,7 +127,7 @@ public class TechCommand {
 		}
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				TechniqueData technique = createTechnique(id);
 				if (technique != null) data.getTechniques().unlockTechnique(technique);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ProgressionSyncS2C(player), player);
@@ -150,7 +150,7 @@ public class TechCommand {
 		}
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				var techniques = data.getTechniques();
 				for (String id : ids) {
 					if (techniques.getUnlockedTechniques().containsKey(id)) continue;
@@ -177,7 +177,7 @@ public class TechCommand {
 		}
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				var techniques = data.getTechniques();
 				for (String id : ids) techniques.removeTechnique(id);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ProgressionSyncS2C(player), player);
@@ -204,7 +204,7 @@ public class TechCommand {
 		}
 
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				var techniques = data.getTechniques();
 				techniques.getUnlockedTechniques().remove(id);
 				String[] slots = techniques.getEquippedSlots();
@@ -228,7 +228,7 @@ public class TechCommand {
 
 		AtomicInteger applied = new AtomicInteger();
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				var tech = data.getTechniques().getUnlockedTechniques().get(techniqueId);
 				if (tech == null) return;
 				switch (mode) {

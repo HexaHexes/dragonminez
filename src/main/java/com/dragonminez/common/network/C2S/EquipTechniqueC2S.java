@@ -36,7 +36,7 @@ public class EquipTechniqueC2S {
 				supplier.enqueueWork(() -> {
 			ServerPlayer player = supplier.sender();
 			if (player != null) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+				StatsProvider.get(player).ifPresent(data -> {
 					boolean lockedSlot = data.getTechniques().isFormLoadoutActive()
 							&& slotIndex < Techniques.FORM_LOADOUT_SIZE;
 					boolean raceLocked = techniqueId != null && !techniqueId.isEmpty()

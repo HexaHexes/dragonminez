@@ -14,7 +14,6 @@ import net.minecraftforge.registries.DeferredRegister;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.ForgeRegistries;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 public class MainRecipes {
 	public static final ModHolder<RecipeSerializer<KikonoRecipe>> KIKONO_SERIALIZER =

@@ -144,7 +144,7 @@ public class GumBindEntity extends Entity implements GeoEntity {
 
 	private static double battlePowerOf(LivingEntity entity) {
 		if (entity instanceof Player player) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData data = StatsProvider.get(player).orElse(null);
 			if (data != null) return data.getBattlePowerExact();
 		}
 		if (entity instanceof IBattlePower battlePower) return battlePower.getBattlePower();
@@ -262,14 +262,14 @@ public class GumBindEntity extends Entity implements GeoEntity {
 		if (victim.distanceToSqr(this) > LEASH_DISTANCE * LEASH_DISTANCE) return false;
 		if (victim instanceof Player player) {
 			if (player.isCreative() || player.isSpectator()) return false;
-			return !StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
+			return !StatsProvider.get(player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
 		}
 		return true;
 	}
 
 	private void lock(LivingEntity victim) {
 		if (victim instanceof ServerPlayer player) {
-			boolean locked = StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> data.getStatus().isStrikeLocked()).orElse(true);
+			boolean locked = StatsProvider.get(player).map(data -> data.getStatus().isStrikeLocked()).orElse(true);
 			if (!locked) {
 				StrikeAttackHandler.setStrikeLocked(player, true);
 				this.pose(player);

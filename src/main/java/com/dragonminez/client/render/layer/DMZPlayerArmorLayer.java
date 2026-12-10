@@ -72,7 +72,7 @@ public class DMZPlayerArmorLayer<T extends AbstractClientPlayer & GeoAnimatable>
         if (!(stack.getItem() instanceof ArmorItem) && !(stack.getItem() instanceof DbzArmorItem)) return null;
         if (!stack.canEquip(slot, animatable) && !(stack.getItem() instanceof DbzArmorItem)) return null;
 
-        StatsData stats = StatsProvider.get(StatsCapability.INSTANCE, animatable).orElse(null);
+        StatsData stats = StatsProvider.get(animatable).orElse(null);
         if (stats != null) {
             var character = stats.getCharacter();
             String race = character.getRaceName().toLowerCase();

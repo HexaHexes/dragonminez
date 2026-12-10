@@ -47,7 +47,7 @@ public class InstantTransmissionTravelC2S {
 			ServerPlayer player = ctx.sender();
 			if (player == null) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (data.getStatus().isStunned()) return;
 				int skillLevel = data.getSkills().getSkillLevel("instant_transmission");
 				if (skillLevel < 5) return;

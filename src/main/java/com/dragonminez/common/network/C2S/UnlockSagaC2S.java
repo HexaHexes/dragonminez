@@ -36,7 +36,7 @@ public class UnlockSagaC2S {
 			Saga saga = QuestRegistry.getSaga(sagaId);
 			if (saga == null) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+			StatsProvider.get(player).ifPresent(stats -> {
 				PlayerQuestData pqd = stats.getPlayerQuestData();
 				if (pqd.isSagaLocked(sagaId)) {
 					pqd.setSagaUnlocked(sagaId, true);

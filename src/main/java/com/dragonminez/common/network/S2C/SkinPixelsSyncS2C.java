@@ -23,7 +23,7 @@ public class SkinPixelsSyncS2C {
 	public SkinPixelsSyncS2C(ServerPlayer player) {
 		this.playerId = player.getId();
 		CompoundTag pixels = new CompoundTag();
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> pixels.merge(data.getCharacter().getSkinPixels().save()));
+		StatsProvider.get(player).ifPresent(data -> pixels.merge(data.getCharacter().getSkinPixels().save()));
 		this.tag = pixels;
 	}
 

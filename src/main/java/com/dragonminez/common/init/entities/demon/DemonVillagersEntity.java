@@ -87,7 +87,6 @@ import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;

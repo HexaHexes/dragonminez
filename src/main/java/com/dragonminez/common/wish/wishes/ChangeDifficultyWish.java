@@ -15,7 +15,7 @@ public class ChangeDifficultyWish extends Wish {
 
 	@Override
 	public void grant(ServerPlayer player) {
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			data.getPlayerQuestData().requestDifficultyReselect();
 			NetworkHandler.sendToPlayer(new ProgressionSyncS2C(player), player);
 		});

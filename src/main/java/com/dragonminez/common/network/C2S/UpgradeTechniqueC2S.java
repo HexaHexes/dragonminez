@@ -38,7 +38,7 @@ public class UpgradeTechniqueC2S {
 				supplier.enqueueWork(() -> {
 			ServerPlayer player = supplier.sender();
 			if (player != null) {
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+				StatsProvider.get(player).ifPresent(data -> {
 					TechniqueData tech = data.getTechniques().getUnlockedTechniques().get(techniqueId);
 					boolean raceLocked = !ConfigManager.getSkillsConfig().isSkillAllowedForRace(techniqueId, data.getCharacter().getRaceName(), data.getStatus().isAndroidUpgraded());
 					if (tech != null && !raceLocked) {

@@ -55,7 +55,7 @@ public final class KiShareVisuals {
 		ClientLevel level = mc.level;
 		if (level == null || mc.isPaused()) return;
 		for (Player player : level.players()) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData data = StatsProvider.get(player).orElse(null);
 			if (data == null) continue;
 			if (data.getStatus().getGodRitualRole() == Status.GOD_RITUAL_DONOR) {
 				faceRitualCenter(mc, player, data);
@@ -152,7 +152,7 @@ public final class KiShareVisuals {
 		}
 
 		Player next = donors.get((index + 1) % donors.size());
-		StatsData nextData = StatsProvider.get(StatsCapability.INSTANCE, next).orElse(null);
+		StatsData nextData = StatsProvider.get(next).orElse(null);
 		if (nextData == null) return;
 		Vec3 meeting = KiSharePose.meetingPoint(donor, next, data, 1.0f);
 		boolean donorRight = isOnRight(donor, meeting);
@@ -209,7 +209,7 @@ public final class KiShareVisuals {
 		float[] own = auraColor(data);
 		FormConfig.FormData target = GodRitualHelper.formData();
 		if (ring.center() == null || target == null || target.getRgbAuraColor() == null) return own;
-		StatsData centerData = StatsProvider.get(StatsCapability.INSTANCE, ring.center()).orElse(null);
+		StatsData centerData = StatsProvider.get(ring.center()).orElse(null);
 		float progress = centerData != null ? Mth.clamp(centerData.getResources().getActionCharge() / 100.0f, 0.0f, 1.0f) : 0.0f;
 		float[] god = target.getRgbAuraColor();
 		return new float[]{Mth.lerp(progress, own[0], god[0]), Mth.lerp(progress, own[1], god[1]), Mth.lerp(progress, own[2], god[2])};

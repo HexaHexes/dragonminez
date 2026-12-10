@@ -102,7 +102,7 @@ public class DMZRacePartsLayer<T extends AbstractClientPlayer & GeoAnimatable> e
 
 	@Override
 	public void render(PoseStack poseStack, T animatable, BakedGeoModel playerModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, animatable).orElse(new StatsData(animatable));
+		var stats = StatsProvider.get(animatable).orElse(new StatsData(animatable));
 
 		int playerId = animatable.getId();
 		long gameTime = animatable.level().getGameTime();
@@ -123,7 +123,7 @@ public class DMZRacePartsLayer<T extends AbstractClientPlayer & GeoAnimatable> e
 		if (!"head".equals(anchor) && !"body".equals(anchor) && !isLimb) return;
 
 		if (!HeadPortraitRenderer.isActive() && FirstPersonManager.shouldRenderFirstPerson(animatable)) {
-			var stats = StatsProvider.get(StatsCapability.INSTANCE, animatable).orElse(new StatsData(animatable));
+			var stats = StatsProvider.get(animatable).orElse(new StatsData(animatable));
 			if ("body".equals(anchor) && !animatable.isSpectator() && stats.getStatus().isHasCreatedCharacter()) {
 				boolean isOozaru = stats.getCharacter().getActiveForm() != null && stats.getCharacter().getActiveForm().contains("ozaru");
 				if (!isOozaru && stats.getStatus().getKatanaCount() > 0) {
@@ -143,7 +143,7 @@ public class DMZRacePartsLayer<T extends AbstractClientPlayer & GeoAnimatable> e
 			return;
 		}
 
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, animatable).orElse(new StatsData(animatable));
+		var stats = StatsProvider.get(animatable).orElse(new StatsData(animatable));
 		float alpha = animatable.isSpectator() ? 0.15f : 1.0f;
 
 		if (isLimb) {
@@ -396,7 +396,7 @@ public class DMZRacePartsLayer<T extends AbstractClientPlayer & GeoAnimatable> e
 		if (bones.isEmpty()) return;
 		if (!isLimb && !HeadPortraitRenderer.isActive() && FirstPersonManager.shouldRenderFirstPerson(animatable)) return;
 
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, animatable).orElse(new StatsData(animatable));
+		var stats = StatsProvider.get(animatable).orElse(new StatsData(animatable));
 		float alpha = animatable.isSpectator() ? 0.15f : 1.0f;
 		FormConfig.FormData tintForm = DMZSkinLayer.resolveTintForm(stats);
 		float[] formTint = tintForm != null ? tintForm.getRgbTintColor() : null;
@@ -604,7 +604,7 @@ public class DMZRacePartsLayer<T extends AbstractClientPlayer & GeoAnimatable> e
 		boolean hasPothalaRight = hasPothalaPair || headTechId.contains("pothala_right");
 		boolean hasPothalaLeft = hasPothalaPair || headTechId.contains("pothala_left");
 
-		var statsCap = StatsProvider.get(StatsCapability.INSTANCE, animatable);
+		var statsCap = StatsProvider.get(animatable);
 		var stats = statsCap.orElse(new StatsData(animatable));
 
 		boolean isFused = stats.getStatus().isFused() && stats.getStatus().getFusionType().equalsIgnoreCase("POTHALA");
@@ -742,7 +742,7 @@ public class DMZRacePartsLayer<T extends AbstractClientPlayer & GeoAnimatable> e
 		// Plain item renderers hide the sheath/holster bone, so a back-carried weapon drawn
 		// as a plain item shows no sheath. This method draws the sheathed state DragonMineZ's
 		// own model carries.
-		var statsCap = StatsProvider.get(StatsCapability.INSTANCE, animatable);
+		var statsCap = StatsProvider.get(animatable);
 		var stats = statsCap.orElse(new StatsData(animatable));
 
 		if (!stats.getStatus().isHasCreatedCharacter()) return;

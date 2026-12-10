@@ -28,7 +28,7 @@ public class BoneVisibilityHandler {
 
 	public static void updateVisibility(BakedGeoModel model, AbstractClientPlayer player, GeoRenderLayer<?> renderLayer) {
 		FusionOriginBones.reveal(model);
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		var stats = StatsProvider.get(player).orElse(null);
 		if (stats == null) return;
 
 		if (com.dragonminez.client.render.effects.DimensionalFistEffect.isRenderingArm()) {

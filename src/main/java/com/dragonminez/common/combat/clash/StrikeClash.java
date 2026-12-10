@@ -53,7 +53,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.fml.common.Mod;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -87,7 +86,7 @@ public final class StrikeClash implements BeamClashManager.ExternalClash {
 	private static final String POSE_ANIM = "skp.strike_clash";
 
 	@SuppressWarnings("unchecked")
-	private static final ModHolder<SoundEvent>[] PUNCH_SOUNDS = new RegistryObject[]{
+	private static final ModHolder<SoundEvent>[] PUNCH_SOUNDS = new ModHolder[]{
 			MainSounds.GOLPE1, MainSounds.GOLPE2, MainSounds.GOLPE3,
 			MainSounds.GOLPE4, MainSounds.GOLPE5, MainSounds.GOLPE6
 	};
@@ -257,7 +256,7 @@ public final class StrikeClash implements BeamClashManager.ExternalClash {
 
 	private static double power(LivingEntity entity) {
 		if (entity instanceof ServerPlayer player) {
-			return StatsProvider.get(StatsCapability.INSTANCE, player)
+			return StatsProvider.get(player)
 					.map(stats -> stats.getMeleeDamage() + stats.getStrikeDamage())
 					.orElse(1.0);
 		}
@@ -267,7 +266,7 @@ public final class StrikeClash implements BeamClashManager.ExternalClash {
 
 	private static int auraColor(LivingEntity entity) {
 		if (entity instanceof ServerPlayer player) {
-			return StatsProvider.get(StatsCapability.INSTANCE, player).map(stats -> {
+			return StatsProvider.get(player).map(stats -> {
 				float[] rgb = stats.getCharacter().getActiveRgbAuraColor();
 				return ColorUtils.rgbToInt(rgb[0], rgb[1], rgb[2]);
 			}).orElse(0xFFFFFF);
@@ -278,7 +277,7 @@ public final class StrikeClash implements BeamClashManager.ExternalClash {
 
 	private void enter(Side side) {
 		if (side.entity() instanceof ServerPlayer player) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> stats.getStatus().setAuraActive(true));
+			StatsProvider.get(player).ifPresent(stats -> stats.getStatus().setAuraActive(true));
 			StrikeAttackHandler.setStrikeLocked(player, true);
 			player.connection.teleport(side.anchor().x, side.anchor().y, side.anchor().z, side.yaw(), 0.0F);
 			NetworkHandler.sendToPlayer(new StrikeClashHoldS2C(true, side.anchor().x, side.anchor().y, side.anchor().z, side.yaw()), player);
@@ -490,7 +489,7 @@ public final class StrikeClash implements BeamClashManager.ExternalClash {
 		if (side.entity() instanceof ServerPlayer player) {
 			NetworkHandler.sendToPlayer(StrikeClashHoldS2C.release(), player);
 			NetworkHandler.sendToPlayer(BeamClashStateS2C.inactive(0), player);
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> stats.getStatus().setAuraActive(false));
+			StatsProvider.get(player).ifPresent(stats -> stats.getStatus().setAuraActive(false));
 			StrikeAttackHandler.setStrikeLocked(player, false);
 			NetworkHandler.sendToTrackingEntityAndSelf(new TriggerAnimationS2C(player.getUUID(),
 					TriggerAnimationS2C.AnimationType.KI_ANIMATION_STOP, 0, -1, ""), player);

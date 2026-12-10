@@ -24,7 +24,7 @@ public class ResourceSyncS2C implements StatsGroupsPacket {
 	public ResourceSyncS2C(ServerPlayer player) {
 		this.playerId = player.getId();
 		this.nbt = new CompoundTag();
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			this.nbt.put("Resources", data.getResources().save());
 			this.nbt.put("Status", data.getStatus().save());
 		});

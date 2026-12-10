@@ -46,7 +46,7 @@ public final class RacialCapture {
 		if (target.getHealth() > maxDmg) return false;
 
 		if (target instanceof ServerPlayer targetPlayer) {
-			return StatsProvider.get(StatsCapability.INSTANCE, targetPlayer)
+			return StatsProvider.get(targetPlayer)
 					.map(targetData -> targetData.getLevel() < playerData.getLevel())
 					.orElse(false);
 		}
@@ -77,7 +77,7 @@ public final class RacialCapture {
 	public static boolean forcesKnockdown(Entity attacker) {
 		if (!(attacker instanceof ServerPlayer player)) return false;
 
-		return StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> {
+		return StatsProvider.get(player).map(data -> {
 			GeneralServerConfig.RacialSkillsConfig racial = ConfigManager.getServerConfig().getRacialSkills();
 			if (!racial.getEnableRacialSkills()) return false;
 			if (data.getStatus().getSelectedAction() != ActionMode.RACIAL) return false;

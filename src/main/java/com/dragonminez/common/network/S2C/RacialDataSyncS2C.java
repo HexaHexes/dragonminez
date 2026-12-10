@@ -27,7 +27,7 @@ public class RacialDataSyncS2C implements StatsGroupsPacket {
 	public RacialDataSyncS2C(ServerPlayer player) {
 		this.playerId = player.getId();
 		this.nbt = new CompoundTag();
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> this.nbt.put("RacialData", data.getRacialData().save()));
+		StatsProvider.get(player).ifPresent(data -> this.nbt.put("RacialData", data.getRacialData().save()));
 	}
 
 	public RacialDataSyncS2C(int playerId, CompoundTag nbt) {
@@ -65,7 +65,7 @@ public class RacialDataSyncS2C implements StatsGroupsPacket {
 
 		var entity = clientLevel.getEntity(msg.playerId);
 		if (entity instanceof Player player) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (msg.nbt.contains("RacialData")) data.getRacialData().load(msg.nbt.getCompound("RacialData"));
 			});
 		}

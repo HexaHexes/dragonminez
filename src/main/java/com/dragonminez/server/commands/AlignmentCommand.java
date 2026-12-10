@@ -51,7 +51,7 @@ public class AlignmentCommand {
 	private static int setAlignment(CommandSourceStack source, Collection<ServerPlayer> targets, int amount) {
 		boolean log = ConfigManager.getServerConfig().getGameplay().getCommandOutputOnConsole();
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				data.getResources().setAlignment(amount);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ResourceSyncS2C(player), player);
 			});
@@ -67,7 +67,7 @@ public class AlignmentCommand {
 	private static int addAlignment(CommandSourceStack source, Collection<ServerPlayer> targets, int amount) {
 		boolean log = ConfigManager.getServerConfig().getGameplay().getCommandOutputOnConsole();
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				data.getResources().addAlignment(amount);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ResourceSyncS2C(player), player);
 			});
@@ -83,7 +83,7 @@ public class AlignmentCommand {
 	private static int removeAlignment(CommandSourceStack source, Collection<ServerPlayer> targets, int amount) {
 		boolean log = ConfigManager.getServerConfig().getGameplay().getCommandOutputOnConsole();
 		for (ServerPlayer player : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				data.getResources().removeAlignment(amount);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ResourceSyncS2C(player), player);
 			});

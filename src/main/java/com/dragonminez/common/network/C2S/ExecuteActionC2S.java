@@ -64,7 +64,7 @@ public class ExecuteActionC2S {
 			if (player != null) {
 				if (player.hasEffect(MainEffects.STUN.get())) return;
 				if (!PacketRateLimiter.allow(player.getUUID(), "execute_action_" + action.name(), player.level().getGameTime(), 2)) return;
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+				StatsProvider.get(player).ifPresent(data -> {
 					if (data.getStatus().isKnockedDown() || data.getStatus().isMatchFrozen() || data.getStatus().isInGodRitual()) return;
 					boolean needsSync = false;
 					switch (action) {

@@ -45,7 +45,7 @@ public class FlightModeC2S {
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "flightmodec2s", player.level().getGameTime(), 2)) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (!data.getStatus().isHasCreatedCharacter()) return;
 				if (data.getStatus().isStunned()) return;
 

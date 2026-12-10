@@ -162,12 +162,12 @@ public class CreateCharacterC2S {
 
 			if (!ConfigManager.isRaceLoaded(msg.raceName)) {
 				LogUtil.warn(Env.COMMON, "Rejected CreateCharacterC2S from '{}': unknown race '{}'", player.getGameProfile().getName(), msg.raceName);
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data ->
+				StatsProvider.get(player).ifPresent(data ->
 						NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player));
 				return;
 			}
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (!data.getStatus().isHasCreatedCharacter()) {
 					if (msg.customHair != null) HairSanitizer.sanitizeAndLog(msg.customHair, HairStyleSlot.BASE, player.getGameProfile().getName());
 					Character previous = data.getCharacter();

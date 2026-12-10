@@ -63,7 +63,7 @@ public class BabaReturnTimerHUD {
 			multiplier = PREVIEW_MULTIPLIER;
 			active = true;
 		} else {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, mc.player).orElse(null);
+			StatsData data = StatsProvider.get(mc.player).orElse(null);
 			active = data != null && data.getStatus().isHasCreatedCharacter() && BabaReviveService.isTempReviveActive(data);
 			if (active) {
 				targetSeconds = data.getStatus().getTempReturnTimer() / 20;

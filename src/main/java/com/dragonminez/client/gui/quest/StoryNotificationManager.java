@@ -62,7 +62,7 @@ public final class StoryNotificationManager {
 		if (progress < 0 || required < 0) {
 			final int[] fallbackProgress = {0};
 			final int[] fallbackRequired = {objective.getRequired()};
-			StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+			StatsProvider.get(mc.player).ifPresent(data -> {
 				fallbackProgress[0] = data.getPlayerQuestData().getObjectiveProgress(message.getQuestId(), idx);
 				fallbackRequired[0] = quest.getObjectiveRequired(data.getPlayerQuestData(), message.getQuestId(), idx);
 			});

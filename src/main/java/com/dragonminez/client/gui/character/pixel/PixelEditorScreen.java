@@ -395,7 +395,7 @@ public class PixelEditorScreen extends ScaledScreen {
 		baseTexture = null;
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (player == null) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> SkinGathererProvider.INSTANCE.gatherBodyLayers(player, stats, 0.0f, (texture, color) -> {
+		StatsProvider.get(player).ifPresent(stats -> SkinGathererProvider.INSTANCE.gatherBodyLayers(player, stats, 0.0f, (texture, color) -> {
 			if (baseTexture == null) baseTexture = texture;
 		}));
 	}
@@ -807,7 +807,7 @@ public class PixelEditorScreen extends ScaledScreen {
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (player == null) return null;
 		ReferenceSink sink = new ReferenceSink(res);
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> SkinGathererProvider.INSTANCE.gatherBodyLayers(player, stats, 0.0f, sink));
+		StatsProvider.get(player).ifPresent(stats -> SkinGathererProvider.INSTANCE.gatherBodyLayers(player, stats, 0.0f, sink));
 		referenceColors = sink.colors();
 		referenceRes = res;
 		return referenceColors;
@@ -1709,7 +1709,7 @@ public class PixelEditorScreen extends ScaledScreen {
 
 	private static float visualScale(LivingEntity player) {
 		float[] visual = {0.9375f};
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(stats -> {
+		StatsProvider.get(player).ifPresent(stats -> {
 			Float[] resolved = stats.getCharacter().getResolvedModelScaling();
 			float scaleX = resolved != null && resolved.length > 0 && resolved[0] != null && resolved[0] > 0.0f ? resolved[0] : 0.9375f;
 			float scaleY = resolved != null && resolved.length > 1 && resolved[1] != null && resolved[1] > 0.0f ? resolved[1] : 0.9375f;

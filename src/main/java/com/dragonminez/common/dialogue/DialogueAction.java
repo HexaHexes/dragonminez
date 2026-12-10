@@ -37,10 +37,10 @@ public class DialogueAction {
 	/** Executes this action. OPEN_QUESTS is handled by DialogueService, not here. */
 	public void execute(ServerPlayer player) {
 		switch (type) {
-			case ALIGNMENT -> StatsProvider.get(StatsCapability.INSTANCE, player)
+			case ALIGNMENT -> StatsProvider.get(player)
 					.ifPresent(data -> data.getResources().addAlignment(amount));
 			case TPS -> {
-				if (amount > 0) StatsProvider.get(StatsCapability.INSTANCE, player)
+				if (amount > 0) StatsProvider.get(player)
 						.ifPresent(data -> data.getResources().addTrainingPoints(amount, false));
 			}
 			case COMMAND -> {

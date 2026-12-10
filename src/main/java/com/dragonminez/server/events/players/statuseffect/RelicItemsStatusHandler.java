@@ -145,7 +145,7 @@ public class RelicItemsStatusHandler implements IStatusEffectHandler {
 	}
 
 	private static boolean knockOffDemonEye(ServerPlayer player) {
-		var inventory = CuriosApi.getCuriosInventory(player).resolve().orElse(null);
+		var inventory = CuriosApi.getCuriosInventory(player).orElse(null);
 		if (inventory == null) return false;
 		var handler = inventory.getCurios().get("head_tech");
 		if (handler == null) return false;

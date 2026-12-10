@@ -256,12 +256,12 @@ public class PlayerAttackHelper {
     }
 
     public static boolean canAttack(Player player) {
-        var stats = StatsProvider.get(StatsCapability.INSTANCE, player).resolve().orElse(null);
+        var stats = StatsProvider.get(player).orElse(null);
         return stats == null || (!stats.getStatus().isKnockedDown() && !stats.getStatus().isKiShareLocked() && !stats.getStatus().isStunned());
     }
 
     public static boolean isChargingTechnique(Player player) {
-        var stats = StatsProvider.get(StatsCapability.INSTANCE, player).resolve().orElse(null);
+        var stats = StatsProvider.get(player).orElse(null);
         if (stats == null) return false;
         var techniques = stats.getTechniques();
         return techniques.isTechniqueCharging() || techniques.isTechniqueChargeActive();
@@ -278,10 +278,10 @@ public class PlayerAttackHelper {
 
     @Nullable
     private static WeaponAttributes getActiveFormComboAttributes(Player player) {
-        var statsOpt = StatsProvider.get(StatsCapability.INSTANCE, player);
+        var statsOpt = StatsProvider.get(player);
         if (!statsOpt.isPresent()) return null;
 
-        var stats = statsOpt.resolve().orElse(null);
+        var stats = statsOpt.orElse(null);
         if (stats == null) return null;
 
         var character = stats.getCharacter();
@@ -315,17 +315,17 @@ public class PlayerAttackHelper {
 
     @Nullable
     private static Skills getSkills(Player player) {
-        var statsOpt = StatsProvider.get(StatsCapability.INSTANCE, player);
+        var statsOpt = StatsProvider.get(player);
         if (!statsOpt.isPresent()) return null;
-        var stats = statsOpt.resolve().orElse(null);
+        var stats = statsOpt.orElse(null);
         return stats != null ? stats.getSkills() : null;
     }
 
     public static boolean isKiWeaponActive(Player player) {
         if (!player.getMainHandItem().isEmpty()) return false;
-        var statsOpt = StatsProvider.get(StatsCapability.INSTANCE, player);
+        var statsOpt = StatsProvider.get(player);
         if (!statsOpt.isPresent()) return false;
-        var stats = statsOpt.resolve().orElse(null);
+        var stats = statsOpt.orElse(null);
         if (stats == null || !stats.getSkills().isSkillActive("kimanipulation")) return false;
 
         String type = stats.getStatus().getKiWeaponType();
@@ -335,9 +335,9 @@ public class PlayerAttackHelper {
 
     @Nullable
     public static WeaponAttributes getKiWeaponAttributes(Player player) {
-        var statsOpt = StatsProvider.get(StatsCapability.INSTANCE, player);
+        var statsOpt = StatsProvider.get(player);
         if (!statsOpt.isPresent()) return null;
-        var stats = statsOpt.resolve().orElse(null);
+        var stats = statsOpt.orElse(null);
         if (stats == null) return null;
 
         String type = stats.getStatus().getKiWeaponType();

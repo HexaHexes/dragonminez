@@ -100,7 +100,7 @@ public final class StatsDeltaSync {
 	}
 
 	public static StatsSyncS2C trackerSnapshot(ServerPlayer player) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player)
+		return StatsProvider.get(player)
 				.map(data -> new StatsSyncS2C(player.getId(), snapshot(data)).forTrackers())
 				.orElse(null);
 	}
@@ -117,7 +117,7 @@ public final class StatsDeltaSync {
 	}
 
 	private static void sendFull(ServerPlayer player) {
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null) return;
 		CompoundTag now = snapshot(data);
 		BASELINES.remove(player.getUUID());
@@ -131,7 +131,7 @@ public final class StatsDeltaSync {
 			sendFull(player);
 			return;
 		}
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null) return;
 
 		CompoundTag now = snapshot(data);

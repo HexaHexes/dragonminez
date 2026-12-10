@@ -215,8 +215,8 @@ public class FusionLogic {
 		ServerPlayer leaderRef = isLeader ? player : otherPlayer;
 		ServerPlayer partnerRef = isLeader ? otherPlayer : player;
 
-		StatsData leaderData = isLeader ? data : (leaderRef != null ? StatsProvider.get(StatsCapability.INSTANCE, leaderRef).orElse(null) : null);
-		StatsData partnerData = !isLeader ? data : (partnerRef != null ? StatsProvider.get(StatsCapability.INSTANCE, partnerRef).orElse(null) : null);
+		StatsData leaderData = isLeader ? data : (leaderRef != null ? StatsProvider.get(leaderRef).orElse(null) : null);
+		StatsData partnerData = !isLeader ? data : (partnerRef != null ? StatsProvider.get(partnerRef).orElse(null) : null);
 
 		if (leaderData != null) {
 			FusedData fused = leaderData.getFusedData();

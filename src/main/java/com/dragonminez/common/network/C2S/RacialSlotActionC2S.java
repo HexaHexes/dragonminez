@@ -49,7 +49,7 @@ public class RacialSlotActionC2S {
 			StatsDeltaSync.invalidate(player, StatsDeltaSync.RACIAL_DATA);
 			if (!PacketRateLimiter.allow(player.getUUID(), "racial_slot_action", player.level().getGameTime(), 20L)) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (data.getStatus().isStunned()) return;
 				String race = data.getCharacter().getRaceName();
 				switch (action) {

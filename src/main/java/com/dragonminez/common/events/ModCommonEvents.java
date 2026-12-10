@@ -71,7 +71,6 @@ import net.minecraftforge.fml.common.Mod;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.RegistryObject;
 import terrablender.api.Regions;
 import terrablender.api.SurfaceRuleManager;
 

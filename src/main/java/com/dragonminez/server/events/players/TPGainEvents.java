@@ -60,7 +60,7 @@ public class TPGainEvents {
 
 		if (IS_SHARING_TP.get()) return;
 
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data == null) return;
 		
 		int finalTP = event.isPreBoosted() ? baseTP : data.calculateTPGain(baseTP, TpSource.STORY);
@@ -81,7 +81,7 @@ public class TPGainEvents {
 	@SubscribeEvent
 	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
 		if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer player) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (!data.getStatus().isHasCreatedCharacter()) return;
 
 				int passiveTp = ConfigManager.getServerConfig().getGameplay().getPassiveTpGain();
@@ -121,7 +121,7 @@ public class TPGainEvents {
 	@SubscribeEvent(priority = EventPriority.LOW)
 	public static void onBlockBreak(BlockEvent.BreakEvent event) {
 		if (event.getPlayer() instanceof ServerPlayer player && !event.isCanceled()) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (data.getStatus().isHasCreatedCharacter()) {
 					int baseTp = ConfigManager.getServerConfig().getGameplay().getTpPerBlockMined();
 					if (baseTp > 0) {
@@ -137,7 +137,7 @@ public class TPGainEvents {
 	@SubscribeEvent
 	public static void onItemCrafted(PlayerEvent.ItemCraftedEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if (data.getStatus().isHasCreatedCharacter()) {
 					int baseTp = ConfigManager.getServerConfig().getGameplay().getTpPerItemCrafted();
 					if (baseTp > 0) {
@@ -185,7 +185,7 @@ public class TPGainEvents {
 		if (event.getEntity().level().isClientSide) return;
 		if (!(event.getSource().getEntity() instanceof Player attacker)) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, attacker).ifPresent(data -> {
+		StatsProvider.get(attacker).ifPresent(data -> {
 			if (dropTps(event.getEntity())) {
 				double ratio = ConfigManager.getServerConfig().getGameplay().getTpHealthRatio();
 				double healthMult = (event.getEntity() instanceof ShadowDummyEntity && !isPlayerOwnedShadow(event.getEntity())) ? 0.5 : 1.0;
@@ -203,7 +203,7 @@ public class TPGainEvents {
 		if (event.getEntity().level().isClientSide) return;
 
 		if (event.getSource().getEntity() instanceof Player attacker) {
-			StatsProvider.get(StatsCapability.INSTANCE, attacker).ifPresent(attackerData -> {
+			StatsProvider.get(attacker).ifPresent(attackerData -> {
 				if (attackerData.getStatus().isHasCreatedCharacter()) {
 					if (event.getAmount() >= 1) {
 						int baseTps = applyDynamicGrowthCombatTpMult(ConfigManager.getServerConfig().getGameplay().getTpPerHit());
@@ -231,7 +231,7 @@ public class TPGainEvents {
 		if (isPlayerOwnedShadow(target) || isPlayerOwnedShadow(sourceEntity)) return;
 
 		if (sourceEntity instanceof ServerPlayer attacker && !attacker.is(target)) {
-			StatsProvider.get(StatsCapability.INSTANCE, attacker).ifPresent(attackerData -> {
+			StatsProvider.get(attacker).ifPresent(attackerData -> {
 				DynamicGrowthService.markCombat(attackerData);
 				if (isKiDamage(source, directEntity)) {
 					double damageXp = DynamicGrowthService.practiceDamageXp(attacker, target, damage);
@@ -260,7 +260,7 @@ public class TPGainEvents {
 		}
 
 		if (target instanceof ServerPlayer victim && sourceEntity instanceof LivingEntity attacker && !sourceEntity.is(victim)) {
-			StatsProvider.get(StatsCapability.INSTANCE, victim).ifPresent(victimData -> {
+			StatsProvider.get(victim).ifPresent(victimData -> {
 				DynamicGrowthService.markCombat(victimData);
 				double vitalityXp = DynamicGrowthService.practiceDamageXp(victim, attacker, damage);
 				DynamicGrowthService.award(victim, victimData, DynamicGrowthStat.VIT, vitalityXp, attacker);
@@ -293,7 +293,7 @@ public class TPGainEvents {
 		ServerPlayer partner = leader.getServer().getPlayerList().getPlayer(partnerUUID);
 		if (partner == null) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, partner).ifPresent(pData -> {
+		StatsProvider.get(partner).ifPresent(pData -> {
 			pData.getResources().addTrainingPoints(totalTP / 2);
 			NetworkHandler.sendToTrackingEntityAndSelf(new ResourceSyncS2C(partner), partner);
 		});
@@ -311,7 +311,7 @@ public class TPGainEvents {
 		for (ServerPlayer member : PartyManager.getAllPartyMembers(earner)) {
 			if (member.getUUID().equals(earner.getUUID())) continue;
 
-			StatsProvider.get(StatsCapability.INSTANCE, member).ifPresent(pData -> {
+			StatsProvider.get(member).ifPresent(pData -> {
 				if (!com.dragonminez.server.util.BabaReviveService.canReceiveSharedTp(earner, data, member, pData)) return;
 				pData.getResources().addTrainingPoints(sharedTP);
 				NetworkHandler.sendToTrackingEntityAndSelf(new ResourceSyncS2C(member), member);

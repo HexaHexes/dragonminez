@@ -59,7 +59,7 @@ public final class DMZRendererCache {
 	public static DMZPlayerRenderer<?> getRenderer(Player player) {
 		if (context == null || !(player instanceof AbstractClientPlayer acp)) return null;
 
-		return StatsProvider.get(StatsCapability.INSTANCE, acp).map(data -> {
+		return StatsProvider.get(acp).map(data -> {
 			var character = data.getCharacter();
 			String race = character.getRaceName();
 			String gender = character.getGender();
@@ -85,7 +85,7 @@ public final class DMZRendererCache {
 	public static DMZPlayerRenderer<?> getTPRenderer(Player player) {
 		if (context == null || !(player instanceof AbstractClientPlayer acp)) return null;
 
-		return StatsProvider.get(StatsCapability.INSTANCE, acp).map(data -> {
+		return StatsProvider.get(acp).map(data -> {
 			var character = data.getCharacter();
 			String race = character.getRaceName();
 			String gender = character.getGender();

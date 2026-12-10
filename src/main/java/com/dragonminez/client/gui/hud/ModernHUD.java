@@ -44,7 +44,7 @@ public class ModernHUD {
 		HudLayout.Box box = HudLayout.resolve(HudElement.MAIN, width, height);
 		if (!box.visible() && !HudLayout.isPreview()) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+		StatsProvider.get(mc.player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 
 			HudPlayerState state = HudPlayerState.of(mc.player, data);

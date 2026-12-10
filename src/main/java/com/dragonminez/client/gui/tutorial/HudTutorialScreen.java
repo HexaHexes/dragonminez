@@ -39,7 +39,7 @@ public class HudTutorialScreen extends ScaledScreen {
 			return;
 		}
 
-		boolean created = StatsProvider.get(StatsCapability.INSTANCE, this.minecraft.player)
+		boolean created = StatsProvider.get(this.minecraft.player)
 				.map(data -> data.getStatus().isHasCreatedCharacter()).orElse(false);
 		readyTicks = created ? readyTicks + 1 : 0;
 

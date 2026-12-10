@@ -260,7 +260,7 @@ public class AuraRenderer {
 
 	public static void renderGuiAura(Player player, PoseStack poseStack, Matrix4f projectionMatrix,
 									 int x, int y, int scale, float partialTick) {
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		var stats = StatsProvider.get(player).orElse(null);
 		if (stats == null) return;
 
 		boolean use3D = useAura3D(player);
@@ -365,7 +365,7 @@ public class AuraRenderer {
 	public static void processFusionFlashes(Minecraft mc, long gameTime, float partialTick, PoseStack poseStack, MultiBufferSource.BufferSource buffers) {
 		for (Player player : mc.level.players()) {
 			int playerId = player.getId();
-			var stats = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			var stats = StatsProvider.get(player).orElse(null);
 
 			if (stats != null) {
 				boolean isFused = stats.getStatus().isFused();
@@ -442,7 +442,7 @@ public class AuraRenderer {
 
 		Player localPlayer = mc.player;
 		if (isFirstPerson && localPlayer != null && !currentFramePlayers.contains(localPlayer.getId())) {
-			var stats = StatsProvider.get(StatsCapability.INSTANCE, localPlayer).orElse(null);
+			var stats = StatsProvider.get(localPlayer).orElse(null);
 			if (stats != null) {
 				boolean isAuraActive = stats.getStatus().isAuraActive() || stats.getStatus().isPermanentAura() || stats.getStatus().isForcedAura();
 				boolean hasLightning = AuraFxState.hasLightning(stats);
@@ -486,7 +486,7 @@ public class AuraRenderer {
 					continue;
 				}
 
-				var stats = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+				var stats = StatsProvider.get(player).orElse(null);
 				boolean isAuraActive = stats != null && (stats.getStatus().isAuraActive() || stats.getStatus().isPermanentAura() || stats.getStatus().isForcedAura());
 
 				if (isAuraActive) continue;
@@ -773,7 +773,7 @@ public class AuraRenderer {
 	}
 
 	public static void renderShaderFirstPersonAura(Player player, float partialTick, PoseStack poseStack, Minecraft mc, Matrix4f projectionMatrix) {
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		var stats = StatsProvider.get(player).orElse(null);
 		if (stats == null) return;
 
 		int playerId = player.getId();
@@ -837,7 +837,7 @@ public class AuraRenderer {
 
 	private static PreparedAura prepareShaderAura(PlayerEffectQueue.AuraRenderEntry entry) {
 		var player = entry.player();
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		var stats = StatsProvider.get(player).orElse(null);
 		if (stats == null) return null;
 
 		int playerId = player.getId();
@@ -1026,7 +1026,7 @@ public class AuraRenderer {
 			if (data.alphaProgress < 0.0f) data.alphaProgress = 0.0f;
 		}
 
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		var stats = StatsProvider.get(player).orElse(null);
 		if (stats == null) return false;
 
 		List<AuraLayer> activeLayers = data.lastLayers;
@@ -1602,7 +1602,7 @@ public class AuraRenderer {
 	}
 
 	private static void renderSparksImpl(Player player, Matrix4f basePose, PoseStack poseStack, Matrix4f projectionMatrix, float partialTick, boolean isFirstPersonLocal) {
-		var stats = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		var stats = StatsProvider.get(player).orElse(null);
 		if (stats == null) return;
 
 		if (!AuraFxState.hasLightning(stats)) return;

@@ -29,7 +29,7 @@ public class RageMeterHUD {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.options.renderDebug || mc.player == null) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, mc.player).ifPresent(data -> {
+		StatsProvider.get(mc.player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 			boolean mutant = FusionForms.hasAnyMutant(data);
 			boolean falseSaiyan = !mutant && FalseSuperSaiyanHelper.ownsRageBar(data);

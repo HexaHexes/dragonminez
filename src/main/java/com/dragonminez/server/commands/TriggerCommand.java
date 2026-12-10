@@ -534,7 +534,7 @@ public class TriggerCommand {
 	}
 
 	private static StatsData stats(ServerPlayer player) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		return StatsProvider.get(player).orElse(null);
 	}
 
 	private static GeneralServerConfig.RacialSkillsConfig racialConfig() {

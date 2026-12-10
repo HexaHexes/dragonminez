@@ -188,7 +188,7 @@ public class BeamClash {
         owner.removeEffect(MainEffects.STUN.get());
         owner.addEffect(new MobEffectInstance(MainEffects.STUN.get(), LOSER_EXHAUST_TICKS, 0, false, false, true));
         if (owner instanceof ServerPlayer player) {
-            StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+            StatsProvider.get(player).ifPresent(data -> {
                 data.getStatus().setStunEffect(true);
                 data.getStatus().setBlocking(false);
             });

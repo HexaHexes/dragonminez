@@ -154,7 +154,7 @@ public class StatsEvents {
 		Player player = event.player;
 		if (!(player instanceof ServerPlayer serverPlayer)) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, serverPlayer).ifPresent(data -> {
+		StatsProvider.get(serverPlayer).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
             if (serverPlayer.tickCount % 20 == 0) clearLegacyWeightPenalty(serverPlayer, data);
 
@@ -213,11 +213,11 @@ public class StatsEvents {
 	@SubscribeEvent
 	public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
 		FOOD_REGEN_QUEUE.remove(event.getEntity().getUUID());
-		StatsProvider.get(StatsCapability.INSTANCE, event.getEntity()).ifPresent(data -> data.getSkills().setSkillActive("kisense", false));
+		StatsProvider.get(event.getEntity()).ifPresent(data -> data.getSkills().setSkillActive("kisense", false));
 	}
 
 	public static void applyHealthBonus(ServerPlayer serverPlayer) {
-		StatsProvider.get(StatsCapability.INSTANCE, serverPlayer).ifPresent(data -> {
+		StatsProvider.get(serverPlayer).ifPresent(data -> {
 			AttributeInstance maxHealthAttr = serverPlayer.getAttribute(Attributes.MAX_HEALTH);
 			if (maxHealthAttr == null) return;
 
@@ -255,7 +255,7 @@ public class StatsEvents {
 	public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player) {
 			DragonBallsHandler.syncRadar(player.serverLevel());
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				applyHealthBonus(player);
 				player.setHealth(player.getMaxHealth());
 				data.getResources().setCurrentEnergy(data.getMaxEnergy());
@@ -295,7 +295,7 @@ public class StatsEvents {
 		boolean[] removeAlignment = new boolean[]{false};
 
 		if (event.getEntity() instanceof Player victim) {
-			StatsProvider.get(StatsCapability.INSTANCE, victim).ifPresent(victimData -> {
+			StatsProvider.get(victim).ifPresent(victimData -> {
 				if (victimData.getResources().getAlignment() < 50 || !victimData.getStatus().isHasCreatedCharacter())
 					addAlignment[0] = true;
 				else removeAlignment[0] = true;
@@ -329,7 +329,7 @@ public class StatsEvents {
 		if (addsAlignment(event.getEntity())) addAlignment[0] = true;
 
 		if (event.getEntity() instanceof ShadowDummyEntity dummyEntity && attacker instanceof ServerPlayer killer) {
-			StatsProvider.get(StatsCapability.INSTANCE, killer).ifPresent(killerData ->
+			StatsProvider.get(killer).ifPresent(killerData ->
 					killerData.getStatus().setShadowDummyKillCount(killerData.getStatus().getShadowDummyKillCount() + 1));
 		}
 
@@ -337,7 +337,7 @@ public class StatsEvents {
 			SummonPlayerShadowDummyC2S.dismissByDummy(dummyEntity);
 		}
 
-		StatsProvider.get(StatsCapability.INSTANCE, attacker).ifPresent(data -> {
+		StatsProvider.get(attacker).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 
 			if (removeAlignment[0]) {
@@ -378,7 +378,7 @@ public class StatsEvents {
 		if (event.getEntity().level().isClientSide) return;
 
 		if (event.getSource().getEntity() instanceof ServerPlayer attacker) {
-			StatsProvider.get(StatsCapability.INSTANCE, attacker).ifPresent(attackerData -> {
+			StatsProvider.get(attacker).ifPresent(attackerData -> {
 				if (attackerData.getStatus().isHasCreatedCharacter()) {
 					if (event.getAmount() >= 1 && !isMasteryBlacklisted(event.getEntity())) {
 						double damageScale = masteryDamageScale(event.getEntity(), event.getAmount());
@@ -410,7 +410,7 @@ public class StatsEvents {
 
 		if (event.getEntity() instanceof ServerPlayer victim) {
 			boolean fromEntity = event.getSource().getEntity() instanceof LivingEntity;
-			StatsProvider.get(StatsCapability.INSTANCE, victim).ifPresent(victimData -> {
+			StatsProvider.get(victim).ifPresent(victimData -> {
 				if (fromEntity && victimData.getStatus().isHasCreatedCharacter()) {
 					if (event.getAmount() >= 1 && !isMasteryBlacklisted(event.getSource().getEntity())) {
 						double damageScale = masteryDamageScale(victim, event.getAmount());
@@ -482,7 +482,7 @@ public class StatsEvents {
 
 	private static void funcHealingLiquid(Player player) {
 		if (player instanceof ServerPlayer serverPlayer) {
-			StatsProvider.get(StatsCapability.INSTANCE, serverPlayer).ifPresent(data -> {
+			StatsProvider.get(serverPlayer).ifPresent(data -> {
 				float maxHp = player.getMaxHealth();
 				float healHp = (float) (maxHp * HEAL_PERCENTAGE);
 				float maxKi = data.getMaxEnergy();
@@ -547,7 +547,7 @@ public class StatsEvents {
 		String namespace = itemKey.getNamespace();
 
 		if (stack.getItem() instanceof net.minecraft.world.item.PotionItem) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				if ("namekian".equals(data.getCharacter().getRaceName()))
 					NamekAssimilation.refreshWaterRegenBuff(data, ConfigManager.getServerConfig().getRacialSkills().getNamekian());
 			});
@@ -559,7 +559,7 @@ public class StatsEvents {
 		boolean isItemBlacklisted = !foodConfig.getBlacklistedItems().isEmpty() && foodConfig.getBlacklistedItems().contains(itemId);
 
 		if (!isModBlacklisted && !isItemBlacklisted) {
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				SenzuBeanItem senzu = stack.getItem() instanceof SenzuBeanItem bean ? bean : null;
 				boolean isSenzu = senzu != null;
 				boolean isHeartMedicine = itemId.equals("dragonminez:heart_medicine");
@@ -658,7 +658,7 @@ public class StatsEvents {
 	private static boolean isStunnedOrDowned(LivingEntity entity) {
 		if (entity.hasEffect(MainEffects.STUN.get())) return true;
 		if (!(entity instanceof Player player)) return false;
-		return StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
+		return StatsProvider.get(player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
 	}
 
 	@SubscribeEvent
@@ -718,7 +718,7 @@ public class StatsEvents {
 		}
 
 		if (entity instanceof ServerPlayer serverPlayer) {
-			StatsProvider.get(StatsCapability.INSTANCE, serverPlayer).ifPresent(data -> {
+			StatsProvider.get(serverPlayer).ifPresent(data -> {
 				if (!data.getStatus().isHasCreatedCharacter()) return;
 
 				AttributeInstance speedAttr = serverPlayer.getAttribute(Attributes.MOVEMENT_SPEED);
@@ -886,7 +886,7 @@ public class StatsEvents {
 	public static void onFall(LivingFallEvent event) {
 		if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 
 			if (data.getSkills().hasSkill("jump") && data.getSkills().isSkillActive("jump")) {
@@ -931,7 +931,7 @@ public class StatsEvents {
         Entity entity = event.getEntity();
         if (!(entity instanceof Player)) return;
 
-        StatsProvider.get(StatsCapability.INSTANCE, entity).ifPresent(data -> {
+        StatsProvider.get(entity).ifPresent(data -> {
             Pose pose = event.getPose();
 
             if (pose == Pose.DYING || pose == Pose.SLEEPING) {

@@ -25,7 +25,7 @@ public class AppearanceSyncS2C implements StatsGroupsPacket {
 	public AppearanceSyncS2C(ServerPlayer player) {
 		this.playerId = player.getId();
 		this.nbt = new CompoundTag();
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			CompoundTag characterTag = data.getCharacter().save();
 			characterTag.remove(SkinPixels.NBT_KEY);
 			this.nbt.put("Character", characterTag);

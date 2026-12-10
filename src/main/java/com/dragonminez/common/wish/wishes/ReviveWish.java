@@ -31,7 +31,7 @@ public class ReviveWish extends Wish {
 	@Override
 	public void grant(ServerPlayer wisher, List<ServerPlayer> targets) {
 		for (ServerPlayer target : targets) {
-			StatsProvider.get(StatsCapability.INSTANCE, target).ifPresent(data -> BabaReviveService.reviveFully(target, data));
+			StatsProvider.get(target).ifPresent(data -> BabaReviveService.reviveFully(target, data));
 		}
 	}
 }

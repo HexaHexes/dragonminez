@@ -23,7 +23,7 @@ public class KiSenseEvent {
 		Player player = mc.player;
 		if (player == null || mc.level == null) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) {
 				KiSenseScan.clear();
 				CombatIndicators.clear();

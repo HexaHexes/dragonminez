@@ -37,7 +37,7 @@ public final class DialogueService {
 	public static boolean openDialogue(ServerPlayer player, String npcId, int entityId) {
 		DialogueTree tree = DialogueRegistry.getTree(npcId);
 		if (tree == null) return false;
-		return StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> {
+		return StatsProvider.get(player).map(data -> {
 			sendNode(player, data, tree, tree.getStartNodeId(), entityId);
 			return true;
 		}).orElse(false);
@@ -54,7 +54,7 @@ public final class DialogueService {
 		DialogueTree.DialogueNode node = tree.getNode(nodeId);
 		if (node == null || choiceIndex < 0 || choiceIndex >= node.getChoices().size()) return;
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			DialogueTree.DialogueChoice choice = node.getChoices().get(choiceIndex);
 			if (!QuestAvailabilityChecker.arePrerequisitesMet(choice.getConditions(), data)) return;
 

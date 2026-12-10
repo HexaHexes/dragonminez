@@ -53,7 +53,7 @@ public class SagaOgreEntity extends DBSagasEntity {
     private static boolean isEvil(LivingEntity entity) {
         if (!(entity instanceof Player player)) return false;
 
-        StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+        StatsData data = StatsProvider.get(player).orElse(null);
         if (data == null) return false;
 
         return AlignmentBand.fromValue(data.getResources().getAlignment()) == AlignmentBand.EVIL;

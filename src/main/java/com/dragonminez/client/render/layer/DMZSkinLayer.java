@@ -110,7 +110,7 @@ public class DMZSkinLayer<T extends AbstractClientPlayer & GeoAnimatable> extend
 
 		if (CandyEffect.isCandy(player)) return;
 
-		var statsCap = StatsProvider.get(StatsCapability.INSTANCE, player);
+		var statsCap = StatsProvider.get(player);
 		var stats = statsCap.orElse(new StatsData(player));
 
 		int playerId = player.getId();

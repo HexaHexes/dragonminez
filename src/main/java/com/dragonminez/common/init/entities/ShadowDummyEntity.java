@@ -54,7 +54,7 @@ public class ShadowDummyEntity extends DBSagasEntity {
 	public void copyStatsFromPlayerWithPercent(ServerPlayer player, int percent) {
 		double scale = net.minecraft.util.Mth.clamp(percent, 25, 75) / 100.0;
 		this.setOwner(player);
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			double hp = player.getAttributeValue(Attributes.MAX_HEALTH) * scale;
 			if (this.getAttributes().hasAttribute(Attributes.MAX_HEALTH)) {
 				this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
@@ -71,7 +71,7 @@ public class ShadowDummyEntity extends DBSagasEntity {
 	public void copyStatsFromPlayer(ServerPlayer player) {
 		this.setOwner(player);
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			double playerMaxHP = player.getAttributeValue(Attributes.MAX_HEALTH);
 			if (this.getAttributes().hasAttribute(Attributes.MAX_HEALTH)) {
 				this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(playerMaxHP);

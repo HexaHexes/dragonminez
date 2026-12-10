@@ -171,7 +171,7 @@ public class FlySkillEvent {
 	}
 
 	private static double strikeRushSpeed(LocalPlayer player) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player).map(data -> {
+		return StatsProvider.get(player).map(data -> {
 			float levelMultiplier = 1.0F + (0.20F * data.getSkills().getSkillLevel("fly"));
 			double sprintSpeed = BASE_SPRINT_SPEED * levelMultiplier * getFlySpeedScale(player) * data.getResources().getFlightSpeedLimit() / 100;
 			return Mth.clamp(sprintSpeed * STRIKE_RUSH_SPEED_SCALE, STRIKE_RUSH_MIN_SPEED, STRIKE_RUSH_MAX_SPEED);
@@ -210,7 +210,7 @@ public class FlySkillEvent {
 
 			if (player != null && mc.screen == null) {
 				if (KeyBinds.isSecondFunctionDown()) {
-					StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+					StatsProvider.get(player).ifPresent(data -> {
 						if (!data.getStatus().isHasCreatedCharacter() || data.getStatus().isStunned()) return;
 						Skill flySkill = data.getSkills().getSkill("fly");
 						Skill kiControlSkill = data.getSkills().getSkill("kicontrol");
@@ -230,7 +230,7 @@ public class FlySkillEvent {
 
 				long currentTime = System.currentTimeMillis();
 
-				StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+				StatsProvider.get(player).ifPresent(data -> {
 					if (!data.getStatus().isHasCreatedCharacter() || data.getStatus().isStunned()) return;
 
 					Skill flySkill = data.getSkills().getSkill("fly");
@@ -285,7 +285,7 @@ public class FlySkillEvent {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
 		if (player == null) return;
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> performStandardToggle(player, data));
+		StatsProvider.get(player).ifPresent(data -> performStandardToggle(player, data));
 	}
 
 	public static void performStandardToggle(LocalPlayer player, StatsData data) {
@@ -362,7 +362,7 @@ public class FlySkillEvent {
 			return;
 		}
 
-		StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+		StatsProvider.get(player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
 
 			Skill flySkill = data.getSkills().getSkill("fly");
@@ -561,7 +561,7 @@ public class FlySkillEvent {
 	}
 
 	public static double flightStateSpeedMultiplier(LocalPlayer player) {
-		return StatsProvider.get(StatsCapability.INSTANCE, player)
+		return StatsProvider.get(player)
 				.map(StatsData::getFlightStateSpeedMultiplier)
 				.orElse(1.0);
 	}
@@ -649,7 +649,7 @@ public class FlySkillEvent {
 		LocalPlayer localPlayer = Minecraft.getInstance().player;
 		if (localPlayer != null && player == localPlayer) return isFlyingFast();
 
-		boolean flyActive = StatsProvider.get(StatsCapability.INSTANCE, player)
+		boolean flyActive = StatsProvider.get(player)
 				.map(data -> {
 					Skill flySkill = data.getSkills().getSkill("fly");
 					return flySkill != null && flySkill.isActive() && data.getStatus().getFlightMode() != Status.FLIGHT_COMBAT;

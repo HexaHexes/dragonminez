@@ -18,7 +18,7 @@ public final class CuriosUtil {
         LazyOptional<ICuriosItemHandler> curiosInventory = CuriosApi.getCuriosInventory(entity);
 		if (!curiosInventory.isPresent()) return ItemStack.EMPTY;
 
-		Optional<ICuriosItemHandler> optionalICuriosItemHandler = curiosInventory.resolve();
+		Optional<ICuriosItemHandler> optionalICuriosItemHandler = curiosInventory;
 		if (optionalICuriosItemHandler.isEmpty()) return ItemStack.EMPTY;
 
 		ICuriosItemHandler curiosItemHandler = optionalICuriosItemHandler.get();

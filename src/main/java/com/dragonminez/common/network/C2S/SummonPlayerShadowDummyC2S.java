@@ -54,7 +54,7 @@ public class SummonPlayerShadowDummyC2S {
 			if (player == null) return;
 			if (!PacketRateLimiter.allow(player.getUUID(), "summonplayershadowdummyc2s", player.level().getGameTime(), 40)) return;
 
-			StatsProvider.get(StatsCapability.INSTANCE, player).ifPresent(data -> {
+			StatsProvider.get(player).ifPresent(data -> {
 				String playerName = player.getGameProfile().getName();
 
 				boolean hasKill = data.getStatus().getShadowDummyKillCount() > 0;
@@ -139,7 +139,7 @@ public class SummonPlayerShadowDummyC2S {
 			} catch (Exception ignored) {}
 		}
 		if (owner != null) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, owner).orElse(null);
+			StatsData data = StatsProvider.get(owner).orElse(null);
 			if (data != null && data.getStatus().hasActiveShadowDummy()
 					&& dummy.getUUID().equals(data.getStatus().getActiveShadowDummyUUID())) {
 				restoreOwner(owner, data);

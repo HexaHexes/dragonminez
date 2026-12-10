@@ -87,7 +87,7 @@ public class CellJrEntity extends DBSagasEntity {
 
 		if (candidate instanceof ServerPlayer candidatePlayer && owner instanceof ServerPlayer ownerPlayer) {
 			if (PartyManager.areInSameParty(ownerPlayer, candidatePlayer)) {
-				boolean candidateIsBioAndroid = StatsProvider.get(StatsCapability.INSTANCE, candidatePlayer).resolve()
+				boolean candidateIsBioAndroid = StatsProvider.get(candidatePlayer)
 						.map(d -> "bioandroid".equals(d.getCharacter().getRaceName())).orElse(false);
 				if (candidateIsBioAndroid) return false;
 				return PartyManager.isPartyPvpEnabled(ownerPlayer);

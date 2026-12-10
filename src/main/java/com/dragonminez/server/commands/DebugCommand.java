@@ -108,7 +108,7 @@ public class DebugCommand {
 		}
 
 		boolean log = ConfigManager.getServerConfig().getGameplay().getCommandOutputOnConsole();
-		return StatsProvider.get(StatsCapability.INSTANCE, target)
+		return StatsProvider.get(target)
 				.map(data -> {
 					String json = GSON.toJson(buildDebugJson(target, data, scope));
 					if (requester != null) {

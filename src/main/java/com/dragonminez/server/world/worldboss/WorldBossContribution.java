@@ -109,7 +109,7 @@ public final class WorldBossContribution {
 		Score score = SESSIONS.computeIfAbsent(bossKey, k -> new LinkedHashMap<>())
 				.computeIfAbsent(player.getUUID(), Score::new);
 		score.name = player.getGameProfile().getName();
-		StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+		StatsData data = StatsProvider.get(player).orElse(null);
 		if (data != null && data.getStatus().isHasCreatedCharacter()) score.auraRgb = parseHex(data.getCharacter().getAuraColor());
 		DIRTY.add(bossKey);
 		return score;

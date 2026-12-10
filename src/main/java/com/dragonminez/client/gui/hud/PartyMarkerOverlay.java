@@ -60,7 +60,7 @@ public class PartyMarkerOverlay {
 		if (mc.options.renderDebug || mc.options.hideGui || mc.player == null || mc.level == null) return;
 		if (!ConfigManager.getUserConfig().getPartyMarkers() || !CameraProjectionCapture.isAvailable()) return;
 
-		StatsData localData = StatsProvider.get(StatsCapability.INSTANCE, mc.player).orElse(null);
+		StatsData localData = StatsProvider.get(mc.player).orElse(null);
 		if (localData == null || !localData.getStatus().isHasCreatedCharacter()) return;
 		List<UUID> partyIds = localData.getPlayerQuestData().getPartyMemberIds();
 		if (partyIds == null || partyIds.isEmpty()) {
@@ -154,7 +154,7 @@ public class PartyMarkerOverlay {
 		boolean down = member.health() <= 0.0f;
 		Player entity = mc.level.getPlayerByUUID(member.id());
 		if (entity != null) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, entity).orElse(null);
+			StatsData data = StatsProvider.get(entity).orElse(null);
 			if (data != null && data.getStatus().isKnockedDown()) down = true;
 		}
 		int tint = down ? DOWN_COLOR : member.auraRgb();

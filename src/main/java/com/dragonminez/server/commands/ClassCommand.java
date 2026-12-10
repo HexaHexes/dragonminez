@@ -55,7 +55,7 @@ public class ClassCommand {
 
 		if (targets.size() == 1) {
 			ServerPlayer player = targets.iterator().next();
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData data = StatsProvider.get(player).orElse(null);
 			if (data == null) return 0;
 			if (!isValidClass(data, characterClass)) {
 				source.sendFailure(Component.translatable("command.dragonminez.class.invalid", rawClass, player.getName().getString()));
@@ -77,7 +77,7 @@ public class ClassCommand {
 
 		int success = 0;
 		for (ServerPlayer player : targets) {
-			StatsData data = StatsProvider.get(StatsCapability.INSTANCE, player).orElse(null);
+			StatsData data = StatsProvider.get(player).orElse(null);
 			if (data == null || !isValidClass(data, characterClass)) continue;
 			if (characterClass.equals(data.getCharacter().getCharacterClass())) continue;
 			applyClass(player, data, characterClass);
