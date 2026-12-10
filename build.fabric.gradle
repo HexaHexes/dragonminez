@@ -66,6 +66,19 @@ sourceSets.main.resources.srcDir generateModMetadata
 sourceSets.main {
     // Root-relative: the generated datapack is shared across nodes.
     resources.srcDir(rootProject.file('src/generated/resources'))
+    // Stonecutter interim scope (issue #111): the forge-glue packages don't compile
+    // on fabric until their event/registration/distmarker subsystems are ported.
+    // The exclusions lift subsystem by subsystem as the ports land.
+    java {
+        exclude 'com/dragonminez/client/**'
+        exclude 'com/dragonminez/server/**'
+        exclude 'com/dragonminez/common/events/**'
+        exclude 'com/dragonminez/common/compat/**'
+        exclude 'com/dragonminez/common/datagen/**'
+        exclude 'com/dragonminez/common/loot/**'
+        exclude 'com/dragonminez/mixin/**'
+        exclude 'com/dragonminez/ForgeTransport.java'
+    }
 }
 
 repositories {
