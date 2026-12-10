@@ -9,7 +9,14 @@
   ],
   "license": "${mod_license}",
   "environment": "*",
-  "entrypoints": {},
+  "entrypoints": {
+    "main": [
+      "com.dragonminez.fabric.DragonMineZFabric"
+    ],
+    "client": [
+      "com.dragonminez.fabric.DragonMineZFabric$Client"
+    ]
+  },
   "mixins": [
     "dragonminez.mixins.json"
   ],

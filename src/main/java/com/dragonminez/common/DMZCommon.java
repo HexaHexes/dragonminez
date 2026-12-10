@@ -3,7 +3,6 @@ package com.dragonminez.common;
 import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
 import com.dragonminez.common.config.ConfigManager;
-import com.dragonminez.common.events.ModCommonEvents;
 import com.dragonminez.common.init.*;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.quest.QuestRegistry;
@@ -16,15 +15,6 @@ import com.dragonminez.common.racial.impl.MajinAbsorption;
 import com.dragonminez.common.racial.impl.NamekAssimilation;
 import com.dragonminez.common.racial.impl.SaiyanZenkai;
 import com.dragonminez.common.wish.WishManager;
-import com.dragonminez.server.world.feature.DemonRealmFeatures;
-import com.dragonminez.server.world.feature.OtherworldFeatures;
-import com.dragonminez.server.world.feature.OverworldFeatures;
-import com.dragonminez.server.world.feature.SacredKaiFeatures;
-import com.dragonminez.server.world.structure.placement.MainStructurePlacements;
-import com.dragonminez.server.world.structure.processor.MainStructureProcessors;
-import com.dragonminez.server.world.structure.helper.MainStructureTypes;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import software.bernie.geckolib.GeckoLib;
 
 public class DMZCommon {
@@ -37,8 +27,6 @@ public class DMZCommon {
 		WishManager.init();
         NetworkHandler.register();
         GeckoLib.initialize();
-
-		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
 		MainAttributes.register();
 		EntityAttributes.register();
@@ -57,14 +45,9 @@ public class DMZCommon {
 		MainPotions.register();
 		MainEnchants.register();
 		MainLootModifiers.register();
-        MainStructurePlacements.register();
-		MainStructureProcessors.register();
-		MainStructureTypes.register();
-		modEventBus.addListener(ModCommonEvents::commonSetup);
-		OtherworldFeatures.register();
-		OverworldFeatures.register();
-		SacredKaiFeatures.register();
-		DemonRealmFeatures.register();
+
+
+
 
 		MainGameRules.register();
 		MainDamageTypes.register();
