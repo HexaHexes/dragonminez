@@ -1,6 +1,8 @@
 package com.dragonminez.common.init.block.custom;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.block.entity.GravityDeviceBlockEntity;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.MainBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,7 +25,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
 
 
@@ -85,7 +86,7 @@ public class GravityDeviceBlock extends BaseEntityBlock {
 			BlockEntity entity = pLevel.getBlockEntity(pPos);
 			if (entity instanceof GravityDeviceBlockEntity device) {
 				device.refreshRoom();
-				NetworkHooks.openScreen((ServerPlayer) pPlayer, device, pPos);
+				ModPlatforms.openMenu((ServerPlayer) pPlayer, device, pPos);
 			}
 		}
 		return InteractionResult.sidedSuccess(pLevel.isClientSide());

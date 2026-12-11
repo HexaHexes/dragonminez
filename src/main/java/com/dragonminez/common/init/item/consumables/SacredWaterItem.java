@@ -3,7 +3,6 @@ package com.dragonminez.common.init.item.consumables;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.StatsSyncS2C;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.events.players.statuseffect.RelicItemsStatusHandler;
 import java.util.List;

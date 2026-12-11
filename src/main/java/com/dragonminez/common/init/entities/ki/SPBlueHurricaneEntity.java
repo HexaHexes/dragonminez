@@ -2,7 +2,7 @@ package com.dragonminez.common.init.entities.ki;
 
 import com.dragonminez.common.combat.util.MultipartTargeting;
 
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.init.MainDamageTypes;
 import com.dragonminez.common.init.MainEntities;
 import com.dragonminez.common.init.MainParticles;

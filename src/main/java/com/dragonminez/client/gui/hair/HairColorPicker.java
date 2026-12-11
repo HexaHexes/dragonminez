@@ -1,7 +1,7 @@
 package com.dragonminez.client.gui.hair;
 
 import com.dragonminez.client.util.TextUtil;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.hair.HairColors;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;

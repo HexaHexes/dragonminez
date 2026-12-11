@@ -3,7 +3,6 @@ package com.dragonminez.common.init.entities.sagas;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.init.entities.IBattlePower;
 import com.dragonminez.common.init.MainItems;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attributes;

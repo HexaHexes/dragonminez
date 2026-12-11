@@ -6,7 +6,6 @@ import com.dragonminez.LogUtil;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.PacketRateLimiter;
 import com.dragonminez.common.network.S2C.SkinPixelsSyncS2C;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.character.SkinPixels;
 import com.dragonminez.common.network.PacketContext;

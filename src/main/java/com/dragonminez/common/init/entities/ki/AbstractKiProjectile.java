@@ -1,6 +1,6 @@
 package com.dragonminez.common.init.entities.ki;
 
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.combat.HealContext;
 import com.dragonminez.common.combat.logic.player.TargetHelper;
 import com.dragonminez.common.combat.util.KiTerrainDestruction;
@@ -14,7 +14,6 @@ import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.TriggerAnimationS2C;
 import com.dragonminez.common.passives.ClassPassives;
 import com.dragonminez.common.stats.character.EntityStatDebuffs;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.techniques.KiAttackData;

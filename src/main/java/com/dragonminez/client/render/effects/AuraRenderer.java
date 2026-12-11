@@ -9,7 +9,7 @@ import com.dragonminez.client.render.util.IrisCompat;
 import com.dragonminez.client.render.util.ModRenderTypes;
 import com.dragonminez.client.render.util.PlayerEffectQueue;
 import com.dragonminez.client.systems.FormVisualTransition;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.config.FormConfig;
 import com.dragonminez.common.stats.extras.ActionMode;

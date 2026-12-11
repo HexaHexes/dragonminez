@@ -6,7 +6,6 @@ import com.dragonminez.common.combat.SilentDamage;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.quest.PartyManager;
 import com.dragonminez.common.racial.impl.MajinAbsorption;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import net.minecraft.server.level.ServerPlayer;

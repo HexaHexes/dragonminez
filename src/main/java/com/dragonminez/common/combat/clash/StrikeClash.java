@@ -1,7 +1,7 @@
 package com.dragonminez.common.combat.clash;
 
 import com.dragonminez.Reference;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.combat.logic.player.TargetHelper;
 import com.dragonminez.common.init.MainDamageTypes;
 import com.dragonminez.common.init.MainParticles;
@@ -13,7 +13,6 @@ import com.dragonminez.common.network.S2C.ImpactBurstVfxS2C;
 import com.dragonminez.common.network.S2C.ShockwaveVfxS2C;
 import com.dragonminez.common.network.S2C.StrikeClashHoldS2C;
 import com.dragonminez.common.network.S2C.TriggerAnimationS2C;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.events.players.combat.KnockbackHelper;
 import com.dragonminez.server.events.players.combat.MomentumImpactHandler;

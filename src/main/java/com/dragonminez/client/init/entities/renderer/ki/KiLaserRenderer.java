@@ -5,7 +5,7 @@ import com.dragonminez.client.render.shader.DMZShaders;
 import com.dragonminez.client.render.util.KiMeshFactory;
 import com.dragonminez.client.render.util.KiSpiralMesh;
 import com.dragonminez.client.render.util.PlayerEffectQueue;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.init.entities.ki.AbstractKiProjectile;
 import com.dragonminez.common.init.entities.ki.KiLaserEntity;
 import com.mojang.blaze3d.systems.RenderSystem;

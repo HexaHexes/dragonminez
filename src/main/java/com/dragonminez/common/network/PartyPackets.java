@@ -4,7 +4,6 @@ import com.dragonminez.client.gui.character.PartyStatsCache;
 import com.dragonminez.client.gui.hud.PartyHudCache;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.quest.PartyManager;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.util.TransformationsHelper;

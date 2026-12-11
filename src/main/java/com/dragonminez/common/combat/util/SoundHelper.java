@@ -4,11 +4,17 @@ import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
 import com.dragonminez.Reference;
 import com.dragonminez.common.combat.weapon.WeaponAttributes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
@@ -42,7 +48,7 @@ public class SoundHelper {
         if (soundLoc == null) {
             soundLoc = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, sound.id());
         }
-        return ForgeRegistries.SOUND_EVENTS.getValue(soundLoc);
+        return BuiltInRegistries.SOUND_EVENT.get(soundLoc);
     }
 
     public static float computePitch(WeaponAttributes.Sound sound) {

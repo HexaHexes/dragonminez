@@ -2,7 +2,6 @@ package com.dragonminez.common.network.C2S;
 
 import com.dragonminez.common.dragonball.DragonDefinition;
 import com.dragonminez.common.init.entities.dragon.DragonWishEntity;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.wish.Wish;

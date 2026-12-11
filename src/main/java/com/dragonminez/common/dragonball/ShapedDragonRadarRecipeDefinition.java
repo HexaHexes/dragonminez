@@ -4,13 +4,20 @@ package com.dragonminez.common.dragonball;
 import com.dragonminez.Reference;
 import com.dragonminez.common.init.MainItems;
 import com.google.gson.JsonObject;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.FinishedRecipe;
 import java.util.function.Consumer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -29,8 +36,8 @@ public class ShapedDragonRadarRecipeDefinition extends DragonRadarRecipeDefiniti
 
 	@Override
 	public void buildRecipes(Consumer<FinishedRecipe> output, DragonRadarDefinition radarDefinition) {
-		Item chipItem = ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(chipItemId));
-		Item cpuItem = ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(cpuItemId));
+		Item chipItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse(chipItemId));
+		Item cpuItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse(cpuItemId));
 		if (chipItem == null || cpuItem == null) throw new IllegalStateException("Missing radar recipe ingredient for radar '" + radarDefinition.getId() + "'");
 		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, MainItems.getDragonRadarItemOrThrow(radarDefinition.getId()).get(), 1)
 			.pattern("OCO")
@@ -54,7 +61,7 @@ public class ShapedDragonRadarRecipeDefinition extends DragonRadarRecipeDefiniti
 
 
 	private static String getHasName(Item item) {
-		ResourceLocation key = ForgeRegistries.ITEMS.getKey(item);
+		ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);
 		return "has_" + (key == null ? "item" : key.getPath());
 	}
 

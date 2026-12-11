@@ -1,7 +1,6 @@
 package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.common.network.StatsGroupsPacket;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraft.client.Minecraft;

@@ -1,7 +1,6 @@
 package com.dragonminez.common.quest.rewards;
 
 import com.dragonminez.common.quest.QuestReward;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.techniques.KiAttackData;
 import com.dragonminez.common.stats.techniques.Techniques;

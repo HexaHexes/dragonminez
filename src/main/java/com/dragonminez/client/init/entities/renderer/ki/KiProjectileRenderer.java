@@ -9,7 +9,7 @@ import com.dragonminez.client.render.util.KiMeshFactory;
 import com.dragonminez.client.render.util.KiTrailRenderer;
 import com.dragonminez.client.render.util.ModRenderTypes;
 import com.dragonminez.client.render.util.PlayerEffectQueue;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.init.entities.ki.AbstractKiProjectile;
 import com.dragonminez.common.init.entities.ki.KiBlastEntity;
 import com.dragonminez.server.events.players.combat.KiTechniqueHandler;

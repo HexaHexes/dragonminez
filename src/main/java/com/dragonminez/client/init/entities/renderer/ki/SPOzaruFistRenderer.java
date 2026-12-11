@@ -3,7 +3,7 @@ package com.dragonminez.client.init.entities.renderer.ki;
 import com.dragonminez.client.init.entities.model.ki.SPDragonFistModel;
 import com.dragonminez.client.init.entities.model.ki.SPOzaruFistModel;
 import com.dragonminez.client.render.effects.AuraTrailRenderer;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.init.entities.ki.OzaruFistEntity;
 import com.dragonminez.common.init.entities.ki.SPDragonFistEntity;
 import com.mojang.blaze3d.vertex.PoseStack;

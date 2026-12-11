@@ -3,14 +3,13 @@ package com.dragonminez.common.init.entities.ki;
 import com.dragonminez.common.combat.util.KiTerrainDestruction;
 import com.dragonminez.common.combat.util.MultipartTargeting;
 
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.config.RaceCharacterConfig;
 import com.dragonminez.common.init.*;
 import com.dragonminez.common.init.particles.KiTrailParticle;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.AppearanceSyncS2C;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.character.Character;

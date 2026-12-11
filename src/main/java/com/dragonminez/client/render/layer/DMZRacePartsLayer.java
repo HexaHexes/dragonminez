@@ -14,7 +14,7 @@ import com.dragonminez.client.render.effects.TimeHaloRenderer;
 import com.dragonminez.client.render.util.DonorBoneRenderer;
 import com.dragonminez.client.render.util.ModRenderTypes;
 import com.dragonminez.client.systems.FormVisualTransition;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.client.util.FusionOriginBones;
 import com.dragonminez.client.util.SaiyanTailRules;
 import com.dragonminez.client.util.SkinGathererProvider;

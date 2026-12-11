@@ -1,14 +1,24 @@
 package com.dragonminez.server.commands;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Reference;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.hair.HairStyleSlot;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.NetworkHandler;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.S2C.DebugFileS2C;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.quest.PlayerQuestData;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsCapability;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsData;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsProvider;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.server.world.data.PartySavedData;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -37,7 +47,6 @@ import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.versions.forge.ForgeVersion;
 
 import java.io.IOException;
@@ -145,7 +154,7 @@ public class DebugCommand {
 	}
 
 	private static Path getOutputPath(ServerPlayer target) {
-		return FMLPaths.GAMEDIR.get().resolve("dmzdebug").resolve(target.getGameProfile().getName() + ".json");
+		return ModPlatforms.gameDir().resolve("dmzdebug").resolve(target.getGameProfile().getName() + ".json");
 	}
 
 	private static JsonObject buildDebugJson(ServerPlayer target, StatsData data, DebugScope scope) {

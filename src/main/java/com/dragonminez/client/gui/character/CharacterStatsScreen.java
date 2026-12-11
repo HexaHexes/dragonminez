@@ -10,7 +10,7 @@ import com.dragonminez.client.gui.tutorial.TutorialManager;
 import com.dragonminez.client.gui.tutorial.TutorialRect;
 import com.dragonminez.client.gui.tutorial.TutorialStep;
 import com.dragonminez.client.render.shader.ClientGravityState;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.client.util.BonusNameFormatter;
 import com.dragonminez.client.util.NumberFormattingUtil;
 import com.dragonminez.client.util.TextUtil;

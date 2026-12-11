@@ -3,7 +3,6 @@ package com.dragonminez.common.network.C2S;
 import com.dragonminez.common.quest.Difficulty;
 import com.dragonminez.common.quest.PartyManager;
 import com.dragonminez.common.quest.PlayerQuestData;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;

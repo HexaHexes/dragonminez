@@ -9,7 +9,6 @@ import com.dragonminez.common.init.EntityAttributes;
 import com.dragonminez.common.init.MainEntities;
 import com.dragonminez.common.init.MainSounds;
 import com.dragonminez.common.quest.Difficulty;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import java.util.ArrayList;
 import java.util.List;

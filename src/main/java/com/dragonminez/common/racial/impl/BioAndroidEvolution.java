@@ -22,7 +22,6 @@ import com.dragonminez.common.racial.RacialContext;
 import com.dragonminez.common.racial.RacialData;
 import com.dragonminez.common.racial.RacialStatUtil;
 import com.dragonminez.common.racial.capture.RacialCapture;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.character.Cooldowns;

@@ -1,6 +1,6 @@
 package com.dragonminez.client.render.effects;
 
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.config.FormConfig;
 import net.minecraft.util.Mth;
 

@@ -1,14 +1,18 @@
 package com.dragonminez.common.quest;
 
 import com.dragonminez.common.config.ConfigManager;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.storage.StorageManager;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.Container;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -79,7 +83,7 @@ public final class QuestParty {
 		if (player == null || itemId == null) return 0;
 		ResourceLocation id = ResourceLocation.tryParse(itemId);
 		if (id == null || !ForgeRegistries.ITEMS.containsKey(id)) return 0;
-		Item item = ForgeRegistries.ITEMS.getValue(id);
+		Item item = BuiltInRegistries.ITEM.get(id);
 		Container inventory = player.getInventory();
 		int count = 0;
 		for (int slot = 0; slot < inventory.getContainerSize(); slot++) {

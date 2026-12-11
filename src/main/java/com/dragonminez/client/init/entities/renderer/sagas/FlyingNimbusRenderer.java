@@ -3,7 +3,7 @@ package com.dragonminez.client.init.entities.renderer.sagas;
 import com.dragonminez.client.init.entities.model.FlyingNimbusModel;
 import com.dragonminez.common.init.entities.FlyingNimbusEntity;
 import com.dragonminez.client.render.effects.AuraTrailRenderer;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

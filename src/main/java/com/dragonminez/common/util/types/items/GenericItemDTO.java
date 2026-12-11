@@ -6,8 +6,11 @@ import com.google.gson.JsonSyntaxException;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -39,7 +42,7 @@ public class GenericItemDTO {
 	}
 
 	public GenericItemDTO(Item item, int count) {
-		this(ITEM_TYPE, ForgeRegistries.ITEMS.getKey(item), count);
+		this(ITEM_TYPE, BuiltInRegistries.ITEM.getKey(item), count);
 	}
 
 	public GenericItemDTO(String itemType, ResourceLocation itemId, int count) {
@@ -83,7 +86,7 @@ public class GenericItemDTO {
 			LogUtil.warn(Env.COMMON, "Unknown item '{}', skipping.", this.itemId);
 			return null;
 		}
-		return ForgeRegistries.ITEMS.getValue(this.itemId);
+		return BuiltInRegistries.ITEM.get(this.itemId);
 	}
 
 	protected final String errorPrefix() {

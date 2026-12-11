@@ -3,11 +3,17 @@ package com.dragonminez.common.init.entities.sagas;
 import com.dragonminez.common.init.entities.IBattlePower;
 import com.dragonminez.common.init.MainEntities;
 import com.dragonminez.common.init.MainItems;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -65,7 +71,7 @@ public class SagaGokuEntity{
         public SagaGokuEarlyEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {
             super(pEntityType, pLevel);
 
-            String entityName = ForgeRegistries.ENTITY_TYPES.getKey(pEntityType).getPath();
+            String entityName = BuiltInRegistries.ENTITY_TYPE.getKey(pEntityType).getPath();
 
             if (entityName != null && entityName.contains("noweights")) {
                 this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.35D);

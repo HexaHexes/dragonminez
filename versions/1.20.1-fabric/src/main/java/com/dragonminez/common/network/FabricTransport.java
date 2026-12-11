@@ -139,15 +139,15 @@ public final class FabricTransport implements NetworkTransport {
 		return identifier(message.getClass());
 	}
 
-	public static <MSG> void sendToServer(MSG message) {
+	public <MSG> void sendToServer(MSG message) {
 		ClientPlayNetworking.send(identifierOf(message), encode(entryFor(message), message));
 	}
 
-	public static <MSG> void sendToPlayer(MSG message, ServerPlayer player) {
+	public <MSG> void sendToPlayer(MSG message, ServerPlayer player) {
 		ServerPlayNetworking.send(player, identifierOf(message), encode(entryFor(message), message));
 	}
 
-	public static <MSG> void sendToAllPlayers(MSG message) {
+	public <MSG> void sendToAllPlayers(MSG message) {
 		MinecraftServer server = currentServer();
 		PacketTable.Entry<MSG> entry = entryFor(message);
 		FriendlyByteBuf buf = encode(entry, message);
@@ -157,13 +157,13 @@ public final class FabricTransport implements NetworkTransport {
 		}
 	}
 
-	public static <MSG> void sendToTrackingEntityAndSelf(MSG message, Entity entity) {
+	public <MSG> void sendToTrackingEntityAndSelf(MSG message, Entity entity) {
 		for (ServerPlayer player : trackingPlayers(entity, true)) {
 			sendToPlayer(message, player);
 		}
 	}
 
-	public static <MSG> void sendToTrackingEntity(MSG message, Entity entity) {
+	public <MSG> void sendToTrackingEntity(MSG message, Entity entity) {
 		for (ServerPlayer player : trackingPlayers(entity, false)) {
 			sendToPlayer(message, player);
 		}

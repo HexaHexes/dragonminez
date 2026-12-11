@@ -4,7 +4,6 @@ import com.dragonminez.common.combat.logic.player.MeleeWindupTracker;
 import com.dragonminez.common.init.MainEffects;
 import com.dragonminez.common.network.PacketRateLimiter;
 import com.dragonminez.common.network.StatsDeltaSync;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.events.players.KiSurgeService;
 import com.dragonminez.common.network.PacketContext;

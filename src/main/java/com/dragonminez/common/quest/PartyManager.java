@@ -6,7 +6,6 @@ import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.C2S.InvitePartyMemberC2S;
 import com.dragonminez.common.network.S2C.PartyInviteToastS2C;
 import com.dragonminez.common.network.S2C.ProgressionSyncS2C;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.world.data.PartySavedData;

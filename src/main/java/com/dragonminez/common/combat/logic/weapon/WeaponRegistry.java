@@ -15,9 +15,13 @@ import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 import io.netty.buffer.Unpooled;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -83,7 +87,7 @@ public class WeaponRegistry {
             }
         }
 
-        var itemId = ForgeRegistries.ITEMS.getKey(itemStack.getItem());
+        var itemId = BuiltInRegistries.ITEM.getKey(itemStack.getItem());
         if (itemId != null) return getAttributes(itemId);
         return null;
     }

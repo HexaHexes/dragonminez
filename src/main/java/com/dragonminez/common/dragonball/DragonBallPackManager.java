@@ -1,17 +1,24 @@
 package com.dragonminez.common.dragonball;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Env;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.LogUtil;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.diagnostics.JsonKeys;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.diagnostics.JsonLoadReport;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.diagnostics.JsonSchema;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.util.gson.GsonUtils;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.util.gson.WishTypeAdapterFactory;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.wish.Wish;
 import com.google.common.reflect.TypeToken;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import net.minecraftforge.fml.loading.FMLPaths;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -34,7 +41,7 @@ public final class DragonBallPackManager {
 	private DragonBallPackManager() {}
 
 	public static Path getRootDirectory() {
-		Path root = FMLPaths.GAMEDIR.get().resolve(ROOT_FOLDER_NAME).toAbsolutePath().normalize();
+		Path root = ModPlatforms.gameDir().resolve(ROOT_FOLDER_NAME).toAbsolutePath().normalize();
 		try {
 			Files.createDirectories(root);
 		} catch (Exception exception) {
@@ -50,7 +57,7 @@ public final class DragonBallPackManager {
 		try {
 			roots.add(Paths.get("").toAbsolutePath().normalize().resolve(ROOT_FOLDER_NAME));
 		} catch (Exception ignored) {}
-		Path gameDir = FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
+		Path gameDir = ModPlatforms.gameDir().toAbsolutePath().normalize();
 		if (gameDir.getParent() != null) {
 			roots.add(gameDir.getParent().resolve(ROOT_FOLDER_NAME));
 		}

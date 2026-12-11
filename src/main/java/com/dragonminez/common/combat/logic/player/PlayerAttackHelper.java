@@ -5,7 +5,6 @@ import com.dragonminez.common.combat.weapon.WeaponAttributes;
 import com.dragonminez.common.combat.player.AttackHand;
 import com.dragonminez.common.combat.player.ComboState;
 import com.dragonminez.common.config.ConfigManager;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.skills.Skills;
 import net.minecraft.util.Mth;

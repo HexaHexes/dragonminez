@@ -1,6 +1,8 @@
 package com.dragonminez.common.init.block.custom;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.block.entity.FuelGeneratorBlockEntity;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.MainBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,7 +25,6 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
 
 
@@ -67,7 +68,7 @@ public class FuelGeneratorBlock extends BaseEntityBlock {
 		if (!pLevel.isClientSide()) {
 			BlockEntity entity = pLevel.getBlockEntity(pPos);
 			if (entity instanceof FuelGeneratorBlockEntity generator) {
-				NetworkHooks.openScreen((ServerPlayer) pPlayer, generator, pPos);
+				ModPlatforms.openMenu((ServerPlayer) pPlayer, generator, pPos);
 			}
 		}
 		return InteractionResult.sidedSuccess(pLevel.isClientSide());

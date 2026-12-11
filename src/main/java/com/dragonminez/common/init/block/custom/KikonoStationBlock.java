@@ -1,6 +1,8 @@
 package com.dragonminez.common.init.block.custom;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.block.entity.KikonoStationBlockEntity;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.MainBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,7 +26,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
 
 
@@ -134,7 +135,7 @@ public class KikonoStationBlock extends BaseEntityBlock {
 
 			BlockEntity entity = pLevel.getBlockEntity(targetPos);
 			if (entity instanceof KikonoStationBlockEntity station) {
-				NetworkHooks.openScreen((ServerPlayer) pPlayer, station, targetPos);
+				ModPlatforms.openMenu((ServerPlayer) pPlayer, station, targetPos);
 			} else {
 				throw new IllegalStateException("Container provider missing at " + targetPos);
 			}

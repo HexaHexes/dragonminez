@@ -19,7 +19,6 @@ import com.dragonminez.common.network.S2C.StatsSyncS2C;
 import com.dragonminez.common.stats.character.Cooldowns;
 import com.dragonminez.server.util.BabaReviveService;
 import com.dragonminez.server.world.dimension.OtherworldTournamentGrounds;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.storage.StorageManager;

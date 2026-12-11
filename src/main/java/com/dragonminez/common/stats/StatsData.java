@@ -2,7 +2,6 @@ package com.dragonminez.common.stats;
 
 import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
-import com.dragonminez.client.render.shader.ClientGravityState;
 import com.dragonminez.common.hair.HairStyleSlot;
 import com.dragonminez.common.config.CombatConfig;
 import com.dragonminez.common.config.ConfigManager;
@@ -28,22 +27,12 @@ import com.dragonminez.common.util.FusionForms;
 import com.dragonminez.common.util.GodRitualHelper;
 import com.dragonminez.common.util.TransformationsHelper;
 import com.dragonminez.common.util.lists.StackForms;
-import com.dragonminez.server.util.GravityLogic;
-import com.dragonminez.server.util.PotionEffectHelper;
-import com.dragonminez.server.world.dimension.HTCDimension;
-import com.dragonminez.server.world.dimension.OtherworldDimension;
-import com.dragonminez.server.events.players.StatsEvents;
-import com.dragonminez.server.events.players.TickHandler;
-import com.dragonminez.server.events.players.statuseffect.TransformStatusHandler;
-import com.dragonminez.server.util.FusionLogic;
 import lombok.Getter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
 
 import java.util.Collection;
 import java.util.List;
@@ -385,11 +374,11 @@ public class StatsData {
 		double effectiveVit = ((baseVit + multBonusVit) * vitMult) + flatBonusVit;
 		double sp5 = classStats.getBaseSp5() + (effectiveVit * classStats.resolveSp5VitScaling()) + (getEffectiveStaminaRegenResistance() * classStats.resolveSp5ResScaling());
 
-		int totalEnchLvl = TickHandler.getTotalArmorEnchantmentLevel(MainEnchants.RESISTANCE_RECOVERY.get(), player);
-		double enchMult = TickHandler.getRecoveryMultiplier(totalEnchLvl);
+		int totalEnchLvl = StatsServerBridge.get().totalArmorEnchantmentLevel(MainEnchants.RESISTANCE_RECOVERY.get(), player);
+		double enchMult = StatsServerBridge.get().recoveryMultiplier(totalEnchLvl);
 
 		int meditationLevel = getSkills().getSkillLevel("meditation");
-		double meditationBonus = meditationLevel > 0 ? 1.0 + (meditationLevel * TickHandler.MEDITATION_BONUS_PER_LEVEL) : 1.0;
+		double meditationBonus = meditationLevel > 0 ? 1.0 + (meditationLevel * StatsServerBridge.get().meditationBonusPerLevel()) : 1.0;
 
 		double adjustedStaminaDrain = getAdjustedStaminaDrain();
 		double regenMultiplier = 1.0;
@@ -400,7 +389,7 @@ public class StatsData {
 				? player.getPersistentData().getDouble("dmz_stamina_regen_mod") : 1.0;
 
 		double regenPerSecond = (sp5 / 5.0) * meditationBonus * enchMult * regenMultiplier * actionMod * GlindDivinity.regenMultiplier(this) * secondaryStatEffects.getMultiplier(SecondaryStatEffects.STM_REGEN);
-		return PotionEffectHelper.applyStaminaRegenMultiplier(player, regenPerSecond);
+		return StatsServerBridge.get().applyStaminaRegenMultiplier(player, regenPerSecond);
 	}
 
 	public double getHealthRegenPerSecond() {
@@ -414,8 +403,8 @@ public class StatsData {
 		double effectiveVit = ((baseVit + multBonusVit) * vitMult) + flatBonusVit;
 		double hp5 = classStats.getBaseHp5() + (effectiveVit * classStats.getHp5VitScaling());
 
-		int totalEnchLvl = TickHandler.getTotalArmorEnchantmentLevel(MainEnchants.VITALITY_RECOVERY.get(), player);
-		double enchMult = TickHandler.getRecoveryMultiplier(totalEnchLvl);
+		int totalEnchLvl = StatsServerBridge.get().totalArmorEnchantmentLevel(MainEnchants.VITALITY_RECOVERY.get(), player);
+		double enchMult = StatsServerBridge.get().recoveryMultiplier(totalEnchLvl);
 
 		double adjustedHealthDrain = getAdjustedHealthDrain();
 		double regenMultiplier = 1.0;
@@ -439,13 +428,13 @@ public class StatsData {
 		double effectiveEne = ((baseEne + multBonusEne) * eneMult) + flatBonusEne;
 		double ep5 = classStats.getBaseEp5() + (effectiveEne * classStats.getEp5EneScaling());
 
-		int totalEnchLvl = TickHandler.getTotalArmorEnchantmentLevel(MainEnchants.ENERGY_RECOVERY.get(), player);
-		double enchMult = TickHandler.getRecoveryMultiplier(totalEnchLvl);
+		int totalEnchLvl = StatsServerBridge.get().totalArmorEnchantmentLevel(MainEnchants.ENERGY_RECOVERY.get(), player);
+		double enchMult = StatsServerBridge.get().recoveryMultiplier(totalEnchLvl);
 
 		int meditationLevel = getSkills().getSkillLevel("meditation");
-		double meditationBonus = meditationLevel > 0 ? 1.0 + (meditationLevel * TickHandler.MEDITATION_BONUS_PER_LEVEL) : 1.0;
+		double meditationBonus = meditationLevel > 0 ? 1.0 + (meditationLevel * StatsServerBridge.get().meditationBonusPerLevel()) : 1.0;
 
-		double kiConductivityMult = TickHandler.getRecoveryMultiplier(TickHandler.getTotalArmorEnchantmentLevel(MainEnchants.KI_CONDUCTIVITY.get(), player));
+		double kiConductivityMult = StatsServerBridge.get().recoveryMultiplier(StatsServerBridge.get().totalArmorEnchantmentLevel(MainEnchants.KI_CONDUCTIVITY.get(), player));
 		double baseRegenPerSecond = (ep5 / 5.0) * meditationBonus * enchMult * kiConductivityMult;
 		double androidRegenMult = isAndroidRacialActive() ? ConfigManager.getServerConfig().getRacialSkills().getHuman().getAndroidKiRegenMultiplier() : 1.0;
 
@@ -454,11 +443,11 @@ public class StatsData {
 		if (activeCharging) {
 			int kiBoostLevel = getSkills().getSkillLevel("kiboost");
 			double kiBoostMult = 1.0 + (kiBoostLevel * 0.25);
-			double regenAmount = PotionEffectHelper.applyKiRegenMultiplier(player, baseRegenPerSecond * 1.5) * androidRegenMult * kiBoostMult;
+			double regenAmount = StatsServerBridge.get().applyKiRegenMultiplier(player, baseRegenPerSecond * 1.5) * androidRegenMult * kiBoostMult;
 			if (regenAmount < 1.0) regenAmount = 1.0;
 			energyChange += regenAmount;
 		} else if (currentEnergy < maxEnergy) {
-			energyChange += PotionEffectHelper.applyKiRegenMultiplier(player, baseRegenPerSecond) * androidRegenMult;
+			energyChange += StatsServerBridge.get().applyKiRegenMultiplier(player, baseRegenPerSecond) * androidRegenMult;
 		}
 
 		return energyChange * GlindDivinity.regenMultiplier(this) * secondaryStatEffects.getMultiplier(SecondaryStatEffects.ENE_REGEN);
@@ -705,7 +694,7 @@ public class StatsData {
 		double remainingDamage = postFlatDamage * (1.0 - baseReduction);
 
 		int totalProtection = 0;
-		if (player != null) totalProtection = TickHandler.getTotalArmorEnchantmentLevel(Enchantments.ALL_DAMAGE_PROTECTION, player);
+		if (player != null) totalProtection = StatsServerBridge.get().totalArmorEnchantmentLevel(Enchantments.ALL_DAMAGE_PROTECTION, player);
 
 		double enchReduction = 0.0;
 		if (totalProtection > 0) {
@@ -1175,10 +1164,10 @@ public class StatsData {
 
 	private int getSyncedTrainingZone() {
 		if (isClientPlayer()) {
-			Integer zone = DistExecutor.unsafeCallWhenOn(Dist.CLIENT, () -> ClientGravityState::getZone);
+			Integer zone = GravityBridge.get().clientZone();
 			return zone != null ? zone : 0;
 		}
-		return GravityLogic.getTrainingZone(player);
+		return GravityBridge.get().trainingZone(player);
 	}
 
 	public double getLoadDrainMultiplier() {
@@ -1345,7 +1334,7 @@ public class StatsData {
 	public void restoreMultiplierGains(ServerPlayer player, float[] snapshot) {
 		if (snapshot == null || snapshot.length < 3) return;
 
-		StatsEvents.applyHealthBonus(player);
+		StatsServerBridge.get().applyHealthBonus(player);
 
 		float newMaxHealth = getMaxHealth();
 		float healthDelta = newMaxHealth - snapshot[0];
@@ -1530,8 +1519,8 @@ public class StatsData {
 		if (newHealthBonus < oldHealthBonus) {
 			var attribute = serverPlayer.getAttribute(Attributes.MAX_HEALTH);
 			if (attribute != null) {
-				attribute.removePermanentModifier(StatsEvents.DMZ_HEALTH_MODIFIER_UUID);
-				attribute.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(StatsEvents.DMZ_HEALTH_MODIFIER_UUID, "DMZ Health", newHealthBonus, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION));
+				attribute.removePermanentModifier(StatsServerBridge.get().healthModifierUuid());
+				attribute.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(StatsServerBridge.get().healthModifierUuid(), "DMZ Health", newHealthBonus, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION));
 			}
 			if (serverPlayer.getHealth() > serverPlayer.getMaxHealth()) serverPlayer.setHealth(serverPlayer.getMaxHealth());
 		}
@@ -1630,61 +1619,61 @@ public class StatsData {
 	}
 
 	public double getTpHTCMultiplier() {
-		if (!player.level().dimension().equals(HTCDimension.HTC_KEY)) return 1.0;
+		if (!player.level().dimension().equals(StatsServerBridge.get().timeChamberKey())) return 1.0;
 		return ConfigManager.getServerConfig().getGameplay().getHTCTpMultiplier();
 	}
 
 	public double getTpOtherworldMultiplier() {
-		if (!player.level().dimension().equals(OtherworldDimension.OTHERWORLD_KEY)) return 1.0;
+		if (!player.level().dimension().equals(StatsServerBridge.get().otherworldKey())) return 1.0;
 		if (status.isAlive()) return 1.0;
 		return ConfigManager.getServerConfig().getGameplay().getOtherworldDeadTpMultiplier();
 	}
 
 	public double getTpGravityMultiplier() {
 		if (isClientPlayer()) {
-			Float synced = DistExecutor.unsafeCallWhenOn(Dist.CLIENT, () -> ClientGravityState::getTpGravityMult);
+			Float synced = GravityBridge.get().clientTpGravityMult();
 			return synced != null ? synced : 1.0;
 		}
 		var gravityConfig = ConfigManager.getServerConfig().getGravity();
 		if (!gravityConfig.getTpEnabled()) return 1.0;
-		double bonusGravity = GravityLogic.getTrainingBonusGravity(player);
+		double bonusGravity = GravityBridge.get().trainingBonusGravity(player);
 		if (bonusGravity <= 0) return 1.0;
 		return 1.0 + (bonusGravity * gravityConfig.getTpGravityBonusPerGravity());
 	}
 
 	public double getGravityPenalizationGravity() {
-		return GravityLogic.getPenalizationGravity(player);
+		return GravityBridge.get().penalizationGravity(player);
 	}
 
 	public double getGravityEnvironmentalMultiplier() {
-		return GravityLogic.getGravityMultiplier(player);
+		return GravityBridge.get().environmentalMultiplier(player);
 	}
 
 	public double getGravityStatMultiplier() {
-		return 1.0 - GravityLogic.getStatReduction(player);
+		return 1.0 - GravityBridge.get().statReduction(player);
 	}
 
 	public double getTpWeightBellMultiplier() {
 		if (isClientPlayer()) {
-			Float synced = DistExecutor.unsafeCallWhenOn(Dist.CLIENT, () -> ClientGravityState::getWeightTpMult);
+			Float synced = GravityBridge.get().clientWeightTpMult();
 			return synced != null ? synced : 1.0;
 		}
-		return GravityLogic.getWeightTpMultiplier(player);
+		return GravityBridge.get().weightTpMultiplier(player);
 	}
 
 	public int getTpIdealWeight() {
-		return GravityLogic.getIdealWeight(player);
+		return GravityBridge.get().idealWeight(player);
 	}
 
 	public int getGravityTotalWeight() {
-		return GravityLogic.getTotalWeight(player);
+		return GravityBridge.get().totalWeight(player);
 	}
 
 	public double getTpPotionEffectMultiplier() {
 		if (player == null) return 1.0;
-		double base = PotionEffectHelper.getMultiplierFromEffect(player, MainEffects.TP_GAIN.get(), "tp_gain");
-		double hero = PotionEffectHelper.getMultiplierFromEffect(player, MainEffects.WORLD_HERO.get(), "world_hero");
-		return base * hero * PotionEffectHelper.getKamiBlessMultiplier(player);
+		double base = StatsServerBridge.get().multiplierFromEffect(player, MainEffects.TP_GAIN.get(), "tp_gain");
+		double hero = StatsServerBridge.get().multiplierFromEffect(player, MainEffects.WORLD_HERO.get(), "world_hero");
+		return base * hero * StatsServerBridge.get().kamiBlessMultiplier(player);
 	}
 
 	public double getMutantTpMultiplier() {
@@ -1921,10 +1910,10 @@ public class StatsData {
 			getDynamicGrowth().clearGrowthStats();
 		}
 
-		if (getStatus().isFused()) FusionLogic.endFusion(player, this, false);
+		if (getStatus().isFused()) StatsServerBridge.get().endFusion(player, this, false);
 		getCharacter().clearActiveForm(player);
 		getCharacter().clearActiveStackForm(player);
-		TransformStatusHandler.clearAllPersistentFormEffects(player);
+		StatsServerBridge.get().clearPersistentFormEffects(player);
 
 		getStatus().reset();
 		getResources().reset();
@@ -1950,7 +1939,7 @@ public class StatsData {
 		player.refreshDimensions();
 		player.setHealth(20.0F);
 		var attribute = player.getAttribute(Attributes.MAX_HEALTH);
-		if (attribute != null) attribute.removePermanentModifier(StatsEvents.DMZ_HEALTH_MODIFIER_UUID);
+		if (attribute != null) attribute.removePermanentModifier(StatsServerBridge.get().healthModifierUuid());
 		player.setHealth(20.0F);
 	}
 

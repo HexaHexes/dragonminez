@@ -2,7 +2,7 @@ package com.dragonminez.client.init.entities.renderer.ki;
 
 import com.dragonminez.client.init.entities.model.DinoGlobalModel;
 import com.dragonminez.client.init.entities.model.MajinSkillModel;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.init.entities.MajinSkillEntity;
 import com.dragonminez.common.init.entities.animal.DinoGlobalEntity;
 import com.dragonminez.common.init.entities.animal.SabertoothEntity;

@@ -1,7 +1,6 @@
 package com.dragonminez.common.quest.rewards;
 
 import com.dragonminez.common.quest.QuestReward;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import lombok.Getter;
 import net.minecraft.network.chat.Component;

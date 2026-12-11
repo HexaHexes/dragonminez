@@ -8,7 +8,7 @@ import com.dragonminez.client.gui.character.util.ScaledScreen;
 import com.dragonminez.client.gui.hud.HudRender;
 import com.dragonminez.client.render.camera.TechniquePreviewCamera;
 import com.dragonminez.client.render.effects.TechniquePreview;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.client.util.TextUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;

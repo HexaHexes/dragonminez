@@ -1,6 +1,6 @@
 package com.dragonminez.client.gui.character;
 
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.network.C2S.CreateTechniqueC2S;
 import com.dragonminez.common.stats.StatsCapability;

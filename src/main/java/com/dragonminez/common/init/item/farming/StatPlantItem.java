@@ -2,7 +2,6 @@ package com.dragonminez.common.init.item.farming;
 
 import com.dragonminez.common.init.MainEffects;
 import com.dragonminez.common.stats.character.Cooldowns;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import java.util.ArrayList;

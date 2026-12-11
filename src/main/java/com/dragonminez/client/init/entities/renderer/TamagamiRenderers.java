@@ -1,7 +1,7 @@
 package com.dragonminez.client.init.entities.renderer;
 
 import com.dragonminez.client.render.effects.AuraTrailRenderer;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.init.MainItems;
 import com.dragonminez.common.init.entities.worldboss.AllWorldBossesEntity;
 import com.mojang.blaze3d.vertex.PoseStack;

@@ -13,9 +13,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -46,7 +50,7 @@ public final class SquadCoordinator {
         if (mob instanceof DinoGlobalEntity || mob instanceof DinoFlyEntity) return "dino";
         if (mob instanceof RedRibbonEntity) return "red_ribbon";
         if (mob instanceof NamekWarriorEntity) return "namek";
-        ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
+        ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
         String path = key != null ? key.getPath() : "unknown";
         int end = path.length();
         while (end > 0 && Character.isDigit(path.charAt(end - 1))) end--;

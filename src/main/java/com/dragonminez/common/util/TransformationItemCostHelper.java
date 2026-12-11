@@ -1,15 +1,24 @@
 package com.dragonminez.common.util;
 
 import com.dragonminez.common.config.FormConfig;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.TagParser;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 
 import java.util.HashMap;
@@ -125,7 +134,7 @@ public class TransformationItemCostHelper {
 		if (itemId != null && !itemId.isBlank()) {
 			ResourceLocation itemKey = getCachedResourceLocation(itemId);
 			if (itemKey == null) return false;
-			Item expectedItem = ForgeRegistries.ITEMS.getValue(itemKey);
+			Item expectedItem = BuiltInRegistries.ITEM.get(itemKey);
 			return expectedItem != null && expectedItem == stack.getItem();
 		}
 		if (itemTag != null && !itemTag.isBlank()) {

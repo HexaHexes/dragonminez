@@ -1,6 +1,6 @@
 package com.dragonminez.common.init.entities.sagas;
 
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.combat.clash.BeamClashManager;
 import com.dragonminez.common.combat.clash.StrikeClash;
 import com.dragonminez.common.config.ConfigManager;
@@ -23,7 +23,6 @@ import com.dragonminez.common.init.MainSounds;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.AfterimageVfxS2C;
 import com.dragonminez.common.quest.QuestService;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.techniques.TechniqueDispatcher;
@@ -33,41 +32,77 @@ import java.util.function.Function;
 import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.Tag;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.Difficulty;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.*;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.LightBlock;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.entity.PartEntity;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -2536,9 +2571,9 @@ public abstract class DBSagasEntity extends Monster implements GeoEntity, ITextu
         this.setTransforming(true);
         this.playSound(MainSounds.KI_CHARGE_LOOP.get(), 1.0F, 1.2F);}
 
-    public String getGeckolibModelName() {return ForgeRegistries.ENTITY_TYPES.getKey(this.getType()).getPath();}
+    public String getGeckolibModelName() {return BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).getPath();}
 
-    public String getGeckolibTextureName() {return ForgeRegistries.ENTITY_TYPES.getKey(this.getType()).getPath();}
+    public String getGeckolibTextureName() {return BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).getPath();}
 
     public boolean usesRandomTextureVariant() {return false;}
 

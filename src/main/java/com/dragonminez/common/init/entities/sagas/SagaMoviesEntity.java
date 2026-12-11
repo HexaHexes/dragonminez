@@ -4,7 +4,6 @@ import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.init.entities.namek.NamekWarriorEntity;
 import com.dragonminez.common.init.MainEntities;
 import com.dragonminez.common.init.MainItems;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;

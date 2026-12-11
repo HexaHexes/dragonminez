@@ -525,47 +525,47 @@ public class FormConfig {
 		}
 
 		public float[] getRgbBodyColor1() {
-			if (rgbBodyColor1 == null && bodyColor1 != null && !bodyColor1.isEmpty()) rgbBodyColor1 = com.dragonminez.client.util.ColorUtils.hexToRgb(bodyColor1);
+			if (rgbBodyColor1 == null && bodyColor1 != null && !bodyColor1.isEmpty()) rgbBodyColor1 = com.dragonminez.common.util.ColorUtils.hexToRgb(bodyColor1);
 			return rgbBodyColor1;
 		}
 
 		public float[] getRgbBodyColor2() {
-			if (rgbBodyColor2 == null && bodyColor2 != null && !bodyColor2.isEmpty()) rgbBodyColor2 = com.dragonminez.client.util.ColorUtils.hexToRgb(bodyColor2);
+			if (rgbBodyColor2 == null && bodyColor2 != null && !bodyColor2.isEmpty()) rgbBodyColor2 = com.dragonminez.common.util.ColorUtils.hexToRgb(bodyColor2);
 			return rgbBodyColor2;
 		}
 
 		public float[] getRgbBodyColor3() {
-			if (rgbBodyColor3 == null && bodyColor3 != null && !bodyColor3.isEmpty()) rgbBodyColor3 = com.dragonminez.client.util.ColorUtils.hexToRgb(bodyColor3);
+			if (rgbBodyColor3 == null && bodyColor3 != null && !bodyColor3.isEmpty()) rgbBodyColor3 = com.dragonminez.common.util.ColorUtils.hexToRgb(bodyColor3);
 			return rgbBodyColor3;
 		}
 
 		public float[] getRgbHairColor() {
-			if (rgbHairColor == null && hairColor != null && !hairColor.isEmpty()) rgbHairColor = com.dragonminez.client.util.ColorUtils.hexToRgb(hairColor);
+			if (rgbHairColor == null && hairColor != null && !hairColor.isEmpty()) rgbHairColor = com.dragonminez.common.util.ColorUtils.hexToRgb(hairColor);
 			return rgbHairColor;
 		}
 
 		public float[] getRgbEye1Color() {
-			if (rgbEye1Color == null && eye1Color != null && !eye1Color.isEmpty()) rgbEye1Color = com.dragonminez.client.util.ColorUtils.hexToRgb(eye1Color);
+			if (rgbEye1Color == null && eye1Color != null && !eye1Color.isEmpty()) rgbEye1Color = com.dragonminez.common.util.ColorUtils.hexToRgb(eye1Color);
 			return rgbEye1Color;
 		}
 
 		public float[] getRgbEye2Color() {
-			if (rgbEye2Color == null && eye2Color != null && !eye2Color.isEmpty()) rgbEye2Color = com.dragonminez.client.util.ColorUtils.hexToRgb(eye2Color);
+			if (rgbEye2Color == null && eye2Color != null && !eye2Color.isEmpty()) rgbEye2Color = com.dragonminez.common.util.ColorUtils.hexToRgb(eye2Color);
 			return rgbEye2Color;
 		}
 
 		public float[] getRgbAuraColor() {
-			if (rgbAuraColor == null && auraColor != null && !auraColor.isEmpty()) rgbAuraColor = com.dragonminez.client.util.ColorUtils.hexToRgb(auraColor);
+			if (rgbAuraColor == null && auraColor != null && !auraColor.isEmpty()) rgbAuraColor = com.dragonminez.common.util.ColorUtils.hexToRgb(auraColor);
 			return rgbAuraColor;
 		}
 
 		public float[] getRgbExtraFormColor() {
-			if (rgbExtraFormColor == null && extraFormColor != null && !extraFormColor.isEmpty()) rgbExtraFormColor = com.dragonminez.client.util.ColorUtils.hexToRgb(extraFormColor);
+			if (rgbExtraFormColor == null && extraFormColor != null && !extraFormColor.isEmpty()) rgbExtraFormColor = com.dragonminez.common.util.ColorUtils.hexToRgb(extraFormColor);
 			return rgbExtraFormColor;
 		}
 
 		public float[] getRgbExtraAuraColor() {
-			if (rgbExtraAuraColor == null) rgbExtraAuraColor = com.dragonminez.client.util.ColorUtils.hexToRgb(getExtraAuraColor());
+			if (rgbExtraAuraColor == null) rgbExtraAuraColor = com.dragonminez.common.util.ColorUtils.hexToRgb(getExtraAuraColor());
 			return rgbExtraAuraColor;
 		}
 
@@ -578,7 +578,7 @@ public class FormConfig {
 		}
 
 		public float[] getRgbTintColor() {
-			if (rgbTintColor == null && tintColor != null && !tintColor.isEmpty()) rgbTintColor = com.dragonminez.client.util.ColorUtils.hexToRgb(tintColor);
+			if (rgbTintColor == null && tintColor != null && !tintColor.isEmpty()) rgbTintColor = com.dragonminez.common.util.ColorUtils.hexToRgb(tintColor);
 			return rgbTintColor;
 		}
 

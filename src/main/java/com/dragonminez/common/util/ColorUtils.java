@@ -1,4 +1,4 @@
-package com.dragonminez.client.util;
+package com.dragonminez.common.util;
 
 public class ColorUtils {
 

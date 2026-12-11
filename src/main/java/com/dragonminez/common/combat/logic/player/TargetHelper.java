@@ -6,16 +6,27 @@ import com.dragonminez.common.init.entities.AllMastersEntity;
 import com.dragonminez.common.init.entities.MastersEntity;
 import com.dragonminez.common.network.TournamentPackets;
 import com.dragonminez.common.quest.PartyManager;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.decoration.HangingEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.entity.PartEntity;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -87,7 +98,7 @@ public class TargetHelper {
         var targetTeam = target.getTeam();
 
         if (casterTeam == null || targetTeam == null) {
-            var id = ForgeRegistries.ENTITY_TYPES.getKey(target.getType());
+            var id = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
             var mappedRelation = config.getPlayerRelations().get(id != null ? id.toString() : "");
             if (mappedRelation != null) return mappedRelation;
             if (target instanceof Animal) return Relation.coalesce(config.getPlayerRelationToPassives(), Relation.HOSTILE);
@@ -124,7 +135,7 @@ public class TargetHelper {
     }
 
     public static boolean isAttackableMount(Entity entity) {
-        if (entity instanceof Monster || isEntityHostileVehicle(ForgeRegistries.ENTITY_TYPES.getKey(entity.getType()) != null ? ForgeRegistries.ENTITY_TYPES.getKey(entity.getType()).toString() : "")) {
+        if (entity instanceof Monster || isEntityHostileVehicle(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()) != null ? BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString() : "")) {
             return true;
         }
         return ConfigManager.getCombatConfig().getAllowAttackingMount();

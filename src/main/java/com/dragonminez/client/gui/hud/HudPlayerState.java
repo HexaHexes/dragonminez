@@ -1,6 +1,6 @@
 package com.dragonminez.client.gui.hud;
 
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.config.FormConfig;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.character.Character;

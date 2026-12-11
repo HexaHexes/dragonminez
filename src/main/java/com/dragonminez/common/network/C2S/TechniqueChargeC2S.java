@@ -2,7 +2,6 @@ package com.dragonminez.common.network.C2S;
 
 import com.dragonminez.common.network.PacketRateLimiter;
 import com.dragonminez.common.network.StatsDeltaSync;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.techniques.KiAttackData;

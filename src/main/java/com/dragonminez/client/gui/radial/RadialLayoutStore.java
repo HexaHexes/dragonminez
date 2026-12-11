@@ -1,11 +1,12 @@
 package com.dragonminez.client.gui.radial;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
+
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import net.minecraftforge.fml.loading.FMLPaths;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -18,7 +19,7 @@ import java.util.Map;
 
 public final class RadialLayoutStore {
 
-	private static final Path FILE = FMLPaths.CONFIGDIR.get().resolve("dragonminez").resolve("radial_layout.json");
+	private static final Path FILE = ModPlatforms.configDir().resolve("dragonminez").resolve("radial_layout.json");
 	private static final Map<String, List<String>> ORDER = new HashMap<>();
 	private static boolean loaded = false;
 

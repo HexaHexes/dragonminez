@@ -1,10 +1,16 @@
 package com.dragonminez.client.gui.character.minigames;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Env;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.LogUtil;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Reference;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.training.RhythmAudioPrint;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.training.RhythmAutoCharter;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.training.RhythmChart;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -17,7 +23,6 @@ import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.RandomSource;
-import net.minecraftforge.fml.loading.FMLPaths;
 import org.lwjgl.stb.STBVorbis;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
@@ -50,7 +55,7 @@ final class RhythmClientCharts {
 	}
 
 	private static Path chartFolder() {
-		return FMLPaths.GAMEDIR.get().resolve("dragonminez").resolve("rhythm_charts");
+		return ModPlatforms.gameDir().resolve("dragonminez").resolve("rhythm_charts");
 	}
 
 	private static String fileStem(String key) {

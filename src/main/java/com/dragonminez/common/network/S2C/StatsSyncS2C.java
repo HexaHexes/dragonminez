@@ -5,7 +5,6 @@ import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.PacketRateLimiter;
 import com.dragonminez.common.network.StatsDeltaSync;
 import com.dragonminez.common.network.StatsGroupsPacket;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.character.SkinPixels;
 import com.dragonminez.common.network.PacketContext;

@@ -1,7 +1,6 @@
 package com.dragonminez.common.init.sounds;
 
 import com.dragonminez.common.init.MainSounds;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;

@@ -1,6 +1,5 @@
 package com.dragonminez.common.wish.wishes;
 
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.wish.Wish;
 import net.minecraft.server.level.ServerPlayer;

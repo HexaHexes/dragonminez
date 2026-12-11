@@ -2,7 +2,6 @@ package com.dragonminez.common.init.item.consumables;
 
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.stats.character.Character;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import java.util.List;

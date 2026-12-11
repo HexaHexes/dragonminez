@@ -3,7 +3,7 @@ package com.dragonminez.client.init.entities.renderer.sagas.layer;
 import com.dragonminez.Reference;
 import com.dragonminez.client.render.hair.HairColliders;
 import com.dragonminez.client.render.util.ModRenderTypes;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.init.entities.sagas.DBSagasEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

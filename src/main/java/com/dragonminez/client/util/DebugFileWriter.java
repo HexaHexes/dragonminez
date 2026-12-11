@@ -1,5 +1,7 @@
 package com.dragonminez.client.util;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.ClickEvent;
@@ -7,7 +9,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.fml.loading.FMLPaths;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -31,7 +32,7 @@ public final class DebugFileWriter {
 		String safeName = playerName.replaceAll("[^A-Za-z0-9_\\-]", "_");
 		if (safeName.isEmpty()) safeName = "player";
 
-		Path debugDir = FMLPaths.GAMEDIR.get().resolve("dmzdebug");
+		Path debugDir = ModPlatforms.gameDir().resolve("dmzdebug");
 		Path outputPath = debugDir.resolve(safeName + ".json");
 		try {
 			Files.createDirectories(debugDir);

@@ -5,7 +5,6 @@ import com.dragonminez.common.init.entities.MastersEntity;
 import com.dragonminez.common.init.entities.questnpc.QuestNPCEntity;
 import com.dragonminez.common.quest.Quest;
 import com.dragonminez.common.quest.QuestAvailabilityChecker;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.world.npc.NPCPlacementManager;

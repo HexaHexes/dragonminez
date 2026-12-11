@@ -6,7 +6,6 @@ import com.dragonminez.common.network.ITTargetEntry;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.OpenITMenuS2C;
 import com.dragonminez.common.quest.PartyManager;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.character.MasterLocation;

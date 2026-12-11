@@ -13,7 +13,7 @@ import com.dragonminez.client.render.util.BoneRenderState;
 import com.dragonminez.client.render.util.ModRenderTypes;
 import com.dragonminez.client.render.util.SkinPixelTextures;
 import com.dragonminez.client.render.util.SkinPaintContext;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.client.systems.FormVisualTransition;
 import com.dragonminez.common.stats.FormTransition;
 import com.dragonminez.client.util.SkinGathererProvider;

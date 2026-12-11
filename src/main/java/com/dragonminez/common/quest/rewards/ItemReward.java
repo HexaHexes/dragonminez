@@ -2,13 +2,21 @@ package com.dragonminez.common.quest.rewards;
 
 import com.dragonminez.common.quest.QuestReward;
 import lombok.Getter;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -19,7 +27,7 @@ public class ItemReward extends QuestReward {
 
 	public ItemReward(ItemStack itemStack) {
 		super(RewardType.ITEM);
-		this.itemId = ForgeRegistries.ITEMS.getKey(itemStack.getItem()).toString();
+		this.itemId = BuiltInRegistries.ITEM.getKey(itemStack.getItem()).toString();
 		this.count = itemStack.getCount();
 	}
 
@@ -30,7 +38,7 @@ public class ItemReward extends QuestReward {
 
 	@Override
 	public void giveReward(ServerPlayer player, double rewardMultiplier) {
-		Item item = ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(itemId));
+		Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId));
 		if (item == null) return;
 		int scaledCount = scaledCount(rewardMultiplier);
 		if (scaledCount <= 0) return;
@@ -68,7 +76,7 @@ public class ItemReward extends QuestReward {
 	public MutableComponent itemName() {
 		ResourceLocation id = ResourceLocation.tryParse(itemId);
 		if (id == null) return Component.literal(itemId);
-		Item item = ForgeRegistries.ITEMS.getValue(id);
+		Item item = BuiltInRegistries.ITEM.get(id);
 		if (item == null || item == Items.AIR) return Component.translatable("item." + id.toLanguageKey());
 		return new ItemStack(item).getHoverName().copy();
 	}

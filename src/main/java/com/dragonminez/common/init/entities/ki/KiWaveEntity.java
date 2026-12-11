@@ -1,6 +1,6 @@
 package com.dragonminez.common.init.entities.ki;
 
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.combat.util.MultipartTargeting;
 import com.dragonminez.common.init.*;
 import com.dragonminez.common.init.particles.KiLightningParticle;

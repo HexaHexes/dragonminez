@@ -2,7 +2,6 @@ package com.dragonminez.common.combat.logic.player;
 
 import com.dragonminez.common.combat.player.AttackHand;
 import com.dragonminez.common.network.C2S.CombatAttackRequestC2S;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import net.minecraft.server.level.ServerPlayer;
 

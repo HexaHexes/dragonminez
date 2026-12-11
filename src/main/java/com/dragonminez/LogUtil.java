@@ -1,6 +1,6 @@
 package com.dragonminez;
 
-import net.minecraftforge.fml.loading.FMLPaths;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -57,7 +57,7 @@ public final class LogUtil {
 				Configuration configuration = context.getConfiguration();
 
 				if (configuration.getAppender(APPENDER_NAME) == null) {
-					Path logsDir = FMLPaths.GAMEDIR.get().resolve("logs");
+					Path logsDir = ModPlatforms.gameDir().resolve("logs");
 					Files.createDirectories(logsDir);
 
 					String fileName = logsDir.resolve("dragonminez.log").toString();

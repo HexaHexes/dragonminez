@@ -5,6 +5,7 @@ import com.dragonminez.LogUtil;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -72,7 +73,7 @@ public class WeaponAttributesHelper {
                 } catch (Exception e) {
                     // Malformed NBT JSON falls through to the registry lookup instead of
                     // aborting the damage calculation or the tooltip build.
-                    var itemId = ForgeRegistries.ITEMS.getKey(itemStack.getItem());
+                    var itemId = BuiltInRegistries.ITEM.getKey(itemStack.getItem());
                     var key = String.valueOf(itemId);
                     if (PARSE_FAILURES_LOGGED.add(key)) {
                         LogUtil.warn(Env.COMMON, "Ignoring malformed {} on {}: {}; falling back to the weapon registry",

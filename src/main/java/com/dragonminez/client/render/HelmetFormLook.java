@@ -1,7 +1,7 @@
 package com.dragonminez.client.render;
 
 import com.dragonminez.client.render.compat.CosmeticArmorCompat;
-import com.dragonminez.client.util.ColorUtils;
+import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.config.FormConfig;
 import com.dragonminez.common.init.MainItems;
 import com.dragonminez.common.stats.StatsData;

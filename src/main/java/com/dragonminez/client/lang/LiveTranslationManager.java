@@ -1,7 +1,10 @@
 package com.dragonminez.client.lang;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Env;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.LogUtil;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Reference;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -9,7 +12,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.fml.loading.FMLPaths;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
@@ -282,7 +284,7 @@ public final class LiveTranslationManager {
 	}
 
 	private static Path cacheDir() {
-		return FMLPaths.GAMEDIR.get().resolve(CACHE_DIR_NAME);
+		return ModPlatforms.gameDir().resolve(CACHE_DIR_NAME);
 	}
 
 	private static String remotePath(String file) {

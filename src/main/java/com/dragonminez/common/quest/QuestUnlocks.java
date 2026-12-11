@@ -1,6 +1,5 @@
 package com.dragonminez.common.quest;
 
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import net.minecraft.world.entity.player.Player;

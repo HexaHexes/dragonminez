@@ -3,7 +3,6 @@ package com.dragonminez.common.init.entities;
 import com.dragonminez.common.init.entities.sagas.DBSagasEntity;
 import com.dragonminez.common.init.entities.sagas.helper.DBSagasAnimations;
 import com.dragonminez.common.init.EntityAttributes;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;

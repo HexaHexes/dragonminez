@@ -2,7 +2,6 @@ package com.dragonminez.common.wish.wishes;
 
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.ProgressionSyncS2C;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.wish.Wish;
 import net.minecraft.server.level.ServerPlayer;

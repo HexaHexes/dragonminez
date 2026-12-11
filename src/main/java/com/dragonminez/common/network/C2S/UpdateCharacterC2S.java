@@ -10,7 +10,6 @@ import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.AppearanceSyncS2C;
 import com.dragonminez.common.stats.character.AppearanceValidator;
 import com.dragonminez.common.stats.character.Character;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.wish.wishes.ReCustomizeWish;
 import com.dragonminez.common.network.PacketContext;

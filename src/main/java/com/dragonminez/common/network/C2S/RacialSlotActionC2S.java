@@ -6,7 +6,6 @@ import com.dragonminez.common.network.S2C.RacialDataSyncS2C;
 import com.dragonminez.common.network.StatsDeltaSync;
 import com.dragonminez.common.racial.RacialData;
 import com.dragonminez.common.racial.impl.MajinAbsorption;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;

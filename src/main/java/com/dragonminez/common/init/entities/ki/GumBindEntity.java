@@ -8,7 +8,6 @@ import com.dragonminez.common.init.MainEffects;
 import com.dragonminez.common.init.MainEntities;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.TriggerAnimationS2C;
-import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.events.players.combat.HeldVictim;
