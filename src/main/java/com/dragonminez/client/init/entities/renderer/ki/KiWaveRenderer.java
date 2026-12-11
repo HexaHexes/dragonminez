@@ -25,7 +25,7 @@ import org.joml.Matrix4f;
 
 
 public class KiWaveRenderer extends EntityRenderer<KiWaveEntity> {
-    private static final ResourceLocation TEXTURE_WAVE_CORE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/ki/kiwave.png");
+    private static final ResourceLocation TEXTURE_WAVE_CORE = new ResourceLocation(Reference.MOD_ID, "textures/entity/ki/kiwave.png");
 
     private static final float MUZZLE_FLAME_SCALE = 1.55F;
     private static final float DOUBLE_WAVE_BALL_SCALE = 0.82F;

@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class KnockoutShaderManager {
 	private static final FullscreenPostEffect EFFECT = new FullscreenPostEffect(
-			ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "shaders/post/knockout.json"), "knockout screen");
+			new ResourceLocation(Reference.MOD_ID, "shaders/post/knockout.json"), "knockout screen");
 
 	private KnockoutShaderManager() {}
 

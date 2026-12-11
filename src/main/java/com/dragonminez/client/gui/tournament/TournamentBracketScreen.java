@@ -48,8 +48,8 @@ import java.util.UUID;
 @OnlyIn(Dist.CLIENT)
 public class TournamentBracketScreen extends ScaledScreen {
 
-	private static final ResourceLocation BUTTONS = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation SLOT_FRAMES = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/tournament/slots.png");
+	private static final ResourceLocation BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation SLOT_FRAMES = new ResourceLocation(Reference.MOD_ID, "textures/gui/tournament/slots.png");
 
 	private static final float PANEL_FRACTION = 0.8f;
 	private static final int PADDING = 10;

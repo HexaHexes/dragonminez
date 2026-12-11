@@ -11,7 +11,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 final class DialogueSkin {
-	static final ResourceLocation SHEET = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/menu/npcdialogue.png");
+	static final ResourceLocation SHEET = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/npcdialogue.png");
 	private static final int SHEET_SIZE = 256;
 	static final int LINE_H = 5;
 

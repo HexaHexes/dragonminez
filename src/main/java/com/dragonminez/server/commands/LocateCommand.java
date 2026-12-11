@@ -45,7 +45,7 @@ public class LocateCommand {
 	private static int locateByName(CommandSourceStack source, String name) {
 		ResourceLocation id = name.indexOf(':') >= 0
 				? ResourceLocation.tryParse(name)
-				: ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name);
+				: new ResourceLocation(Reference.MOD_ID, name);
 		if (id != null && id.getNamespace().equals(Reference.MOD_ID) && id.getPath().equals(OTHERWORLD_TOURNAMENT)) {
 			return locateOtherworldTournament(source);
 		}

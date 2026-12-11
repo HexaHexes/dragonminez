@@ -36,8 +36,8 @@ import org.lwjgl.glfw.GLFW;
 import java.util.EnumMap;
 
 public class HairEditorScreen extends ScaledScreen {
-	private static final ResourceLocation STAT_BUTTONS = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation PANORAMA = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/background/roshi");
+	private static final ResourceLocation STAT_BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation PANORAMA = new ResourceLocation(Reference.MOD_ID, "textures/gui/background/roshi");
 	private static final String HAIR_SALON_URL = "https://dragonminez.com/hairsalon";
 
 	private static final int MARGIN = 8;

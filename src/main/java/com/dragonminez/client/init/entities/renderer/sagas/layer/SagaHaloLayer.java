@@ -19,8 +19,8 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 public class SagaHaloLayer<T extends DBSagasEntity> extends GeoRenderLayer<T> {
 
-	private static final ResourceLocation RACES_PARTS_MODEL = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "geo/entity/raceparts.geo.json");
-	private static final ResourceLocation RACES_PARTS_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/races/raceparts.png");
+	private static final ResourceLocation RACES_PARTS_MODEL = new ResourceLocation(Reference.MOD_ID, "geo/entity/raceparts.geo.json");
+	private static final ResourceLocation RACES_PARTS_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/raceparts.png");
 	private static final float[] HALO_COLOR = ColorUtils.hexToRgb("#FFF461");
 	private static final float HALO_ALPHA = 0.75f;
 	private static final float PLAYER_HEAD_TOP = 2.0f;

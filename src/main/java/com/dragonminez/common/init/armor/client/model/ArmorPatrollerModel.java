@@ -13,7 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 // Made with Blockbench 5.1.6
 
 public class ArmorPatrollerModel extends HumanoidModel<LivingEntity> {
-    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "armors"), "patroller");
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation(Reference.MOD_ID, "armors"), "patroller");
 	private final ModelPart head;
 	private final ModelPart body;
 	private final ModelPart right_arm;

@@ -17,7 +17,7 @@ import org.joml.Matrix4f;
 
 public class KillDriverRenderer extends EntityRenderer<KillDriverEntity> {
 
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/ki/kidisc.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/ki/kidisc.png");
     private static final float SPIN_SPEED = 18.0F;
     private static final float PULSE_SPEED = 0.45F;
     private static final float PULSE_AMOUNT = 0.06F;

@@ -57,8 +57,8 @@ public class HudEditorScreen extends Screen {
 	private static final float SCREEN_MARGIN = 2.0f;
 	private static final float ELEMENT_GAP = 2.0f;
 	private static final float HANDLE = 5.0f;
-	private static final ResourceLocation DMZ_FONT = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "smooth");
-	private static final ResourceLocation BUTTONS_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
 	private static final int BUTTON_WIDTH = 74;
 	private static final int BUTTON_GAP = 4;
 	private static final int TITLE_Y = 6;

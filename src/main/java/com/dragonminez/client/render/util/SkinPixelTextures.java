@@ -187,7 +187,7 @@ public final class SkinPixelTextures {
 		}
 		if (texture != null) release(entry, manager, layer);
 		DynamicTexture created = new DynamicTexture(image);
-		ResourceLocation location = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "pixels/" + entry.id + "/" + LAYER_NAMES[layer]);
+		ResourceLocation location = new ResourceLocation(Reference.MOD_ID, "pixels/" + entry.id + "/" + LAYER_NAMES[layer]);
 		manager.register(location, created);
 		entry.textures[layer] = created;
 		entry.locations[layer] = location;

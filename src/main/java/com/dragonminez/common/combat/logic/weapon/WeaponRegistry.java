@@ -69,7 +69,7 @@ public class WeaponRegistry {
 
     public static WeaponAttributes getAttributes(ItemStack itemStack) {
         if (itemStack == null) return null;
-        if (itemStack.isEmpty()) return getAttributes(ResourceLocation.parse("minecraft:air"));
+        if (itemStack.isEmpty()) return getAttributes(new ResourceLocation("minecraft:air"));
 
         var inStackAttributes = WeaponAttributesHelper.getContainerFromNBT(itemStack);
         if (inStackAttributes != null) {
@@ -287,7 +287,7 @@ public class WeaponRegistry {
             Map<ResourceLocation, WeaponAttributes> newRegistrations = new HashMap<>();
 
             if (readRegistrations == null) throw new IllegalArgumentException("registry payload parsed to null");
-            readRegistrations.forEach((key, value) -> newRegistrations.put(ResourceLocation.parse(key), value));
+            readRegistrations.forEach((key, value) -> newRegistrations.put(new ResourceLocation(key), value));
             registrations = Collections.unmodifiableMap(newRegistrations);
         } catch (Exception e) {
             LogUtil.error(Env.COMMON, "Rejected malformed Weapon Attribute registry payload; keeping the previous registry", e);

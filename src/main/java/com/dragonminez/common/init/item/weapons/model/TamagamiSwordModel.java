@@ -9,12 +9,12 @@ import software.bernie.geckolib.model.GeoModel;
 public class TamagamiSwordModel extends GeoModel<TamagamiSwordItem> {
 	@Override
 	public ResourceLocation getModelResource(TamagamiSwordItem animatable) {
-		return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "geo/weapons/tamagami_sword.geo.json");
+		return new ResourceLocation(Reference.MOD_ID, "geo/weapons/tamagami_sword.geo.json");
 	}
 
 	@Override
 	public ResourceLocation getTextureResource(TamagamiSwordItem animatable) {
-		return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/item/weapons/tamagami_sword.png");
+		return new ResourceLocation(Reference.MOD_ID, "textures/item/weapons/tamagami_sword.png");
 	}
 
 	@Override

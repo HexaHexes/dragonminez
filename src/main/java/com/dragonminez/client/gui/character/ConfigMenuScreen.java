@@ -54,9 +54,9 @@ public class ConfigMenuScreen extends BaseMenuScreen {
 	private static final String MENU_SCALE_KEY = "config.menuScaleMultiplier";
 	private static final String UTILITY_SCALE_KEY = "config.utilityMenuScaleMultiplier";
 
-	private static final ResourceLocation MENU_BIG = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID,
+	private static final ResourceLocation MENU_BIG = new ResourceLocation(Reference.MOD_ID,
 			"textures/gui/menu/menubig.png");
-	private static final ResourceLocation STAT_BUTTONS = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID,
+	private static final ResourceLocation STAT_BUTTONS = new ResourceLocation(Reference.MOD_ID,
 			"textures/gui/buttons/characterbuttons.png");
 
 	private static final int ROW_HEIGHT = 20;

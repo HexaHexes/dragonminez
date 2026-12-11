@@ -51,7 +51,7 @@ public final class Aura3DRenderer {
 	private static final float GOD_BACK_FACES = 1.0f;
 	private static final float GOD_FRONT_FACES = 2.0f;
 
-	private static final ResourceLocation DUMMY_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/races/null.png");
+	private static final ResourceLocation DUMMY_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/null.png");
 	private static final Map<Integer, AuraStyle> ENTITY_STYLES = new HashMap<>();
 
 	private Aura3DRenderer() {}

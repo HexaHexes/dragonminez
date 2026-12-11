@@ -92,6 +92,6 @@ public class DemonRealmBiomes {
 	}
 
 	private static ResourceKey<Biome> key(String name) {
-		return ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.BIOME, new ResourceLocation(Reference.MOD_ID, name));
 	}
 }

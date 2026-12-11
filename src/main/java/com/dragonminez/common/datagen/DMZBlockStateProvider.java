@@ -188,7 +188,7 @@ public class DMZBlockStateProvider extends BlockStateProvider {
 				int star = entry.getKey();
 				ModHolder<Block> block = entry.getValue();
 				if (assets != null && assets.getFlatTexturePathForStar(star).isPresent()) {
-					ResourceLocation texture = ResourceLocation.parse(assets.getFlatTexturePathForStar(star).get());
+					ResourceLocation texture = new ResourceLocation(assets.getFlatTexturePathForStar(star).get());
 					simpleBlockWithItem(block.get(), models().cubeAll(ForgeRegistries.BLOCKS.getKey(block.get()).getPath(), texture));
 				} else {
 					blockWithItem(block);
@@ -203,9 +203,9 @@ public class DMZBlockStateProvider extends BlockStateProvider {
 	
 	private void grassBlock(ModHolder<Block> blockRegistryObject) {
 		String path = ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get()).getPath();
-		ResourceLocation bottom = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path + "_down");
-		ResourceLocation top = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path + "_top");
-		ResourceLocation side = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path + "_side");
+		ResourceLocation bottom = new ResourceLocation(Reference.MOD_ID, "block/" + path + "_down");
+		ResourceLocation top = new ResourceLocation(Reference.MOD_ID, "block/" + path + "_top");
+		ResourceLocation side = new ResourceLocation(Reference.MOD_ID, "block/" + path + "_side");
 		
 		simpleBlockWithItem(blockRegistryObject.get(), 
 			models().cubeBottomTop(path, side, bottom, top));
@@ -217,13 +217,13 @@ public class DMZBlockStateProvider extends BlockStateProvider {
 	}
 	private void leavesBlock(ModHolder<Block> blockRegistryObject) {
 		simpleBlockWithItem(blockRegistryObject.get(), models().singleTexture(ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get()).getPath(),
-				ResourceLocation.parse("minecraft:block/leaves"), "all", blockTexture(blockRegistryObject.get())).renderType("cutout"));
+				new ResourceLocation("minecraft:block/leaves"), "all", blockTexture(blockRegistryObject.get())).renderType("cutout"));
 	}
 	private void rootBlock(ModHolder<Block> blockRegistryObject) {
 		String path = ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get()).getPath();
-		ResourceLocation side = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path);
-		ResourceLocation end = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path + "_top");
-		ModelFile model = models().withExistingParent(path, ResourceLocation.parse("minecraft:block/block"))
+		ResourceLocation side = new ResourceLocation(Reference.MOD_ID, "block/" + path);
+		ResourceLocation end = new ResourceLocation(Reference.MOD_ID, "block/" + path + "_top");
+		ModelFile model = models().withExistingParent(path, new ResourceLocation("minecraft:block/block"))
 				.texture("particle", side)
 				.texture("side", side)
 				.texture("end", end)
@@ -240,10 +240,10 @@ public class DMZBlockStateProvider extends BlockStateProvider {
 
 	private void fruitBlock(ModHolder<Block> blockRegistryObject) {
 		String path = ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get()).getPath();
-		ResourceLocation skin = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path);
-		ResourceLocation top = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path + "_top");
-		ResourceLocation stem = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/might_tree_root");
-		BlockModelBuilder model = models().withExistingParent(path, ResourceLocation.parse("minecraft:block/block"))
+		ResourceLocation skin = new ResourceLocation(Reference.MOD_ID, "block/" + path);
+		ResourceLocation top = new ResourceLocation(Reference.MOD_ID, "block/" + path + "_top");
+		ResourceLocation stem = new ResourceLocation(Reference.MOD_ID, "block/might_tree_root");
+		BlockModelBuilder model = models().withExistingParent(path, new ResourceLocation("minecraft:block/block"))
 				.texture("particle", skin)
 				.texture("skin", skin)
 				.texture("top", top)
@@ -274,9 +274,9 @@ public class DMZBlockStateProvider extends BlockStateProvider {
 		getVariantBuilder(crop).forAllStates(state -> {
 			int age = state.getValue(CropBlock.AGE);
 			int stage = age * CROP_STAGES / (CropBlock.MAX_AGE + 1);
-			ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "block/" + path + "_stage" + stage);
+			ResourceLocation texture = new ResourceLocation(Reference.MOD_ID, "block/" + path + "_stage" + stage);
 			ModelFile model = models().singleTexture(path + "_stage" + stage,
-					ResourceLocation.parse("minecraft:block/crop"), "crop", texture).renderType("cutout");
+					new ResourceLocation("minecraft:block/crop"), "crop", texture).renderType("cutout");
 			return ConfiguredModel.builder().modelFile(model).build();
 		});
 	}

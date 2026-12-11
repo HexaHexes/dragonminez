@@ -19,7 +19,7 @@ import org.joml.Vector3f;
 
 public class SPMajinCandyRenderer extends EntityRenderer<SPMajinCandyEntity> {
 
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/races/null.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/null.png");
     private static final float[] COLOR = new float[]{1.0f, 0.4f, 0.8f};
     private static final float CAST_HEIGHT = 0.9f;
     private static final float CAST_RADIUS = 0.35f;

@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 public class PatternStationCategory implements IRecipeCategory<PatternRecipe> {
-	public static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "pattern_crafting");
+	public static final ResourceLocation UID = new ResourceLocation(Reference.MOD_ID, "pattern_crafting");
 	public static final RecipeType<PatternRecipe> TYPE = new RecipeType<>(UID, PatternRecipe.class);
 
 	private static final int GRID = PatternRecipe.MAX_SIZE * 18;

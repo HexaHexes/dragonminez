@@ -24,8 +24,8 @@ import java.util.Collections;
 import java.util.List;
 
 public class RhythmCalibrationScreen extends Screen {
-	private static final ResourceLocation DMZ_FONT = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "smooth");
-	private static final ResourceLocation BUTTONS = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
 	private static final int BUTTON_W = 74, BUTTON_H = 20;
 	private static final int WARMUP_TICKS = 4;
 	private static final int SAMPLES_NEEDED = 12;

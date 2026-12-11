@@ -187,7 +187,7 @@ public final class HudRender {
 	public static final int PANEL_FRAME_RGB = 0x070A0F;
 	public static final float PANEL_FRAME_ALPHA = 0.92f;
 	public static final float PANEL_FRAME_WIDTH = 1.0f;
-	private static final ResourceLocation DMZ_FONT = ResourceLocation.fromNamespaceAndPath(com.dragonminez.Reference.MOD_ID, "smooth");
+	private static final ResourceLocation DMZ_FONT = new ResourceLocation(com.dragonminez.Reference.MOD_ID, "smooth");
 
 	public static void panel(GuiGraphics graphics, float x, float y, float width, float height, float alpha) {
 		panel(graphics, x, y, width, height, PANEL_FILL_RGB, alpha);

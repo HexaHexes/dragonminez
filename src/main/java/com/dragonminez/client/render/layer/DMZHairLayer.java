@@ -49,7 +49,7 @@ import software.bernie.geckolib.util.RenderUtils;
 import java.util.List;
 
 public class DMZHairLayer<T extends AbstractClientPlayer & GeoAnimatable> extends GeoRenderLayer<T> {
-	private static final ResourceLocation HAIR_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/races/hair.png");
+	private static final ResourceLocation HAIR_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/hair.png");
 	private static final double FULL_PHYSICS_DISTANCE_SQR = 24.0 * 24.0;
 	private static final double REDUCED_PHYSICS_DISTANCE_SQR = 48.0 * 48.0;
 	private static final double PIXEL_DETAIL_DISTANCE_SQR = 32.0 * 32.0;

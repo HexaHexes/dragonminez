@@ -16,7 +16,7 @@ import software.bernie.geckolib.cache.object.GeoVertex;
 import software.bernie.geckolib.util.RenderUtils;
 
 public final class SaiyanTailMeshBuilder {
-	public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/races/tail_fur.png");
+	public static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/tail_fur.png");
 
 	private static final int MAX_BONES = 16;
 	private static final float LENGTH_SHADE = 0.55f;

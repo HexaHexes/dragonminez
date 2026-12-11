@@ -179,11 +179,11 @@ public class DemonRealmFeatures {
 	}
 
 	private static ResourceKey<ConfiguredFeature<?, ?>> configuredKey(String name) {
-		return ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(Reference.MOD_ID, name));
 	}
 
 	private static ResourceKey<PlacedFeature> placedKey(String name) {
-		return ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(Reference.MOD_ID, name));
 	}
 
 	private static boolean isEmpty(BlockState state) {

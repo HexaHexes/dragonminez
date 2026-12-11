@@ -117,7 +117,7 @@ public final class ModelMorph {
 		private Blend blend;
 
 		private Entry(int id) {
-			this.key = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, KEY_PREFIX + id);
+			this.key = new ResourceLocation(Reference.MOD_ID, KEY_PREFIX + id);
 		}
 	}
 

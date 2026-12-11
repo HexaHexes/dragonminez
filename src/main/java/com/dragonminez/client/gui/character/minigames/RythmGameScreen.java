@@ -58,7 +58,7 @@ public class RythmGameScreen extends BaseMinigameScreen {
 	private static final float TOP_SCALE = 0.5f;
 	private static final float BOARD_HEIGHT_FRACTION = 0.75f;
 	private static final int EFFECT_TICKS = 8;
-	private static final ResourceLocation SHEET = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/minigame/rhythm.png");
+	private static final ResourceLocation SHEET = new ResourceLocation(Reference.MOD_ID, "textures/gui/minigame/rhythm.png");
 	private static final int NOTES_U = 112;
 	private static final int KEY_W = 36, KEY_H = 22;
 	private static final int NOTE_W = 36, NOTE_H = 12;

@@ -658,7 +658,7 @@ public class DMZPatternRecipeProvider {
 		}
 
 		checkUnique(name, blankPattern, rows);
-		builder.save(this.consumer, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name));
+		builder.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name));
 	}
 
 	private void checkUnique(String name, ItemLike blankPattern, String[] rows) {

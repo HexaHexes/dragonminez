@@ -29,8 +29,8 @@ import java.util.Arrays;
 import java.util.List;
 
 final class TutorialOverlay {
-	private static final ResourceLocation BUTTONS = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final Style DMZ_STYLE = Style.EMPTY.withFont(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "smooth"));
+	private static final ResourceLocation BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final Style DMZ_STYLE = Style.EMPTY.withFont(new ResourceLocation(Reference.MOD_ID, "smooth"));
 
 	private static final float POPUP_WIDTH = 184.0f, POPUP_PADDING = 10.0f, POPUP_GAP = 8.0f, SCREEN_MARGIN = 4.0f;
 	private static final float LINE_HEIGHT = 10.0f, TITLE_HEIGHT = 13.0f, BUTTON_HEIGHT = 20.0f, BUTTON_GAP = 4.0f;

@@ -96,7 +96,7 @@ public final class HudSprites {
 	}
 
 	private static ResourceLocation sheet(String name) {
-		return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/hud/" + name + ".png");
+		return new ResourceLocation(Reference.MOD_ID, "textures/gui/hud/" + name + ".png");
 	}
 
 	private static Sprite def(int u, int v, int width, int height) {

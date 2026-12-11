@@ -45,7 +45,7 @@ public final class AuraTrailRenderer {
 	private static final float ENTITY_CORE_WHITE = 0.20f;
 	private static final float ENTITY_BLOOM = 0.35f;
 
-	private static final ResourceLocation DUMMY_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/races/null.png");
+	private static final ResourceLocation DUMMY_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/null.png");
 
 	private static final Map<Integer, Trail> TRAILS = new ConcurrentHashMap<>();
 	private static VertexBuffer buffer;

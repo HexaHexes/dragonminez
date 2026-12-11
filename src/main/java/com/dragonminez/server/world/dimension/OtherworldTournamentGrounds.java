@@ -37,7 +37,7 @@ import java.util.Optional;
 
 public final class OtherworldTournamentGrounds {
 
-	public static final ResourceLocation SCHEMATIC = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "schematics/otherworld_tournament.schem");
+	public static final ResourceLocation SCHEMATIC = new ResourceLocation(Reference.MOD_ID, "schematics/otherworld_tournament.schem");
 	public static final int REVISION = 1;
 	public static final BlockPos RING_CENTER = new BlockPos(0, 355, -1200);
 	public static final Vec3 ARRIVAL = new Vec3(-25.5, 352, -1161.5);

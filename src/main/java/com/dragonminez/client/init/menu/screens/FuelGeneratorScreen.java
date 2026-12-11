@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMenu> {
 	private static final ResourceLocation TEXTURE =
-			ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/screen/fuel_generator_gui.png");
+			new ResourceLocation(Reference.MOD_ID, "textures/gui/screen/fuel_generator_gui.png");
 
 	public FuelGeneratorScreen(FuelGeneratorMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
 		super(pMenu, pPlayerInventory, pTitle);

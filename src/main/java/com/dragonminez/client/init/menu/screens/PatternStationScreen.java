@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 public class PatternStationScreen extends AbstractContainerScreen<PatternStationMenu> {
 	private static final ResourceLocation TEXTURE =
-			ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/screen/pattern_station_gui.png");
+			new ResourceLocation(Reference.MOD_ID, "textures/gui/screen/pattern_station_gui.png");
 	private static final int TEXTURE_SIZE = 512;
 
 	public static final int ARROW_X = 182;

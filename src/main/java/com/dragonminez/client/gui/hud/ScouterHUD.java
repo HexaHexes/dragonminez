@@ -45,10 +45,10 @@ import java.util.Optional;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public class ScouterHUD {
-	private static final ResourceLocation SCOUTER_GREEN = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/scouter/scouter_green.png");
-	private static final ResourceLocation SCOUTER_RED = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/scouter/scouter_red.png");
-	private static final ResourceLocation SCOUTER_BLUE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/scouter/scouter_blue.png");
-	private static final ResourceLocation SCOUTER_PURPLE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/scouter/scouter_purple.png");
+	private static final ResourceLocation SCOUTER_GREEN = new ResourceLocation(Reference.MOD_ID, "textures/gui/scouter/scouter_green.png");
+	private static final ResourceLocation SCOUTER_RED = new ResourceLocation(Reference.MOD_ID, "textures/gui/scouter/scouter_red.png");
+	private static final ResourceLocation SCOUTER_BLUE = new ResourceLocation(Reference.MOD_ID, "textures/gui/scouter/scouter_blue.png");
+	private static final ResourceLocation SCOUTER_PURPLE = new ResourceLocation(Reference.MOD_ID, "textures/gui/scouter/scouter_purple.png");
 
 	private static final float FRAME_WIDTH = 70.0f;
 	private static final float FRAME_HEIGHT = 41.0f;

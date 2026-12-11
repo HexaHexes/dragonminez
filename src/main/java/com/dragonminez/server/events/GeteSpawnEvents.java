@@ -46,8 +46,8 @@ import java.util.Set;
 public class GeteSpawnEvents {
 
 	private static final List<ResourceKey<Structure>> VILLAGES = List.of(
-			ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "village_ajissa")),
-			ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "village_sacred")));
+			ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(Reference.MOD_ID, "village_ajissa")),
+			ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(Reference.MOD_ID, "village_sacred")));
 
 	private static final int SCAN_INTERVAL_TICKS = 400;
 	private static final int SCAN_RADIUS_CHUNKS = 6;

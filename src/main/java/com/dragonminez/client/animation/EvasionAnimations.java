@@ -14,7 +14,7 @@ import java.util.Set;
 
 public final class EvasionAnimations {
 	private static final ResourceLocation ANIMATION_FILE =
-			ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "animations/entity/races/evs.animation.json");
+			new ResourceLocation(Reference.MOD_ID, "animations/entity/races/evs.animation.json");
 	private static final String DEFAULT_CLIP = "evs.default";
 
 	private static final Set<String> AVAILABLE = new HashSet<>();

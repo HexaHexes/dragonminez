@@ -9,12 +9,12 @@ import software.bernie.geckolib.model.GeoModel;
 public class PatternStationItemModel extends GeoModel<PatternStationItem> {
 	@Override
 	public ResourceLocation getModelResource(PatternStationItem animatable) {
-		return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "geo/block/pattern_station.geo.json");
+		return new ResourceLocation(Reference.MOD_ID, "geo/block/pattern_station.geo.json");
 	}
 
 	@Override
 	public ResourceLocation getTextureResource(PatternStationItem animatable) {
-		return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/block/custom/pattern_station.png");
+		return new ResourceLocation(Reference.MOD_ID, "textures/block/custom/pattern_station.png");
 	}
 
 	@Override

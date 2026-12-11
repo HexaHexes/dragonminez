@@ -48,7 +48,7 @@ public class SurviveWavesObjective extends QuestObjective {
 	@Nullable
 	public EntityType<?> resolveEntityType() {
 		try {
-			return ForgeRegistries.ENTITY_TYPES.getValue(ResourceLocation.parse(entityId));
+			return ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(entityId));
 		} catch (Exception e) {
 			return null;
 		}

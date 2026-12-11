@@ -39,7 +39,7 @@ import java.util.Optional;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public class LockOnEvent {
-	private static final ResourceLocation LOCK_ICON = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/lock_on.png");
+	private static final ResourceLocation LOCK_ICON = new ResourceLocation(Reference.MOD_ID, "textures/gui/lock_on.png");
 	private static final double NEAR_FOLLOW_BLEND = 1.0;
 	@Getter
 	private static LivingEntity lockedTarget = null;

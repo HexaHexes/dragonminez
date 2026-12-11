@@ -296,7 +296,7 @@ public class DragonBallPackResources implements PackResources {
 
 	private void publishIfMatches(String requestedPath, String fullPath, ResourceOutput resourceOutput) {
 		if (!fullPath.startsWith(requestedPath)) return;
-		resourceOutput.accept(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, fullPath), () -> {
+		resourceOutput.accept(new ResourceLocation(Reference.MOD_ID, fullPath), () -> {
 			String json = getGeneratedJson(fullPath);
 			byte[] bytes = json == null ? new byte[0] : json.getBytes(StandardCharsets.UTF_8);
 			return new ByteArrayInputStream(bytes);

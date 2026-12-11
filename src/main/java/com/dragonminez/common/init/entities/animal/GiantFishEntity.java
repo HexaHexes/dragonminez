@@ -67,7 +67,7 @@ public class GiantFishEntity extends WaterAnimal implements GeoEntity, ITextureV
 
     static {
         for (int i = 0; i < VARIANT_COUNT; i++) {
-            TEXTURES[i] = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/animal/giantfish_" + i + ".png");
+            TEXTURES[i] = new ResourceLocation(Reference.MOD_ID, "textures/entity/animal/giantfish_" + i + ".png");
         }
     }
 

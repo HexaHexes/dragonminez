@@ -35,11 +35,11 @@ import java.util.Comparator;
 import java.util.List;
 
 public class CustomSpecialEffects extends DimensionSpecialEffects {
-	public static final ResourceLocation NAMEK_EFFECTS = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "namek_effects");
-	public static final ResourceLocation OTHERWORLD_EFFECTS = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "otherworld_effects");
-	public static final ResourceLocation HTC_EFFECT = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "htc_effects");
-	public static final ResourceLocation SACREDKAI_EFFECTS = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "sacredkai_effects");
-	public static final ResourceLocation DEMON_REALM_EFFECTS = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "demon_realm_effects");
+	public static final ResourceLocation NAMEK_EFFECTS = new ResourceLocation(Reference.MOD_ID, "namek_effects");
+	public static final ResourceLocation OTHERWORLD_EFFECTS = new ResourceLocation(Reference.MOD_ID, "otherworld_effects");
+	public static final ResourceLocation HTC_EFFECT = new ResourceLocation(Reference.MOD_ID, "htc_effects");
+	public static final ResourceLocation SACREDKAI_EFFECTS = new ResourceLocation(Reference.MOD_ID, "sacredkai_effects");
+	public static final ResourceLocation DEMON_REALM_EFFECTS = new ResourceLocation(Reference.MOD_ID, "demon_realm_effects");
 	final DMZCloudsRenderer cloudRenderer;
 
 	public CustomSpecialEffects(float cloudLevel, boolean hasGround, SkyType skyType, boolean forceBrightLightMap, boolean constantAmbientLight) {
@@ -637,7 +637,7 @@ public class CustomSpecialEffects extends DimensionSpecialEffects {
 		}
 
 		private static ResourceLocation skyTexture(String name) {
-			return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/environment/otherworld/" + name + ".png");
+			return new ResourceLocation(Reference.MOD_ID, "textures/environment/otherworld/" + name + ".png");
 		}
 
 		@Override
@@ -802,7 +802,7 @@ public class CustomSpecialEffects extends DimensionSpecialEffects {
 		}
 
 		private static ResourceLocation skyTexture(String name) {
-			return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/environment/demon_realm/" + name + ".png");
+			return new ResourceLocation(Reference.MOD_ID, "textures/environment/demon_realm/" + name + ".png");
 		}
 	}
 

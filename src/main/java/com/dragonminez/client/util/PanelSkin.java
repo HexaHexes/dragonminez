@@ -338,6 +338,6 @@ public final class PanelSkin {
 	}
 
 	private static ResourceLocation texture(String path) {
-		return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, path);
+		return new ResourceLocation(Reference.MOD_ID, path);
 	}
 }

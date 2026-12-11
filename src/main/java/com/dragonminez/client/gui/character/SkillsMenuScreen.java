@@ -55,11 +55,11 @@ import java.util.Map;
 @OnlyIn(Dist.CLIENT)
 public class SkillsMenuScreen extends BaseMenuScreen {
 
-	private static final ResourceLocation STAT_BUTTONS = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation MENU_BIG = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/menu/menubig.png");
-	private static final ResourceLocation MENU_SMALL = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/menu/menusmall.png");
-	private static final ResourceLocation BUTTONS_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation EXCLAMATION_MARK = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/quest/exclamation_mark_quest.png");
+	private static final ResourceLocation STAT_BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation MENU_BIG = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menubig.png");
+	private static final ResourceLocation MENU_SMALL = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menusmall.png");
+	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation EXCLAMATION_MARK = new ResourceLocation(Reference.MOD_ID, "textures/gui/quest/exclamation_mark_quest.png");
 
 	private static final int SKILL_ITEM_HEIGHT = 20;
 	private static final int MAX_VISIBLE_SKILLS = 8;
@@ -1027,7 +1027,7 @@ public class SkillsMenuScreen extends BaseMenuScreen {
 			HudRender.rect(graphics, nx - 2, ny - 2, size + 4, size + 4, borderColor);
 			HudRender.rect(graphics, nx, ny, size, size, bgColor);
 
-			ResourceLocation icon = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/icons/" + node.formType.toLowerCase(Locale.ROOT) + ".png");
+			ResourceLocation icon = new ResourceLocation(Reference.MOD_ID, "textures/gui/icons/" + node.formType.toLowerCase(Locale.ROOT) + ".png");
 
 			if (unlocked) {
 				float[] rgb = node.data.getRgbAuraColor();

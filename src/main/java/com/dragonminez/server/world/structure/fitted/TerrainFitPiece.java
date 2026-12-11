@@ -55,7 +55,7 @@ public class TerrainFitPiece extends StructurePiece {
 
 	public TerrainFitPiece(CompoundTag tag) {
 		super(MainStructureTypes.TERRAIN_FIT_PIECE.get(), tag);
-		this.template = ResourceLocation.parse(tag.getString("Template"));
+		this.template = new ResourceLocation(tag.getString("Template"));
 		this.origin = new BlockPos(tag.getInt("OX"), tag.getInt("OY"), tag.getInt("OZ"));
 		this.rotation = Rotation.valueOf(tag.getString("Rot"));
 		this.groundLevel = tag.getInt("Ground");

@@ -29,7 +29,7 @@ public class JEIDragonMineZPlugin implements IModPlugin {
 
 	@Override
 	public ResourceLocation getPluginUid() {
-		return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "jei_plugin");
+		return new ResourceLocation(Reference.MOD_ID, "jei_plugin");
 	}
 
 	@Override

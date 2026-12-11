@@ -26,7 +26,7 @@ public abstract class ScaledScreen extends Screen implements TutorialHost {
 	public static final float MAX_MENU_SCALE_MULTIPLIER = 2.5f;
 	private static final double HIDDEN_MOUSE = -10000.0;
 
-	protected static final ResourceLocation DMZ_FONT = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "smooth");
+	protected static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
 
 	private float uiScale = 1.0f;
 	private float fitScale = 1.0f;

@@ -15,7 +15,7 @@ public class SwitchButton extends Button implements SubpixelWidget {
     private boolean isActive;
     private float subpixelX;
     private float subpixelY;
-    private static final ResourceLocation BUTTONS_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID,
+    private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID,
             "textures/gui/buttons/characterbuttons.png");
 
     public SwitchButton(int x, int y, boolean active, Component message, OnPress onPress) {

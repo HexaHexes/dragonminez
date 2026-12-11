@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class CellJrModel extends DBSagaModel<CellJrEntity> {
 	private static final ResourceLocation TEXTURE =
-			ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/sagas/saga_cell_jr.png");
+			new ResourceLocation(Reference.MOD_ID, "textures/entity/sagas/saga_cell_jr.png");
 
 	@Override
 	public ResourceLocation getTextureResource(CellJrEntity animatable) {

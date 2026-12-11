@@ -84,11 +84,11 @@ import java.util.UUID;
 @OnlyIn(Dist.CLIENT)
 public class QuestTreeScreen extends BaseMenuScreen {
 
-	private static final ResourceLocation BUTTONS_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID,
+	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID,
 			"textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation EXCLAMATION_MARK = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID,
+	private static final ResourceLocation EXCLAMATION_MARK = new ResourceLocation(Reference.MOD_ID,
 			"textures/gui/quest/exclamation_mark_quest.png");
-	private static final ResourceLocation REWARD_GENERIC_ICON = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID,
+	private static final ResourceLocation REWARD_GENERIC_ICON = new ResourceLocation(Reference.MOD_ID,
 			"textures/gui/quest/reward_generic.png");
 
 	private static final Style DMZ_STYLE = Style.EMPTY.withFont(DMZ_FONT);
@@ -2368,7 +2368,7 @@ public class QuestTreeScreen extends BaseMenuScreen {
 		switch (reward.getType()) {
 			case ITEM -> {
 				if (reward instanceof ItemReward itemReward) {
-					Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemReward.getItemId()));
+					Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(itemReward.getItemId()));
 					return new ItemStack(item, Math.max(1, itemReward.getCount()));
 				}
 				return null;

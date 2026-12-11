@@ -163,7 +163,7 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(200)
 				.energy(1000)
-				.save(this.consumer, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name + "_armor_helmet"));
+				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_armor_helmet"));
 	}
 
 	protected void buildChestplateRecipes(String name, Item output, Item pattern) {
@@ -181,7 +181,7 @@ public class DMZKikonoRecipeProvider {
 				.input(MainItems.KIKONO_CLOTH.get())
 				.time(200)
 				.energy(1000)
-				.save(this.consumer, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name + "_armor_chestplate"));
+				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_armor_chestplate"));
 	}
 
 	protected void buildLeggingsRecipes(String name, Item output, Item pattern) {
@@ -199,7 +199,7 @@ public class DMZKikonoRecipeProvider {
 				.input(MainItems.KIKONO_STRING.get())
 				.time(200)
 				.energy(1000)
-				.save(this.consumer, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name + "_armor_leggings"));
+				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_armor_leggings"));
 	}
 
 	protected void buildBootsRecipes(String name, Item output, Item pattern) {
@@ -217,7 +217,7 @@ public class DMZKikonoRecipeProvider {
 				.input(MainItems.KIKONO_STRING.get())
 				.time(200)
 				.energy(1000)
-				.save(this.consumer, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name + "_armor_boots"));
+				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_armor_boots"));
 	}
 
 	protected void buildPickaxeRecipes(String name, Item output, Item pattern, Item material, Item stick) {
@@ -235,7 +235,7 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(100)
 				.energy(1000)
-				.save(this.consumer, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name + "_pickaxe"));
+				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_pickaxe"));
 	}
 
 	protected void buildAxeRecipes(String name, Item output, Item pattern, Item material, Item stick) {
@@ -253,7 +253,7 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(100)
 				.energy(1000)
-				.save(this.consumer, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name + "_axe"));
+				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_axe"));
 	}
 
 	protected void buildSwordRecipes(String name, Item output, Item pattern, Item material, Item stick) {
@@ -271,7 +271,7 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(100)
 				.energy(1000)
-				.save(this.consumer, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name + "_sword"));
+				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_sword"));
 	}
 
 	protected void buildShovelRecipes(String name, Item output, Item pattern, Item material, Item stick) {
@@ -289,7 +289,7 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(100)
 				.energy(1000)
-				.save(this.consumer, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name + "_shovel"));
+				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_shovel"));
 	}
 
 	protected void buildHoeRecipes(String name, Item output, Item pattern, Item material, Item stick) {
@@ -307,7 +307,7 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(100)
 				.energy(1000)
-				.save(this.consumer, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name + "_hoe"));
+				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_hoe"));
 	}
 
 	protected void buildScytheRecipes(String name, Item output, Item pattern, Item material, Item stick) {
@@ -325,6 +325,6 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(100)
 				.energy(1000)
-				.save(this.consumer, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name + "_scythe"));
+				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_scythe"));
 	}
 }

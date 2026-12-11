@@ -197,7 +197,7 @@ public final class MainSounds {
 	public static final ModHolder<SoundEvent> WORLDBOSS_MUSIC_GOMAH = registerSoundEvent("worldboss_music.gomah");
 
 	private static ModHolder<SoundEvent> registerSoundEvent(String name) {
-		ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name);
+		ResourceLocation id = new ResourceLocation(Reference.MOD_ID, name);
 
 		return REGISTRAR.sound(name, () -> SoundEvent.createVariableRangeEvent(id));
 	}

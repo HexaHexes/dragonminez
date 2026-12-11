@@ -34,9 +34,9 @@ import java.util.List;
 @OnlyIn(Dist.CLIENT)
 public class MinigamesScreen extends BaseMenuScreen {
 
-	private static final ResourceLocation MENU_BIG = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/menu/menubig.png");
-	private static final ResourceLocation BUTTON_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/buttons/menubuttons.png");
-	private static final ResourceLocation CHAR_BUTTONS = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation MENU_BIG = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menubig.png");
+	private static final ResourceLocation BUTTON_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/menubuttons.png");
+	private static final ResourceLocation CHAR_BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
 
 	private static final boolean DEBUG_UNLOCK_ALL = false;
 	private static final String[] MINIGAMES = {"rhythm", "control", "memory", "precision", "gravity", "shadowdummy"};

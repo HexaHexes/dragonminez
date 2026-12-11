@@ -14,7 +14,7 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 
 public class BeamClashOverlay {
 	private static final ResourceLocation BAR_TEXTURE =
-			ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/hud/kicharge_hud.png");
+			new ResourceLocation(Reference.MOD_ID, "textures/gui/hud/kicharge_hud.png");
 
 	private static final int SRC_W = 148;
 	private static final int SRC_H = 14;

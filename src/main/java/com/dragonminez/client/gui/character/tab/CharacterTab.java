@@ -28,7 +28,7 @@ public final class CharacterTab {
 	private final CharacterTabDefinition definition;
 
 	private CharacterTab(String path, String titleKey, ModelView modelView, int modelOffsetX) {
-		this.id = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, path);
+		this.id = new ResourceLocation(Reference.MOD_ID, path);
 		this.title = Component.translatable(titleKey);
 		this.modelView = modelView;
 		this.modelOffsetX = modelOffsetX;

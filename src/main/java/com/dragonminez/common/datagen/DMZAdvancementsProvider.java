@@ -69,7 +69,7 @@ public class DMZAdvancementsProvider extends AdvancementProvider {
 							MainItems.DBALL4_BLOCK_ITEM.get(), // Ítem de muestra
 							Component.translatable("advancements.dragonminez.root.title"), // Título
 							Component.translatable("advancements.dragonminez.root.description"), // Descripción
-							ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/block/rocky_stone.png"), // Textura de fondo
+							new ResourceLocation(Reference.MOD_ID, "textures/block/rocky_stone.png"), // Textura de fondo
 							FrameType.TASK, true, true, false
 					) // Tipo de marco, si se muestra en la esquina superior derecha, si se muestra en el chat y si se oculta en los Logros ("Logro Oculto/Secreto")
 					.addCriterion("first_spawn_in_world", // Nombre del criterio
@@ -133,7 +133,7 @@ public class DMZAdvancementsProvider extends AdvancementProvider {
 					).addCriterion("kamilookout",
 							PlayerTrigger.TriggerInstance.located(
 									LocationPredicate.inStructure(
-											ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "kamilookout"))
+											ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(Reference.MOD_ID, "kamilookout"))
 									)
 							)
 					).save(consumer, "dragonminez:kamilookout");
@@ -148,7 +148,7 @@ public class DMZAdvancementsProvider extends AdvancementProvider {
 					).addCriterion("gokuhouse",
 							PlayerTrigger.TriggerInstance.located(
 									LocationPredicate.inStructure(
-											ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "goku_house"))
+											ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(Reference.MOD_ID, "goku_house"))
 									)
 							)
 					).save(consumer, "dragonminez:gokuhouse");
@@ -163,7 +163,7 @@ public class DMZAdvancementsProvider extends AdvancementProvider {
 					).addCriterion("roshihouse",
 							PlayerTrigger.TriggerInstance.located(
 									LocationPredicate.inStructure(
-											ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "roshi_house"))
+											ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(Reference.MOD_ID, "roshi_house"))
 									)
 							)
 					).save(consumer, "dragonminez:roshihouse");
@@ -926,7 +926,7 @@ public class DMZAdvancementsProvider extends AdvancementProvider {
 			return PlayerTrigger.TriggerInstance.located(
 					LocationPredicate.inStructure(
 							ResourceKey.create(Registries.STRUCTURE,
-									ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, id))));
+									new ResourceLocation(Reference.MOD_ID, id))));
 		}
 
 		private static InventoryChangeTrigger.TriggerInstance armorOf(Map<ArmorItem.Type, ModHolder<Item>> set) {

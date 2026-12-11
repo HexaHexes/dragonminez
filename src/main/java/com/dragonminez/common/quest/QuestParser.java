@@ -284,7 +284,7 @@ public class QuestParser {
 				String interactEntity = json.has("entity") ? json.get("entity").getAsString() : null;
 				String entityName = json.has("entityName") ? json.get("entityName").getAsString() : null;
 				EntityType<?> interactType = interactEntity != null
-						? BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(interactEntity))
+						? BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(interactEntity))
 						: null;
 				yield new InteractObjective(interactType, entityName);
 			}
@@ -368,7 +368,7 @@ public class QuestParser {
 			return null;
 		}
 		try {
-			Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId));
+			Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(itemId));
 			return item != Items.AIR ? item : null;
 		} catch (RuntimeException ignored) {
 			return null;

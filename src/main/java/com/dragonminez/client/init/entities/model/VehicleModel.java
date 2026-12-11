@@ -21,12 +21,12 @@ public class VehicleModel<T extends VehicleEntity> extends GeoModel<T> {
 	}
 
 	public VehicleModel(String path, Function<T, ResourceLocation> texture) {
-		this.model = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "geo/entity/" + path + ".geo.json");
+		this.model = new ResourceLocation(Reference.MOD_ID, "geo/entity/" + path + ".geo.json");
 		this.texture = texture;
 	}
 
 	public static ResourceLocation texture(String path) {
-		return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/" + path + ".png");
+		return new ResourceLocation(Reference.MOD_ID, "textures/entity/" + path + ".png");
 	}
 
 	@Override

@@ -163,7 +163,7 @@ public class SkinGathererProvider {
 	private Character fusionScratch;
 
 	public static ResourceLocation getCachedTexture(String path) {
-		return TEXTURE_CACHE.computeIfAbsent(path, p -> ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, p));
+		return TEXTURE_CACHE.computeIfAbsent(path, p -> new ResourceLocation(Reference.MOD_ID, p));
 	}
 
 	private void emitFadingLayer(BiConsumer<ResourceLocation, float[]> consumer, String layerId, ResourceLocation texture, float[] color) {
@@ -557,7 +557,7 @@ public class SkinGathererProvider {
     private static ResourceLocation registerShaded(ResourceLocation layer, String suffix, NativeImage image) {
         String path = layer.getPath();
         if (path.endsWith(".png")) path = path.substring(0, path.length() - ".png".length());
-        ResourceLocation location = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "shaded/" + layer.getNamespace() + "/" + path + suffix);
+        ResourceLocation location = new ResourceLocation(Reference.MOD_ID, "shaded/" + layer.getNamespace() + "/" + path + suffix);
         Minecraft.getInstance().getTextureManager().register(location, new DynamicTexture(image));
         return location;
     }

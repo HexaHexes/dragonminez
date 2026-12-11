@@ -69,6 +69,6 @@ public interface StatsServerBridge {
 	/** Loader-neutral key for a mod dimension, shared by both nodes' impls. */
 	static ResourceKey<Level> dimensionKey(String path) {
 		return ResourceKey.create(Registries.DIMENSION,
-				ResourceLocation.fromNamespaceAndPath(com.dragonminez.Reference.MOD_ID, path));
+				new ResourceLocation(com.dragonminez.Reference.MOD_ID, path));
 	}
 }

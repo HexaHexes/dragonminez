@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 
 public class GravityGameScreen extends BaseMinigameScreen {
-	private static final ResourceLocation SHEET = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/minigame/gravity.png");
+	private static final ResourceLocation SHEET = new ResourceLocation(Reference.MOD_ID, "textures/gui/minigame/gravity.png");
 
 	private static final int BODY_V = 0;
 	private static final int CAP_BOTTOM_V = 16;

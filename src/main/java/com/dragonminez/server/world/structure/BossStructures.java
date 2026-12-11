@@ -2533,7 +2533,7 @@ public final class BossStructures {
 		}
 
 		private static ResourceLocation template(String path) {
-			return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, path);
+			return new ResourceLocation(Reference.MOD_ID, path);
 		}
 
 		@Override

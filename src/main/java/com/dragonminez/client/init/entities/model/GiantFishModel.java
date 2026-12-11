@@ -14,7 +14,7 @@ public class GiantFishModel<T extends GiantFishEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "geo/entity/animal/giantfish.geo.json");
+        return new ResourceLocation(Reference.MOD_ID, "geo/entity/animal/giantfish.geo.json");
     }
 
     @Override
@@ -24,6 +24,6 @@ public class GiantFishModel<T extends GiantFishEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "animations/entity/animal/giantfish.animation.json");
+        return new ResourceLocation(Reference.MOD_ID, "animations/entity/animal/giantfish.animation.json");
     }
 }

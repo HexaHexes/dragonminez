@@ -9,7 +9,7 @@ public class GiantTurtleModel<T extends GiantTurtleEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "geo/entity/animal/giantturtle.geo.json");
+        return new ResourceLocation(Reference.MOD_ID, "geo/entity/animal/giantturtle.geo.json");
     }
 
     @Override
@@ -19,6 +19,6 @@ public class GiantTurtleModel<T extends GiantTurtleEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "animations/entity/animal/giantturtle.animation.json");
+        return new ResourceLocation(Reference.MOD_ID, "animations/entity/animal/giantturtle.animation.json");
     }
 }

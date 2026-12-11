@@ -317,8 +317,8 @@ public class AuraRenderer {
 		if (shader == null) return;
 
 		String typeStr = layer.type != null && !layer.type.isEmpty() ? layer.type.toLowerCase() : "kakarot";
-		ResourceLocation mainTex = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_aura.png");
-		ResourceLocation sparkingTex = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/races/aura/sparking_effects.png");
+		ResourceLocation mainTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_aura.png");
+		ResourceLocation sparkingTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/sparking_effects.png");
 
 		float animSpeed = auraPhase(player, partialTick);
 		float alpha = layer.alpha;
@@ -1089,9 +1089,9 @@ public class AuraRenderer {
 		float finalAlpha = maxAlpha * alphaMultiplier * layer.alpha;
 
 		String typeStr = layer.type != null && !layer.type.isEmpty() ? layer.type.toLowerCase() : "kakarot";
-		ResourceLocation mainTex = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_aura.png");
-		ResourceLocation crossTex = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_cross.png");
-		ResourceLocation sparkingTex = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/races/aura/sparking_effects.png");
+		ResourceLocation mainTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_aura.png");
+		ResourceLocation crossTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_cross.png");
+		ResourceLocation sparkingTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/sparking_effects.png");
 
 		float animSpeed = auraPhase(player, partialTick);
 
@@ -1525,7 +1525,7 @@ public class AuraRenderer {
 		float alphaCurve = (float) Math.sin(progress * Math.PI);
 
 		String typeStr = topLayer.type != null && !topLayer.type.isEmpty() ? topLayer.type.toLowerCase() : "kakarot";
-		ResourceLocation crossTex = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_cross.png");
+		ResourceLocation crossTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_cross.png");
 
 		ShaderInstance shader = DMZShaders.auraShader;
 		if (shader == null) return;

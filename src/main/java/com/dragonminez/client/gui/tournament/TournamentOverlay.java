@@ -19,7 +19,7 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 public final class TournamentOverlay {
 
 	private static final ResourceLocation DMZ_FONT =
-			ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "smooth");
+			new ResourceLocation(Reference.MOD_ID, "smooth");
 
 	private static final int FIGHT_TICKS = 30;
 	private static final int GOLD = 0xFFFFD700;

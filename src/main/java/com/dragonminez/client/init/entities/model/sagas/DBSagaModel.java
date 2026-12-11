@@ -24,16 +24,16 @@ public class DBSagaModel<T extends DBSagasEntity> extends GeoModel<T> {
     private static final int MAX_VARIANT_PROBE = 16;
 
     private static final ResourceLocation[] PLAYER_ANIMATION_FALLBACKS = {
-            ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "animations/entity/races/ki.animation.json"),
-            ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "animations/entity/races/skp.animation.json"),
-            ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "animations/entity/races/evs.animation.json"),
-            ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "animations/entity/races/movement.animation.json")
+            new ResourceLocation(Reference.MOD_ID, "animations/entity/races/ki.animation.json"),
+            new ResourceLocation(Reference.MOD_ID, "animations/entity/races/skp.animation.json"),
+            new ResourceLocation(Reference.MOD_ID, "animations/entity/races/evs.animation.json"),
+            new ResourceLocation(Reference.MOD_ID, "animations/entity/races/movement.animation.json")
     };
 
     // Robot XV stands in for any saga enemy whose art is missing. No model: its model and texture.
     // Model but no texture: the entity's own model wearing the Robot XV texture.
-    private static final ResourceLocation FALLBACK_MODEL = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "geo/entity/enemies/robotxv.geo.json");
-    private static final ResourceLocation FALLBACK_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/enemies/robotxv.png");
+    private static final ResourceLocation FALLBACK_MODEL = new ResourceLocation(Reference.MOD_ID, "geo/entity/enemies/robotxv.geo.json");
+    private static final ResourceLocation FALLBACK_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/enemies/robotxv.png");
 
     public static void clearCache() {
         RESOURCE_CACHE.clear();
@@ -62,7 +62,7 @@ public class DBSagaModel<T extends DBSagasEntity> extends GeoModel<T> {
         }
 
         String variantSuffix = (variant == 0) ? "" : "_" + variant;
-        ResourceLocation variantTexture = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/sagas/" + name + variantSuffix + ".png");
+        ResourceLocation variantTexture = new ResourceLocation(Reference.MOD_ID, "textures/entity/sagas/" + name + variantSuffix + ".png");
 
         boolean variantExists = RESOURCE_CACHE.computeIfAbsent(variantTexture, this::resourceExists);
         if (variantExists) {
@@ -70,7 +70,7 @@ public class DBSagaModel<T extends DBSagasEntity> extends GeoModel<T> {
         }
 
         if (variant > 0) {
-            ResourceLocation baseTexture = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/sagas/" + name + ".png");
+            ResourceLocation baseTexture = new ResourceLocation(Reference.MOD_ID, "textures/entity/sagas/" + name + ".png");
             boolean baseExists = RESOURCE_CACHE.computeIfAbsent(baseTexture, this::resourceExists);
             if (baseExists) {
                 return baseTexture;
@@ -82,7 +82,7 @@ public class DBSagaModel<T extends DBSagasEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "animations/entity/sagas/saga_base.animation.json");
+        return new ResourceLocation(Reference.MOD_ID, "animations/entity/sagas/saga_base.animation.json");
     }
 
     @Override
@@ -115,7 +115,7 @@ public class DBSagaModel<T extends DBSagasEntity> extends GeoModel<T> {
     /** The base texture plus every consecutive {@code _1}, {@code _2}… variant that exists. */
     private int countTextureVariants(String name) {
         int count = 1;
-        while (count <= MAX_VARIANT_PROBE && resourceExists(ResourceLocation.fromNamespaceAndPath(
+        while (count <= MAX_VARIANT_PROBE && resourceExists(new ResourceLocation(
                 Reference.MOD_ID, "textures/entity/sagas/" + name + "_" + count + ".png"))) {
             count++;
         }
@@ -123,7 +123,7 @@ public class DBSagaModel<T extends DBSagasEntity> extends GeoModel<T> {
     }
 
     private static ResourceLocation modelLocation(DBSagasEntity animatable) {
-        return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "geo/entity/sagas/" + animatable.getGeckolibModelName() + ".geo.json");
+        return new ResourceLocation(Reference.MOD_ID, "geo/entity/sagas/" + animatable.getGeckolibModelName() + ".geo.json");
     }
 
     private boolean resourceExists(ResourceLocation location) {

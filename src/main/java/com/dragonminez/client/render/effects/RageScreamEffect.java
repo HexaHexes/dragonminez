@@ -44,7 +44,7 @@ public final class RageScreamEffect {
 	private static final float LENGTH_VARIANCE_MAX = 1.3f;
 
 	private static final ResourceLocation TEXTURE =
-			ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/skills/rage_scream.png");
+			new ResourceLocation(Reference.MOD_ID, "textures/skills/rage_scream.png");
 
 	private static final class Entry {
 		int ticksRemaining;

@@ -32,8 +32,8 @@ import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 
 public class KiProjectileRenderer extends EntityRenderer<AbstractKiProjectile> {
-    private static final ResourceLocation TEXTURE_KI = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/ki/kiblast.png");
-    private static final ResourceLocation TEXTURE_CORE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/ki/ki_laser.png");
+    private static final ResourceLocation TEXTURE_KI = new ResourceLocation(Reference.MOD_ID, "textures/entity/ki/kiblast.png");
+    private static final ResourceLocation TEXTURE_CORE = new ResourceLocation(Reference.MOD_ID, "textures/entity/ki/ki_laser.png");
     private static final float HALF_SQRT_3 = (float)(Math.sqrt(3.0D) / 2.0D);
     private static final float GIANT_FLAME_GAIN = 1.65F;
     private static final float GIANT_EMBER_SCALE = 1.90F;

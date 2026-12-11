@@ -14,17 +14,17 @@ public class SPDragonFistModel<T extends SPDragonFistEntity> extends GeoModel<T>
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "geo/entity/dragon/shenron.geo.json");
+        return new ResourceLocation(Reference.MOD_ID, "geo/entity/dragon/shenron.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
-        return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/skills/sp_dragonfist_shenron.png");
+        return new ResourceLocation(Reference.MOD_ID, "textures/entity/skills/sp_dragonfist_shenron.png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "animations/entity/skills/sp_dragonfist_shenron.animation.json");
+        return new ResourceLocation(Reference.MOD_ID, "animations/entity/skills/sp_dragonfist_shenron.animation.json");
     }
 
     @Override

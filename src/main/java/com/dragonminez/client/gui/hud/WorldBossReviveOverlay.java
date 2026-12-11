@@ -15,8 +15,8 @@ import net.minecraft.util.Mth;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 
 public class WorldBossReviveOverlay {
-	private static final ResourceLocation CHARGE_HUD_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/hud/kicharge_hud.png");
-	private static final ResourceLocation DMZ_FONT = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation CHARGE_HUD_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/hud/kicharge_hud.png");
+	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
 	private static final float SCALE = 1.125f;
 	private static final float BAR_WIDTH = 145.0f;
 	private static final float FILL_WIDTH = 148.0f;

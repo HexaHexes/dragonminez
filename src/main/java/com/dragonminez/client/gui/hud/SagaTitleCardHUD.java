@@ -18,7 +18,7 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
  */
 public class SagaTitleCardHUD {
 
-	private static final ResourceLocation DMZ_FONT = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
 
 	private static final long FADE_IN_MS = 600;
 	private static final long HOLD_MS = 2700;

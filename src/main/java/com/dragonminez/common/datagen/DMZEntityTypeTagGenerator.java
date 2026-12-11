@@ -81,7 +81,7 @@ public class DMZEntityTypeTagGenerator extends EntityTypeTagsProvider {
 	private void npc(TagKey<EntityType<?>> tag, String... names) {
 		IntrinsicTagAppender<EntityType<?>> appender = this.tag(tag);
 		for (String name : names) {
-			EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, name));
+			EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(Reference.MOD_ID, name));
 			if (type == null) throw new IllegalStateException("Unknown entity for tag " + tag.location() + ": " + name);
 			appender.add(type);
 		}

@@ -17,8 +17,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.OptionalLong;
 
 public class OtherworldDimension {
-	public static final ResourceKey<Level> OTHERWORLD_KEY = ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "otherworld"));
-	public static final ResourceKey<DimensionType> OTHERWORLD_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "otherworld"));
+	public static final ResourceKey<Level> OTHERWORLD_KEY = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(Reference.MOD_ID, "otherworld"));
+	public static final ResourceKey<DimensionType> OTHERWORLD_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, new ResourceLocation(Reference.MOD_ID, "otherworld"));
 
 	public static final Vec3 SPIRIT_ARRIVAL = new Vec3(0.5, 150, -44.5);
 

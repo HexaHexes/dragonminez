@@ -34,9 +34,9 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class GumBindRenderer extends GeoEntityRenderer<GumBindEntity> {
 
-	private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/entity/ki/gum_bind.png");
-	private static final ResourceLocation MODEL = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "geo/entity/skills/gum_bind.geo.json");
-	private static final ResourceLocation ANIMATION = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "animations/entity/skills/gum_bind.animation.json");
+	private static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/ki/gum_bind.png");
+	private static final ResourceLocation MODEL = new ResourceLocation(Reference.MOD_ID, "geo/entity/skills/gum_bind.geo.json");
+	private static final ResourceLocation ANIMATION = new ResourceLocation(Reference.MOD_ID, "animations/entity/skills/gum_bind.animation.json");
 	private static final String TOP_COIL = "coil_1";
 	private static final float GLOSS_LIFT = 0.55F;
 	private static final float REACH_TICKS = 3.0F;

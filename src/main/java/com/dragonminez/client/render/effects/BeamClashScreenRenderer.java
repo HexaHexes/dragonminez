@@ -20,7 +20,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class BeamClashScreenRenderer {
 	private static final FullscreenPostEffect EFFECT = new FullscreenPostEffect(
-			ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "shaders/post/beam_clash.json"), "beam clash speed lines");
+			new ResourceLocation(Reference.MOD_ID, "shaders/post/beam_clash.json"), "beam clash speed lines");
 	private static final HudSmoother INTENSITY = new HudSmoother(0.22f, 0.004f);
 	private static final float FALLBACK_BORDER_SHARE = 0.15f;
 	private static final int FALLBACK_INK = 0x050505;

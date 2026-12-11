@@ -15,7 +15,7 @@ public final class RacialIcons {
 	public static final int FILL_V = 16;
 
 	private static final String FOLDER = "textures/gui/hud/racial_icons/";
-	private static final ResourceLocation CUSTOM = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, FOLDER + "custom.png");
+	private static final ResourceLocation CUSTOM = new ResourceLocation(Reference.MOD_ID, FOLDER + "custom.png");
 	private static final Map<String, ResourceLocation> CANDIDATES = new ConcurrentHashMap<>();
 
 	private RacialIcons() {}

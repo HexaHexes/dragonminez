@@ -349,7 +349,7 @@ public final class SkinCacheManager {
                 image.close();
                 return;
             }
-            ResourceLocation loc = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "skins/" + key);
+            ResourceLocation loc = new ResourceLocation(Reference.MOD_ID, "skins/" + key);
             Minecraft.getInstance().getTextureManager().register(loc, new DynamicTexture(image));
             registered.put(key, loc);
         });

@@ -38,7 +38,7 @@ public class ItemReward extends QuestReward {
 
 	@Override
 	public void giveReward(ServerPlayer player, double rewardMultiplier) {
-		Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId));
+		Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(itemId));
 		if (item == null) return;
 		int scaledCount = scaledCount(rewardMultiplier);
 		if (scaledCount <= 0) return;

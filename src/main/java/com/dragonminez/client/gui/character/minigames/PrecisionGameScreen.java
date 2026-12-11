@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Map;
 
 public class PrecisionGameScreen extends BaseMinigameScreen {
-	private static final ResourceLocation SHEET = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/minigame/precision.png");
+	private static final ResourceLocation SHEET = new ResourceLocation(Reference.MOD_ID, "textures/gui/minigame/precision.png");
 	private static final int TARGET_SIZE = 32;
 	private static final int PANEL_COLOR = 0xB80A1428;
 	private static final int PANEL_BORDER = 0xFF6F9AD8;

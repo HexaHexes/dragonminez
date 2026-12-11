@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.glfw.GLFW;
 
 public class MemoryGameScreen extends BaseMinigameScreen {
-	private static final ResourceLocation SHEET = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/minigame/memory.png");
+	private static final ResourceLocation SHEET = new ResourceLocation(Reference.MOD_ID, "textures/gui/minigame/memory.png");
 	private static final int CAP_W = 22, CAP_H = 24;
 	private static final int PRESSED_U = 24;
 	private static final int LETTER_IDLE = 0x2A2A34;

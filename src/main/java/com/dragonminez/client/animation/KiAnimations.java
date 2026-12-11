@@ -15,7 +15,7 @@ import java.util.Set;
 
 public final class KiAnimations {
 	private static final ResourceLocation ANIMATION_FILE =
-			ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "animations/entity/races/ki.animation.json");
+			new ResourceLocation(Reference.MOD_ID, "animations/entity/races/ki.animation.json");
 
 	private static final Map<String, String> FALLBACKS = Map.of(
 			"ki.laser_fire", "ki.makkako_fire",

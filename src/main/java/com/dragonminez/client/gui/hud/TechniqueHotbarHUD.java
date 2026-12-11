@@ -24,7 +24,7 @@ import java.util.Locale;
 import java.util.Objects;
 
 public class TechniqueHotbarHUD {
-	private static final ResourceLocation DMZ_FONT = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
 
 	private static final int SLOTS = Techniques.SLOT_COUNT;
 	private static final int BAR_SLOTS = 4;

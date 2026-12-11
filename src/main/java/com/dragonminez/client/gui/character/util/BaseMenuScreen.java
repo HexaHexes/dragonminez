@@ -38,7 +38,7 @@ public abstract class BaseMenuScreen extends ScaledScreen {
 
 	protected static boolean GLOBAL_SWITCHING = false;
 	protected boolean isSwitchingMenu = false;
-	private static final ResourceLocation SCREEN_BUTTONS = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/buttons/menubuttons.png");
+	private static final ResourceLocation SCREEN_BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/menubuttons.png");
 	private static final long PANEL_ENTER_ANIMATION_DURATION = 520;
 	private static final long PANEL_EXIT_ANIMATION_DURATION = 140;
 	private static final long MENU_CLOSE_ANIMATION_DURATION = 180;
