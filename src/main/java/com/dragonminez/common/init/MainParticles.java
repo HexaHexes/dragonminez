@@ -1,20 +1,18 @@
 package com.dragonminez.common.init;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.init.particles.VehicleSmokeOptions;
+import com.dragonminez.common.init.registry.ModHolder;
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
+import com.dragonminez.Reference;
 import com.mojang.serialization.Codec;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.particles.BlockParticleOption;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.particles.ParticleType;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.particles.SimpleParticleType;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
+
 
 public class MainParticles {
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
     public static final ModHolder<SimpleParticleType> KI_FLASH =
             REGISTRAR.particle("ki_flash", () -> new SimpleParticleType(true));
     public static final ModHolder<SimpleParticleType> KI_SPLASH =

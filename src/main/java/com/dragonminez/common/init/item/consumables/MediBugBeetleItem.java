@@ -2,6 +2,7 @@ package com.dragonminez.common.init.item.consumables;
 
 import com.dragonminez.common.init.item.PothalaPairItem;
 import com.dragonminez.server.util.BeetleFusionTracker;
+import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,7 +13,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
 
 public class MediBugBeetleItem extends FoodItem {
 	public static final int PAIRED_EAT_LOCK_TICKS = 30 * 20;

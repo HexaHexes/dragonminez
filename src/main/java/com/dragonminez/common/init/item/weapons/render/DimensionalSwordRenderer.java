@@ -13,6 +13,7 @@ import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 
+
 public class DimensionalSwordRenderer extends GeoItemRenderer<DimensionalSwordItem> {
 
 	public DimensionalSwordRenderer() {

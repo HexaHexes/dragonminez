@@ -3,6 +3,7 @@ package com.dragonminez.common.init.item.consumables;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+
 @Getter
 @AllArgsConstructor
 public enum CapsuleType {

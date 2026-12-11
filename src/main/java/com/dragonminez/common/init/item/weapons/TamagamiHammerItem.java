@@ -1,6 +1,7 @@
 package com.dragonminez.common.init.item.weapons;
 
 import com.dragonminez.common.init.item.weapons.render.TamagamiHammerRenderer;
+import java.util.function.Consumer;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import software.bernie.geckolib.animatable.GeoItem;
@@ -8,7 +9,6 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-import java.util.function.Consumer;
 
 public class TamagamiHammerItem extends WeaponItem implements GeoItem {
 

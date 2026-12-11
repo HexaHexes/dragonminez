@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 
+
 public class PatternStationItemRenderer extends GeoItemRenderer<PatternStationItem> {
 
 	public PatternStationItemRenderer() {

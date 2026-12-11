@@ -1,6 +1,9 @@
 package com.dragonminez.common.init.registry;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
 import java.util.ServiceLoader;
+
 
 /**
  * Discovery for the per-node platform services. Each node's source tree ships exactly

@@ -5,6 +5,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
+
 public class SagaRaditzEntity extends DBSagasEntity {
 
     public SagaRaditzEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {

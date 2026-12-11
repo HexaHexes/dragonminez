@@ -1090,7 +1090,7 @@ public class ConfigManager {
 		stats.setHealth(health);
 		stats.setMeleeDamage(meleeDamage);
 		stats.setKiDamage(kiDamage);
-		map.put(entityType.getKey().location().toString(), stats);
+		map.put(entityType.getKey().toString(), stats);
 	}
 
 	private static void loadAllRaces() throws IOException {

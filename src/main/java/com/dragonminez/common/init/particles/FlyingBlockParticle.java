@@ -9,6 +9,7 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 
+
 public class FlyingBlockParticle extends TerrainParticle {
 
 	private static final float MIN_SCALE = 3.0F;

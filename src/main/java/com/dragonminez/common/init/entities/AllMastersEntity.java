@@ -1,9 +1,10 @@
 package com.dragonminez.common.init.entities;
 
+import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.level.Level;
+
 
 public class AllMastersEntity {
 

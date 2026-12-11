@@ -11,6 +11,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.object.PlayState;
 
+
 public class SagaCuiEntity extends DBSagasEntity {
 
     public SagaCuiEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {

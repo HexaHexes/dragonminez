@@ -1,9 +1,9 @@
 package com.dragonminez.common.init.registry;
 
 import com.dragonminez.common.init.registry.ModHolder;
+import java.util.function.Supplier;
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.function.Supplier;
 
 /**
  * The loader-neutral holder a registered object is exposed through - the shared

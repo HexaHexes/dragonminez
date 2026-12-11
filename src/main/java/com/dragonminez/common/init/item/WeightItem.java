@@ -1,6 +1,11 @@
 package com.dragonminez.common.init.item;
 
 import com.dragonminez.client.util.NumberFormattingUtil;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.text.NumberFormat;
+import java.util.List;
+import java.util.Locale;
 import lombok.Getter;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
@@ -16,11 +21,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.text.NumberFormat;
-import java.util.List;
-import java.util.Locale;
 
 public class WeightItem extends DMZCuriosItem implements GeoItem {
 	private final NumberFormat numberFormatter = NumberFormat.getInstance(Locale.US);

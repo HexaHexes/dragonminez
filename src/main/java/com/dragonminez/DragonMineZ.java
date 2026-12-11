@@ -3,6 +3,13 @@ package com.dragonminez;
 import com.dragonminez.client.DMZClient;
 import com.dragonminez.common.DMZCommon;
 import com.dragonminez.server.DMZServer;
+import com.dragonminez.server.world.feature.DemonRealmFeatures;
+import com.dragonminez.server.world.feature.OtherworldFeatures;
+import com.dragonminez.server.world.feature.OverworldFeatures;
+import com.dragonminez.server.world.feature.SacredKaiFeatures;
+import com.dragonminez.server.world.structure.helper.MainStructureTypes;
+import com.dragonminez.server.world.structure.placement.MainStructurePlacements;
+import com.dragonminez.server.world.structure.processor.MainStructureProcessors;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
@@ -20,6 +27,17 @@ public class DragonMineZ {
 		LogUtil.info(Env.COMMON, "Initializing DragonMineZ...");
 
 		DMZCommon.init();
+
+		// Worldgen registrar classes are not part of the common init chain; their entries
+		// must be present before the registry events fire, and datagen/biome bootstrap
+		// touches them lazily on worker threads where the mod event bus is already gone.
+		DemonRealmFeatures.register();
+		OverworldFeatures.register();
+		SacredKaiFeatures.register();
+		OtherworldFeatures.register();
+		MainStructureTypes.register();
+		MainStructurePlacements.register();
+		MainStructureProcessors.register();
 
 		DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> DMZClient::init);
 		DistExecutor.unsafeRunWhenOn(Dist.DEDICATED_SERVER, () -> DMZServer::init);

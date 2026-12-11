@@ -7,6 +7,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+
 public class TimeChamberPortalBlockEntity extends BlockEntity {
 	private BlockPos cachedTargetPos = null;
 

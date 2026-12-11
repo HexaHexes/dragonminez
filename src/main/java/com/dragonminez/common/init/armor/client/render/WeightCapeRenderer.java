@@ -1,13 +1,14 @@
 package com.dragonminez.common.init.armor.client.render;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.init.armor.client.model.WeightCapeModel;
 import com.dragonminez.common.init.item.WeightItem;
+import com.dragonminez.Reference;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
+
 
 public class WeightCapeRenderer extends GeoArmorRenderer<WeightItem> {
     public WeightCapeRenderer() {

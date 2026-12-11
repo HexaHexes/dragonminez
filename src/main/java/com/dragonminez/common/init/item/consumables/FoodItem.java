@@ -1,5 +1,7 @@
 package com.dragonminez.common.init.item.consumables;
 
+import java.util.function.Supplier;
+import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -10,8 +12,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-import java.util.function.Supplier;
 
 public class FoodItem extends Item {
     @Nullable

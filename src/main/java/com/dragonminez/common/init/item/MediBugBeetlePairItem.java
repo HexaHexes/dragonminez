@@ -1,5 +1,7 @@
 package com.dragonminez.common.init.item;
 
+import java.util.function.Supplier;
+import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -8,8 +10,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-import java.util.function.Supplier;
 
 public class MediBugBeetlePairItem extends PothalaPairItem {
 

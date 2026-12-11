@@ -1,16 +1,17 @@
 package com.dragonminez.common.init.menu.menutypes;
 
-import com.dragonminez.common.init.MainMenus;
-import com.dragonminez.common.init.MainBlocks;
 import com.dragonminez.common.init.block.entity.GravityDeviceBlockEntity;
+import com.dragonminez.common.init.MainBlocks;
+import com.dragonminez.common.init.MainMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.Level;
+
 
 public class GravityDeviceMenu extends AbstractContainerMenu {
 	public final GravityDeviceBlockEntity blockEntity;

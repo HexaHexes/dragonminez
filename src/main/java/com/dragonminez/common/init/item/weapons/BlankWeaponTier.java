@@ -1,7 +1,8 @@
 package com.dragonminez.common.init.item.weapons;
 
-import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.Tier;
+
 
 public class BlankWeaponTier implements Tier {
 	private final int uses;

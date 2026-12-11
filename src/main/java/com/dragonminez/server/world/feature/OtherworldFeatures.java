@@ -1,34 +1,33 @@
 package com.dragonminez.server.world.feature;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.init.registry.ModHolder;
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
 import net.minecraft.core.registries.Registries;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.eventbus.api.IEventBus;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.DeferredRegister;
-import com.dragonminez.common.init.registry.ModHolder;
+
+import java.util.function.Supplier;
 
 public class OtherworldFeatures {
-	public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, Reference.MOD_ID);
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
 
-	public static final ModHolder<Feature<NoneFeatureConfiguration>> CANDY_ORB = FEATURES.register("candy_orb",
+	public static final ModHolder<Feature<NoneFeatureConfiguration>> CANDY_ORB = feature("candy_orb",
 			() -> new CandyOrbFeature(NoneFeatureConfiguration.CODEC));
 
-	public static final ModHolder<Feature<NoneFeatureConfiguration>> CRYSTAL_SPIKE = FEATURES.register("crystal_spike",
+	public static final ModHolder<Feature<NoneFeatureConfiguration>> CRYSTAL_SPIKE = feature("crystal_spike",
 			() -> new CrystalSpikeFeature(NoneFeatureConfiguration.CODEC));
 
-	public static final ModHolder<Feature<NoneFeatureConfiguration>> BONE_SPINE = FEATURES.register("bone_spine",
+	public static final ModHolder<Feature<NoneFeatureConfiguration>> BONE_SPINE = feature("bone_spine",
 			() -> new BoneSpineFeature(NoneFeatureConfiguration.CODEC));
 
-	public static final ModHolder<Feature<NoneFeatureConfiguration>> THORN_BALL = FEATURES.register("thorn_ball",
+	public static final ModHolder<Feature<NoneFeatureConfiguration>> THORN_BALL = feature("thorn_ball",
 			() -> new ThornBallFeature(NoneFeatureConfiguration.CODEC));
 
-	public static void register(IEventBus eventBus) {
-		FEATURES.register(eventBus);
+	private static <T> ModHolder<T> feature(String name, Supplier<T> factory) {
+		return REGISTRAR.register(Registries.FEATURE.location(), name, factory);
+	}
+	/** Class-init touch: entries must be present before the registry events fire. */
+	public static void register() {
 	}
 }

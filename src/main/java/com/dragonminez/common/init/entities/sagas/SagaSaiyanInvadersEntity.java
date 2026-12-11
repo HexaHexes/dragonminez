@@ -1,55 +1,35 @@
 package com.dragonminez.common.init.entities.sagas;
 
 import com.dragonminez.common.hair.HairPresets;
+import com.dragonminez.common.init.entities.ki.KiBlastEntity;
 import com.dragonminez.common.init.EntityAttributes;
 import com.dragonminez.common.init.MainEntities;
 import com.dragonminez.common.init.MainItems;
 import com.dragonminez.common.init.MainSounds;
-import com.dragonminez.common.init.entities.ki.KiBlastEntity;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.core.BlockPos;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.nbt.CompoundTag;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.network.chat.Component;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.network.syncher.SynchedEntityData;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.server.level.ServerLevel;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.server.level.ServerPlayer;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.util.RandomSource;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.entity.EntityDimensions;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.entity.EntityType;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.entity.LivingEntity;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.entity.monster.Monster;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.item.ArmorItem;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.item.Item;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.item.ItemStack;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.Level;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.phys.AABB;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.phys.Vec3;
-import com.dragonminez.common.init.registry.ModHolder;
-
 import java.util.List;
 import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
 
 public final class SagaSaiyanInvadersEntity {
 

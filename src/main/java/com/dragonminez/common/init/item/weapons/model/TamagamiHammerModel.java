@@ -1,9 +1,10 @@
 package com.dragonminez.common.init.item.weapons.model;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.init.item.weapons.TamagamiHammerItem;
+import com.dragonminez.Reference;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
+
 
 public class TamagamiHammerModel extends GeoModel<TamagamiHammerItem> {
 	@Override

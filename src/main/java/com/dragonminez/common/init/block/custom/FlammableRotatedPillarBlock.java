@@ -1,16 +1,16 @@
 package com.dragonminez.common.init.block.custom;
 
 import com.dragonminez.common.init.MainBlocks;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraftforge.common.ToolAction;
 
-import javax.annotation.Nullable;
 
 public class FlammableRotatedPillarBlock extends RotatedPillarBlock {
 	public FlammableRotatedPillarBlock(Properties properties) {

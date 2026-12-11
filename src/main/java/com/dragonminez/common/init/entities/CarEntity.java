@@ -1,10 +1,10 @@
 package com.dragonminez.common.init.entities;
 
+import com.dragonminez.common.init.entities.vehicle.VehicleEntity;
+import com.dragonminez.common.init.entities.vehicle.VehicleProperties;
 import com.dragonminez.common.init.MainEntities;
 import com.dragonminez.common.init.MainItems;
 import com.dragonminez.common.init.MainSounds;
-import com.dragonminez.common.init.entities.vehicle.VehicleEntity;
-import com.dragonminez.common.init.entities.vehicle.VehicleProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,11 +15,12 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.core.animation.AnimatableManager;
+
 
 public class CarEntity extends VehicleEntity {
 

@@ -1,14 +1,14 @@
 package com.dragonminez.common.init.entities.goals;
 
 import com.dragonminez.common.init.entities.namek.NamekWarriorEntity;
-import net.minecraft.world.entity.LivingEntity;
+import java.util.EnumSet;
+import java.util.List;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.phys.AABB;
 
-import java.util.EnumSet;
-import java.util.List;
 
 public class NamekDefendVillageGoal extends TargetGoal {
     private final NamekWarriorEntity warrior;

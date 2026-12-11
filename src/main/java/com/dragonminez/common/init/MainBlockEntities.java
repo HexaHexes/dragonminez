@@ -1,23 +1,21 @@
 package com.dragonminez.common.init;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.dragonball.DragonBallDefinitions;
 import com.dragonminez.common.dragonball.DragonBallSetDefinition;
 import com.dragonminez.common.init.block.custom.DragonBallBlock;
 import com.dragonminez.common.init.block.entity.*;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.block.Block;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
+import com.dragonminez.Reference;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+
 
 public final class MainBlockEntities {
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
 	public static final ModHolder<BlockEntityType<DragonBallBlockEntity>> DRAGON_BALL_BLOCK_ENTITY =
 			REGISTRAR.blockEntity("dragon_ball", () ->
 					BlockEntityType.Builder.of((pos, state) -> {

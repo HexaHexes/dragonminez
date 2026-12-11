@@ -1,25 +1,20 @@
 package com.dragonminez.common.init;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.init.item.weapons.WeaponItem;
 import com.dragonminez.common.init.registry.ModHolder;
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
+import com.dragonminez.Reference;
 import net.minecraft.world.entity.EquipmentSlot;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.AxeItem;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.item.ItemStack;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.item.SwordItem;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.enchantment.Enchantment;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
+
 
 public class MainEnchants {
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
 
 	private static final EquipmentSlot[] ARMOR_SLOTS = new EquipmentSlot[] {
 			EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
@@ -152,4 +147,6 @@ public class MainEnchants {
 		}
 	}
 
+	public static void register() {
+	}
 }

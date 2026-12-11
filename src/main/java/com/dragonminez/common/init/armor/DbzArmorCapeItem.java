@@ -1,8 +1,10 @@
 package com.dragonminez.common.init.armor;
 
-import com.dragonminez.Reference;
 import com.dragonminez.client.util.ArmorTextureResolver;
 import com.dragonminez.common.init.armor.client.model.ArmorBaseModel;
+import com.dragonminez.Reference;
+import java.util.function.Consumer;
+import javax.annotation.Nullable;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -21,8 +23,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-import javax.annotation.Nullable;
-import java.util.function.Consumer;
 
 public class DbzArmorCapeItem extends ArmorItem implements GeoItem, DbzArmorTextured {
 

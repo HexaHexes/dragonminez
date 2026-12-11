@@ -21,6 +21,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;
@@ -39,6 +40,9 @@ public class StatsCapability {
 	public static final Capability<StatsData> INSTANCE = CapabilityManager.get(new CapabilityToken<>() {
 	});
 
+	/** Attachment key — carried over verbatim from the pre-migration {@code StatsProvider.ID}. */
+	private static final ResourceLocation ATTACH_ID = ResourceLocation.parse(Reference.MOD_ID);
+
 	private static StatsData CLIENT_CACHE;
 
 	public static void clearClientCache() {
@@ -53,7 +57,7 @@ public class StatsCapability {
 	@SubscribeEvent
 	public static void onAttachCapabilities(AttachCapabilitiesEvent<Entity> event) {
 		if (event.getObject() instanceof Player player) {
-			if (!player.getCapability(INSTANCE).isPresent()) event.addCapability(StatsProvider.ID, new StatsProvider(player));
+			if (!player.getCapability(INSTANCE).isPresent()) event.addCapability(ATTACH_ID, new ForgeStatsProvider(player));
 		}
 	}
 
@@ -64,8 +68,8 @@ public class StatsCapability {
 		original.reviveCaps();
 
 		TickHandler.registerForceKillGrace(player.getUUID());
-		StatsProvider.get(INSTANCE, player).ifPresent(newData -> {
-			StatsProvider.get(INSTANCE, original).ifPresent(oldData -> {
+		StatsProvider.get(player).ifPresent(newData -> {
+			StatsProvider.get(original).ifPresent(oldData -> {
 				newData.copyFrom(oldData);
 
 				if (player.level().isClientSide) {
@@ -93,7 +97,7 @@ public class StatsCapability {
 				}));
 			}
 
-			StatsProvider.get(INSTANCE, serverPlayer).ifPresent(data -> {
+			StatsProvider.get(serverPlayer).ifPresent(data -> {
 				markCurrentDimensionVisited(serverPlayer, data);
 				PlayerQuestData questData = data.getPlayerQuestData();
 				if (questData.isSagaLocked("classic_saga")) questData.setSagaUnlocked("classic_saga", true);
@@ -124,7 +128,7 @@ public class StatsCapability {
 	@SubscribeEvent
 	public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
 		if (event.getEntity() instanceof ServerPlayer serverPlayer) {
-			StatsProvider.get(INSTANCE, serverPlayer).ifPresent(data -> {
+			StatsProvider.get(serverPlayer).ifPresent(data -> {
 				data.getResources().setCurrentEnergy(data.getMaxEnergy());
 				data.getResources().setCurrentStamina(data.getMaxStamina());
 				data.getStatus().setStrikeLocked(false);
@@ -142,7 +146,7 @@ public class StatsCapability {
 	@SubscribeEvent
 	public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
 		if (event.getEntity() instanceof ServerPlayer serverPlayer) {
-			StatsProvider.get(INSTANCE, serverPlayer).ifPresent(data -> {
+			StatsProvider.get(serverPlayer).ifPresent(data -> {
 				markCurrentDimensionVisited(serverPlayer, data);
 				data.getSkills().setSkillActive("kisense", false);
 
@@ -166,7 +170,7 @@ public class StatsCapability {
 		if (!(event.getTarget() instanceof ServerPlayer target) || !(event.getEntity() instanceof ServerPlayer viewer)) return;
 		StatsSyncS2C snapshot = StatsDeltaSync.trackerSnapshot(target);
 		if (snapshot != null) NetworkHandler.sendToPlayer(snapshot, viewer);
-		StatsProvider.get(INSTANCE, target).ifPresent(data -> {
+		StatsProvider.get(target).ifPresent(data -> {
 			if (!data.getCharacter().getSkinPixels().isEmpty()) NetworkHandler.sendToPlayer(new SkinPixelsSyncS2C(target), viewer);
 		});
 	}

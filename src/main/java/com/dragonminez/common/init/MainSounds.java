@@ -1,16 +1,15 @@
 package com.dragonminez.common.init;
 
+import com.dragonminez.common.init.registry.ModHolder;
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
 import com.dragonminez.Reference;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.resources.ResourceLocation;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.sounds.SoundEvent;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
+
 
 public final class MainSounds {
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
 
 	public static final ModHolder<SoundEvent> GOLPE1 = registerSoundEvent("punch1");
 	public static final ModHolder<SoundEvent> MINIGAME_SONG_ILL_FORGET = registerSoundEvent("minigame.ill_forget_about_you_in_time");

@@ -1,9 +1,9 @@
 package com.dragonminez.common.init.entities;
 
-import com.dragonminez.common.init.MainItems;
-import com.dragonminez.common.init.MainParticles;
 import com.dragonminez.common.init.entities.vehicle.VehicleEntity;
 import com.dragonminez.common.init.entities.vehicle.VehicleProperties;
+import com.dragonminez.common.init.MainItems;
+import com.dragonminez.common.init.MainParticles;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import net.minecraft.network.chat.Component;
@@ -14,6 +14,7 @@ import net.minecraft.world.level.Level;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
 import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.core.object.PlayState;
+
 
 public class FlyingNimbusEntity extends VehicleEntity {
 

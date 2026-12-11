@@ -1,5 +1,7 @@
 package com.dragonminez.common.init.entities.ai;
 
+
+
 public enum AiTier {
     NOVICE(1),
     SMART(2),

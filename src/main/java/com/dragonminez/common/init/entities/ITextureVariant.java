@@ -1,5 +1,7 @@
 package com.dragonminez.common.init.entities;
 
+
+
 /**
  * Implemented by entities that support swappable texture variants
  * (e.g. {@code saga_piccolo.png} / {@code saga_piccolo_1.png}).

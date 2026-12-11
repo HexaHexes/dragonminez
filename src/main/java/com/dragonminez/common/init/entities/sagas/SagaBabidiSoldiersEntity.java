@@ -1,17 +1,18 @@
 package com.dragonminez.common.init.entities.sagas;
 
 import com.dragonminez.common.config.ConfigManager;
-import com.dragonminez.common.init.MainItems;
 import com.dragonminez.common.init.entities.IBattlePower;
+import com.dragonminez.common.init.MainItems;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+
 
 public class SagaBabidiSoldiersEntity {
 

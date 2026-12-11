@@ -4,25 +4,25 @@ import com.dragonminez.common.compat.WorldGuardCompat;
 import com.dragonminez.common.init.MainTags;
 import com.dragonminez.server.world.dimension.OtherworldLandmarks;
 import com.dragonminez.server.world.dimension.OtherworldTournamentGrounds;
+import com.dragonminez.server.world.structure.helper.StructureFrame;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.SectionPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.tags.TagKey;
+import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
-import com.dragonminez.server.world.structure.helper.StructureFrame;
 
-import java.util.ArrayList;
-import java.util.List;
 
 public class MainGameRules {
 

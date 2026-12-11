@@ -1,49 +1,38 @@
 package com.dragonminez.common.init;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.dragonball.DragonBallDefinitions;
 import com.dragonminez.common.dragonball.DragonBallSetDefinition;
 import com.dragonminez.common.init.block.custom.*;
+import com.dragonminez.common.init.registry.ModHolder;
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
+import com.dragonminez.Reference;
 import com.dragonminez.server.world.tree.NamekAjissaGrower;
 import com.dragonminez.server.world.tree.NamekSacredGrower;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.util.valueproviders.UniformInt;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.effect.MobEffects;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.item.BlockItem;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.item.Item;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.block.*;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.block.state.BlockState;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.block.state.properties.WoodType;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.material.MapColor;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.material.PushReaction;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-
-import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+
 
 @SuppressWarnings("unused")
 public final class MainBlocks {
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
+	public static final java.util.List<ModHolder<? extends net.minecraft.world.level.block.Block>> REGISTERED_BLOCKS = new java.util.ArrayList<>();
+
 
 
 	private static ToIntFunction<BlockState> litBlockEmission(int pLightValue) {
@@ -367,19 +356,19 @@ public final class MainBlocks {
 	public static final ModHolder<Block> GRAVITY_DEVICE = registerGravityDevice();
 
 	private static ModHolder<Block> registerPatternStation() {
-		ModHolder<Block> block = REGISTRAR.block("pattern_station",
+		ModHolder<Block> block = block("pattern_station",
 				() -> new PatternStationBlock(BlockBehaviour.Properties.copy(Blocks.CRAFTING_TABLE)
 						.mapColor(MapColor.QUARTZ).noOcclusion()));
-		MainItems.ITEM_REGISTER.register("pattern_station",
+		MainItems.item("pattern_station",
 				() -> new com.dragonminez.common.init.item.PatternStationItem(block.get(), new Item.Properties()));
 		return block;
 	}
 
 	private static ModHolder<Block> registerGravityDevice() {
-		ModHolder<Block> block = REGISTRAR.block("gravity_device",
+		ModHolder<Block> block = block("gravity_device",
 				() -> new GravityDeviceBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)
 						.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F).noOcclusion()));
-		MainItems.ITEM_REGISTER.register("gravity_device",
+		MainItems.item("gravity_device",
 				() -> new com.dragonminez.common.init.item.GravityDeviceItem(block.get(), new Item.Properties()));
 		return block;
 	}
@@ -499,10 +488,10 @@ public final class MainBlocks {
 			SENZU_BLUE_CROP, SENZU_RED_CROP, SENZU_YELLOW_CROP);
 
 	//LIQUIDOS
-	public static final ModHolder<LiquidBlock> HEALING_LIQUID = REGISTRAR.block("healing_liquid_block",
+	public static final ModHolder<LiquidBlock> HEALING_LIQUID = block("healing_liquid_block",
 			() -> new LiquidBlock(MainFluids.SOURCE_HEALING, BlockBehaviour.Properties.copy(Blocks.WATER).noLootTable().liquid().replaceable()));
 
-    public static final ModHolder<LiquidBlock> NAMEK_WATER_LIQUID = REGISTRAR.block("namek_water_liquid_block",
+    public static final ModHolder<LiquidBlock> NAMEK_WATER_LIQUID = block("namek_water_liquid_block",
             () -> new LiquidBlock(MainFluids.SOURCE_NAMEK, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WATER)
                     .noCollission()
@@ -582,14 +571,24 @@ public final class MainBlocks {
 		return setBlocks == null ? Map.of() : setBlocks;
 	}
 
+	/**
+	 * Block-registry entry point that records the holder for creative-tab population,
+	 * replacing the pre-migration {@code BLOCK_REGISTER.getEntries()} iteration.
+	 */
+	public static <B extends Block> ModHolder<B> block(String name, Supplier<B> factory) {
+		ModHolder<B> holder = REGISTRAR.block(name, factory);
+		REGISTERED_BLOCKS.add(holder);
+		return holder;
+	}
+
 	private static ModHolder<Block> registerBlock(String name, Supplier<Block> supplier) {
-		ModHolder<Block> registeredObject = REGISTRAR.block(name, supplier);
-		MainItems.ITEM_REGISTER.register(name, () -> new BlockItem(registeredObject.get(), new Item.Properties()));
+		ModHolder<Block> registeredObject = block(name, supplier);
+		MainItems.item(name, () -> new BlockItem(registeredObject.get(), new Item.Properties()));
 		return registeredObject;
 	}
 
 	private static ModHolder<Block> registerBlockOnly(String name, Supplier<Block> supplier) {
-		return REGISTRAR.block(name, supplier);
+		return block(name, supplier);
 	}
 
 	public static void register() {

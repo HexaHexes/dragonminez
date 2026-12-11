@@ -1,21 +1,18 @@
 package com.dragonminez.common.init;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.init.effects.DMZEffect;
 import com.dragonminez.common.init.registry.ModHolder;
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
+import com.dragonminez.Reference;
 import net.minecraft.world.effect.MobEffect;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.effect.MobEffectCategory;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
+
 
 public class MainEffects {
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
 	// Real Effects | Harmful
 	public static final ModHolder<MobEffect> MAJIN = REGISTRAR.mobEffect("majin", () -> new DMZEffect(false));
     public static final ModHolder<MobEffect> STAGGER = REGISTRAR.mobEffect("stagger", () -> new DMZEffect(false)
@@ -76,4 +73,6 @@ public class MainEffects {
 	public static final ModHolder<MobEffect> AURA_LILY = REGISTRAR.mobEffect("aura_lily", () -> new DMZEffect(MobEffectCategory.BENEFICIAL, 0xF1C40F));
 	public static final ModHolder<MobEffect> HERMIT_FERN = REGISTRAR.mobEffect("hermit_fern", () -> new DMZEffect(MobEffectCategory.BENEFICIAL, 0x27AE60));
 	public static final ModHolder<MobEffect> KAIOSHIN_FRUIT = REGISTRAR.mobEffect("kaioshin_fruit", () -> new DMZEffect(MobEffectCategory.BENEFICIAL, 0x3C7DFF));
+	public static void register() {
+	}
 }

@@ -12,6 +12,7 @@ import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 
+
 public class BraveSwordRenderer extends GeoItemRenderer<BraveSwordItem> {
 
 	public BraveSwordRenderer() {

@@ -7,6 +7,7 @@ import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.entity.Entity;
 
+
 public class KiExplosionFlashParticle extends TextureSheetParticle {
 
     private final int targetEntityId;

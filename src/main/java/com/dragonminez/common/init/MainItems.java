@@ -1,42 +1,45 @@
 package com.dragonminez.common.init;
 
-import com.dragonminez.Reference;
-import com.dragonminez.common.init.armor.DbzArmorCapeItem;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModRegistrar;
-import com.dragonminez.common.init.registry.ModPlatforms;
-import com.dragonminez.common.init.armor.DbzArmorItem;
-import com.dragonminez.common.init.armor.DbzArmorPatrollerItem;
-import com.dragonminez.common.init.armor.ModArmorMaterials;
-import com.dragonminez.common.init.item.*;
 import com.dragonminez.common.dragonball.DragonBallDefinitions;
 import com.dragonminez.common.dragonball.DragonBallSetDefinition;
 import com.dragonminez.common.dragonball.DragonRadarDefinition;
-import com.dragonminez.common.init.item.consumables.*;
-import com.dragonminez.common.init.item.farming.*;
-import com.dragonminez.common.init.item.entities.BlackNimbusItem;
-import com.dragonminez.common.init.item.entities.FlyingNimbusItem;
-import com.dragonminez.common.init.item.entities.VehicleItem;
+import com.dragonminez.common.init.armor.DbzArmorCapeItem;
+import com.dragonminez.common.init.armor.DbzArmorItem;
+import com.dragonminez.common.init.armor.DbzArmorPatrollerItem;
+import com.dragonminez.common.init.armor.ModArmorMaterials;
 import com.dragonminez.common.init.entities.CarEntity;
 import com.dragonminez.common.init.entities.CC576Entity;
 import com.dragonminez.common.init.entities.FriezaCapsuleEntity;
+import com.dragonminez.common.init.item.*;
+import com.dragonminez.common.init.item.consumables.*;
+import com.dragonminez.common.init.item.entities.BlackNimbusItem;
+import com.dragonminez.common.init.item.entities.FlyingNimbusItem;
 import com.dragonminez.common.init.item.entities.PunchMachineItem;
 import com.dragonminez.common.init.item.entities.SaiyanShipItem;
+import com.dragonminez.common.init.item.entities.VehicleItem;
+import com.dragonminez.common.init.item.farming.*;
 import com.dragonminez.common.init.item.tools.ToolTiers;
-import com.dragonminez.common.init.item.WeightItem;
 import com.dragonminez.common.init.item.weapons.*;
 import com.dragonminez.common.init.item.weapons.DimensionalSwordItem;
 import com.dragonminez.common.init.item.weapons.TamagamiHammerItem;
 import com.dragonminez.common.init.item.weapons.TamagamiSwordItem;
 import com.dragonminez.common.init.item.weapons.TamagamiTridentItem;
+import com.dragonminez.common.init.item.WeightItem;
+import com.dragonminez.common.init.registry.ModHolder;
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
+import com.dragonminez.Reference;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.*;
 
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Map;
 
 @SuppressWarnings("ALL")
 public final class MainItems {
@@ -47,158 +50,178 @@ public final class MainItems {
 	private static final int MEDI_WORM_TICKS = 5 * 60 * 20;
 	private static final int MEDI_WORM_AMPLIFIER = 1;
 
+	/** Every item holder this class registered, in registration order — the creative-tab feed. */
+	public static final List<ModHolder<? extends Item>> ITEM_HOLDERS = new ArrayList<>();
+
+	/**
+	 * Item-registry entry point that records the holder for creative-tab population,
+	 * replacing the pre-migration {@code ITEM_REGISTER.getEntries()} iteration.
+	 */
+	public static <T extends Item> ModHolder<T> item(String name, Supplier<T> factory) {
+		ModHolder<T> holder = ITEMS.register(name, factory);
+		ITEM_HOLDERS.add(holder);
+		return holder;
+	}
+
+	/** Spawn-egg twin of {@link #item(String, Supplier)}. */
+	public static ModHolder<Item> egg(String name, Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>> entity, int backgroundColor, int highlightColor, Item.Properties props) {
+		ModHolder<Item> holder = ITEMS.spawnEgg(name, entity, backgroundColor, highlightColor, props);
+		ITEM_HOLDERS.add(holder);
+		return holder;
+	}
+
 	public static final java.util.List<ModHolder<Item>> MUSIC_DISCS = new java.util.ArrayList<>();
 
 	//CAPSULAS
-	public static final ModHolder<Item> RED_CAPSULE = ITEMS.register("red_capsule", () -> new CapsuleItem(CapsuleType.STR));
-	public static final ModHolder<Item> PURPLE_CAPSULE = ITEMS.register("purple_capsule", () -> new CapsuleItem(CapsuleType.SKP));
-	public static final ModHolder<Item> YELLOW_CAPSULE = ITEMS.register("yellow_capsule", () -> new CapsuleItem(CapsuleType.RES));
-	public static final ModHolder<Item> GREEN_CAPSULE = ITEMS.register("green_capsule", () -> new CapsuleItem(CapsuleType.VIT));
-	public static final ModHolder<Item> ORANGE_CAPSULE = ITEMS.register("orange_capsule", () -> new CapsuleItem(CapsuleType.PWR));
-	public static final ModHolder<Item> BLUE_CAPSULE = ITEMS.register("blue_capsule", () -> new CapsuleItem(CapsuleType.ENE));
+	public static final ModHolder<Item> RED_CAPSULE = item("red_capsule", () -> new CapsuleItem(CapsuleType.STR));
+	public static final ModHolder<Item> PURPLE_CAPSULE = item("purple_capsule", () -> new CapsuleItem(CapsuleType.SKP));
+	public static final ModHolder<Item> YELLOW_CAPSULE = item("yellow_capsule", () -> new CapsuleItem(CapsuleType.RES));
+	public static final ModHolder<Item> GREEN_CAPSULE = item("green_capsule", () -> new CapsuleItem(CapsuleType.VIT));
+	public static final ModHolder<Item> ORANGE_CAPSULE = item("orange_capsule", () -> new CapsuleItem(CapsuleType.PWR));
+	public static final ModHolder<Item> BLUE_CAPSULE = item("blue_capsule", () -> new CapsuleItem(CapsuleType.ENE));
 	public static final ModHolder<Item> EMPTY_CAPSULE = regItem("empty_capsule");
-	public static final ModHolder<Item> MASTERY_CAPSULE = ITEMS.register("mastery_capsule",
+	public static final ModHolder<Item> MASTERY_CAPSULE = item("mastery_capsule",
 			MasteryCapsuleItem::new);
 
-	public static final ModHolder<Item> GETE_RED_CAPSULE = ITEMS.register("gete_red_capsule", () -> new CapsuleItem(CapsuleType.STR, ChatFormatting.GOLD, "Gete", 3, Rarity.RARE));
-	public static final ModHolder<Item> GETE_PURPLE_CAPSULE = ITEMS.register("gete_purple_capsule", () -> new CapsuleItem(CapsuleType.SKP, ChatFormatting.GOLD, "Gete", 3, Rarity.RARE));
-	public static final ModHolder<Item> GETE_YELLOW_CAPSULE = ITEMS.register("gete_yellow_capsule", () -> new CapsuleItem(CapsuleType.RES, ChatFormatting.GOLD, "Gete", 3, Rarity.RARE));
-	public static final ModHolder<Item> GETE_GREEN_CAPSULE = ITEMS.register("gete_green_capsule", () -> new CapsuleItem(CapsuleType.VIT, ChatFormatting.GOLD, "Gete", 3, Rarity.RARE));
-	public static final ModHolder<Item> GETE_ORANGE_CAPSULE = ITEMS.register("gete_orange_capsule", () -> new CapsuleItem(CapsuleType.PWR, ChatFormatting.GOLD, "Gete", 3, Rarity.RARE));
-	public static final ModHolder<Item> GETE_BLUE_CAPSULE = ITEMS.register("gete_blue_capsule", () -> new CapsuleItem(CapsuleType.ENE, ChatFormatting.GOLD, "Gete", 3, Rarity.RARE));
-	public static final ModHolder<Item> SENZU_BEAN = ITEMS.register("senzu_bean",
+	public static final ModHolder<Item> GETE_RED_CAPSULE = item("gete_red_capsule", () -> new CapsuleItem(CapsuleType.STR, ChatFormatting.GOLD, "Gete", 3, Rarity.RARE));
+	public static final ModHolder<Item> GETE_PURPLE_CAPSULE = item("gete_purple_capsule", () -> new CapsuleItem(CapsuleType.SKP, ChatFormatting.GOLD, "Gete", 3, Rarity.RARE));
+	public static final ModHolder<Item> GETE_YELLOW_CAPSULE = item("gete_yellow_capsule", () -> new CapsuleItem(CapsuleType.RES, ChatFormatting.GOLD, "Gete", 3, Rarity.RARE));
+	public static final ModHolder<Item> GETE_GREEN_CAPSULE = item("gete_green_capsule", () -> new CapsuleItem(CapsuleType.VIT, ChatFormatting.GOLD, "Gete", 3, Rarity.RARE));
+	public static final ModHolder<Item> GETE_ORANGE_CAPSULE = item("gete_orange_capsule", () -> new CapsuleItem(CapsuleType.PWR, ChatFormatting.GOLD, "Gete", 3, Rarity.RARE));
+	public static final ModHolder<Item> GETE_BLUE_CAPSULE = item("gete_blue_capsule", () -> new CapsuleItem(CapsuleType.ENE, ChatFormatting.GOLD, "Gete", 3, Rarity.RARE));
+	public static final ModHolder<Item> SENZU_BEAN = item("senzu_bean",
 			() -> new SenzuBeanItem(SenzuBeanItem.SenzuType.ALL));
-	public static final ModHolder<Item> SENZU_BEAN_BLUE = ITEMS.register("senzu_bean_blue",
+	public static final ModHolder<Item> SENZU_BEAN_BLUE = item("senzu_bean_blue",
 			() -> new SenzuBeanItem(SenzuBeanItem.SenzuType.KI));
-	public static final ModHolder<Item> SENZU_BEAN_RED = ITEMS.register("senzu_bean_red",
+	public static final ModHolder<Item> SENZU_BEAN_RED = item("senzu_bean_red",
 			() -> new SenzuBeanItem(SenzuBeanItem.SenzuType.HEALTH));
-	public static final ModHolder<Item> SENZU_BEAN_YELLOW = ITEMS.register("senzu_bean_yellow",
+	public static final ModHolder<Item> SENZU_BEAN_YELLOW = item("senzu_bean_yellow",
 			() -> new SenzuBeanItem(SenzuBeanItem.SenzuType.STAMINA));
 
-	public static final ModHolder<Item> SENZU_BEAN_SEEDS_BLUE = ITEMS.register("senzu_bean_seeds_blue",
+	public static final ModHolder<Item> SENZU_BEAN_SEEDS_BLUE = item("senzu_bean_seeds_blue",
 			() -> new SenzuSeedsItem(MainBlocks.SENZU_BLUE_CROP));
-	public static final ModHolder<Item> SENZU_BEAN_SEEDS_RED = ITEMS.register("senzu_bean_seeds_red",
+	public static final ModHolder<Item> SENZU_BEAN_SEEDS_RED = item("senzu_bean_seeds_red",
 			() -> new SenzuSeedsItem(MainBlocks.SENZU_RED_CROP));
-	public static final ModHolder<Item> SENZU_BEAN_SEEDS_YELLOW = ITEMS.register("senzu_bean_seeds_yellow",
+	public static final ModHolder<Item> SENZU_BEAN_SEEDS_YELLOW = item("senzu_bean_seeds_yellow",
 			() -> new SenzuSeedsItem(MainBlocks.SENZU_YELLOW_CROP));
 
-	public static final ModHolder<Item> SENZU_BEAN_BAG = ITEMS.register("senzu_bean_bag",
+	public static final ModHolder<Item> SENZU_BEAN_BAG = item("senzu_bean_bag",
 			() -> new SenzuBagItem(new Item.Properties().stacksTo(1)));
 
-	public static final ModHolder<Item> MEDI_BUG_ANT = ITEMS.register("medi_bug_ant",
+	public static final ModHolder<Item> MEDI_BUG_ANT = item("medi_bug_ant",
 			() -> new FoodItem(2, 1.2f, 64, "item.dragonminez.medi_bug_ant.tooltip"));
-	public static final ModHolder<Item> MEDI_BUG_BEETLE = ITEMS.register("medi_bug_beetle",
+	public static final ModHolder<Item> MEDI_BUG_BEETLE = item("medi_bug_beetle",
 			MediBugBeetleItem::new);
-	public static final ModHolder<Item> MEDI_BUG_BEETLE_PAIR = ITEMS.register("medi_bug_beetle_pair",
+	public static final ModHolder<Item> MEDI_BUG_BEETLE_PAIR = item("medi_bug_beetle_pair",
 			() -> new MediBugBeetlePairItem(new Item.Properties().stacksTo(1), () -> MEDI_BUG_BEETLE.get()));
-	public static final ModHolder<Item> MEDI_BUG_RHINO = ITEMS.register("medi_bug_rhino",
+	public static final ModHolder<Item> MEDI_BUG_RHINO = item("medi_bug_rhino",
 			() -> new FoodItem(2, 1.2f, 64, "item.dragonminez.medi_bug_rhino.tooltip",
 					() -> new MobEffectInstance(MainEffects.MEDI_SHELL.get(), MEDI_SHELL_TICKS, 0)));
-	public static final ModHolder<Item> MEDI_BUG_WORM = ITEMS.register("medi_bug_worm",
+	public static final ModHolder<Item> MEDI_BUG_WORM = item("medi_bug_worm",
 			() -> new FoodItem(2, 1.2f, 64, "item.dragonminez.medi_bug_worm.tooltip",
 					() -> new MobEffectInstance(MainEffects.MASTERY_GAIN.get(), MEDI_WORM_TICKS, MEDI_WORM_AMPLIFIER)));
 
-	public static final ModHolder<Item> MIGHT_TREE_FRUIT = ITEMS.register("might_tree_fruit",
+	public static final ModHolder<Item> MIGHT_TREE_FRUIT = item("might_tree_fruit",
 			MightTreeFruitItem::new);
-	public static final ModHolder<Item> SACRED_WATER = ITEMS.register("sacred_water",
+	public static final ModHolder<Item> SACRED_WATER = item("sacred_water",
 			SacredWaterItem::new);
-	public static final ModHolder<Item> SATAN_BADGE = ITEMS.register("satan_badge",
+	public static final ModHolder<Item> SATAN_BADGE = item("satan_badge",
 			() -> new Item(new Item.Properties()));
-	public static final ModHolder<Item> DINO_MEAT_RAW = ITEMS.register("raw_dino_meat",
+	public static final ModHolder<Item> DINO_MEAT_RAW = item("raw_dino_meat",
 			() -> new FoodItem(4, 3.6f, 64));
-	public static final ModHolder<Item> DINO_MEAT_COOKED = ITEMS.register("cooked_dino_meat",
+	public static final ModHolder<Item> DINO_MEAT_COOKED = item("cooked_dino_meat",
 			() -> new FoodItem(8, 12.8f, 64));
-	public static final ModHolder<Item> BABY_DINO_MEAT_RAW = ITEMS.register("raw_baby_dino_meat",
+	public static final ModHolder<Item> BABY_DINO_MEAT_RAW = item("raw_baby_dino_meat",
 			() -> new FoodItem(2, 2.4f, 64));
-	public static final ModHolder<Item> BABY_DINO_MEAT_COOKED = ITEMS.register("cooked_baby_dino_meat",
+	public static final ModHolder<Item> BABY_DINO_MEAT_COOKED = item("cooked_baby_dino_meat",
 			() -> new FoodItem(5, 4.8f, 64));
-	public static final ModHolder<Item> HEART_MEDICINE = ITEMS.register("heart_medicine",
+	public static final ModHolder<Item> HEART_MEDICINE = item("heart_medicine",
 			() -> new FoodItem(0, 0.0f, 16));
-	public static final ModHolder<Item> DINO_TAIL_RAW = ITEMS.register("dino_tail_raw",
+	public static final ModHolder<Item> DINO_TAIL_RAW = item("dino_tail_raw",
 			() -> new FoodItem(6, 4.8f, 64));
-	public static final ModHolder<Item> DINO_TAIL_COOKED = ITEMS.register("dino_tail_cooked",
+	public static final ModHolder<Item> DINO_TAIL_COOKED = item("dino_tail_cooked",
 			() -> new FoodItem(12, 9.6f, 64));
-	public static final ModHolder<Item> FROG_LEGS_RAW = ITEMS.register("frog_legs_raw",
+	public static final ModHolder<Item> FROG_LEGS_RAW = item("frog_legs_raw",
 			() -> new FoodItem(2, 2.4f, 64));
-	public static final ModHolder<Item> FROG_LEGS_COOKED = ITEMS.register("frog_legs_cooked",
+	public static final ModHolder<Item> FROG_LEGS_COOKED = item("frog_legs_cooked",
 			() -> new FoodItem(5, 4.8f, 64));
-	public static final ModHolder<Item> GIANT_FISH_RAW = ITEMS.register("giant_fish_raw",
+	public static final ModHolder<Item> GIANT_FISH_RAW = item("giant_fish_raw",
 			() -> new FoodItem(5, 2.4f, 64));
-	public static final ModHolder<Item> GIANT_FISH_COOKED = ITEMS.register("giant_fish_cooked",
+	public static final ModHolder<Item> GIANT_FISH_COOKED = item("giant_fish_cooked",
 			() -> new FoodItem(12, 9.4f, 64));
-	public static final ModHolder<Item> GIANT_TURTLE_RAW = ITEMS.register("giant_turtle_raw",
+	public static final ModHolder<Item> GIANT_TURTLE_RAW = item("giant_turtle_raw",
 			() -> new FoodItem(5, 2.4f, 64));
-	public static final ModHolder<Item> GIANT_TURTLE_COOKED = ITEMS.register("giant_turtle_cooked",
+	public static final ModHolder<Item> GIANT_TURTLE_COOKED = item("giant_turtle_cooked",
 			() -> new FoodItem(12, 9.4f, 64));
 
 	//AGRICULTURA
 	// Escama de tortuga: ingrediente de la cápsula de RES (y del Brote Katchin). Se obtiene desde scute.
 	public static final ModHolder<Item> TURTLE_SCALE = regItem("turtle_scale");
 	// Reactivo base (crafteo + alquimia). También plantable SOLO sobre namek_grass_block (ver NamekMossItem).
-	public static final ModHolder<Item> NAMEK_MOSS = ITEMS.register("namek_moss",
+	public static final ModHolder<Item> NAMEK_MOSS = item("namek_moss",
 			NamekMossItem::new);
-	public static final ModHolder<Item> OOZARU_ROOT = ITEMS.register("oozaru_root",
+	public static final ModHolder<Item> OOZARU_ROOT = item("oozaru_root",
 			() -> new StatPlantItem(StatPlantItem.StatType.STR, MainBlocks.OOZARU_ROOT_CROP));
-	public static final ModHolder<Item> KATCHIN_SPROUT = ITEMS.register("katchin_sprout",
+	public static final ModHolder<Item> KATCHIN_SPROUT = item("katchin_sprout",
 			() -> new StatPlantItem(StatPlantItem.StatType.RES, MainBlocks.KATCHIN_SPROUT_CROP));
-	public static final ModHolder<Item> METEOR_FLOWER = ITEMS.register("meteor_flower",
+	public static final ModHolder<Item> METEOR_FLOWER = item("meteor_flower",
 			() -> new StatPlantItem(StatPlantItem.StatType.SKP, MainBlocks.METEOR_FLOWER_CROP));
-	public static final ModHolder<Item> AURA_LILY = ITEMS.register("aura_lily",
+	public static final ModHolder<Item> AURA_LILY = item("aura_lily",
 			() -> new StatPlantItem(StatPlantItem.StatType.PWR, MainBlocks.AURA_LILY_CROP));
-	public static final ModHolder<Item> HERMIT_FERN = ITEMS.register("hermit_fern",
+	public static final ModHolder<Item> HERMIT_FERN = item("hermit_fern",
 			() -> new StatPlantItem(StatPlantItem.StatType.VIT, MainBlocks.HERMIT_FERN_CROP));
-	public static final ModHolder<Item> KAIOSHIN_FRUIT = ITEMS.register("kaioshin_fruit",
+	public static final ModHolder<Item> KAIOSHIN_FRUIT = item("kaioshin_fruit",
 			() -> new StatPlantItem(StatPlantItem.StatType.ENE, MainBlocks.KAIOSHIN_FRUIT_CROP));
-	public static final ModHolder<Item> ZENKAI_LOTUS = ITEMS.register("zenkai_lotus",
+	public static final ModHolder<Item> ZENKAI_LOTUS = item("zenkai_lotus",
 			() -> new StatPlantItem(StatPlantItem.StatType.MASTERY, MainBlocks.ZENKAI_LOTUS_CROP));
 
 	//POTHALAS
 	public static final ModHolder<Item> POTHALA_LEFT =
-			ITEMS.register("pothala_left", () -> new DMZCuriosItem(new Item.Properties().fireResistant().stacksTo(1).defaultDurability(3), DMZCuriosItem.CurioType.HEAD_TECH));
+			item("pothala_left", () -> new DMZCuriosItem(new Item.Properties().fireResistant().stacksTo(1).defaultDurability(3), DMZCuriosItem.CurioType.HEAD_TECH));
 	public static final ModHolder<Item> POTHALA_RIGHT =
-			ITEMS.register("pothala_right", () -> new DMZCuriosItem(new Item.Properties().fireResistant().stacksTo(1).defaultDurability(3), DMZCuriosItem.CurioType.HEAD_TECH));
+			item("pothala_right", () -> new DMZCuriosItem(new Item.Properties().fireResistant().stacksTo(1).defaultDurability(3), DMZCuriosItem.CurioType.HEAD_TECH));
 	public static final ModHolder<Item> GREEN_POTHALA_LEFT =
-			ITEMS.register("green_pothala_left", () -> new DMZCuriosItem(new Item.Properties().fireResistant().stacksTo(1).defaultDurability(3), DMZCuriosItem.CurioType.HEAD_TECH));
+			item("green_pothala_left", () -> new DMZCuriosItem(new Item.Properties().fireResistant().stacksTo(1).defaultDurability(3), DMZCuriosItem.CurioType.HEAD_TECH));
 	public static final ModHolder<Item> GREEN_POTHALA_RIGHT =
-			ITEMS.register("green_pothala_right", () -> new DMZCuriosItem(new Item.Properties().fireResistant().stacksTo(1).defaultDurability(3), DMZCuriosItem.CurioType.HEAD_TECH));
+			item("green_pothala_right", () -> new DMZCuriosItem(new Item.Properties().fireResistant().stacksTo(1).defaultDurability(3), DMZCuriosItem.CurioType.HEAD_TECH));
 	public static final ModHolder<Item> POTHALA_PAIR =
-			ITEMS.register("pothala_pair", () -> new PothalaPairItem(new Item.Properties().fireResistant().stacksTo(1), () -> POTHALA_LEFT.get(), () -> POTHALA_RIGHT.get()));
+			item("pothala_pair", () -> new PothalaPairItem(new Item.Properties().fireResistant().stacksTo(1), () -> POTHALA_LEFT.get(), () -> POTHALA_RIGHT.get()));
 	public static final ModHolder<Item> GREEN_POTHALA_PAIR =
-			ITEMS.register("green_pothala_pair", () -> new PothalaPairItem(new Item.Properties().fireResistant().stacksTo(1), () -> GREEN_POTHALA_LEFT.get(), () -> GREEN_POTHALA_RIGHT.get()));
+			item("green_pothala_pair", () -> new PothalaPairItem(new Item.Properties().fireResistant().stacksTo(1), () -> GREEN_POTHALA_LEFT.get(), () -> GREEN_POTHALA_RIGHT.get()));
 
 	public static final ModHolder<Item> RED_SCOUTER =
-			ITEMS.register("red_scouter", () -> new DMZCuriosItem(new Item.Properties().stacksTo(1).fireResistant().defaultDurability(15), DMZCuriosItem.CurioType.HEAD_TECH));
+			item("red_scouter", () -> new DMZCuriosItem(new Item.Properties().stacksTo(1).fireResistant().defaultDurability(15), DMZCuriosItem.CurioType.HEAD_TECH));
 	public static final ModHolder<Item> BLUE_SCOUTER =
-			ITEMS.register("blue_scouter", () -> new DMZCuriosItem(new Item.Properties().stacksTo(1).fireResistant().defaultDurability(15), DMZCuriosItem.CurioType.HEAD_TECH));
+			item("blue_scouter", () -> new DMZCuriosItem(new Item.Properties().stacksTo(1).fireResistant().defaultDurability(15), DMZCuriosItem.CurioType.HEAD_TECH));
 	public static final ModHolder<Item> GREEN_SCOUTER =
-			ITEMS.register("green_scouter", () -> new DMZCuriosItem(new Item.Properties().stacksTo(1).fireResistant().defaultDurability(15), DMZCuriosItem.CurioType.HEAD_TECH));
+			item("green_scouter", () -> new DMZCuriosItem(new Item.Properties().stacksTo(1).fireResistant().defaultDurability(15), DMZCuriosItem.CurioType.HEAD_TECH));
 	public static final ModHolder<Item> PURPLE_SCOUTER =
-			ITEMS.register("purple_scouter", () -> new DMZCuriosItem(new Item.Properties().stacksTo(1).fireResistant().defaultDurability(15), DMZCuriosItem.CurioType.HEAD_TECH));
+			item("purple_scouter", () -> new DMZCuriosItem(new Item.Properties().stacksTo(1).fireResistant().defaultDurability(15), DMZCuriosItem.CurioType.HEAD_TECH));
 
 	//ARMAS
 	// 0 + X = Daño | 4 +/- X = Velocidad de ataque | 0 + X = Durabilidad (0 = Irrompible)
 	public static final ModHolder<SwordItem> KATANA_YAJIROBE =
-			ITEMS.register("yajirobe_katana", () -> new YajirobeKatanaItem());
+			item("yajirobe_katana", () -> new YajirobeKatanaItem());
 	public static final ModHolder<SwordItem> Z_SWORD =
-			ITEMS.register("z_sword", () -> new ZSwordItem());
+			item("z_sword", () -> new ZSwordItem());
 	public static final ModHolder<SwordItem> BRAVE_SWORD =
-			ITEMS.register("brave_sword", () -> new BraveSwordItem());
+			item("brave_sword", () -> new BraveSwordItem());
     public static final ModHolder<SwordItem> DIMENSIONAL_SWORD =
-            ITEMS.register("dimensional_sword", () -> new DimensionalSwordItem());
+            item("dimensional_sword", () -> new DimensionalSwordItem());
 	public static final ModHolder<SwordItem> POWER_POLE =
-			ITEMS.register("power_pole", () -> new PowerPoleItem());
+			item("power_pole", () -> new PowerPoleItem());
 	public static final ModHolder<SwordItem> TAMAGAMI_SWORD =
-			ITEMS.register("tamagami_sword", () -> new TamagamiSwordItem());
+			item("tamagami_sword", () -> new TamagamiSwordItem());
 	public static final ModHolder<SwordItem> TAMAGAMI_TRIDENT =
-			ITEMS.register("tamagami_trident", () -> new TamagamiTridentItem());
+			item("tamagami_trident", () -> new TamagamiTridentItem());
 	public static final ModHolder<SwordItem> TAMAGAMI_HAMMER =
-			ITEMS.register("tamagami_hammer", () -> new TamagamiHammerItem());
+			item("tamagami_hammer", () -> new TamagamiHammerItem());
 
 	//ARMAS A RANGO/PISTOLAS
 	public static final ModHolder<Item> MERUS_LASER =
-			ITEMS.register("laser_merus", () -> new MerusLaserItem());
+			item("laser_merus", () -> new MerusLaserItem());
 	public static final ModHolder<Item> BLASTER_CANNON =
-			ITEMS.register("blaster_cannon", () -> new BlasterCannonItem());
+			item("blaster_cannon", () -> new BlasterCannonItem());
 
 	//ARMADURAS
 	public static final Map<ArmorItem.Type, ModHolder<Item>> A13_ARMOR = fullArmorNoHelmetSet("a13_armor", "a13");
@@ -369,43 +392,43 @@ public final class MainItems {
 	public static final Map<ArmorItem.Type, ModHolder<Item>> ZAMASU_ARMOR = fullArmorNoHelmetSet("zamasu_armor", "zamasu_gi");
 
 	//LÍQUIDOS
-	public static final ModHolder<Item> HEALING_BUCKET = ITEMS.register("healing_liquid_bucket",
+	public static final ModHolder<Item> HEALING_BUCKET = item("healing_liquid_bucket",
 			() -> new BucketItem(MainFluids.SOURCE_HEALING, properties.stacksTo(1)));
 
-	public static final ModHolder<Item> NAMEK_WATER_BUCKET = ITEMS.register("namek_water_bucket",
+	public static final ModHolder<Item> NAMEK_WATER_BUCKET = item("namek_water_bucket",
 			() -> new BucketItem(MainFluids.SOURCE_NAMEK, properties.stacksTo(1)));
 
 	//MINERALES
 	public static final ModHolder<Item> GETE_SCRAP = regItem("gete_scrap");
 	public static final ModHolder<Item> GETE_INGOT = regItem("gete_ingot");
 	// Novel wave: Ki Accumulator consumable (restores ki/energy) + Anti-Ki Cloak curios (hides BP from scouters).
-	public static final ModHolder<Item> KI_BATTERY = ITEMS.register("ki_battery",
+	public static final ModHolder<Item> KI_BATTERY = item("ki_battery",
 			() -> new KiBatteryItem());
-	public static final ModHolder<Item> ANTI_KI_CLOAK = ITEMS.register("anti_ki_cloak",
+	public static final ModHolder<Item> ANTI_KI_CLOAK = item("anti_ki_cloak",
 			() -> new DMZCuriosItem(new Item.Properties().stacksTo(1).fireResistant(), DMZCuriosItem.CurioType.HEAD_TECH));
-	public static final ModHolder<Item> DEMON_EYE = ITEMS.register("demon_eye",
+	public static final ModHolder<Item> DEMON_EYE = item("demon_eye",
 			() -> new DMZCuriosItem(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC), DMZCuriosItem.CurioType.HEAD_TECH));
 	public static final ModHolder<Item> KIKONO_SHARD = regItem("kikono_shard");
 	public static final ModHolder<Item> KIKONO_STICK = regItem("kikono_stick");
 	public static final ModHolder<Item> MAJILITE = regItem("majilite");
 
 	// WEIGHTS
-	public static final ModHolder<Item> WEIGHT_TURTLE_SHELL = ITEMS.register("weight_turtle_shell", () -> new WeightItem(new Item.Properties().stacksTo(1), WeightItem.WeightType.TURTLE_SHELL));
-	public static final ModHolder<Item> WORKOUT_WEIGHTS = ITEMS.register("workout_weights", () -> new WeightItem(new Item.Properties().stacksTo(1), WeightItem.WeightType.WORKOUT_WEIGHTS));
-	public static final ModHolder<Item> WEIGHT_PICCOLO_CAPE = ITEMS.register("weight_piccolo_cape", () -> new WeightItem(new Item.Properties().stacksTo(1), WeightItem.WeightType.PICCOLO_CAPE));
+	public static final ModHolder<Item> WEIGHT_TURTLE_SHELL = item("weight_turtle_shell", () -> new WeightItem(new Item.Properties().stacksTo(1), WeightItem.WeightType.TURTLE_SHELL));
+	public static final ModHolder<Item> WORKOUT_WEIGHTS = item("workout_weights", () -> new WeightItem(new Item.Properties().stacksTo(1), WeightItem.WeightType.WORKOUT_WEIGHTS));
+	public static final ModHolder<Item> WEIGHT_PICCOLO_CAPE = item("weight_piccolo_cape", () -> new WeightItem(new Item.Properties().stacksTo(1), WeightItem.WeightType.PICCOLO_CAPE));
 
 	// HERRAMIENTAS
 	public static final ModHolder<Item> PATTERN_GETE = regItem("pattern_gete");
-	public static final ModHolder<Item> GETE_PICKAXE = ITEMS.register("gete_pickaxe",
+	public static final ModHolder<Item> GETE_PICKAXE = item("gete_pickaxe",
 			() -> new PickaxeItem(ToolTiers.GETE_TIER, 1, -2.8F, new Item.Properties().fireResistant()));
 
-	public static final ModHolder<Item> GETE_AXE = ITEMS.register("gete_axe",
+	public static final ModHolder<Item> GETE_AXE = item("gete_axe",
 			() -> new AxeItem(ToolTiers.GETE_TIER, 5.0F, -3.0F, new Item.Properties().fireResistant()));
 
-	public static final ModHolder<Item> GETE_SHOVEL = ITEMS.register("gete_shovel",
+	public static final ModHolder<Item> GETE_SHOVEL = item("gete_shovel",
 			() -> new ShovelItem(ToolTiers.GETE_TIER, 1.5F, -3.0F, new Item.Properties().fireResistant()));
 
-	public static final ModHolder<Item> GETE_HOE = ITEMS.register("gete_hoe",
+	public static final ModHolder<Item> GETE_HOE = item("gete_hoe",
 			() -> new HoeItem(ToolTiers.GETE_TIER, -4, 0.0F, new Item.Properties().fireResistant()));
 
 	//DRAGON BALL RADAR
@@ -416,38 +439,38 @@ public final class MainItems {
 	public static final ModHolder<Item> DBALL_RADAR_ITEM = getDragonRadarItemOrThrow("earth_radar");
 	public static final ModHolder<Item> NAMEKDBALL_RADAR_ITEM = getDragonRadarItemOrThrow("namek_radar");
 	public static final ModHolder<Item> FUSED_DBALL_RADAR_ITEM = getDragonRadarItemOrThrow("fused_radar");
-	public static final ModHolder<Item> RADAR_PIECE = ITEMS.register("radar_piece",
+	public static final ModHolder<Item> RADAR_PIECE = item("radar_piece",
 			() -> new Item(properties.stacksTo(16)));
-	public static final ModHolder<Item> T1_RADAR_CHIP = ITEMS.register("t1_radar_chip",
+	public static final ModHolder<Item> T1_RADAR_CHIP = item("t1_radar_chip",
 			() -> new Item(properties.stacksTo(16)));
-	public static final ModHolder<Item> T1_RADAR_CPU = ITEMS.register("t1_radar_cpu",
+	public static final ModHolder<Item> T1_RADAR_CPU = item("t1_radar_cpu",
 			() -> new Item(properties.stacksTo(16)));
-	public static final ModHolder<Item> T2_RADAR_CHIP = ITEMS.register("t2_radar_chip",
+	public static final ModHolder<Item> T2_RADAR_CHIP = item("t2_radar_chip",
 			() -> new Item(properties.stacksTo(16)));
-	public static final ModHolder<Item> T2_RADAR_CPU = ITEMS.register("t2_radar_cpu",
+	public static final ModHolder<Item> T2_RADAR_CPU = item("t2_radar_cpu",
 			() -> new Item(properties.stacksTo(16)));
 
 	//ENTIDADES (VEHÍCULOS)
-	public static final ModHolder<Item> NUBE_ITEM = ITEMS.register("flying_nimbus", FlyingNimbusItem::new);
-	public static final ModHolder<Item> NUBE_NEGRA_ITEM = ITEMS.register("black_nimbus", BlackNimbusItem::new);
-	public static final ModHolder<Item> NAVE_SAIYAN_ITEM = ITEMS.register("saiyan_ship", SaiyanShipItem::new);
-	public static final ModHolder<Item> VEHICLE_ENGINE = ITEMS.register("vehicle_engine",
+	public static final ModHolder<Item> NUBE_ITEM = item("flying_nimbus", FlyingNimbusItem::new);
+	public static final ModHolder<Item> NUBE_NEGRA_ITEM = item("black_nimbus", BlackNimbusItem::new);
+	public static final ModHolder<Item> NAVE_SAIYAN_ITEM = item("saiyan_ship", SaiyanShipItem::new);
+	public static final ModHolder<Item> VEHICLE_ENGINE = item("vehicle_engine",
 			() -> new Item(new Item.Properties().stacksTo(16)));
-	public static final ModHolder<Item> VEHICLE_PROPELLER = ITEMS.register("vehicle_propeller",
+	public static final ModHolder<Item> VEHICLE_PROPELLER = item("vehicle_propeller",
 			() -> new Item(new Item.Properties().stacksTo(16)));
-	public static final ModHolder<Item> VEHICLE_SEAT = ITEMS.register("vehicle_seat",
+	public static final ModHolder<Item> VEHICLE_SEAT = item("vehicle_seat",
 			() -> new Item(new Item.Properties().stacksTo(16)));
-	public static final ModHolder<Item> VEHICLE_PLATING = ITEMS.register("vehicle_plating",
+	public static final ModHolder<Item> VEHICLE_PLATING = item("vehicle_plating",
 			() -> new Item(new Item.Properties().stacksTo(32)));
-	public static final ModHolder<Item> CAR_RED_ITEM = ITEMS.register("car_red",
+	public static final ModHolder<Item> CAR_RED_ITEM = item("car_red",
 			() -> new VehicleItem(level -> CarEntity.create(level, CarEntity.Color.RED)));
-	public static final ModHolder<Item> CAR_YELLOW_ITEM = ITEMS.register("car_yellow",
+	public static final ModHolder<Item> CAR_YELLOW_ITEM = item("car_yellow",
 			() -> new VehicleItem(level -> CarEntity.create(level, CarEntity.Color.YELLOW)));
-	public static final ModHolder<Item> CC576_ITEM = ITEMS.register("cc576",
+	public static final ModHolder<Item> CC576_ITEM = item("cc576",
 			() -> new VehicleItem(level -> new CC576Entity(MainEntities.CC576.get(), level)));
-	public static final ModHolder<Item> FRIEZA_CAPSULE_ITEM = ITEMS.register("frieza_capsule",
+	public static final ModHolder<Item> FRIEZA_CAPSULE_ITEM = item("frieza_capsule",
 			() -> new VehicleItem(level -> new FriezaCapsuleEntity(MainEntities.FRIEZA_CAPSULE.get(), level)));
-	public static final ModHolder<Item> PUNCH_MACHINE_ITEM = ITEMS.register("punch_machine_item", PunchMachineItem::new);
+	public static final ModHolder<Item> PUNCH_MACHINE_ITEM = item("punch_machine_item", PunchMachineItem::new);
 
 	//MUSIC DISCS
 	public static final ModHolder<Item> MUSIC_DISC_MENU_MUSIC_1 = regMusicDisc("music_disc_menu_music_1", MainSounds.MENU_MUSIC_1, 788);
@@ -491,7 +514,7 @@ public final class MainItems {
 	public static final ModHolder<Item> MUSIC_DISC_MENU_MUSIC_39 = regMusicDisc("music_disc_menu_music_39", MainSounds.MENU_MUSIC_39, 5880);
 
 	//KIKONO STATION/ARMOR CRAFTING PATTERNS
-	public static final ModHolder<Item> ARMOR_CRAFTING_KIT = ITEMS.register("armor_crafting_kit",
+	public static final ModHolder<Item> ARMOR_CRAFTING_KIT = item("armor_crafting_kit",
 			() -> new ArmorCraftingKitItem(properties.stacksTo(1)));
 	public static final ModHolder<Item> KIKONO_STRING = regItem("kikono_string");
 	public static final ModHolder<Item> KIKONO_CLOTH = regItem("kikono_cloth");
@@ -599,103 +622,69 @@ public final class MainItems {
 	public static final ModHolder<Item> DBALL7_NAMEK_BLOCK_ITEM = getDragonBallBlockItemOrThrow("namek", 7);
 
 	// SPAWN EGGS
-	public static final ModHolder<Item> DINO_1 = ITEMS.register("dino1_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.DINOSAUR1, 0xED5B18, 0x6ED610, new Item.Properties()));
-	public static final ModHolder<Item> DINO_2 = ITEMS.register("dino2_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.DINOSAUR2, 0xED5B18, 0x6ED610, new Item.Properties()));
-	public static final ModHolder<Item> DINO_3 = ITEMS.register("dino3_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.DINOSAUR3, 0xED5B18, 0x6ED610, new Item.Properties()));
-	public static final ModHolder<Item> DINO_KID = ITEMS.register("dinokid_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.DINO_KID, 0xED5B18, 0x6ED610, new Item.Properties()));
-	public static final ModHolder<Item> GIRAN_SE = ITEMS.register("giran_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.WILD_GIRAN, 0x4E8A3A, 0xC9A66B, new Item.Properties()));
-	public static final ModHolder<Item> NAMEK_FROG_SE = ITEMS.register("namek_frog_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.NAMEK_FROG, 0x22C96B, 0xD62B52, new Item.Properties()));
-	public static final ModHolder<Item> GINYU_FROG_SE = ITEMS.register("ginyu_frog_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.NAMEK_FROG_GINYU, 0x22C96B, 0x6D0480, new Item.Properties()));
-	public static final ModHolder<Item> GIANT_FISH_SE = ITEMS.register("giant_fish_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.GIANT_FISH, 0x2E6E9E, 0xD9E4EC, new Item.Properties()));
-	public static final ModHolder<Item> GIANT_TURTLE_SE = ITEMS.register("giant_turtle_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.GIANT_TURTLE, 0x4C7A3F, 0xC7B27A, new Item.Properties()));
-	public static final ModHolder<Item> SOLDIER01_SE = ITEMS.register("soldier01_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.SAGA_FRIEZA_SOLDIER, 0x010714, 0xE6E7EB, new Item.Properties()));
-	public static final ModHolder<Item> SOLDIER02_SE = ITEMS.register("soldier02_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.SAGA_FRIEZA_SOLDIER2, 0X5D1066, 0xA18B33, new Item.Properties()));
-	public static final ModHolder<Item> SOLDIER03_SE = ITEMS.register("soldier03_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.SAGA_FRIEZA_SOLDIER3, 0x95F0CB, 0xDABAE6, new Item.Properties()));
-	public static final ModHolder<Item> NWARRIOR_SE = ITEMS.register("nwarrior_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.NAMEK_WARRIOR, 0x246E18, 0x12848A, new Item.Properties()));
-	public static final ModHolder<Item> DEMON_VILLAGER_SE = ITEMS.register("demon_villager_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.DEMON_VILLAGER, 0xA1DAF0, 0xF2C2FF, new Item.Properties()));
-	public static final ModHolder<Item> TIME_PATROLLER_SE = ITEMS.register("time_patroller_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.TIME_PATROLLER, 0xA1DAF0, 0x2B3A8C, new Item.Properties()));
-	public static final ModHolder<Item> SAIBAMAN_SE = ITEMS.register("saibaman_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.SAGA_SAIBAMAN, 0x6ED610, 0x2A6E18, new Item.Properties()));
-	public static final ModHolder<Item> KAIWAREMAN_SE = ITEMS.register("kaiwareman_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.SAGA_SAIBAMAN2, 0x54e8b2, 0x298ba3, new Item.Properties()));
-	public static final ModHolder<Item> KYUKONMAN_SE = ITEMS.register("kyukonman_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.SAGA_SAIBAMAN3, 0xe6d575, 0x6b5e12, new Item.Properties()));
-	public static final ModHolder<Item> COPYMAN_SE = ITEMS.register("copyman_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.SAGA_SAIBAMAN4, 0x47463d, 0x242321, new Item.Properties()));
-	public static final ModHolder<Item> TENNENMAN_SE = ITEMS.register("tennenman_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.SAGA_SAIBAMAN5, 0xb971d1, 0x298ba3, new Item.Properties()));
-	public static final ModHolder<Item> JINKOUMAN_SE = ITEMS.register("jinkouman_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.SAGA_SAIBAMAN6, 0xb3acb5, 0x242321, new Item.Properties()));
-	public static final ModHolder<Item> BIOMAN_SE = ITEMS.register("bioman_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.SAGA_BIOMAN, 0x78D4D4, 0x3E5294, new Item.Properties()));
-	public static final ModHolder<Item> EVIL_CLONE_GOKU_SE = ITEMS.register("evil_clone_goku_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.EVIL_CLONE_GOKU, 0x2E2E33, 0xF7F0B8, new Item.Properties()));
-	public static final ModHolder<Item> EVIL_CLONE_VEGETA_SE = ITEMS.register("evil_clone_vegeta_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.EVIL_CLONE_VEGETA, 0x2E2E33, 0x8C8C92, new Item.Properties()));
-	public static final ModHolder<Item> EVIL_CLONE_PICCOLO_SE = ITEMS.register("evil_clone_piccolo_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.EVIL_CLONE_PICCOLO, 0x2E2E33, 0x80B240, new Item.Properties()));
-	public static final ModHolder<Item> EVIL_CLONE_NAPPA_SE = ITEMS.register("evil_clone_nappa_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.EVIL_CLONE_NAPPA, 0x2E2E33, 0xC8C3B8, new Item.Properties()));
-	public static final ModHolder<Item> EVIL_CLONE_KRILLIN_SE = ITEMS.register("evil_clone_krillin_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.EVIL_CLONE_KRILLIN, 0x2E2E33, 0xF0D0B8, new Item.Properties()));
-	public static final ModHolder<Item> REDRIBBONSOLDIER_SE = ITEMS.register("redribbon_soldier_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.RED_RIBBON_SOLDIER, 0xe6975e, 0xe63c29, new Item.Properties()));
-	public static final ModHolder<Item> REDRIBBONROBOT1_SE = ITEMS.register("redribbon_robot1_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.RED_RIBBON_ROBOT1, 0xe6975e, 0xe63c29, new Item.Properties()));
-	public static final ModHolder<Item> REDRIBBONROBOT2_SE = ITEMS.register("redribbon_robot2_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.RED_RIBBON_ROBOT2, 0xe6975e, 0xe63c29, new Item.Properties()));
-	public static final ModHolder<Item> REDRIBBONROBOT3_SE = ITEMS.register("redribbon_robot3_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.RED_RIBBON_ROBOT3, 0xe6975e, 0xe63c29, new Item.Properties()));
-	public static final ModHolder<Item> BANDIT_SE = ITEMS.register("bandit_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.BANDIT, 0x8B4513, 0xFFFF00, new Item.Properties()));
-	public static final ModHolder<Item> OGRE_RED_SE = ITEMS.register("ogre_red_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.SAGA_OGRE_RED, 0xC62828, 0xE3F2FD, new Item.Properties()));
-	public static final ModHolder<Item> OGRE_BLUE_SE = ITEMS.register("ogre_blue_spawn_egg", () ->
-			new ForgeSpawnEggItem(MainEntities.SAGA_OGRE_BLUE, 0x42A5F5, 0xE3F2FD, new Item.Properties()));
+	public static final ModHolder<Item> DINO_1 = egg("dino1_spawn_egg", MainEntities.DINOSAUR1, 0xED5B18, 0x6ED610, new Item.Properties());
+	public static final ModHolder<Item> DINO_2 = egg("dino2_spawn_egg", MainEntities.DINOSAUR2, 0xED5B18, 0x6ED610, new Item.Properties());
+	public static final ModHolder<Item> DINO_3 = egg("dino3_spawn_egg", MainEntities.DINOSAUR3, 0xED5B18, 0x6ED610, new Item.Properties());
+	public static final ModHolder<Item> DINO_KID = egg("dinokid_spawn_egg", MainEntities.DINO_KID, 0xED5B18, 0x6ED610, new Item.Properties());
+	public static final ModHolder<Item> GIRAN_SE = egg("giran_spawn_egg", MainEntities.WILD_GIRAN, 0x4E8A3A, 0xC9A66B, new Item.Properties());
+	public static final ModHolder<Item> NAMEK_FROG_SE = egg("namek_frog_spawn_egg", MainEntities.NAMEK_FROG, 0x22C96B, 0xD62B52, new Item.Properties());
+	public static final ModHolder<Item> GINYU_FROG_SE = egg("ginyu_frog_spawn_egg", MainEntities.NAMEK_FROG_GINYU, 0x22C96B, 0x6D0480, new Item.Properties());
+	public static final ModHolder<Item> GIANT_FISH_SE = egg("giant_fish_spawn_egg", MainEntities.GIANT_FISH, 0x2E6E9E, 0xD9E4EC, new Item.Properties());
+	public static final ModHolder<Item> GIANT_TURTLE_SE = egg("giant_turtle_spawn_egg", MainEntities.GIANT_TURTLE, 0x4C7A3F, 0xC7B27A, new Item.Properties());
+	public static final ModHolder<Item> SOLDIER01_SE = egg("soldier01_spawn_egg", MainEntities.SAGA_FRIEZA_SOLDIER, 0x010714, 0xE6E7EB, new Item.Properties());
+	public static final ModHolder<Item> SOLDIER02_SE = egg("soldier02_spawn_egg", MainEntities.SAGA_FRIEZA_SOLDIER2, 0X5D1066, 0xA18B33, new Item.Properties());
+	public static final ModHolder<Item> SOLDIER03_SE = egg("soldier03_spawn_egg", MainEntities.SAGA_FRIEZA_SOLDIER3, 0x95F0CB, 0xDABAE6, new Item.Properties());
+	public static final ModHolder<Item> NWARRIOR_SE = egg("nwarrior_spawn_egg", MainEntities.NAMEK_WARRIOR, 0x246E18, 0x12848A, new Item.Properties());
+	public static final ModHolder<Item> DEMON_VILLAGER_SE = egg("demon_villager_spawn_egg", MainEntities.DEMON_VILLAGER, 0xA1DAF0, 0xF2C2FF, new Item.Properties());
+	public static final ModHolder<Item> TIME_PATROLLER_SE = egg("time_patroller_spawn_egg", MainEntities.TIME_PATROLLER, 0xA1DAF0, 0x2B3A8C, new Item.Properties());
+	public static final ModHolder<Item> SAIBAMAN_SE = egg("saibaman_spawn_egg", MainEntities.SAGA_SAIBAMAN, 0x6ED610, 0x2A6E18, new Item.Properties());
+	public static final ModHolder<Item> KAIWAREMAN_SE = egg("kaiwareman_spawn_egg", MainEntities.SAGA_SAIBAMAN2, 0x54e8b2, 0x298ba3, new Item.Properties());
+	public static final ModHolder<Item> KYUKONMAN_SE = egg("kyukonman_spawn_egg", MainEntities.SAGA_SAIBAMAN3, 0xe6d575, 0x6b5e12, new Item.Properties());
+	public static final ModHolder<Item> COPYMAN_SE = egg("copyman_spawn_egg", MainEntities.SAGA_SAIBAMAN4, 0x47463d, 0x242321, new Item.Properties());
+	public static final ModHolder<Item> TENNENMAN_SE = egg("tennenman_spawn_egg", MainEntities.SAGA_SAIBAMAN5, 0xb971d1, 0x298ba3, new Item.Properties());
+	public static final ModHolder<Item> JINKOUMAN_SE = egg("jinkouman_spawn_egg", MainEntities.SAGA_SAIBAMAN6, 0xb3acb5, 0x242321, new Item.Properties());
+	public static final ModHolder<Item> BIOMAN_SE = egg("bioman_spawn_egg", MainEntities.SAGA_BIOMAN, 0x78D4D4, 0x3E5294, new Item.Properties());
+	public static final ModHolder<Item> EVIL_CLONE_GOKU_SE = egg("evil_clone_goku_spawn_egg", MainEntities.EVIL_CLONE_GOKU, 0x2E2E33, 0xF7F0B8, new Item.Properties());
+	public static final ModHolder<Item> EVIL_CLONE_VEGETA_SE = egg("evil_clone_vegeta_spawn_egg", MainEntities.EVIL_CLONE_VEGETA, 0x2E2E33, 0x8C8C92, new Item.Properties());
+	public static final ModHolder<Item> EVIL_CLONE_PICCOLO_SE = egg("evil_clone_piccolo_spawn_egg", MainEntities.EVIL_CLONE_PICCOLO, 0x2E2E33, 0x80B240, new Item.Properties());
+	public static final ModHolder<Item> EVIL_CLONE_NAPPA_SE = egg("evil_clone_nappa_spawn_egg", MainEntities.EVIL_CLONE_NAPPA, 0x2E2E33, 0xC8C3B8, new Item.Properties());
+	public static final ModHolder<Item> EVIL_CLONE_KRILLIN_SE = egg("evil_clone_krillin_spawn_egg", MainEntities.EVIL_CLONE_KRILLIN, 0x2E2E33, 0xF0D0B8, new Item.Properties());
+	public static final ModHolder<Item> REDRIBBONSOLDIER_SE = egg("redribbon_soldier_spawn_egg", MainEntities.RED_RIBBON_SOLDIER, 0xe6975e, 0xe63c29, new Item.Properties());
+	public static final ModHolder<Item> REDRIBBONROBOT1_SE = egg("redribbon_robot1_spawn_egg", MainEntities.RED_RIBBON_ROBOT1, 0xe6975e, 0xe63c29, new Item.Properties());
+	public static final ModHolder<Item> REDRIBBONROBOT2_SE = egg("redribbon_robot2_spawn_egg", MainEntities.RED_RIBBON_ROBOT2, 0xe6975e, 0xe63c29, new Item.Properties());
+	public static final ModHolder<Item> REDRIBBONROBOT3_SE = egg("redribbon_robot3_spawn_egg", MainEntities.RED_RIBBON_ROBOT3, 0xe6975e, 0xe63c29, new Item.Properties());
+	public static final ModHolder<Item> BANDIT_SE = egg("bandit_spawn_egg", MainEntities.BANDIT, 0x8B4513, 0xFFFF00, new Item.Properties());
+	public static final ModHolder<Item> OGRE_RED_SE = egg("ogre_red_spawn_egg", MainEntities.SAGA_OGRE_RED, 0xC62828, 0xE3F2FD, new Item.Properties());
+	public static final ModHolder<Item> OGRE_BLUE_SE = egg("ogre_blue_spawn_egg", MainEntities.SAGA_OGRE_BLUE, 0x42A5F5, 0xE3F2FD, new Item.Properties());
 
 
 	public static ModHolder<Item> regItem(String name) {
-		return ITEMS.register(name, () -> new Item(properties.stacksTo(64)));
+		return item(name, () -> new Item(properties.stacksTo(64)));
 	}
 
 	private static ModHolder<Item> regMusicDisc(String name, ModHolder<SoundEvent> sound, int lengthInTicks) {
-		ModHolder<Item> disc = ITEMS.register(name, () -> new RecordItem(15, sound, new Item.Properties().stacksTo(1).rarity(Rarity.RARE), lengthInTicks));
+		ModHolder<Item> disc = item(name, () -> new RecordItem(15, sound, new Item.Properties().stacksTo(1).rarity(Rarity.RARE), lengthInTicks));
 		MUSIC_DISCS.add(disc);
 		return disc;
 	}
 
 	private static Map<ArmorItem.Type, ModHolder<Item>> registerArmorSet(String name, String texture, boolean hasHelmet) {
 		Map<ArmorItem.Type, ModHolder<Item>> armorPieces = new HashMap<>();
-		if (hasHelmet) armorPieces.put(ArmorItem.Type.HELMET, ITEMS.register(name + "_helmet", () -> new DbzArmorItem(ModArmorMaterials.KIKONO, ArmorItem.Type.HELMET, new Item.Properties().fireResistant().stacksTo(1), texture)));
-		armorPieces.put(ArmorItem.Type.CHESTPLATE, ITEMS.register(name + "_chestplate", () -> new DbzArmorItem(ModArmorMaterials.KIKONO, ArmorItem.Type.CHESTPLATE, new Item.Properties().fireResistant().stacksTo(1), texture)));
-		armorPieces.put(ArmorItem.Type.LEGGINGS, ITEMS.register(name + "_leggings", () -> new DbzArmorItem(ModArmorMaterials.KIKONO, ArmorItem.Type.LEGGINGS, new Item.Properties().fireResistant().stacksTo(1), texture)));
-		armorPieces.put(ArmorItem.Type.BOOTS, ITEMS.register(name + "_boots", () -> new DbzArmorItem(ModArmorMaterials.KIKONO, ArmorItem.Type.BOOTS, new Item.Properties().fireResistant().stacksTo(1), texture)));
+		if (hasHelmet) armorPieces.put(ArmorItem.Type.HELMET, item(name + "_helmet", () -> new DbzArmorItem(ModArmorMaterials.KIKONO, ArmorItem.Type.HELMET, new Item.Properties().fireResistant().stacksTo(1), texture)));
+		armorPieces.put(ArmorItem.Type.CHESTPLATE, item(name + "_chestplate", () -> new DbzArmorItem(ModArmorMaterials.KIKONO, ArmorItem.Type.CHESTPLATE, new Item.Properties().fireResistant().stacksTo(1), texture)));
+		armorPieces.put(ArmorItem.Type.LEGGINGS, item(name + "_leggings", () -> new DbzArmorItem(ModArmorMaterials.KIKONO, ArmorItem.Type.LEGGINGS, new Item.Properties().fireResistant().stacksTo(1), texture)));
+		armorPieces.put(ArmorItem.Type.BOOTS, item(name + "_boots", () -> new DbzArmorItem(ModArmorMaterials.KIKONO, ArmorItem.Type.BOOTS, new Item.Properties().fireResistant().stacksTo(1), texture)));
 		return armorPieces;
 	}
 
 	private static Map<ArmorItem.Type, ModHolder<Item>> registerArmorSetCape(String name, String texture, boolean hasHelmet) {
 		Map<ArmorItem.Type, ModHolder<Item>> armorPieces = new HashMap<>();
 		if (hasHelmet) {
-			armorPieces.put(ArmorItem.Type.HELMET, ITEMS.register(name + "_helmet", () -> new DbzArmorCapeItem(ModArmorMaterials.KIKONO, ArmorItem.Type.HELMET, new Item.Properties().fireResistant().stacksTo(1), texture)));
+			armorPieces.put(ArmorItem.Type.HELMET, item(name + "_helmet", () -> new DbzArmorCapeItem(ModArmorMaterials.KIKONO, ArmorItem.Type.HELMET, new Item.Properties().fireResistant().stacksTo(1), texture)));
 		}
-		armorPieces.put(ArmorItem.Type.CHESTPLATE, ITEMS.register(name + "_chestplate", () -> new DbzArmorCapeItem(ModArmorMaterials.KIKONO, ArmorItem.Type.CHESTPLATE, new Item.Properties().fireResistant().stacksTo(1), texture)));
-		armorPieces.put(ArmorItem.Type.LEGGINGS, ITEMS.register(name + "_leggings", () -> new DbzArmorCapeItem(ModArmorMaterials.KIKONO, ArmorItem.Type.LEGGINGS, new Item.Properties().fireResistant().stacksTo(1), texture)));
-		armorPieces.put(ArmorItem.Type.BOOTS, ITEMS.register(name + "_boots", () -> new DbzArmorCapeItem(ModArmorMaterials.KIKONO, ArmorItem.Type.BOOTS, new Item.Properties().fireResistant().stacksTo(1), texture)));
+		armorPieces.put(ArmorItem.Type.CHESTPLATE, item(name + "_chestplate", () -> new DbzArmorCapeItem(ModArmorMaterials.KIKONO, ArmorItem.Type.CHESTPLATE, new Item.Properties().fireResistant().stacksTo(1), texture)));
+		armorPieces.put(ArmorItem.Type.LEGGINGS, item(name + "_leggings", () -> new DbzArmorCapeItem(ModArmorMaterials.KIKONO, ArmorItem.Type.LEGGINGS, new Item.Properties().fireResistant().stacksTo(1), texture)));
+		armorPieces.put(ArmorItem.Type.BOOTS, item(name + "_boots", () -> new DbzArmorCapeItem(ModArmorMaterials.KIKONO, ArmorItem.Type.BOOTS, new Item.Properties().fireResistant().stacksTo(1), texture)));
 		return armorPieces;
 	}
 
@@ -717,10 +706,10 @@ public final class MainItems {
 
 	private static Map<ArmorItem.Type, ModHolder<Item>> registerArmorSetPatroller(String name, String texture, boolean hasHelmet) {
 		Map<ArmorItem.Type, ModHolder<Item>> armorPieces = new HashMap<>();
-		if (hasHelmet) armorPieces.put(ArmorItem.Type.HELMET, ITEMS.register(name + "_helmet", () -> new DbzArmorPatrollerItem(ModArmorMaterials.KIKONO, ArmorItem.Type.HELMET, new Item.Properties().fireResistant().stacksTo(1), texture)));
-		armorPieces.put(ArmorItem.Type.CHESTPLATE, ITEMS.register(name + "_chestplate", () -> new DbzArmorPatrollerItem(ModArmorMaterials.KIKONO, ArmorItem.Type.CHESTPLATE, new Item.Properties().fireResistant().stacksTo(1), texture)));
-		armorPieces.put(ArmorItem.Type.LEGGINGS, ITEMS.register(name + "_leggings", () -> new DbzArmorPatrollerItem(ModArmorMaterials.KIKONO, ArmorItem.Type.LEGGINGS, new Item.Properties().fireResistant().stacksTo(1), texture)));
-		armorPieces.put(ArmorItem.Type.BOOTS, ITEMS.register(name + "_boots", () -> new DbzArmorPatrollerItem(ModArmorMaterials.KIKONO, ArmorItem.Type.BOOTS, new Item.Properties().fireResistant().stacksTo(1), texture)));
+		if (hasHelmet) armorPieces.put(ArmorItem.Type.HELMET, item(name + "_helmet", () -> new DbzArmorPatrollerItem(ModArmorMaterials.KIKONO, ArmorItem.Type.HELMET, new Item.Properties().fireResistant().stacksTo(1), texture)));
+		armorPieces.put(ArmorItem.Type.CHESTPLATE, item(name + "_chestplate", () -> new DbzArmorPatrollerItem(ModArmorMaterials.KIKONO, ArmorItem.Type.CHESTPLATE, new Item.Properties().fireResistant().stacksTo(1), texture)));
+		armorPieces.put(ArmorItem.Type.LEGGINGS, item(name + "_leggings", () -> new DbzArmorPatrollerItem(ModArmorMaterials.KIKONO, ArmorItem.Type.LEGGINGS, new Item.Properties().fireResistant().stacksTo(1), texture)));
+		armorPieces.put(ArmorItem.Type.BOOTS, item(name + "_boots", () -> new DbzArmorPatrollerItem(ModArmorMaterials.KIKONO, ArmorItem.Type.BOOTS, new Item.Properties().fireResistant().stacksTo(1), texture)));
 		return armorPieces;
 	}
 
@@ -739,7 +728,7 @@ public final class MainItems {
 			for (Map.Entry<Integer, String> entry : definition.getBlockRegistryNamesByStar().entrySet()) {
 				int star = entry.getKey();
 				String registryName = entry.getValue();
-				ModHolder<Item> item = ITEMS.register(registryName,
+				ModHolder<Item> item = item(registryName,
 						() -> new DragonBallBlockItem(MainBlocks.getDragonBallBlockOrThrow(definition.getId(), star).get(), new Item.Properties().stacksTo(1).fireResistant()));
 				setItems.put(star, item);
 			}
@@ -764,7 +753,7 @@ public final class MainItems {
 	private static Map<String, ModHolder<Item>> registerDragonRadarItems() {
 		Map<String, ModHolder<Item>> registered = new LinkedHashMap<>();
 		for (DragonRadarDefinition definition : DragonBallDefinitions.getBootstrapRadars()) {
-			ModHolder<Item> item = ITEMS.register(definition.getItemRegistryName(), () -> new DragonRadarItem(definition.getId()));
+			ModHolder<Item> item = item(definition.getItemRegistryName(), () -> new DragonRadarItem(definition.getId()));
 			registered.put(definition.getId(), item);
 		}
 		return Map.copyOf(registered);
@@ -774,7 +763,7 @@ public final class MainItems {
 		Map<String, ModHolder<Item>> registered = new LinkedHashMap<>();
 		for (DragonRadarDefinition definition : DragonBallDefinitions.getBootstrapRadars()) {
 			definition.getChipRegistryName().ifPresent(registryName -> {
-				ModHolder<Item> item = ITEMS.register(registryName, () -> new Item(properties.stacksTo(16)));
+				ModHolder<Item> item = item(registryName, () -> new Item(properties.stacksTo(16)));
 				registered.put(definition.getId(), item);
 			});
 		}
@@ -785,7 +774,7 @@ public final class MainItems {
 		Map<String, ModHolder<Item>> registered = new LinkedHashMap<>();
 		for (DragonRadarDefinition definition : DragonBallDefinitions.getBootstrapRadars()) {
 			definition.getCpuRegistryName().ifPresent(registryName -> {
-				ModHolder<Item> item = ITEMS.register(registryName, () -> new Item(properties.stacksTo(16)));
+				ModHolder<Item> item = item(registryName, () -> new Item(properties.stacksTo(16)));
 				registered.put(definition.getId(), item);
 			});
 		}

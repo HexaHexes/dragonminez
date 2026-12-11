@@ -15,10 +15,10 @@ public final class CuriosUtil {
 	private CuriosUtil() {}
 
 	public static ItemStack getFirstStackForItem(LivingEntity entity, String slotId, String item) {
-        LazyOptional<ICuriosItemHandler> curiosInventory = CuriosApi.getCuriosInventory(entity);
+		LazyOptional<ICuriosItemHandler> curiosInventory = CuriosApi.getCuriosInventory(entity);
 		if (!curiosInventory.isPresent()) return ItemStack.EMPTY;
 
-		Optional<ICuriosItemHandler> optionalICuriosItemHandler = curiosInventory;
+		Optional<ICuriosItemHandler> optionalICuriosItemHandler = curiosInventory.resolve();
 		if (optionalICuriosItemHandler.isEmpty()) return ItemStack.EMPTY;
 
 		ICuriosItemHandler curiosItemHandler = optionalICuriosItemHandler.get();

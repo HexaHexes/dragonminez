@@ -1,15 +1,16 @@
 package com.dragonminez.common.init;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModRegistrar;
 import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
+import com.dragonminez.Reference;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 
+
 public class MainAttributes {
-	public static void register() {
+	public static void init() {
 	}
 
 	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
@@ -35,7 +36,7 @@ public class MainAttributes {
     public static final ModHolder<Attribute> CRIT_DAMAGE = register("crit_damage", "attribute.dragonminez.critical_damage", 1.5D, 1.0D, 100.0D);
 
     private static ModHolder<Attribute> registerMainStat(String registryName, String translationKey, double defaultValue) {
-        return registerAttr(registryName, translationKey, defaultValue, 0.0, getConfiguredMainStatMax());
+        return register(registryName, translationKey, defaultValue, 0.0, getConfiguredMainStatMax());
     }
 
     private static double getConfiguredMainStatMax() {
@@ -45,8 +46,10 @@ public class MainAttributes {
         return 10000.0;
     }
 
-    private static ModHolder<Attribute> registerAttr(String registryName, String translationKey, double defaultValue, double min, double max) {
+    private static ModHolder<Attribute> register(String registryName, String translationKey, double defaultValue, double min, double max) {
         return REGISTRAR.attribute(registryName,
             () -> new RangedAttribute(translationKey, defaultValue, min, max).setSyncable(true));
     }
+	public static void register() {
+	}
 }

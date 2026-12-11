@@ -1,13 +1,14 @@
 package com.dragonminez.common.init.entities;
 
-import com.dragonminez.common.init.MainItems;
-import com.dragonminez.common.init.MainSounds;
 import com.dragonminez.common.init.entities.vehicle.VehicleEntity;
 import com.dragonminez.common.init.entities.vehicle.VehicleProperties;
+import com.dragonminez.common.init.MainItems;
+import com.dragonminez.common.init.MainSounds;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import software.bernie.geckolib.core.animation.AnimatableManager;
+
 
 public class CC576Entity extends VehicleEntity {
 

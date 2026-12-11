@@ -1,24 +1,21 @@
 package com.dragonminez.common.init;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.init.menu.menutypes.FuelGeneratorMenu;
 import com.dragonminez.common.init.menu.menutypes.GravityDeviceMenu;
 import com.dragonminez.common.init.menu.menutypes.KikonoStationMenu;
 import com.dragonminez.common.init.menu.menutypes.PatternStationMenu;
 import com.dragonminez.common.init.registry.ModHolder;
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
+import com.dragonminez.Reference;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.inventory.MenuType;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.common.extensions.IForgeMenuType;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.network.IContainerFactory;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
+
 
 public class MainMenus {
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
 	public static final ModHolder<MenuType<FuelGeneratorMenu>> FUEL_GENERATOR_MENU =
 			registerMenuType("fuel_generator_menu", FuelGeneratorMenu::new);
 

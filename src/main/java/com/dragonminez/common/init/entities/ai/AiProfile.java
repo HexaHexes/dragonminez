@@ -1,5 +1,7 @@
 package com.dragonminez.common.init.entities.ai;
 
+
+
 public final class AiProfile {
 
     public enum SkillPick { HIGHEST_COOLDOWN, ROLE_FIT, TACTICAL }

@@ -7,6 +7,7 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 
+
 public class VehicleEngineSound extends AbstractTickableSoundInstance {
 
 	private static final float SMOOTHING = 0.12F;

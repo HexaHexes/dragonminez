@@ -6,6 +6,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 
+
 public final class CombatMemory {
 
     public enum Outcome { PENDING, HIT, MISS }

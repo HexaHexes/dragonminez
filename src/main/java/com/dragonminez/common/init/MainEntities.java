@@ -1,15 +1,13 @@
 package com.dragonminez.common.init;
 
-import com.dragonminez.Reference;
-import com.dragonminez.common.init.entities.*;
 import com.dragonminez.common.dragonball.DragonBallDefinitions;
 import com.dragonminez.common.dragonball.DragonDefinition;
-import com.dragonminez.common.init.entities.bioandroid.CellJrEntity;
-import com.dragonminez.common.init.entities.dragon.DragonWishEntity;
+import com.dragonminez.common.init.entities.*;
 import com.dragonminez.common.init.entities.animal.*;
-import com.dragonminez.common.init.entities.ki.*;
-import com.dragonminez.common.init.entities.worldboss.*;
+import com.dragonminez.common.init.entities.bioandroid.CellJrEntity;
 import com.dragonminez.common.init.entities.demon.DemonVillagersEntity;
+import com.dragonminez.common.init.entities.dragon.DragonWishEntity;
+import com.dragonminez.common.init.entities.ki.*;
 import com.dragonminez.common.init.entities.namek.CCNamekianEntity;
 import com.dragonminez.common.init.entities.namek.NamekTraderEntity;
 import com.dragonminez.common.init.entities.namek.NamekWarriorEntity;
@@ -18,35 +16,28 @@ import com.dragonminez.common.init.entities.redribbon.BanditEntity;
 import com.dragonminez.common.init.entities.redribbon.RedRibbonSoldierEntity;
 import com.dragonminez.common.init.entities.redribbon.RobotEntity;
 import com.dragonminez.common.init.entities.sagas.*;
+import com.dragonminez.common.init.entities.worldboss.*;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.resources.ResourceLocation;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.entity.EntityType;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.entity.Mob;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.entity.MobCategory;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.entity.SpawnPlacements;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.level.levelgen.Heightmap;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.fml.common.Mod;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
+import com.dragonminez.Reference;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class MainEntities {
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
     public static final int WILD_ENEMY_CAP = 14;
     public static final MobCategory WILD_ENEMY =
             MobCategory.create("DRAGONMINEZ_WILD_ENEMY", "dragonminez:wild_enemy", WILD_ENEMY_CAP, false, false, 128);

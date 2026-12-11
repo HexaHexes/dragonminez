@@ -326,6 +326,6 @@ public class DMZBlockLootTables extends BlockLootSubProvider {
 
 	@Override
 	protected Iterable<Block> getKnownBlocks() {
-		return MainBlocks.REGISTERED_BLOCKS.stream().map(ModHolder::get)::iterator;
+		return MainBlocks.REGISTERED_BLOCKS.stream().map(h -> (Block) h.get())::iterator;
 	}
 }

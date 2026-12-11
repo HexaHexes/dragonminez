@@ -1,27 +1,30 @@
 package com.dragonminez.common.init.entities.namek;
 
+import com.dragonminez.common.init.entities.goals.VillageAlertSystem;
+import com.dragonminez.common.init.entities.IBattlePower;
 import com.dragonminez.common.init.MainBlocks;
 import com.dragonminez.common.init.MainItems;
-import com.dragonminez.common.init.entities.IBattlePower;
-import com.dragonminez.common.init.entities.goals.VillageAlertSystem;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.serialization.Dynamic;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.ai.Brain;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.behavior.VillagerGoalPackages;
+import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.entity.schedule.Schedule;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
@@ -31,9 +34,6 @@ import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInst
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
 
 public class NamekVillagerEntity extends Villager implements GeoEntity {
 

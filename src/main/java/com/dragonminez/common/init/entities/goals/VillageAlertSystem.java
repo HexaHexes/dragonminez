@@ -1,10 +1,10 @@
 package com.dragonminez.common.init.entities.goals;
 
 import com.dragonminez.common.init.entities.namek.NamekWarriorEntity;
-import net.minecraft.world.entity.player.Player;
-
 import java.util.HashSet;
 import java.util.Set;
+import net.minecraft.world.entity.player.Player;
+
 
 public class VillageAlertSystem {
 

@@ -1,8 +1,8 @@
 package com.dragonminez.common.init.item.weapons.render;
 
 import com.dragonminez.client.render.layer.DMZPlayerItemInHandLayer;
-import com.dragonminez.common.init.item.weapons.PowerPoleItem;
 import com.dragonminez.common.init.item.weapons.model.PowerPoleModel;
+import com.dragonminez.common.init.item.weapons.PowerPoleItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -14,6 +14,7 @@ import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
+
 
 public class PowerPoleRenderer extends GeoItemRenderer<PowerPoleItem> {
 

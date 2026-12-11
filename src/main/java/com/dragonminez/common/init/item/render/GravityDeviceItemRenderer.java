@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 
+
 public class GravityDeviceItemRenderer extends GeoItemRenderer<GravityDeviceItem> {
 
 	public GravityDeviceItemRenderer() {

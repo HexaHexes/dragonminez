@@ -51,7 +51,7 @@ public abstract class LivingEntityMixin implements IBattlePower, IHealthFixable,
 	@Inject(method = "canBeSeenAsEnemy()Z", at = @At("HEAD"), cancellable = true)
 	private void dragonminez$hideKnockedDownPlayers(CallbackInfoReturnable<Boolean> cir) {
 		if (!((Object) this instanceof Player player)) return;
-		com.dragonminez.common.stats.StatsProvider.get(com.dragonminez.common.stats.StatsCapability.INSTANCE, player).ifPresent(data -> {
+		com.dragonminez.common.stats.StatsProvider.get(player).ifPresent(data -> {
 			if (data.getStatus().isKnockedDown() || com.dragonminez.server.util.BabaReviveService.isHiddenFromMobs(data)) cir.setReturnValue(false);
 		});
 	}

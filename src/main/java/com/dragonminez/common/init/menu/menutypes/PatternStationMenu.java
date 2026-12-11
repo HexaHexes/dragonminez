@@ -4,6 +4,7 @@ import com.dragonminez.common.init.MainBlocks;
 import com.dragonminez.common.init.MainMenus;
 import com.dragonminez.common.init.MainRecipes;
 import com.dragonminez.server.recipes.PatternRecipe;
+import java.util.Optional;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
@@ -16,7 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.ForgeHooks;
 
-import java.util.Optional;
 
 public class PatternStationMenu extends AbstractContainerMenu {
 	public static final int GRID_SIZE = 6;

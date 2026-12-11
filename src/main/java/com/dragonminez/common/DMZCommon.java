@@ -28,8 +28,8 @@ public class DMZCommon {
         NetworkHandler.register();
         GeckoLib.initialize();
 
-		MainAttributes.register();
-		EntityAttributes.register();
+		MainAttributes.init();
+		EntityAttributes.init();
 		MainBlocks.register();
 		MainBlockEntities.register();
 		MainItems.register();

@@ -1,14 +1,14 @@
 package com.dragonminez.common.init.entities.ai;
 
 import com.dragonminez.common.quest.PartyManager;
+import java.util.ArrayList;
+import java.util.function.Predicate;
+import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Predicate;
 
 public final class TargetSelector {
 

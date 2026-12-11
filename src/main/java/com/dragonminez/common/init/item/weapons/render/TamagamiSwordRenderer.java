@@ -1,7 +1,7 @@
 package com.dragonminez.common.init.item.weapons.render;
 
-import com.dragonminez.common.init.item.weapons.TamagamiSwordItem;
 import com.dragonminez.common.init.item.weapons.model.TamagamiSwordModel;
+import com.dragonminez.common.init.item.weapons.TamagamiSwordItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
+
 
 public class TamagamiSwordRenderer extends GeoItemRenderer<TamagamiSwordItem> {
 

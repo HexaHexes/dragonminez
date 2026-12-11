@@ -7,6 +7,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
+
 public class DMZDamageSource extends DamageSource {
 
 	private static final int KI_VARIANTS = 2;

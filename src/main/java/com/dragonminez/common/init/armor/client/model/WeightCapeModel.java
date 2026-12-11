@@ -1,9 +1,10 @@
 package com.dragonminez.common.init.armor.client.model;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.init.item.WeightItem;
+import com.dragonminez.Reference;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
+
 
 public class WeightCapeModel extends GeoModel<WeightItem> {
     @Override

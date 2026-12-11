@@ -1,14 +1,14 @@
 package com.dragonminez.common.init.block.custom;
 
 import com.dragonminez.common.init.MainBlocks;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraftforge.common.PlantType;
 
-import java.util.function.Supplier;
 
 public class NamekPlantsBlock extends FlowerBlock {
 

@@ -1,6 +1,7 @@
 package com.dragonminez.common.init.item;
 
 import com.dragonminez.common.init.item.render.GravityDeviceItemRenderer;
+import java.util.function.Consumer;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
@@ -10,7 +11,6 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-import java.util.function.Consumer;
 
 public class GravityDeviceItem extends BlockItem implements GeoItem {
 

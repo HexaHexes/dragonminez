@@ -1,22 +1,22 @@
 package com.dragonminez.common.init.armor;
 
 import com.dragonminez.common.init.MainItems;
+import java.util.EnumMap;
+import java.util.function.Supplier;
 import lombok.Getter;
-import net.minecraft.Util;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.LazyLoadedValue;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.Util;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ArmorMaterials;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import org.jspecify.annotations.NonNull;
 
-import java.util.EnumMap;
-import java.util.function.Supplier;
 
 public enum ModArmorMaterials implements ArmorMaterial {
 	BASIC("basic", 15, (EnumMap) Util.make(new EnumMap(ArmorItem.Type.class), (p_266655_) -> {

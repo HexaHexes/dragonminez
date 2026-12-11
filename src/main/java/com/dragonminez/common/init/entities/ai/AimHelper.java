@@ -6,6 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 
+
 public final class AimHelper {
 
     private static final double MAX_LEAD_TICKS = 25.0D;

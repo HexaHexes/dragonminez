@@ -8,6 +8,7 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 
+
 public class AuraLoopSound extends AbstractTickableSoundInstance {
     private final Player player;
 

@@ -4,6 +4,7 @@ import com.dragonminez.common.init.MainItems;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+
 public class ArmorCraftingKitItem extends Item {
 	public ArmorCraftingKitItem(Properties pProperties) {
 		super(pProperties);

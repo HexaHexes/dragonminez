@@ -1,9 +1,10 @@
 package com.dragonminez.common.init.item.render;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.init.item.GravityDeviceItem;
+import com.dragonminez.Reference;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
+
 
 public class GravityDeviceItemModel extends GeoModel<GravityDeviceItem> {
 	@Override

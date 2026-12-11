@@ -1,26 +1,25 @@
 package com.dragonminez.server.world.structure.processor;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.init.registry.ModHolder;
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
 import net.minecraft.core.registries.Registries;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.eventbus.api.IEventBus;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.DeferredRegister;
-import com.dragonminez.common.init.registry.ModHolder;
+
+import java.util.function.Supplier;
 
 public class MainStructureProcessors {
-	public static final DeferredRegister<StructureProcessorType<?>> PROCESSORS =
-			DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, Reference.MOD_ID);
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
 
 	public static final ModHolder<StructureProcessorType<FoundationProcessor>> FOUNDATION =
-			PROCESSORS.register("foundation", () -> () -> FoundationProcessor.CODEC);
+			processor("foundation", () -> () -> FoundationProcessor.CODEC);
 	public static final ModHolder<StructureProcessorType<ExteriorAirProcessor>> EXTERIOR_AIR =
-			PROCESSORS.register("exterior_air", () -> () -> ExteriorAirProcessor.CODEC);
+			processor("exterior_air", () -> () -> ExteriorAirProcessor.CODEC);
 
-	public static void register(IEventBus eventBus) {
-		PROCESSORS.register(eventBus);
+	private static <T> ModHolder<T> processor(String name, Supplier<T> factory) {
+		return REGISTRAR.register(Registries.STRUCTURE_PROCESSOR.location(), name, factory);
+	}
+	/** Class-init touch: entries must be present before the registry events fire. */
+	public static void register() {
 	}
 }

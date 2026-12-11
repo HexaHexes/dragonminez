@@ -1,28 +1,22 @@
 package com.dragonminez.common.init;
 
+import com.dragonminez.common.init.registry.ModHolder;
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
 import com.dragonminez.Reference;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.core.registries.Registries;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.network.chat.Component;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.ArmorItem;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.BlockItem;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.CreativeModeTab;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraft.world.item.ItemStack;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.Items;
-import com.dragonminez.common.init.registry.ModHolder;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.LiquidBlock;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModHolder;
+
 
 @SuppressWarnings("unused")
 public final class MainTabs {
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
 
 	//Creative Mode Tabs
 	public static final ModHolder<CreativeModeTab> BLOQUES_TAB = REGISTRAR.tab("dragonminez_blocks_tab",
@@ -53,7 +47,7 @@ public final class MainTabs {
 			() -> CreativeModeTab.builder().icon(() -> new ItemStack(MainBlocks.NAMEK_GRASS_BLOCK.get()))
 
 					.title(Component.translatable("itemGroup.dragonminez.namek"))
-					.displayItems((parameters, output) -> MainItems.ITEM_REGISTER.getEntries().forEach((item) -> {
+					.displayItems((parameters, output) -> MainItems.ITEM_HOLDERS.forEach((item) -> {
 						if (!item.getId().getPath().contains("bucket")) {
 							if (item.getId().getPath().startsWith("namek_"))
 								if (!item.getId().getPath().contains("spawn_egg"))
@@ -70,7 +64,7 @@ public final class MainTabs {
 			() -> CreativeModeTab.builder().icon(() -> new ItemStack(MainItems.POTHALA_RIGHT.get()))
 
 					.title(Component.translatable("itemGroup.dragonminez.items"))
-					.displayItems((parameters, output) -> MainItems.ITEM_REGISTER.getEntries().forEach((item) -> {
+					.displayItems((parameters, output) -> MainItems.ITEM_HOLDERS.forEach((item) -> {
 						if (!(item.get() instanceof BlockItem)) {
 							if (!item.getId().getPath().contains("_armor_")) {
 								output.accept(item.get().asItem());
@@ -83,7 +77,7 @@ public final class MainTabs {
 			() -> CreativeModeTab.builder().icon(() -> new ItemStack(MainItems.BARDOCK_DBZ_ARMOR.get(ArmorItem.Type.CHESTPLATE).get()))
 
 					.title(Component.translatable("itemGroup.dragonminez.armors"))
-					.displayItems((parameters, output) -> MainItems.ITEM_REGISTER.getEntries().forEach((item) -> {
+					.displayItems((parameters, output) -> MainItems.ITEM_HOLDERS.forEach((item) -> {
 						if (item.getId().getPath().contains("_armor_")) {
 							if (!item.getId().getPath().equals("kikono_armor_station")) {
 								output.accept(item.get().asItem());
@@ -96,7 +90,7 @@ public final class MainTabs {
 			() -> CreativeModeTab.builder().icon(() -> new ItemStack(MainBlocks.GETE_ORE.get()))
 
 					.title(Component.translatable("itemGroup.dragonminez.ores"))
-					.displayItems((parameters, output) -> MainItems.ITEM_REGISTER.getEntries().forEach((item) -> {
+					.displayItems((parameters, output) -> MainItems.ITEM_HOLDERS.forEach((item) -> {
 						if (item.getId().getPath().contains("_ore"))
 							output.accept(item.get());
 						if (item.getId().getPath().contains("gete") && (!item.getId().getPath().contains("furnace")))

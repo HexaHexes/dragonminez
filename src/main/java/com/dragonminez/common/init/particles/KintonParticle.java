@@ -4,6 +4,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
 
+
 public class KintonParticle extends TextureSheetParticle {
 
     private final SpriteSet spriteSet;

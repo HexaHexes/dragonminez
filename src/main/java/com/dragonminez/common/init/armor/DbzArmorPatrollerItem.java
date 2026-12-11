@@ -1,8 +1,10 @@
 package com.dragonminez.common.init.armor;
 
-import com.dragonminez.Reference;
 import com.dragonminez.client.util.ArmorTextureResolver;
 import com.dragonminez.common.init.armor.client.model.ArmorPatrollerModel;
+import com.dragonminez.Reference;
+import java.util.function.Consumer;
+import javax.annotation.Nullable;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -15,8 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import org.jetbrains.annotations.NotNull;
 
-import javax.annotation.Nullable;
-import java.util.function.Consumer;
 
 @Getter
 public class DbzArmorPatrollerItem extends ArmorItem implements DbzArmorTextured {

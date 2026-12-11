@@ -1,8 +1,8 @@
 package com.dragonminez.common.init.entities.namek;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.init.CapsuleCorpMapTrade;
 import com.dragonminez.common.init.MainItems;
+import com.dragonminez.Reference;
 import com.dragonminez.server.world.structure.helper.DMZStructures;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -10,13 +10,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
+
 
 public class CCNamekianEntity extends NamekTraderEntity {
 

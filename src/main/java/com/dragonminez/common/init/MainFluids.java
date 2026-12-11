@@ -1,64 +1,35 @@
 package com.dragonminez.common.init;
 
-import com.dragonminez.Reference;
-import com.dragonminez.common.init.fluid.SimpleFluid;
+import com.dragonminez.common.init.fluid.FluidWiring;
 import com.dragonminez.common.init.registry.ModHolder;
-import com.dragonminez.common.init.registry.ModRegistrar;
 import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
-import net.minecraftforge.fluids.FluidType;
-import net.minecraftforge.fluids.ForgeFlowingFluid;
-import net.minecraftforge.registries.ForgeRegistries;
 
+/**
+ * The loader-neutral fluid registry surface. Consumers (blocks, buckets, biome
+ * features, gameplay checks) read the four {@link FlowingFluid} holders; how each
+ * source/flowing pair is constructed is the node's business, behind
+ * {@link FluidWiring} (issue HexaHexes/dragonminez#111).
+ */
 public final class MainFluids {
 	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
-    public static final ModHolder<FluidType> HEALING_FLUID_TYPE = REGISTRAR.register(ForgeRegistries.Keys.FLUID_TYPES, "healing_fluid_type",
-            () -> new SimpleFluid(0xa4c977,
-                    FluidType.Properties.create()
-                            .lightLevel(5)
-                            .canDrown(false)
-                            .canSwim(true)
-                            .canExtinguish(true)));
 
-    public static final ModHolder<FlowingFluid> SOURCE_HEALING = REGISTRAR.fluid("healing_fluid",
-            () -> new ForgeFlowingFluid.Source(MainFluids.HEALING_FLUID_PROPERTIES));
+	public static final ModHolder<FlowingFluid> SOURCE_HEALING = REGISTRAR.fluid("healing_fluid",
+			FluidWiring.get().healingSource());
 
-    public static final ModHolder<FlowingFluid> FLOWING_HEALING = REGISTRAR.fluid("flowing_healing_fluid",
-            () -> new ForgeFlowingFluid.Flowing(MainFluids.HEALING_FLUID_PROPERTIES));
+	public static final ModHolder<FlowingFluid> FLOWING_HEALING = REGISTRAR.fluid("flowing_healing_fluid",
+			FluidWiring.get().healingFlowing());
 
-    public static final ForgeFlowingFluid.Properties HEALING_FLUID_PROPERTIES
-            = new ForgeFlowingFluid.Properties(MainFluids.HEALING_FLUID_TYPE, SOURCE_HEALING, FLOWING_HEALING)
-            .block(MainBlocks.HEALING_LIQUID)
-            .bucket(MainItems.HEALING_BUCKET)
-            .slopeFindDistance(4)
-            .levelDecreasePerBlock(1);
+	public static final ModHolder<FlowingFluid> SOURCE_NAMEK = REGISTRAR.fluid("namek_water_fluid",
+			FluidWiring.get().namekSource());
 
-    public static final ModHolder<FluidType> NAMEK_FLUID_TYPE = REGISTRAR.register(ForgeRegistries.Keys.FLUID_TYPES, "namek_water_fluid_type",
-            () -> new SimpleFluid(0xaef359,
-                    FluidType.Properties.create()
-                            .lightLevel(5)
-                            .density(1000)
-                            .viscosity(1000)
-                            .canSwim(true)
-                            .canDrown(true)
-                            .canExtinguish(true)
-            ));
+	public static final ModHolder<FlowingFluid> FLOWING_NAMEK = REGISTRAR.fluid("flowing_namek_water_fluid",
+			FluidWiring.get().namekFlowing());
 
-    public static final ModHolder<FlowingFluid> SOURCE_NAMEK = REGISTRAR.fluid("namek_water_fluid",
-            () -> new ForgeFlowingFluid.Source(MainFluids.NAMEK_FLUID_PROPERTIES));
+	public static void register() {
+	}
 
-    public static final ModHolder<FlowingFluid> FLOWING_NAMEK = REGISTRAR.fluid("flowing_namek_water_fluid",
-            () -> new ForgeFlowingFluid.Flowing(MainFluids.NAMEK_FLUID_PROPERTIES));
-
-    public static final ForgeFlowingFluid.Properties NAMEK_FLUID_PROPERTIES
-            = new ForgeFlowingFluid.Properties(MainFluids.NAMEK_FLUID_TYPE, SOURCE_NAMEK, FLOWING_NAMEK)
-            .block(MainBlocks.NAMEK_WATER_LIQUID)
-            .bucket(MainItems.NAMEK_WATER_BUCKET)
-            .slopeFindDistance(4)
-            .levelDecreasePerBlock(1);
-
-    public static void register() {
-    }
+	private MainFluids() {
+	}
 }

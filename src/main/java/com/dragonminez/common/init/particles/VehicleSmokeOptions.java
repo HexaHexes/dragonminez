@@ -1,16 +1,16 @@
 package com.dragonminez.common.init.particles;
 
 import com.dragonminez.common.init.MainParticles;
-import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.StringReader;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Locale;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.Locale;
 
 public record VehicleSmokeOptions(float size, float shade, float alpha, int lifetime) implements ParticleOptions {
 

@@ -1,12 +1,12 @@
 package com.dragonminez.common.init.entities.vehicle;
 
+import java.util.ArrayList;
+import java.util.function.Supplier;
+import java.util.List;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Supplier;
 
 public record VehicleProperties(Mobility mobility, double speed, double sprintMultiplier, double reverseMultiplier,
 								double verticalSpeed, double acceleration, boolean strafe, float stepHeight,

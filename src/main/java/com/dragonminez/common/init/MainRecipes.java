@@ -1,26 +1,26 @@
 package com.dragonminez.common.init;
 
+import com.dragonminez.common.init.registry.ModHolder;
+import com.dragonminez.common.init.registry.ModPlatforms;
+import com.dragonminez.common.init.registry.ModRegistrar;
 import com.dragonminez.Reference;
 import com.dragonminez.server.recipes.KikonoRecipe;
 import com.dragonminez.server.recipes.PatternRecipe;
-import com.dragonminez.common.init.registry.ModHolder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.item.crafting.RecipeType;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.eventbus.api.IEventBus;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.DeferredRegister;
-import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.registries.ForgeRegistries;
-import com.dragonminez.common.init.registry.ModHolder;
+
 
 public class MainRecipes {
+	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
+	private static final ResourceLocation RECIPE_SERIALIZERS = new ResourceLocation("minecraft", "recipe_serializer");
+	private static final ResourceLocation RECIPE_TYPES = new ResourceLocation("minecraft", "recipe_type");
+
 	public static final ModHolder<RecipeSerializer<KikonoRecipe>> KIKONO_SERIALIZER =
-			SERIALIZERS.register("kikono_crafting", () -> KikonoRecipe.Serializer.INSTANCE);
+			REGISTRAR.register(RECIPE_SERIALIZERS, "kikono_crafting", () -> KikonoRecipe.Serializer.INSTANCE);
 
 	public static final ModHolder<RecipeType<KikonoRecipe>> KIKONO_TYPE =
-			TYPES.register("kikono_crafting", () -> new RecipeType<KikonoRecipe>() {
+			REGISTRAR.register(RECIPE_TYPES, "kikono_crafting", () -> new RecipeType<KikonoRecipe>() {
 				@Override
 				public String toString() {
 					return "kikono_crafting";
@@ -28,10 +28,10 @@ public class MainRecipes {
 			});
 
 	public static final ModHolder<RecipeSerializer<PatternRecipe>> PATTERN_SERIALIZER =
-			SERIALIZERS.register("pattern_crafting", () -> PatternRecipe.Serializer.INSTANCE);
+			REGISTRAR.register(RECIPE_SERIALIZERS, "pattern_crafting", () -> PatternRecipe.Serializer.INSTANCE);
 
 	public static final ModHolder<RecipeType<PatternRecipe>> PATTERN_TYPE =
-			TYPES.register("pattern_crafting", () -> new RecipeType<PatternRecipe>() {
+			REGISTRAR.register(RECIPE_TYPES, "pattern_crafting", () -> new RecipeType<PatternRecipe>() {
 				@Override
 				public String toString() {
 					return "pattern_crafting";
