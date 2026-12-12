@@ -20,6 +20,7 @@
   "mixins": [
     "dragonminez.mixins.json"
   ],
+  "accessWidener": "dragonminez.accesswidener",
   "depends": {
     "fabricloader": ">=${deps_fabric_loader}",
     "minecraft": "${minecraft_version}",

@@ -33,9 +33,18 @@ tasks.withType(JavaCompile).configureEach {
 tasks.withType(AbstractArchiveTask).configureEach {
     preserveFileTimestamps = false
     reproducibleFileOrder = true
-}
+}loom {
 
-loom {
+
+    // Widen what Forge's patch makes public in its own distribution
+
+
+    // (SimpleParticleType override-limiter constructor) - see the AW file.
+
+
+    accessWidenerPath = file("src/main/resources/dragonminez.accesswidener")
+
+
 }
 
 // Expands the ${...} placeholders in src/main/templates/fabric (plus the
@@ -131,19 +140,6 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/menu/menutypes/FuelGeneratorMenu.java'
         exclude 'com/dragonminez/common/init/menu/menutypes/KikonoStationMenu.java'
         exclude 'com/dragonminez/common/init/menu/menutypes/PatternStationMenu.java'
-        exclude 'com/dragonminez/common/init/particles/AuraParticle.java'
-        exclude 'com/dragonminez/common/init/particles/DivineParticle.java'
-        exclude 'com/dragonminez/common/init/particles/DustParticle.java'
-        exclude 'com/dragonminez/common/init/particles/KiExplosionParticle.java'
-        exclude 'com/dragonminez/common/init/particles/KiExplosionSplashParticle.java'
-        exclude 'com/dragonminez/common/init/particles/KiLightningParticle.java'
-        exclude 'com/dragonminez/common/init/particles/KiSheddingParticle.java'
-        exclude 'com/dragonminez/common/init/particles/KiTrailParticle.java'
-        exclude 'com/dragonminez/common/init/particles/RockParticle.java'
-        exclude 'com/dragonminez/common/init/particles/SleepZParticle.java'
-        exclude 'com/dragonminez/common/init/particles/StardustParticle.java'
-        exclude 'com/dragonminez/common/init/particles/VehicleSmokeOptions.java'
-        exclude 'com/dragonminez/common/init/particles/VehicleSmokeParticle.java'
         exclude 'com/dragonminez/common/network/C2S/AcceptPartyInviteC2S.java'
         exclude 'com/dragonminez/common/network/C2S/ClaimAllQuestRewardsC2S.java'
         exclude 'com/dragonminez/common/network/C2S/ClaimQuestRewardC2S.java'
@@ -261,7 +257,6 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/MainAttributes.java'
         exclude 'com/dragonminez/common/init/MainBlockEntities.java'
         exclude 'com/dragonminez/common/init/MainItems.java'
-        exclude 'com/dragonminez/common/init/MainParticles.java'
         exclude 'com/dragonminez/common/init/menu/menutypes/GravityDeviceMenu.java'
         exclude 'com/dragonminez/common/network/C2S/AuraModeC2S.java'
         exclude 'com/dragonminez/common/network/C2S/BeamClashInputC2S.java'
@@ -438,7 +433,6 @@ sourceSets.main {
       exclude 'com/dragonminez/common/init/entities/dragon/DragonWishEntity.java'
       exclude 'com/dragonminez/common/init/entities/FlyingNimbusEntity.java'
       exclude 'com/dragonminez/common/init/entities/FriezaCapsuleEntity.java'
-      exclude 'com/dragonminez/common/init/entities/ki/AbstractKiProjectile.java'
       exclude 'com/dragonminez/common/init/entities/ki/GumBindEntity.java'
       exclude 'com/dragonminez/common/init/entities/ki/HellzoneGrenadeEntity.java'
       exclude 'com/dragonminez/common/init/entities/ki/KiAreaEntity.java'
@@ -531,8 +525,6 @@ sourceSets.main {
       exclude 'com/dragonminez/common/init/entities/ShadowDummyEntity.java'
       exclude 'com/dragonminez/common/init/item/entities/VehicleItem.java'
       exclude 'com/dragonminez/common/init/item/weapons/BlasterCannonItem.java'
-      exclude 'com/dragonminez/common/init/particles/KiExplosionFlashParticle.java'
-      exclude 'com/dragonminez/common/init/particles/KiFlashParticle.java'
       exclude 'com/dragonminez/common/init/sounds/VehicleEngineSound.java'
       exclude 'com/dragonminez/common/network/C2S/GumStruggleC2S.java'
       exclude 'com/dragonminez/common/network/C2S/SokidanControlC2S.java'
@@ -671,6 +663,9 @@ sourceSets.main {
       exclude 'com/dragonminez/common/network/TriBeamPackets.java'
       exclude 'com/dragonminez/common/network/S2C/MeleeAnimationS2C.java'
       exclude 'com/dragonminez/common/network/NetworkHandler.java'
+      // AbstractKiProjectile: gated on the config chain (ConfigManager -> MainEntities wall)
+      exclude 'com/dragonminez/common/init/entities/ki/AbstractKiProjectile.java'
+      exclude 'com/dragonminez/common/init/particles/KiFlashParticle.java'
     }
 }
 

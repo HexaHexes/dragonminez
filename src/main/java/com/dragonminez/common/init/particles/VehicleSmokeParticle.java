@@ -7,11 +7,6 @@ import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.util.Mth;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-
-
-@OnlyIn(Dist.CLIENT)
 public class VehicleSmokeParticle extends TextureSheetParticle {
 
 	private static final float GROWTH = 1.8F;
@@ -57,8 +52,6 @@ public class VehicleSmokeParticle extends TextureSheetParticle {
 	public ParticleRenderType getRenderType() {
 		return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
 	}
-
-	@OnlyIn(Dist.CLIENT)
 	public static class Provider implements ParticleProvider<VehicleSmokeOptions> {
 		private final SpriteSet sprites;
 

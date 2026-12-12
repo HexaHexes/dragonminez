@@ -1,14 +1,9 @@
 package com.dragonminez.common.init.particles;
 
-import com.dragonminez.client.render.util.ModParticleRenderTypes;
+import com.dragonminez.common.init.particles.ModParticleRenderTypes;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-
-
-@OnlyIn(Dist.CLIENT)
 public class AuraParticle extends TextureSheetParticle {
 
     private float baseScale;
@@ -57,8 +52,6 @@ public class AuraParticle extends TextureSheetParticle {
     public ParticleRenderType getRenderType() {
         return ModParticleRenderTypes.ADDITIVE_LIT;
     }
-
-    @OnlyIn(Dist.CLIENT)
     public static class Provider implements ParticleProvider<SimpleParticleType> {
         private final SpriteSet spriteSet;
 

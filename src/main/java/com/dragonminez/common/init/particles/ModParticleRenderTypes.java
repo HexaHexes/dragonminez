@@ -1,4 +1,4 @@
-package com.dragonminez.client.render.util;
+package com.dragonminez.common.init.particles;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -9,11 +9,7 @@ import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import org.lwjgl.opengl.GL11;
-
-@OnlyIn(Dist.CLIENT)
 public class ModParticleRenderTypes {
     public static final ParticleRenderType ADDITIVE_LIT = new ParticleRenderType() {
         @Override

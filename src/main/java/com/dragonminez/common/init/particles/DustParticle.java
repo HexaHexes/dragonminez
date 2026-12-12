@@ -3,11 +3,6 @@ package com.dragonminez.common.init.particles;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-
-
-@OnlyIn(Dist.CLIENT)
 public class DustParticle extends TextureSheetParticle {
 
     protected DustParticle(ClientLevel level, double x, double y, double z, double velX, double velY, double velZ) {
@@ -40,8 +35,6 @@ public class DustParticle extends TextureSheetParticle {
         // IMPORTANTE: Esto permite transparencias en tu textura PNG
         return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
-
-    @OnlyIn(Dist.CLIENT)
     public static class Provider implements ParticleProvider<SimpleParticleType> {
         private final SpriteSet spriteSet;
 

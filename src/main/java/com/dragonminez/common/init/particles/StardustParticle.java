@@ -1,15 +1,10 @@
 package com.dragonminez.common.init.particles;
 
-import com.dragonminez.client.render.util.ModParticleRenderTypes;
+import com.dragonminez.common.init.particles.ModParticleRenderTypes;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-
-
-@OnlyIn(Dist.CLIENT)
 public class StardustParticle extends TextureSheetParticle {
 
     private static final int[] TINTS = {0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0xECE2FF, 0xDDF7FF, 0xFFE6F7};
@@ -66,8 +61,6 @@ public class StardustParticle extends TextureSheetParticle {
     public ParticleRenderType getRenderType() {
         return ModParticleRenderTypes.ADDITIVE_LIT;
     }
-
-    @OnlyIn(Dist.CLIENT)
     public static class Provider implements ParticleProvider<SimpleParticleType> {
         private final SpriteSet spriteSet;
 

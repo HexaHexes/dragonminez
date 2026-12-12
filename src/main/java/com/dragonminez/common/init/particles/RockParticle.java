@@ -3,11 +3,6 @@ package com.dragonminez.common.init.particles;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-
-
-@OnlyIn(Dist.CLIENT)
 public class RockParticle extends TextureSheetParticle {
 
     protected RockParticle(ClientLevel level, double x, double y, double z, double velX, double velY, double velZ) {
@@ -58,7 +53,6 @@ public class RockParticle extends TextureSheetParticle {
     }
 
     // --- FACTORY ---
-    @OnlyIn(Dist.CLIENT)
     public static class Provider implements ParticleProvider<SimpleParticleType> {
         private final SpriteSet spriteSet;
 

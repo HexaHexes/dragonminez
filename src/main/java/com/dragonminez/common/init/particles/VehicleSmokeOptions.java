@@ -9,7 +9,7 @@ import java.util.Locale;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 
 public record VehicleSmokeOptions(float size, float shade, float alpha, int lifetime) implements ParticleOptions {
@@ -57,6 +57,6 @@ public record VehicleSmokeOptions(float size, float shade, float alpha, int life
 
 	@Override
 	public String writeToString() {
-		return String.format(Locale.ROOT, "%s %.2f %.2f %.2f %d", ForgeRegistries.PARTICLE_TYPES.getKey(getType()), size, shade, alpha, lifetime);
+		return String.format(Locale.ROOT, "%s %.2f %.2f %.2f %d", BuiltInRegistries.PARTICLE_TYPE.getKey(getType()), size, shade, alpha, lifetime);
 	}
 }
