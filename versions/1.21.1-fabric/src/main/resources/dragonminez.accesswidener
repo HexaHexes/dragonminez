@@ -1,0 +1,6 @@
+accessWidener v2 named
+# Widen what Forge's patch makes public in its own distribution, so the shared
+# registration code behaves identically on fabric (issue HexaHexes/dragonminez#111):
+# - SimpleParticleType's override-limiter constructor (MainParticles registers
+#   SimpleParticleType instances for every ki particle).
+accessible method net/minecraft/core/particles/SimpleParticleType <init> (Z)V
