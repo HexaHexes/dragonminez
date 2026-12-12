@@ -2,12 +2,9 @@ package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.client.render.effects.InstantTransmissionEffect;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 
 public class InstantTransmissionVfxS2C {
@@ -31,8 +28,7 @@ public class InstantTransmissionVfxS2C {
 	}
 
 	public void handle(PacketContext ctx) {
-		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-				() -> () -> InstantTransmissionEffect.handle(entityId, arrival)));
+		ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> InstantTransmissionEffect.handle(entityId, arrival)));
 		ctx.setPacketHandled(true);
 	}
 }

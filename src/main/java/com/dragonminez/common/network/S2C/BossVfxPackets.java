@@ -3,12 +3,9 @@ package com.dragonminez.common.network.S2C;
 import com.dragonminez.client.render.effects.GaleEffect;
 import com.dragonminez.client.render.effects.TelegraphEffect;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 
 public final class BossVfxPackets {
@@ -73,8 +70,7 @@ public final class BossVfxPackets {
 		}
 
 		public void handle(PacketContext ctx) {
-			ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-					() -> () -> TelegraphEffect.spawnLane(ownerId, startX, startY, startZ, endX, endY, endZ, halfWidth, color, lifetime, locked)));
+			ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> TelegraphEffect.spawnLane(ownerId, startX, startY, startZ, endX, endY, endZ, halfWidth, color, lifetime, locked)));
 			ctx.setPacketHandled(true);
 		}
 	}
@@ -128,8 +124,7 @@ public final class BossVfxPackets {
 		}
 
 		public void handle(PacketContext ctx) {
-			ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-					() -> () -> GaleEffect.start(sourceId, x, y, z, dirX, dirZ, radius, intensity, duration)));
+			ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> GaleEffect.start(sourceId, x, y, z, dirX, dirZ, radius, intensity, duration)));
 			ctx.setPacketHandled(true);
 		}
 	}

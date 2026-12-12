@@ -4,13 +4,10 @@ import com.dragonminez.common.network.ClientPacketHandler;
 import com.dragonminez.common.quest.QuestService;
 import lombok.Getter;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.chat.Component;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -90,8 +87,7 @@ public class OpenQuestNPCDialogueS2C {
 	}
 
 	public void handle(PacketContext contextSupplier) {
-				contextSupplier.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-				() -> () -> ClientPacketHandler.handleOpenQuestNpcDialoguePacket(this)));
+				contextSupplier.enqueueWork(() -> DistGuard.ifClient(contextSupplier, () -> ClientPacketHandler.handleOpenQuestNpcDialoguePacket(this)));
 		contextSupplier.setPacketHandled(true);
 	}
 }

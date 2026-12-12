@@ -2,12 +2,9 @@ package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.client.render.effects.TelegraphEffect;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 
 public class BossTelegraphS2C {
@@ -51,8 +48,7 @@ public class BossTelegraphS2C {
 	}
 
 	public void handle(PacketContext ctx) {
-		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-				() -> () -> TelegraphEffect.spawn(x, y, z, radius, color, lifetime, followEntityId)));
+		ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> TelegraphEffect.spawn(x, y, z, radius, color, lifetime, followEntityId)));
 		ctx.setPacketHandled(true);
 	}
 }

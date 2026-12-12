@@ -3,12 +3,9 @@ package com.dragonminez.common.network.S2C;
 import com.dragonminez.common.network.ClientPacketHandler;
 import lombok.Getter;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -69,8 +66,7 @@ public class OpenDialogueNodeS2C {
 	}
 
 	public static void handle(OpenDialogueNodeS2C msg, PacketContext ctx) {
-		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-				() -> () -> ClientPacketHandler.handleDialogueNodePacket(msg)));
+		ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> ClientPacketHandler.handleDialogueNodePacket(msg)));
 		ctx.setPacketHandled(true);
 	}
 }

@@ -2,11 +2,9 @@ package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.common.network.ClientPacketHandler;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
 
 
 public class StrikeClashHoldS2C {
@@ -45,8 +43,7 @@ public class StrikeClashHoldS2C {
 	}
 
 	public void handle(PacketContext contextSupplier) {
-				contextSupplier.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-				() -> () -> ClientPacketHandler.handleStrikeClashHold(active, x, y, z, yaw)));
+				contextSupplier.enqueueWork(() -> DistGuard.ifClient(contextSupplier, () -> ClientPacketHandler.handleStrikeClashHold(active, x, y, z, yaw)));
 		contextSupplier.setPacketHandled(true);
 	}
 }

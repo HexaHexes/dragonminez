@@ -2,12 +2,9 @@ package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.common.network.ClientPacketHandler;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 
 /**
@@ -40,8 +37,7 @@ public class KnockbackFlightS2C {
 	}
 
 	public void handle(PacketContext ctx) {
-		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-				() -> () -> ClientPacketHandler.handleKnockbackFlightPacket(x, y, z)));
+		ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> ClientPacketHandler.handleKnockbackFlightPacket(x, y, z)));
 		ctx.setPacketHandled(true);
 	}
 }

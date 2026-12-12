@@ -5,7 +5,6 @@ import com.dragonminez.client.systems.impactframes.ImpactFramesHandler;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 
 
 public class TriggerImpactFrameS2C {

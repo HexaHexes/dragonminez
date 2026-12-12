@@ -2,12 +2,9 @@ package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.client.systems.worldboss.ClientWorldBossState;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 
 public class WorldBossPlayerStateS2C {
@@ -59,8 +56,7 @@ public class WorldBossPlayerStateS2C {
 	}
 
 	public void handle(PacketContext ctx) {
-		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-				() -> () -> ClientWorldBossState.Player.accept(inFight, knockedOut, livesLeft, casting, castProgress,
+		ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> ClientWorldBossState.Player.accept(inFight, knockedOut, livesLeft, casting, castProgress,
 						castTargetName, beingRevived, reviverName)));
 		ctx.setPacketHandled(true);
 	}

@@ -2,18 +2,12 @@ package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.common.network.ClientPacketHandler;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.nbt.CompoundTag;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraft.nbt.ListTag;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraft.nbt.Tag;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 
 public class StatsDeltaS2C {
@@ -53,7 +47,7 @@ public class StatsDeltaS2C {
 	}
 
 	public static void handle(StatsDeltaS2C msg, PacketContext ctx) {
-		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.handleStatsDeltaPacket(msg.playerId, msg.nbt)));
+		ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> ClientPacketHandler.handleStatsDeltaPacket(msg.playerId, msg.nbt)));
 		ctx.setPacketHandled(true);
 	}
 }

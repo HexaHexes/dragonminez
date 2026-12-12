@@ -4,7 +4,6 @@ import com.dragonminez.common.combat.logic.weapon.WeaponRegistry;
 import com.dragonminez.common.network.CompressionUtil;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 
 
 public class SyncWeaponRegistryS2C {

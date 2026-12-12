@@ -2,12 +2,9 @@ package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.client.render.effects.CandyEffect;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 
 public class CandyVfxS2C {
@@ -39,8 +36,7 @@ public class CandyVfxS2C {
 	}
 
 	public void handle(PacketContext ctx) {
-		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-				() -> () -> CandyEffect.apply(casterId, targetId, candyTicks, boltTicks)));
+		ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> CandyEffect.apply(casterId, targetId, candyTicks, boltTicks)));
 		ctx.setPacketHandled(true);
 	}
 }

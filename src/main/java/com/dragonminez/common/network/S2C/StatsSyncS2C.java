@@ -8,18 +8,12 @@ import com.dragonminez.common.network.StatsGroupsPacket;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.character.SkinPixels;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.nbt.CompoundTag;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraft.nbt.Tag;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 
 public class StatsSyncS2C implements StatsGroupsPacket {
@@ -98,7 +92,7 @@ public class StatsSyncS2C implements StatsGroupsPacket {
 
     public static void handle(StatsSyncS2C msg, PacketContext ctx) {
         ctx.enqueueWork(() -> {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.handleStatsSyncPacket(msg.playerId, msg.nbt));
+            DistGuard.ifClient(ctx, () -> ClientPacketHandler.handleStatsSyncPacket(msg.playerId, msg.nbt));
         });
         ctx.setPacketHandled(true);
     }

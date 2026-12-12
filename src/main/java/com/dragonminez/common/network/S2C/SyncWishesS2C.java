@@ -6,12 +6,9 @@ import com.dragonminez.common.wish.Wish;
 import com.dragonminez.common.wish.WishManager;
 import com.google.gson.reflect.TypeToken;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 import java.lang.reflect.Type;
 import java.util.List;
@@ -36,7 +33,7 @@ public class SyncWishesS2C {
 
     public void handle(PacketContext ctx) {
         ctx.enqueueWork(() -> {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+            DistGuard.ifClient(ctx, () -> {
                 String decompressedJson = CompressionUtil.decompress(compressedWishes);
                 Type mapType = new TypeToken<Map<String, List<Wish>>>(){}.getType();
                 Map<String, List<Wish>> wishes = GsonUtils.NETWORK.fromJson(decompressedJson, mapType);

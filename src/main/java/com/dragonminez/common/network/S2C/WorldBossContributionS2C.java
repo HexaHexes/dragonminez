@@ -2,12 +2,9 @@ package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.client.systems.worldboss.ClientWorldBossState;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,8 +67,7 @@ public class WorldBossContributionS2C {
 	}
 
 	public void handle(PacketContext ctx) {
-		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-				() -> () -> ClientWorldBossState.Contribution.accept(bossKey, bossNameKey, elapsedTicks, finished, cleared, entries)));
+		ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> ClientWorldBossState.Contribution.accept(bossKey, bossNameKey, elapsedTicks, finished, cleared, entries)));
 		ctx.setPacketHandled(true);
 	}
 }

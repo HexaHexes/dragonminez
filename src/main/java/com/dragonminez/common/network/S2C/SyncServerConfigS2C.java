@@ -4,12 +4,9 @@ import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.network.ClientPacketHandler;
 import com.dragonminez.common.network.CompressionUtil;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 
 public class SyncServerConfigS2C {
@@ -40,7 +37,7 @@ public class SyncServerConfigS2C {
 	}
 
 	public void handle(PacketContext ctx) {
-		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+		ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> {
 			if (reset) ConfigManager.beginServerSyncBatch();
 			String json = CompressionUtil.decompress(payload);
 			if (ConfigManager.applySpecificSyncedConfig(configPath, json)) ClientPacketHandler.handleConfigSyncCommitted();

@@ -3,7 +3,6 @@ package com.dragonminez.common.network.S2C;
 import com.dragonminez.client.render.shader.ClientGravityState;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 
 
 public class GravityZoneSyncS2C {

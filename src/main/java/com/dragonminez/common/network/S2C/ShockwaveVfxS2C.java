@@ -2,12 +2,9 @@ package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.client.render.effects.ShockwaveEffect;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 
 public class ShockwaveVfxS2C {
@@ -47,8 +44,7 @@ public class ShockwaveVfxS2C {
 	}
 
 	public void handle(PacketContext ctx) {
-		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-				() -> () -> ShockwaveEffect.spawn(x, y, z, scale, color, lifetime)));
+		ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> ShockwaveEffect.spawn(x, y, z, scale, color, lifetime)));
 		ctx.setPacketHandled(true);
 	}
 }

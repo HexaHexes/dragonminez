@@ -3,12 +3,9 @@ package com.dragonminez.common.network.S2C;
 import com.dragonminez.client.gui.worldboss.WorldBossResultsScreen;
 import com.dragonminez.common.worldboss.WorldBossResults;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import com.dragonminez.common.network.PacketContext;
 import net.minecraftforge.api.distmarker.Dist;
-import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.fml.DistExecutor;
-import com.dragonminez.common.network.PacketContext;
 
 
 public class WorldBossResultsS2C {
@@ -27,8 +24,7 @@ public class WorldBossResultsS2C {
 	}
 
 	public void handle(PacketContext ctx) {
-		ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-				() -> () -> WorldBossResultsScreen.open(results)));
+		ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> WorldBossResultsScreen.open(results)));
 		ctx.setPacketHandled(true);
 	}
 }
