@@ -5,7 +5,7 @@ import com.dragonminez.Env;
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.LogUtil;
 import com.dragonminez.common.init.registry.ModPlatforms;
-import com.dragonminez.client.animation.AnimationCache;
+import com.dragonminez.common.animation.AnimationCache;
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.config.migration.RacialConfigMigrator;
 import com.dragonminez.common.init.registry.ModPlatforms;
@@ -26,10 +26,8 @@ import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.entity.EntityType;
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.api.distmarker.Dist;
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.registry.ModHolder;
 import com.dragonminez.common.init.registry.ModPlatforms;
@@ -1559,7 +1557,7 @@ public class ConfigManager {
 		return trainingConfig != null ? trainingConfig : DefaultConfigs.TRAINING;
 	}
 	private static void loadHudLayoutConfig() {
-		if (FMLEnvironment.dist != Dist.CLIENT) {
+		if (!ModPlatforms.isClient()) {
 			hudLayoutConfig = new HudLayoutConfig();
 			return;
 		}

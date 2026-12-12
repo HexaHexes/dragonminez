@@ -1,4 +1,4 @@
-package com.dragonminez.client.animation;
+package com.dragonminez.common.animation;
 
 import software.bernie.geckolib.core.animation.RawAnimation;
 import java.util.Map;

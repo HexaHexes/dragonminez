@@ -24,4 +24,9 @@ public class FabricPlatformAccess implements PlatformAccess {
 	public void openMenu(net.minecraft.server.level.ServerPlayer player, net.minecraft.world.MenuProvider provider, net.minecraft.core.BlockPos pos) {
 		player.openMenu(provider);
 	}
+
+	@Override
+	public boolean isClient() {
+		return net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType() == net.fabricmc.api.EnvType.CLIENT;
+	}
 }

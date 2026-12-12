@@ -1,6 +1,6 @@
 package com.dragonminez.mixin.client;
 
-import com.dragonminez.client.animation.AnimationCache;
+import com.dragonminez.common.animation.AnimationCache;
 import com.dragonminez.client.animation.IPlayerAnimatable;
 import com.dragonminez.client.animation.CombatAnimationResolver;
 import com.dragonminez.client.events.FlySkillEvent;

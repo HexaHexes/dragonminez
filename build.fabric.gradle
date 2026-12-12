@@ -311,7 +311,6 @@ sourceSets.main {
         exclude 'com/dragonminez/common/util/FalseSuperSaiyanHelper.java'
         exclude 'com/dragonminez/common/util/FormRequisites.java'
         exclude 'com/dragonminez/common/util/FusionAppearance.java'
-        exclude 'com/dragonminez/common/util/FusionForms.java'
         exclude 'com/dragonminez/common/util/FusionTraits.java'
         exclude 'com/dragonminez/common/util/GodRitualHelper.java'
         exclude 'com/dragonminez/common/util/gson/GenericItemTypeAdapterFactory.java'
@@ -431,7 +430,6 @@ sourceSets.main {
       exclude 'com/dragonminez/common/network/TriBeamPackets.java'
       exclude 'com/dragonminez/common/network/S2C/MeleeAnimationS2C.java'
       exclude 'com/dragonminez/common/config/ConfigLoader.java'
-      exclude 'com/dragonminez/common/config/ConfigManager.java'
       exclude 'com/dragonminez/common/config/DatapackDefinitions.java'
       exclude 'com/dragonminez/common/config/DefaultFormsFactory.java'
       exclude 'com/dragonminez/common/config/DefinitionLayers.java'
@@ -493,7 +491,6 @@ sourceSets.main {
       exclude 'com/dragonminez/common/init/entities/worldboss/GeteStarEntities.java'
       exclude 'com/dragonminez/common/init/item/consumables/MightTreeFruitItem.java'
       exclude 'com/dragonminez/common/init/item/MediBugBeetlePairItem.java'
-      exclude 'com/dragonminez/common/init/MainEntities.java'
       exclude 'com/dragonminez/common/network/NetworkHandler.java'
       // fabric stats glue: implements the stats core (re-excluded when the core's deps fail)
       exclude 'com/dragonminez/common/stats/FabricStatsStorage.java'
@@ -665,6 +662,9 @@ sourceSets.main {
       exclude 'com/dragonminez/common/training/RhythmChart.java'
       exclude 'com/dragonminez/common/training/RhythmAutoCharter.java'
       exclude 'com/dragonminez/common/training/RhythmChartRegistry.java'
+      exclude 'com/dragonminez/common/config/ConfigManager.java'
+      exclude 'com/dragonminez/common/init/MainEntities.java'
+      exclude 'com/dragonminez/common/util/FusionForms.java'
       // AbstractKiProjectile: gated on the config chain (ConfigManager -> MainEntities wall)
     }
 }

@@ -22,6 +22,9 @@ public interface PlatformAccess {
 	 */
 	void openMenu(net.minecraft.server.level.ServerPlayer player, net.minecraft.world.MenuProvider provider, net.minecraft.core.BlockPos pos);
 
+	/** True when running on the client distribution (forge {@code FMLEnvironment.dist}, fabric {@code FabricLoader.getEnvironmentType()}). */
+	boolean isClient();
+
 	static PlatformAccess get() {
 		return ServiceLoader.load(PlatformAccess.class).findFirst()
 				.orElseThrow(() -> new IllegalStateException(

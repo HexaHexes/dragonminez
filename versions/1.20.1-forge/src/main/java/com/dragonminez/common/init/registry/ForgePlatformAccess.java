@@ -24,4 +24,9 @@ public class ForgePlatformAccess implements PlatformAccess {
 	public void openMenu(net.minecraft.server.level.ServerPlayer player, net.minecraft.world.MenuProvider provider, net.minecraft.core.BlockPos pos) {
 		net.minecraftforge.network.NetworkHooks.openScreen(player, provider, pos);
 	}
+
+	@Override
+	public boolean isClient() {
+		return net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient();
+	}
 }

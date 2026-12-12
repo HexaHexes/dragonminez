@@ -41,4 +41,9 @@ public final class ModPlatforms {
 	public static void openMenu(net.minecraft.server.level.ServerPlayer player, net.minecraft.world.MenuProvider provider, net.minecraft.core.BlockPos pos) {
 		PlatformAccess.get().openMenu(player, provider, pos);
 	}
+
+	/** True when running on the client distribution. */
+	public static boolean isClient() {
+		return PlatformAccess.get().isClient();
+	}
 }
