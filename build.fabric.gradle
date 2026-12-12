@@ -78,19 +78,15 @@ sourceSets.main {
         exclude 'com/dragonminez/common/loot/**'
         exclude 'com/dragonminez/mixin/**'
         exclude 'com/dragonminez/ForgeTransport.java'
-        exclude 'com/dragonminez/common/alignment/NpcDispositionService.java'
         exclude 'com/dragonminez/common/combat/clash/BeamClashManager.java'
         exclude 'com/dragonminez/common/combat/clash/StrikeClash.java'
         exclude 'com/dragonminez/common/combat/logic/player/PlayerAttackHelper.java'
-        exclude 'com/dragonminez/common/combat/logic/player/TargetHelper.java'
         exclude 'com/dragonminez/common/combat/logic/weapon/WeaponAttributesFallback.java'
         exclude 'com/dragonminez/common/combat/logic/weapon/WeaponRegistry.java'
-        exclude 'com/dragonminez/common/combat/util/KiTerrainDestruction.java'
         exclude 'com/dragonminez/common/combat/util/MultipartTargeting.java'
         exclude 'com/dragonminez/common/combat/util/SoundHelper.java'
         exclude 'com/dragonminez/common/combat/util/SwordSlashManager.java'
         exclude 'com/dragonminez/common/combat/weapon/WeaponAttributesHelper.java'
-        exclude 'com/dragonminez/common/config/ConfigManager.java'
         exclude 'com/dragonminez/common/dragonball/DragonBallDefinitions.java'
         exclude 'com/dragonminez/common/dragonball/ShapedDragonRadarRecipeDefinition.java'
         exclude 'com/dragonminez/common/init/armor/client/render/ArmorCapeRenderer.java'
@@ -99,7 +95,6 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/armor/DbzArmorPatrollerItem.java'
         exclude 'com/dragonminez/common/init/armor/ModArmorMaterials.java'
         exclude 'com/dragonminez/common/init/block/custom/DemonRealmBlocks.java'
-        exclude 'com/dragonminez/common/init/block/custom/DragonBallBlock.java'
         exclude 'com/dragonminez/common/init/block/custom/EnergyCableBlock.java'
         exclude 'com/dragonminez/common/init/block/custom/FlammableRotatedPillarBlock.java'
         exclude 'com/dragonminez/common/init/block/custom/NamekPlantsBlock.java'
@@ -131,7 +126,6 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/item/WeightItem.java'
         exclude 'com/dragonminez/common/init/MainBlocks.java'
         exclude 'com/dragonminez/common/init/MainEntities.java'
-        exclude 'com/dragonminez/common/init/MainGameRules.java'
         exclude 'com/dragonminez/common/init/MainLootModifiers.java'
         exclude 'com/dragonminez/common/init/MainMenus.java'
         exclude 'com/dragonminez/common/init/MainRecipes.java'
@@ -480,6 +474,9 @@ sourceSets.main {
       exclude 'com/dragonminez/common/stats/FabricStatsStorage.java'
       // WIP transport: written against the pre-payload send() shape; port pending
       exclude 'com/dragonminez/common/network/FabricTransport.java'
+      // implements KiTerrainDestruction (excluded: its MainGameRules/DragonBallBlock deps are
+      // server-coupled) - restore together with the compat/terrain-destruction port
+      exclude 'com/dragonminez/common/combat/util/FabricKiTerrainDestructionEvents.java'
       // entrypoint excluded: DMZCommon's config/deps chain is still cascade-excluded;
       // restore together with the stats/network/config ports (fabric.mod.json entrypoint caveat)
       exclude 'com/dragonminez/fabric/DragonMineZFabric.java'
@@ -589,7 +586,6 @@ sourceSets.main {
       exclude 'com/dragonminez/common/init/entities/ai/IncomingThreat.java'
       exclude 'com/dragonminez/common/init/entities/ai/SkillEconomy.java'
       exclude 'com/dragonminez/common/init/entities/ai/ThreatScanner.java'
-      exclude 'com/dragonminez/common/init/entities/AllMastersEntity.java'
       exclude 'com/dragonminez/common/init/entities/MajinSkillEntity.java'
       exclude 'com/dragonminez/common/init/entities/namek/NamekWarriorEntity.java'
       exclude 'com/dragonminez/common/init/entities/sagas/EvilCloneEntity.java'
@@ -666,6 +662,13 @@ sourceSets.main {
       exclude 'com/dragonminez/common/init/entities/redribbon/RedRibbonSoldierEntity.java'
       exclude 'com/dragonminez/common/init/entities/redribbon/RobotEntity.java'
       exclude 'com/dragonminez/common/init/entities/animal/NamekFrogGinyuEntity.java'
+      exclude 'com/dragonminez/common/alignment/NpcDispositionService.java'
+      exclude 'com/dragonminez/common/combat/logic/player/TargetHelper.java'
+      exclude 'com/dragonminez/common/config/ConfigManager.java'
+      exclude 'com/dragonminez/common/init/block/custom/DragonBallBlock.java'
+      exclude 'com/dragonminez/common/init/entities/AllMastersEntity.java'
+      exclude 'com/dragonminez/common/init/MainGameRules.java'
+      exclude 'com/dragonminez/common/combat/util/KiTerrainDestruction.java'
     }
 }
 

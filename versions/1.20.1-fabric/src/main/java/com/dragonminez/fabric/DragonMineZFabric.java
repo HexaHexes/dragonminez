@@ -3,6 +3,7 @@ package com.dragonminez.fabric;
 import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
 import com.dragonminez.common.DMZCommon;
+import com.dragonminez.common.combat.util.FabricKiTerrainDestructionEvents;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.DedicatedServerModInitializer;
 import net.fabricmc.api.EnvType;
@@ -18,6 +19,7 @@ public class DragonMineZFabric implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LogUtil.info(Env.COMMON, "Initializing DragonMineZ (Fabric)...");
+		FabricKiTerrainDestructionEvents.register();
 		DMZCommon.init();
 		LogUtil.info(Env.COMMON, "DragonMineZ initialized successfully");
 	}

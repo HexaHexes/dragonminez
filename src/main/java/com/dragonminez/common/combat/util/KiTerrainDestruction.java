@@ -18,11 +18,6 @@ import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.level.LevelEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -32,7 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+
 public final class KiTerrainDestruction {
 
 	private static final int BLOCK_BUDGET_PER_TICK = 8192;
@@ -90,22 +85,25 @@ public final class KiTerrainDestruction {
 		return new Sweep(origin, direction, lateral, radius, Math.min(halfWidth, radius), true, false, 0.0D, maxDepth);
 	}
 
-	@SubscribeEvent
-	public static void onLevelTick(TickEvent.LevelTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
+	/**
+	 * Per-level end-of-tick drain. The node bridges call this from their tick events
+	 * (forge: {@code TickEvent.LevelTickEvent} at END phase; fabric:
+	 * {@code ServerTickEvents.END_WORLD_TICK}).
+	 */
+	public static void tickLevel(ServerLevel level) {
 		LevelQueue queue = QUEUES.get(level);
 		if (queue == null) return;
 		drain(level, queue);
 		if (queue.jobs.isEmpty()) QUEUES.remove(level);
 	}
 
-	@SubscribeEvent
-	public static void onLevelUnload(LevelEvent.Unload event) {
-		if (event.getLevel() instanceof ServerLevel level) QUEUES.remove(level);
+	/** Drops the level's queue when its world unloads. */
+	public static void unloadLevel(ServerLevel level) {
+		QUEUES.remove(level);
 	}
 
-	@SubscribeEvent
-	public static void onServerStopped(ServerStoppedEvent event) {
+	/** Clears all queues when the server stops. */
+	public static void serverStopped() {
 		QUEUES.clear();
 	}
 

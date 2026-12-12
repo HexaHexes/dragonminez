@@ -28,8 +28,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.entity.PartEntity;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.List;
 
@@ -38,7 +36,7 @@ public class TargetHelper {
     private static final ThreadLocal<Entity> APPROVED_MELEE_TARGET = new ThreadLocal<>();
 
     public static Entity resolveHittable(Entity entity) {
-        return entity instanceof PartEntity<?> part ? part.getParent() : entity;
+        return entity instanceof net.minecraft.world.entity.boss.EnderDragonPart part ? part.parentMob : entity;
     }
 
     public static Entity getEntityOrPart(Level level, int id) {
