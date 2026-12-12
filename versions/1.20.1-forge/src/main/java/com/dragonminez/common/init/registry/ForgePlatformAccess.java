@@ -29,4 +29,10 @@ public class ForgePlatformAccess implements PlatformAccess {
 	public boolean isClient() {
 		return net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient();
 	}
+
+	@Override
+	@org.jetbrains.annotations.Nullable
+	public net.minecraft.server.MinecraftServer getServer() {
+		return net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
+	}
 }

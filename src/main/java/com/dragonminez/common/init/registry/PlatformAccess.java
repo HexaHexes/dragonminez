@@ -1,5 +1,7 @@
 package com.dragonminez.common.init.registry;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.nio.file.Path;
 import java.util.ServiceLoader;
 
@@ -24,6 +26,14 @@ public interface PlatformAccess {
 
 	/** True when running on the client distribution (forge {@code FMLEnvironment.dist}, fabric {@code FabricLoader.getEnvironmentType()}). */
 	boolean isClient();
+
+	/**
+	 * The running server instance, or {@code null} when none is running in this JVM
+	 * (forge {@code ServerLifecycleHooks.getCurrentServer()}; fabric: the game
+	 * instance when it is a {@code MinecraftServer}).
+	 */
+	@Nullable
+	net.minecraft.server.MinecraftServer getServer();
 
 	static PlatformAccess get() {
 		return ServiceLoader.load(PlatformAccess.class).findFirst()

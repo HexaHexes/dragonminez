@@ -44,7 +44,6 @@ import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.server.packs.resources.ResourceManager;
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.server.ServerLifecycleHooks;
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.registry.ModHolder;
 
@@ -1788,7 +1787,7 @@ public class ConfigManager {
 	}
 
 	public static boolean isViewingRemoteServerConfig() {
-		return serverSyncActive && ServerLifecycleHooks.getCurrentServer() == null;
+		return serverSyncActive && ModPlatforms.getServer() == null;
 	}
 
 	public static List<String> getEditorConfigFiles() {
@@ -1940,7 +1939,7 @@ public class ConfigManager {
 
 	private static boolean useServerSync() {
 		if (!serverSyncActive) return false;
-		if (ServerLifecycleHooks.getCurrentServer() == null) return true;
+		if (ModPlatforms.getServer() == null) return true;
 		return Thread.currentThread() == syncClientThread;
 	}
 

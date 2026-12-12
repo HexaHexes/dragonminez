@@ -46,4 +46,10 @@ public final class ModPlatforms {
 	public static boolean isClient() {
 		return PlatformAccess.get().isClient();
 	}
+
+	/** The running server instance, or {@code null} when none is running in this JVM. */
+	@org.jetbrains.annotations.Nullable
+	public static net.minecraft.server.MinecraftServer getServer() {
+		return PlatformAccess.get().getServer();
+	}
 }

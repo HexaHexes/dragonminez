@@ -29,4 +29,14 @@ public class FabricPlatformAccess implements PlatformAccess {
 	public boolean isClient() {
 		return net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType() == net.fabricmc.api.EnvType.CLIENT;
 	}
+
+	@Override
+	@org.jetbrains.annotations.Nullable
+	public net.minecraft.server.MinecraftServer getServer() {
+		// on a dedicated server the game instance IS the server; on the client it is
+		// the client instance, which is not a MinecraftServer
+		return net.fabricmc.loader.api.FabricLoader.getInstance().getGameInstance() instanceof net.minecraft.server.MinecraftServer server
+				? server
+				: null;
+	}
 }
