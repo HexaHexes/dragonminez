@@ -277,7 +277,7 @@ public class ForgeCommonEvents {
 
 			String jsonRegistry = new com.google.gson.Gson().toJson(stringMap);
 			NetworkHandler.sendToPlayer(new SyncWeaponRegistryS2C(jsonRegistry), player);
-			SpacePodDestinationRegistry.syncToPlayer(player);
+			com.dragonminez.common.ForgeDatapackSyncEvents.syncToPlayer(player);
 		}
 	}
 

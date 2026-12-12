@@ -2,25 +2,16 @@ package com.dragonminez.common.spacepod;
 
 import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
-import com.dragonminez.Reference;
-import com.dragonminez.common.network.NetworkHandler;
-import com.dragonminez.common.network.S2C.SyncSpacePodDestinationsS2C;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.event.OnDatapackSyncEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -28,7 +19,11 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+/**
+ * Loader-neutral space-pod destination registry (issue HexaHexes/dragonminez#111).
+ * The datapack reload + client sync lifecycle is wired per node: forge glue
+ * subscribes {@code OnDatapackSyncEvent}, fabric glue uses the lifecycle events.
+ */
 public class SpacePodDestinationRegistry extends SimpleJsonResourceReloadListener {
 
 	public static final String DIRECTORY = "spacepod";
@@ -82,12 +77,12 @@ public class SpacePodDestinationRegistry extends SimpleJsonResourceReloadListene
 		return null;
 	}
 
-	@OnlyIn(Dist.CLIENT)
+	/** Client-side cache, populated by {@code SyncSpacePodDestinationsS2C} on the client. */
 	public static List<SpacePodDestinationDefinition> getClientDestinations() {
 		return clientDestinations;
 	}
 
-	@OnlyIn(Dist.CLIENT)
+	/** Client-side cache setter, called by {@code SyncSpacePodDestinationsS2C} on the client. */
 	public static void setClientDestinations(List<SpacePodDestinationDefinition> destinations) {
 		clientDestinations = List.copyOf(destinations);
 	}
@@ -197,21 +192,5 @@ public class SpacePodDestinationRegistry extends SimpleJsonResourceReloadListene
 			destinations.add(SpacePodDestinationDefinition.fromJson(element.getAsJsonObject()));
 		}
 		return destinations;
-	}
-
-	public static void syncToPlayer(ServerPlayer player) {
-		NetworkHandler.sendToPlayer(new SyncSpacePodDestinationsS2C(serverDestinations), player);
-	}
-
-	@SubscribeEvent
-	public static void onDatapackSync(OnDatapackSyncEvent event) {
-		if (event.getPlayer() != null) {
-			syncToPlayer(event.getPlayer());
-			return;
-		}
-
-		for (ServerPlayer player : event.getPlayerList().getPlayers()) {
-			syncToPlayer(player);
-		}
 	}
 }
