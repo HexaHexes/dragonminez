@@ -77,7 +77,6 @@ sourceSets.main {
         exclude 'com/dragonminez/common/datagen/**'
         exclude 'com/dragonminez/common/loot/**'
         exclude 'com/dragonminez/mixin/**'
-        exclude 'com/dragonminez/ForgeTransport.java'
         exclude 'com/dragonminez/common/combat/clash/BeamClashManager.java'
         exclude 'com/dragonminez/common/combat/clash/StrikeClash.java'
         exclude 'com/dragonminez/common/combat/logic/player/PlayerAttackHelper.java'
@@ -471,15 +470,11 @@ sourceSets.main {
         exclude 'com/dragonminez/common/wish/wishes/TPSWish.java'
       // fabric stats glue: implements the stats core, which is excluded until its
       // subsystem (racial impls, skills, techniques) ports - bridges stay in the shared tree
-      exclude 'com/dragonminez/common/stats/FabricStatsStorage.java'
       // WIP transport: written against the pre-payload send() shape; port pending
       // implements KiTerrainDestruction (excluded: its MainGameRules/DragonBallBlock deps are
       // server-coupled) - restore together with the compat/terrain-destruction port
-      exclude 'com/dragonminez/common/combat/util/FabricKiTerrainDestructionEvents.java'
       // entrypoint excluded: DMZCommon's config/deps chain is still cascade-excluded;
       // restore together with the stats/network/config ports (fabric.mod.json entrypoint caveat)
-      exclude 'com/dragonminez/common/stats/FabricStatsServerBridge.java'
-      exclude 'com/dragonminez/common/stats/FabricGravityBridge.java'
       exclude 'com/dragonminez/common/init/MainEffects.java'
       exclude 'com/dragonminez/common/training/GravityLogic.java'
       exclude 'com/dragonminez/common/training/KiControlLogic.java'
@@ -663,9 +658,15 @@ sourceSets.main {
       exclude 'com/dragonminez/common/combat/logic/player/TargetHelper.java'
       exclude 'com/dragonminez/common/config/ConfigManager.java'
       // entrypoint: DMZCommon's chain (config -> MainEntities -> entity tree) still excluded
-      exclude 'com/dragonminez/fabric/DragonMineZFabric.java'
       // NetworkHandler needs the S2C tree, whose handlers gate on ClientPacketHandler (client port)
       exclude 'com/dragonminez/common/network/NetworkHandler.java'
+      // fabric stats glue: implements the stats core (excluded until its chain ports);
+      // these live in the GLUE tree - prune scripts must check both roots
+      exclude 'com/dragonminez/fabric/DragonMineZFabric.java'
+      exclude 'com/dragonminez/common/combat/util/FabricKiTerrainDestructionEvents.java'
+      exclude 'com/dragonminez/common/stats/FabricStatsStorage.java'
+      exclude 'com/dragonminez/common/stats/FabricStatsServerBridge.java'
+      exclude 'com/dragonminez/common/stats/FabricGravityBridge.java'
       exclude 'com/dragonminez/common/init/block/custom/DragonBallBlock.java'
       exclude 'com/dragonminez/common/init/entities/AllMastersEntity.java'
       exclude 'com/dragonminez/common/init/MainGameRules.java'
