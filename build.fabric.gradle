@@ -473,13 +473,11 @@ sourceSets.main {
       // subsystem (racial impls, skills, techniques) ports - bridges stay in the shared tree
       exclude 'com/dragonminez/common/stats/FabricStatsStorage.java'
       // WIP transport: written against the pre-payload send() shape; port pending
-      exclude 'com/dragonminez/common/network/FabricTransport.java'
       // implements KiTerrainDestruction (excluded: its MainGameRules/DragonBallBlock deps are
       // server-coupled) - restore together with the compat/terrain-destruction port
       exclude 'com/dragonminez/common/combat/util/FabricKiTerrainDestructionEvents.java'
       // entrypoint excluded: DMZCommon's config/deps chain is still cascade-excluded;
       // restore together with the stats/network/config ports (fabric.mod.json entrypoint caveat)
-      exclude 'com/dragonminez/fabric/DragonMineZFabric.java'
       exclude 'com/dragonminez/common/stats/FabricStatsServerBridge.java'
       exclude 'com/dragonminez/common/stats/FabricGravityBridge.java'
       exclude 'com/dragonminez/common/init/MainEffects.java'
@@ -564,7 +562,6 @@ sourceSets.main {
       exclude 'com/dragonminez/common/init/entities/worldboss/GeteStarEntities.java'
       exclude 'com/dragonminez/common/init/entities/worldboss/WorldBossEntity.java'
       exclude 'com/dragonminez/common/init/item/MediBugBeetlePairItem.java'
-      exclude 'com/dragonminez/common/network/NetworkHandler.java'
       exclude 'com/dragonminez/common/quest/objectives/SparObjective.java'
       exclude 'com/dragonminez/common/quest/PartyFeedback.java'
       exclude 'com/dragonminez/common/quest/QuestRewardRegistry.java'
@@ -665,6 +662,10 @@ sourceSets.main {
       exclude 'com/dragonminez/common/alignment/NpcDispositionService.java'
       exclude 'com/dragonminez/common/combat/logic/player/TargetHelper.java'
       exclude 'com/dragonminez/common/config/ConfigManager.java'
+      // entrypoint: DMZCommon's chain (config -> MainEntities -> entity tree) still excluded
+      exclude 'com/dragonminez/fabric/DragonMineZFabric.java'
+      // NetworkHandler needs the S2C tree, whose handlers gate on ClientPacketHandler (client port)
+      exclude 'com/dragonminez/common/network/NetworkHandler.java'
       exclude 'com/dragonminez/common/init/block/custom/DragonBallBlock.java'
       exclude 'com/dragonminez/common/init/entities/AllMastersEntity.java'
       exclude 'com/dragonminez/common/init/MainGameRules.java'

@@ -79,7 +79,7 @@ public final class FabricTransport implements NetworkTransport {
 	}
 
 	private static ResourceLocation identifier(Class<?> type) {
-		return ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, type.getSimpleName().toLowerCase());
+		return new ResourceLocation(Reference.MOD_ID, type.getSimpleName().toLowerCase());
 	}
 
 	@SuppressWarnings("unchecked")
@@ -87,7 +87,8 @@ public final class FabricTransport implements NetworkTransport {
 		return (PacketTable.Entry<T>) entry;
 	}
 
-	public static void setup() {
+	@Override
+	public void setup() {
 		for (PacketTable.Entry<?> entry : PacketTable.entries()) {
 			PacketTable.Entry<Object> typed = cast(entry);
 			ResourceLocation id = identifier(typed.type());
@@ -153,7 +154,9 @@ public final class FabricTransport implements NetworkTransport {
 		FriendlyByteBuf buf = encode(entry, message);
 		ResourceLocation id = identifier(message.getClass());
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-			ServerPlayNetworking.send(player, id, buf.copy());
+			// each send needs an independent reader index; copy() returns the raw
+			// ByteBuf, so re-wrap it into the FriendlyByteBuf fabric's send expects
+			ServerPlayNetworking.send(player, id, new FriendlyByteBuf(buf.copy()));
 		}
 	}
 
