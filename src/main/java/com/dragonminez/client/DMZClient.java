@@ -14,6 +14,9 @@ public class DMZClient {
     public static void init() {
         LogUtil.info(Env.CLIENT, "Initializing DragonMineZ Client...");
 
+        com.dragonminez.common.network.ClientPacketHandler.register(
+                new com.dragonminez.client.network.ClientPacketHandlerImpl());
+
         ModLoadingContext.get().registerExtensionPoint(
                 ConfigScreenHandler.ConfigScreenFactory.class,
                 () -> new ConfigScreenHandler.ConfigScreenFactory(
