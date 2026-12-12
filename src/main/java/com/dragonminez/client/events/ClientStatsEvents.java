@@ -1,63 +1,121 @@
 package com.dragonminez.client.events;
 
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.Reference;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.clash.ClientBeamClashState;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.flight.FlightSoundInstance;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.gui.hud.ScouterHUD;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.render.HelmetFormLook;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.systems.BioSwellRenderState;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.systems.FormVisualTransition;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.systems.kishare.KiShareInput;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.systems.kisense.CombatIndicators;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.systems.kisense.KiSenseScan;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.systems.kisense.KiSenseState;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.util.ColorUtils;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.util.KeyBinds;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.init.entities.vehicle.VehicleEntity;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.init.MainParticles;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.init.particles.AuraParticle;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.init.particles.DivineParticle;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.config.FormConfig;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.C2S.*;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.NetworkHandler;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.TriBeamPackets;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.*;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.character.Character;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.character.Cooldowns;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.character.Status;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.extras.ActionMode;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.skills.Skill;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.techniques.*;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.util.BetaWhitelist;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.util.FusionForms;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.util.TransformationsHelper;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.server.events.players.StatsEvents;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.server.events.players.combat.StrikeAttackHandler;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.init.item.weapons.BraveSwordItem;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.server.util.GravityLogic;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.ChatFormatting;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.client.Minecraft;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.client.particle.Particle;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.client.player.LocalPlayer;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.util.Mth;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.combat.logic.player.PlayerAttackHelper;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.combat.util.Minecraft_DMZ;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.InteractionHand;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.entity.player.Player;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.render.util.SkinPixelTextures;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraftforge.client.event.ComputeFovModifierEvent;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraftforge.client.event.InputEvent;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraftforge.client.event.MovementInputUpdateEvent;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraftforge.event.TickEvent;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraftforge.fml.common.Mod;
 
+import com.dragonminez.common.events.DMZBus;
 import java.util.Locale;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
@@ -500,7 +558,7 @@ public class ClientStatsEvents {
 					var lockedTarget = LockOnEvent.getLockedTarget();
 					int targetId = lockedTarget != null ? lockedTarget.getId() : -1;
 					NetworkHandler.sendToServer(new StrikeAttackC2S(targetId));
-					net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new DMZClientEvent.StrikeAttack(player, targetId));
+					DMZBus.post(new DMZClientEvent.StrikeAttack(player, targetId));
 				} else if (t instanceof EvasionAttackData) {
 						if (data.getCooldowns().hasCooldown("TechniqueCooldown_" + id)) continue;
 						techniques.selectSlot(i);
@@ -521,7 +579,7 @@ public class ClientStatsEvents {
 						chargePendingTicks = 0;
 						NetworkHandler.sendToServer(TechniqueChargeC2S.start(i, kiTargetId));
 					}
-					net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new DMZClientEvent.KiAttackCast(player, i));
+					DMZBus.post(new DMZClientEvent.KiAttackCast(player, i));
 				}
 			}
 			return;
@@ -545,7 +603,7 @@ public class ClientStatsEvents {
 		if (!slotDown && !chargeReleaseSent) {
 			NetworkHandler.sendToServer(TechniqueChargeC2S.setHolding(false));
 			chargeReleaseSent = true;
-			net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new DMZClientEvent.KiAttackRelease(player));
+			DMZBus.post(new DMZClientEvent.KiAttackRelease(player));
 		}
 	}
 

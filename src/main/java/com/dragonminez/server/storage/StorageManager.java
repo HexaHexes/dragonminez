@@ -4,6 +4,7 @@ import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.config.GeneralServerConfig;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.StatsSyncS2C;
@@ -175,7 +176,7 @@ public class StorageManager {
 	}
 
 	private static void applyLoadedData(ServerPlayer player, CompoundTag loadedData) {
-		MinecraftForge.EVENT_BUS.post(new DMZEvent.PlayerDataLoadEvent(player, loadedData));
+		DMZBus.post(new DMZEvent.PlayerDataLoadEvent(player, loadedData));
 
 		StatsProvider.get(player).ifPresent(stats -> {
 			try {
@@ -206,7 +207,7 @@ public class StorageManager {
 			if (!stats.isDataLoaded() && !stats.getStatus().isHasCreatedCharacter()) return;
 			CompoundTag dataToSave = stats.save();
 
-			MinecraftForge.EVENT_BUS.post(new DMZEvent.PlayerDataSaveEvent(player, dataToSave));
+			DMZBus.post(new DMZEvent.PlayerDataSaveEvent(player, dataToSave));
 
 			String name = player.getScoreboardName();
 			UUID uuid = player.getUUID();

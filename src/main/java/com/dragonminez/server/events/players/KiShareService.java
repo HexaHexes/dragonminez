@@ -545,7 +545,6 @@ public final class KiShareService {
 		if (event.getEntity() instanceof Player player && isLocked(player)) event.setCanceled(true);
 	}
 
-	@SubscribeEvent(priority = EventPriority.HIGH)
 	public static void onEnergyRegen(DMZEvent.EnergyRegenEvent event) {
 		if (event.getAmount() > 0.0 && isDonating(event.getPlayer())) event.setCanceled(true);
 	}

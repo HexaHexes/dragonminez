@@ -41,17 +41,14 @@ public final class BabaReviveEvents {
 		});
 	}
 
-	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public static void onHealthRegen(DMZEvent.HealthRegenEvent event) {
 		blockRegen(event);
 	}
 
-	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public static void onEnergyRegen(DMZEvent.EnergyRegenEvent event) {
 		blockRegen(event);
 	}
 
-	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public static void onStaminaRegen(DMZEvent.StaminaRegenEvent event) {
 		blockRegen(event);
 	}

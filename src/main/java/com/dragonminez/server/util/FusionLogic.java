@@ -2,6 +2,7 @@ package com.dragonminez.server.util;
 
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.config.FormConfig;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.init.MainEffects;
 import com.dragonminez.common.init.MainSounds;
@@ -73,7 +74,7 @@ public class FusionLogic {
 		int finalDuration = durationPerLevel * fusionProm;
 
 		DMZEvent.FusionEvent event = new DMZEvent.FusionEvent(leader, partner, DMZEvent.FusionEvent.FusionType.METAMORU);
-		if (MinecraftForge.EVENT_BUS.post(event)) return false;
+		if (DMZBus.post(event)) return false;
 		applyFusion(leader, partner, lData, pData, "METAMORU", lvl1, lvl2);
 		lData.getStatus().setFusionTimer(finalDuration);
 		leader.addEffect(
@@ -107,7 +108,7 @@ public class FusionLogic {
 		int lvl2 = pData.getStats().getTotalStats();
 
 		DMZEvent.FusionEvent event = new DMZEvent.FusionEvent(leader, partner, DMZEvent.FusionEvent.FusionType.POTHALA);
-		if (MinecraftForge.EVENT_BUS.post(event)) return;
+		if (DMZBus.post(event)) return;
 
 		ItemStack leaderHeadTech = CuriosUtil.getFirstStackForItem(leader, "head_tech", "pothala");
 		boolean isGreenPothala = !leaderHeadTech.isEmpty() && leaderHeadTech.getItem().getDescriptionId().contains("green");
@@ -136,7 +137,7 @@ public class FusionLogic {
 		int lvl2 = pData.getStats().getTotalStats();
 
 		DMZEvent.FusionEvent event = new DMZEvent.FusionEvent(leader, partner, DMZEvent.FusionEvent.FusionType.BEETLE);
-		if (MinecraftForge.EVENT_BUS.post(event)) return;
+		if (DMZBus.post(event)) return;
 
 		int FUSION_DURATION = ConfigManager.getServerConfig().getGameplay().getFusionDurationSeconds() * 20;
 

@@ -1,38 +1,71 @@
 package com.dragonminez.mixin.client;
 
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.animation.IPlayerAnimatable;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.combat.collision.CollisionHelper;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.collision.TargetFinder;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.events.DMZClientEvent;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.combat.logic.player.PlayerAttackHelper;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.combat.logic.player.PlayerAttackProperties;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.combat.logic.player.TargetHelper;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.combat.player.AttackHand;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.combat.util.Minecraft_DMZ;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.combat.util.SoundHelper;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.NetworkHandler;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.C2S.CombatAttackRequestC2S;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.C2S.MeleeAttackStartC2S;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.StatsCapability;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.StatsProvider;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.client.Minecraft;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.client.gui.screens.Screen;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.client.player.LocalPlayer;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.sounds.SoundEvent;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.sounds.SoundSource;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.entity.Entity;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.entity.Pose;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.phys.HitResult;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.phys.Vec3;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraftforge.common.MinecraftForge;
+import com.dragonminez.common.events.DMZBus;
 import org.spongepowered.asm.mixin.Mixin;
+import com.dragonminez.common.events.DMZBus;
 import org.spongepowered.asm.mixin.Shadow;
+import com.dragonminez.common.events.DMZBus;
 import org.spongepowered.asm.mixin.Unique;
+import com.dragonminez.common.events.DMZBus;
 import org.spongepowered.asm.mixin.injection.At;
+import com.dragonminez.common.events.DMZBus;
 import org.spongepowered.asm.mixin.injection.Inject;
+import com.dragonminez.common.events.DMZBus;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import com.dragonminez.common.events.DMZBus;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.dragonminez.common.events.DMZBus;
 import java.util.List;
 
 @Mixin(Minecraft.class)
@@ -115,7 +148,7 @@ public abstract class MinecraftMixin implements Minecraft_DMZ {
 		((MinecraftAccessor) this).setAttackCooldown(10000);
 
 		var event = new DMZClientEvent.PlayerAttackStart(player, hand);
-		MinecraftForge.EVENT_BUS.post(event);
+		DMZBus.post(event);
 
 		playLocalAttackFeedback(hand);
 	}
@@ -227,7 +260,7 @@ public abstract class MinecraftMixin implements Minecraft_DMZ {
 		TargetFinder.TargetResult targetResult = TargetFinder.findAttackTargetResult(player, cursorTarget, upswingStack.attack(), attackRange);
 
 		var event = new DMZClientEvent.PlayerAttackHit(player, upswingStack, targetResult.entities, cursorTarget);
-		MinecraftForge.EVENT_BUS.post(event);
+		DMZBus.post(event);
 
 		int[] entityIds = targetResult.entities.stream().mapToInt(Entity::getId).distinct().limit(CombatAttackRequestC2S.MAX_ENTITY_IDS).toArray();
 

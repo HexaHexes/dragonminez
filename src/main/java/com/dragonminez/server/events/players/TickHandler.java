@@ -10,6 +10,7 @@ import com.dragonminez.common.combat.logic.weapon.WeaponRegistry;
 import com.dragonminez.common.combat.weapon.WeaponAttributes;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.config.FormConfig;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.init.MainEffects;
 import com.dragonminez.common.init.MainEnchants;
@@ -804,7 +805,7 @@ public class TickHandler {
 		if (currentHealth >= maxHealth) return;
 
 		DMZEvent.HealthRegenEvent event = new DMZEvent.HealthRegenEvent(player, data, data.getHealthRegenPerSecond());
-		if (MinecraftForge.EVENT_BUS.post(event)) return;
+		if (DMZBus.post(event)) return;
 
 		double finalRegen = Math.max(0.0, event.getAmount()) * foodRegenMod;
 		if (!Double.isFinite(finalRegen) || finalRegen <= 0.0) return;
@@ -825,7 +826,7 @@ public class TickHandler {
 
 		if (activeCharging) {
 			DMZEvent.KiChargeEvent kiEvent = new DMZEvent.KiChargeEvent(player, currentEnergy, maxEnergy);
-			if (MinecraftForge.EVENT_BUS.post(kiEvent)) energyChange = 0;
+			if (DMZBus.post(kiEvent)) energyChange = 0;
 		}
 
 		UUID masteryPlayerId = player.getUUID();
@@ -871,7 +872,7 @@ public class TickHandler {
 
 		if (energyChange != 0) {
 			DMZEvent.EnergyRegenEvent regenEvent = new DMZEvent.EnergyRegenEvent(player, data, energyChange);
-			energyChange = MinecraftForge.EVENT_BUS.post(regenEvent) ? 0 : regenEvent.getAmount();
+			energyChange = DMZBus.post(regenEvent) ? 0 : regenEvent.getAmount();
 		}
 
 		if (energyChange != 0) {
@@ -908,7 +909,7 @@ public class TickHandler {
 		if (regenPerSecond <= 0.0) return;
 
 		DMZEvent.StaminaRegenEvent event = new DMZEvent.StaminaRegenEvent(player, data, regenPerSecond);
-		if (MinecraftForge.EVENT_BUS.post(event)) return;
+		if (DMZBus.post(event)) return;
 		regenPerSecond = Math.max(0.0, event.getAmount()) * foodRegenMod;
 		if (regenPerSecond <= 0.0) return;
 
@@ -1151,7 +1152,7 @@ public class TickHandler {
 						boolean creative = player.isCreative();
 						int baseCooldown = creative ? 60 : Math.max(1, (int) Math.ceil(kiAttack.getActualCooldown() * chargeMultiplier));
 						DMZEvent.KiAttackFireEvent fireEvent = new DMZEvent.KiAttackFireEvent(player, data, kiAttack, chargeMultiplier, baseCooldown);
-						MinecraftForge.EVENT_BUS.post(fireEvent);
+						DMZBus.post(fireEvent);
 						int cooldownTicks = Math.max(1, fireEvent.getCooldownTicks());
 						data.getCooldowns().setCooldown(getTechniqueCooldownKey(kiAttack.getId()), cooldownTicks);
 
@@ -1183,7 +1184,7 @@ public class TickHandler {
 				boolean creative = player.isCreative();
 				int baseCooldown = creative ? 60 : Math.max(1, kiAttack.getActualCooldown());
 				DMZEvent.KiAttackFireEvent fireEvent = new DMZEvent.KiAttackFireEvent(player, data, kiAttack, 1.0f, baseCooldown);
-				MinecraftForge.EVENT_BUS.post(fireEvent);
+				DMZBus.post(fireEvent);
 				int cooldownTicks = Math.max(1, fireEvent.getCooldownTicks());
 				data.getCooldowns().setCooldown(getTechniqueCooldownKey(kiAttack.getId()), cooldownTicks);
 			}

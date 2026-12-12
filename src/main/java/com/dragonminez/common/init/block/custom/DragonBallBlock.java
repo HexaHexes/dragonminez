@@ -3,6 +3,7 @@ package com.dragonminez.common.init.block.custom;
 import com.dragonminez.common.dragonball.DragonBallDefinitions;
 import com.dragonminez.common.dragonball.DragonBallSetDefinition;
 import com.dragonminez.common.dragonball.DragonDefinition;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.init.block.entity.DragonBallBlockEntity;
 import com.dragonminez.common.init.entities.dragon.DragonWishEntity;
@@ -164,7 +165,7 @@ public class DragonBallBlock extends BaseEntityBlock implements EntityBlock {
 			}
 			List<BlockPos> consumedPositions = removeAllDragonBalls(level, pos, ballSetDefinition);
 			DragonBallsHandler.registerSummon(serverLevel, dragon, ballSetId);
-			MinecraftForge.EVENT_BUS.post(new DMZEvent.DragonSummonedEvent(
+			DMZBus.post(new DMZEvent.DragonSummonedEvent(
 					player,
 					serverLevel,
 					pos,

@@ -1,6 +1,7 @@
 package com.dragonminez.common.stats.character;
 
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.server.dynamicgrowth.DynamicGrowthService;
@@ -179,7 +180,7 @@ public class Resources {
         }
         DMZEvent.TPGainEvent event = new DMZEvent.TPGainEvent(player, (int) Math.min(oldValue, Integer.MAX_VALUE), (int) amount, shareWithParty, preBoosted);
 
-        if (!MinecraftForge.EVENT_BUS.post(event)) {
+        if (!DMZBus.post(event)) {
             setTrainingPointsExact(oldValue + event.getTpGain());
         }
     }

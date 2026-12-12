@@ -5,6 +5,7 @@ import com.dragonminez.LogUtil;
 import com.dragonminez.common.hair.HairStyleSlot;
 import com.dragonminez.common.hair.HairSanitizer;
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.hair.CustomHair;
 import com.dragonminez.common.network.NetworkHandler;
@@ -200,7 +201,7 @@ public class CreateCharacterC2S {
 					player.setHealth(player.getMaxHealth());
 					NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 					MutantManager.rollForPlayer(player, data);
-					MinecraftForge.EVENT_BUS.post(new DMZEvent.CharacterCreatedEvent(player, data));
+					DMZBus.post(new DMZEvent.CharacterCreatedEvent(player, data));
 				}
 			});
 		});

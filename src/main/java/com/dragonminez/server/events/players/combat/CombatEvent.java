@@ -8,6 +8,7 @@ import com.dragonminez.common.combat.util.Player_DMZ;
 import com.dragonminez.common.combat.util.SoundHelper;
 import com.dragonminez.common.config.CombatConfig;
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.init.*;
 import com.dragonminez.common.init.entities.PunchMachineEntity;
@@ -224,7 +225,7 @@ public class CombatEvent {
 				}
 
 				DMZEvent.DamageModifyEvent modifyEvent = new DMZEvent.DamageModifyEvent(attacker, livingTarget, dmzDamage, 0.0, DMZEvent.DamageSourceType.MELEE);
-					if (MinecraftForge.EVENT_BUS.post(modifyEvent)) {
+					if (DMZBus.post(modifyEvent)) {
 						dmzDamage = 0.0;
 					} else {
 						dmzDamage = Math.max(0.0, modifyEvent.getAmount());
@@ -553,7 +554,7 @@ public class CombatEvent {
 										float finalDmg = (float) (estimatedPostMitigation * blockMultiplier);
 
 										DMZEvent.PlayerBlockEvent blockEvent = new DMZEvent.PlayerBlockEvent(sPlayer, source.getEntity() instanceof LivingEntity ? (LivingEntity) source.getEntity() : null, (float)currentDamage[0], finalDmg, isParry, poiseDamage);
-										MinecraftForge.EVENT_BUS.post(blockEvent);
+										DMZBus.post(blockEvent);
 
 										if (blockEvent.isCanceled()) {
 											wasBlocked[0] = false;
@@ -588,7 +589,7 @@ public class CombatEvent {
 
 		if (!event.isCanceled() && source.getMsgId().equals("player")
 				&& source.getEntity() instanceof Player dmgAttacker) {
-			MinecraftForge.EVENT_BUS.post(new DMZEvent.DamageDealtEvent(
+			DMZBus.post(new DMZEvent.DamageDealtEvent(
 					dmgAttacker, event.getEntity(), currentDamage[0], wasBlocked[0], wasParry[0], DMZEvent.DamageSourceType.MELEE));
 		}
 
@@ -978,7 +979,7 @@ public class CombatEvent {
 					if (victim instanceof ServerPlayer mitigatedVictim) {
 						double blockMitigated = Math.max(0.0, afterDefense - afterBlock);
 						double defenseMitigated = Math.max(0.0, rawDamage - mitigatedFinal - blockMitigated);
-						MinecraftForge.EVENT_BUS.post(new DMZEvent.PlayerDamageMitigatedEvent(mitigatedVictim, event.getSource(),
+						DMZBus.post(new DMZEvent.PlayerDamageMitigatedEvent(mitigatedVictim, event.getSource(),
 								rawDamage, defenseMitigated, blockMitigated, mitigatedFinal));
 					}
 

@@ -1,6 +1,7 @@
 package com.dragonminez.server.events.players.combat;
 
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.init.MainEffects;
 import com.dragonminez.common.init.MainSounds;
@@ -75,7 +76,7 @@ public class DashHandler {
 				int kiCost = (int) Math.ceil(baseDrain * 0.65);
 
 				DMZEvent.PlayerEvasionEvent evasionEvent = new DMZEvent.PlayerEvasionEvent(player, recentAttacker, 0, kiCost);
-				MinecraftForge.EVENT_BUS.post(evasionEvent);
+				DMZBus.post(evasionEvent);
 
 				if (evasionEvent.isCanceled()) return;
 
@@ -153,7 +154,7 @@ public class DashHandler {
 			}
 
 			DMZEvent.PlayerDashEvent dashEvent = new DMZEvent.PlayerDashEvent(player, dashType, distance, kiCost);
-			MinecraftForge.EVENT_BUS.post(dashEvent);
+			DMZBus.post(dashEvent);
 			if (dashEvent.isCanceled()) return;
 
 			distance = dashEvent.getDistance();

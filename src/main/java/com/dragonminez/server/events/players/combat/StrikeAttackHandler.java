@@ -4,6 +4,7 @@ import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
 import com.dragonminez.Reference;
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.init.MainDamageTypes;
 import com.dragonminez.common.init.MainEffects;
@@ -286,19 +287,19 @@ public class StrikeAttackHandler {
 			NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 
 			if (OOZARU_SLAM_ID.equals(strike.getId())) {
-				MinecraftForge.EVENT_BUS.post(new DMZEvent.StrikeAttackCastEvent(player, stats, strike));
+				DMZBus.post(new DMZEvent.StrikeAttackCastEvent(player, stats, strike));
 				startSlam(player, stats, strike);
 				return;
 			}
 
 			if (DIM_PUNCH_ID.equals(strike.getId())) {
-				MinecraftForge.EVENT_BUS.post(new DMZEvent.StrikeAttackCastEvent(player, stats, strike));
+				DMZBus.post(new DMZEvent.StrikeAttackCastEvent(player, stats, strike));
 				startDimensionalPunch(player, stats, strike, preferredTargetId);
 				return;
 			}
 
 			if (DIM_SLASH_ID.equals(strike.getId())) {
-				MinecraftForge.EVENT_BUS.post(new DMZEvent.StrikeAttackCastEvent(player, stats, strike));
+				DMZBus.post(new DMZEvent.StrikeAttackCastEvent(player, stats, strike));
 				startDimensionalSlash(player, stats, strike, preferredTargetId);
 				return;
 			}
@@ -321,7 +322,7 @@ public class StrikeAttackHandler {
 					RUSH_TICKS
 			);
 
-			MinecraftForge.EVENT_BUS.post(new DMZEvent.StrikeAttackCastEvent(player, stats, strike));
+			DMZBus.post(new DMZEvent.StrikeAttackCastEvent(player, stats, strike));
 
 			if (SPBlueHurricaneEntity.STRIKE_ID.equals(strike.getId())) {
 				startTargetlessStrike(player, stats, strike, pending, false);
@@ -560,7 +561,7 @@ public class StrikeAttackHandler {
 			double damage = stats.getStrikeDamage() * strike.getDamageMultiplier() * Math.max(0.0,
 					ConfigManager.getTechniqueConfig().getStrikeConfig(strike.getId()).getDamageMultiplier());
 			DMZEvent.DamageModifyEvent modifyEvent = new DMZEvent.DamageModifyEvent(player, target, damage, 0.0, DMZEvent.DamageSourceType.STRIKE);
-			return MinecraftForge.EVENT_BUS.post(modifyEvent) ? 0.0 : Math.max(0.0, modifyEvent.getAmount());
+			return DMZBus.post(modifyEvent) ? 0.0 : Math.max(0.0, modifyEvent.getAmount());
 		}).orElse(0.0);
 	}
 
@@ -1469,7 +1470,7 @@ public class StrikeAttackHandler {
 			DMZEvent.DamageModifyEvent modifyEvent =
 					new DMZEvent.DamageModifyEvent(player, target, totalDamage, 0.0,
 							DMZEvent.DamageSourceType.STRIKE);
-			totalDamage = MinecraftForge.EVENT_BUS.post(modifyEvent) ? 0.0 : Math.max(0.0, modifyEvent.getAmount());
+			totalDamage = DMZBus.post(modifyEvent) ? 0.0 : Math.max(0.0, modifyEvent.getAmount());
 
 			int durationTicks = Math.max(20, pending.durationTicks());
 			int hitCount = Math.max(1, (int) Math.ceil(durationTicks / (double) HIT_INTERVAL_TICKS));
@@ -1493,7 +1494,7 @@ public class StrikeAttackHandler {
 			// Grant invulnerability the instant the strike locks on, before the next tick's
 			// processActive runs, so the target can't land a free hit during the engage window.
 			player.invulnerableTime = 20;
-			MinecraftForge.EVENT_BUS.post(
+			DMZBus.post(
 					new DMZEvent.StrikeAttackFireEvent(player, stats, strike, target));
 
 			if (!NO_ENGAGE_DAMAGE_STRIKES.contains(pending.techniqueId())) applyStrikeDamage(player, target, perHitDamage, pending.techniqueId(), false);
@@ -2378,7 +2379,7 @@ public class StrikeAttackHandler {
 		if (target != null) return damage;
 		DMZEvent.DamageModifyEvent modifyEvent = new DMZEvent.DamageModifyEvent(
 				player, victim, damage, 0.0, DMZEvent.DamageSourceType.STRIKE);
-		return MinecraftForge.EVENT_BUS.post(modifyEvent) ? 0.0 : Math.max(0.0, modifyEvent.getAmount());
+		return DMZBus.post(modifyEvent) ? 0.0 : Math.max(0.0, modifyEvent.getAmount());
 	}
 
 	private static Vec3 strikeImpactPoint(ServerPlayer player, LivingEntity victim, double heightRatio) {
@@ -2650,7 +2651,7 @@ public class StrikeAttackHandler {
 			hit.add(victim.getUUID());
 			DMZEvent.DamageModifyEvent modifyEvent = new DMZEvent.DamageModifyEvent(
 					player, victim, active.totalDamage(), 0.0, DMZEvent.DamageSourceType.STRIKE);
-			double damage = MinecraftForge.EVENT_BUS.post(modifyEvent) ? 0.0 : Math.max(0.0, modifyEvent.getAmount());
+			double damage = DMZBus.post(modifyEvent) ? 0.0 : Math.max(0.0, modifyEvent.getAmount());
 			applyStrikeDamage(player, victim, damage, active.techniqueId(), true);
 			grantKillXpIfNeeded(player, victim, active.techniqueId());
 		}

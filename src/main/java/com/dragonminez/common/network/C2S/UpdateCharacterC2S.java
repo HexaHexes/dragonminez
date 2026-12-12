@@ -4,6 +4,7 @@ import com.dragonminez.common.hair.HairStyleSlot;
 import com.dragonminez.common.hair.HairSanitizer;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.config.RaceStatsConfig;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.hair.CustomHair;
 import com.dragonminez.common.network.NetworkHandler;
@@ -160,7 +161,7 @@ public class UpdateCharacterC2S {
 				player.refreshDimensions();
 				player.setHealth(player.getMaxHealth());
 				NetworkHandler.sendToTrackingEntityAndSelf(new AppearanceSyncS2C(player), player);
-				MinecraftForge.EVENT_BUS.post(new DMZEvent.CharacterRecustomizedEvent(player, data));
+				DMZBus.post(new DMZEvent.CharacterRecustomizedEvent(player, data));
 			});
 		});
 		ctx.setPacketHandled(true);

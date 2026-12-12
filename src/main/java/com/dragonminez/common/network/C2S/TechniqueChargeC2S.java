@@ -1,20 +1,36 @@
 package com.dragonminez.common.network.C2S;
 
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.PacketRateLimiter;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.StatsDeltaSync;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.StatsData;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.StatsProvider;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.techniques.KiAttackData;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.techniques.TechniqueData;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.techniques.TechniqueDispatcher;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.techniques.Techniques;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.training.MinigameSessionManager;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.network.FriendlyByteBuf;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.entity.Entity;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.PacketContext;
 
 
@@ -104,7 +120,7 @@ public class TechniqueChargeC2S {
 							data.getTechniques().selectSlot(msg.slot);
 							data.getTechniques().startTechniqueCharge(kiAttack.getId());
 							data.getTechniques().setHomingTargetId(lockTarget);
-							net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(
+							DMZBus.post(
 									new com.dragonminez.common.events.DMZEvent.KiAttackCastEvent(player, data, kiAttack));
 						} else {
 							data.getTechniques().clearTechniqueCharge();

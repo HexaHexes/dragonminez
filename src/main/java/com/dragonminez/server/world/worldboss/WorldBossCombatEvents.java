@@ -36,8 +36,6 @@ public final class WorldBossCombatEvents {
 		double applied = Math.min(event.getAmount(), event.getEntity().getHealth());
 		WorldBossContribution.addDamage(key, player, applied, classify(event.getSource(), player));
 	}
-
-	@SubscribeEvent
 	public static void onMitigated(DMZEvent.PlayerDamageMitigatedEvent event) {
 		Entity attacker = event.getSource().getEntity();
 		String key = resolveBossKey(attacker);
@@ -49,8 +47,6 @@ public final class WorldBossCombatEvents {
 		double received = Math.min(event.getFinalDamage(), victim.getHealth());
 		WorldBossContribution.addReceived(key, victim, received, attacker.getType().getDescriptionId());
 	}
-
-	@SubscribeEvent
 	public static void onBarrierAbsorb(DMZEvent.BarrierAbsorbEvent event) {
 		String key = resolveBossKey(event.getAttacker());
 		if (key == null) return;

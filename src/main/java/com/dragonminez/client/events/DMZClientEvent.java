@@ -7,7 +7,6 @@ import com.dragonminez.common.stats.StatsData;
 import lombok.Getter;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.eventbus.api.Event;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -18,7 +17,7 @@ public class DMZClientEvent {
 	 * Fired when player starts the upswing (aka windup).
 	 */
 	@Getter
-	public static class PlayerAttackStart extends Event {
+	public static class PlayerAttackStart {
 		private final LocalPlayer player;
 		private final AttackHand attackHand;
 
@@ -33,7 +32,7 @@ public class DMZClientEvent {
 	 * Fired when player hits some targets (can be zero or more targets).
 	 */
 	@Getter
-	public static class PlayerAttackHit extends Event {
+	public static class PlayerAttackHit {
 		@Getter
 		private final LocalPlayer player;
 		@Getter
@@ -56,7 +55,7 @@ public class DMZClientEvent {
 	 * Fired client-side when the local player begins charging (casts) a Ki attack from a slot.
 	 */
 	@Getter
-	public static class KiAttackCast extends Event {
+	public static class KiAttackCast {
 		private final LocalPlayer player;
 		private final int slot;
 
@@ -69,7 +68,7 @@ public class DMZClientEvent {
 
 	/** Fired client-side when the local player releases a charged Ki attack. */
 	@Getter
-	public static class KiAttackRelease extends Event {
+	public static class KiAttackRelease {
 		private final LocalPlayer player;
 
 		public KiAttackRelease(LocalPlayer player) {
@@ -80,7 +79,7 @@ public class DMZClientEvent {
 
 	/** Fired client-side when the local player initiates a strike attack. */
 	@Getter
-	public static class StrikeAttack extends Event {
+	public static class StrikeAttack {
 		private final LocalPlayer player;
 		private final int targetId;
 
@@ -92,7 +91,7 @@ public class DMZClientEvent {
 	}
 
 	@Getter
-	public static class NpcDialogueOptionsEvent extends Event {
+	public static class NpcDialogueOptionsEvent {
 		private final String npcId;
 		private final StatsData stats;
 		private final LocalPlayer player;

@@ -18,12 +18,20 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.eventbus.api.Cancelable;
-import net.minecraftforge.eventbus.api.Event;
 
 import java.util.List;
 
-public abstract class DMZEvent extends Event {
+public abstract class DMZEvent {
+	private boolean canceled;
+
+	/** Marks the event canceled; cancelable events stop dispatch to further listeners. */
+	public void setCanceled(boolean canceled) {
+		this.canceled = canceled;
+	}
+
+	public boolean isCanceled() {
+		return this.canceled;
+	}
 
 	private static String buildQuestKey(Saga saga, Quest quest) {
 		if (quest == null) {
@@ -41,8 +49,7 @@ public abstract class DMZEvent extends Event {
 	 * This event is cancelable; if canceled, the stat change will not occur.
 	 */
 	@Getter
-	@Cancelable
-	public static class StatChangeEvent extends Event {
+	public static class StatChangeEvent extends DMZEvent {
 
 		private final Player player;
 		private final StatType stat;
@@ -71,8 +78,7 @@ public abstract class DMZEvent extends Event {
 	 * This event is cancelable; if canceled, the ki charge will not occur.
 	 */
 	@Getter
-	@Cancelable
-	public static class KiChargeEvent extends Event {
+	public static class KiChargeEvent extends DMZEvent {
 
 		private final Player player;
 		private final float currentEnergy;
@@ -94,8 +100,7 @@ public abstract class DMZEvent extends Event {
 	 * This event is cancelable; if canceled, the TP gain will not occur.
 	 */
 	@Getter
-	@Cancelable
-	public static class TPGainEvent extends Event {
+	public static class TPGainEvent extends DMZEvent {
 
 		private final Player player;
 		private final int oldValue;
@@ -131,8 +136,7 @@ public abstract class DMZEvent extends Event {
 	 * This event is cancelable; if canceled, the block will not occur, so the player will take full damage.
 	 */
 	@Getter
-	@Cancelable
-	public static class PlayerBlockEvent extends Event {
+	public static class PlayerBlockEvent extends DMZEvent {
 		private final ServerPlayer victim;
 		private final LivingEntity attacker;
 		private final float originalDamage;
@@ -164,7 +168,7 @@ public abstract class DMZEvent extends Event {
 	 * Not cancelable; listeners must not alter the damage.
 	 */
 	@Getter
-	public static class PlayerDamageMitigatedEvent extends Event {
+	public static class PlayerDamageMitigatedEvent extends DMZEvent {
 		private final ServerPlayer victim;
 		private final DamageSource source;
 		private final double rawDamage;
@@ -189,7 +193,7 @@ public abstract class DMZEvent extends Event {
 	 * {@code protectedEntity} is who would have been hit. Not cancelable.
 	 */
 	@Getter
-	public static class BarrierAbsorbEvent extends Event {
+	public static class BarrierAbsorbEvent extends DMZEvent {
 		private final Entity owner;
 		private final LivingEntity protectedEntity;
 		private final Entity attacker;
@@ -208,8 +212,7 @@ public abstract class DMZEvent extends Event {
 	 * This event is cancelable; if canceled, the dash will not occur.
 	 */
 	@Getter
-	@Cancelable
-	public static class PlayerDashEvent extends Event {
+	public static class PlayerDashEvent extends DMZEvent {
 		private final ServerPlayer player;
 		private final DashType dashType;
 		@Setter
@@ -235,8 +238,7 @@ public abstract class DMZEvent extends Event {
 	 * This event is cancelable; if canceled, the evasion will not occur.
 	 */
 	@Getter
-	@Cancelable
-	public static class PlayerEvasionEvent extends Event {
+	public static class PlayerEvasionEvent extends DMZEvent {
 		private final ServerPlayer player;
 		private final LivingEntity attacker;
 		private final float originalDamage;
@@ -257,8 +259,7 @@ public abstract class DMZEvent extends Event {
 	 * This event is cancelable; if canceled, the fusion will not occur.
 	 */
 	@Getter
-	@Cancelable
-	public static class FusionEvent extends Event {
+	public static class FusionEvent extends DMZEvent {
 		private final ServerPlayer initiator;
 		private final LivingEntity target;
 		private final FusionType type;
@@ -278,7 +279,7 @@ public abstract class DMZEvent extends Event {
 	 * Event fired after a dragon has been successfully summoned from a complete Dragon Ball set.
 	 */
 	@Getter
-	public static class DragonSummonedEvent extends Event {
+	public static class DragonSummonedEvent extends DMZEvent {
 		private final Player player;
 		private final ServerLevel level;
 		private final BlockPos position;
@@ -311,7 +312,7 @@ public abstract class DMZEvent extends Event {
 	 * Base event for quest lifecycle hooks (start/progress/fail/turn-in/reward/complete).
 	 */
 	@Getter
-	public abstract static class QuestLifecycleEvent extends Event {
+	public abstract static class QuestLifecycleEvent extends DMZEvent {
 		private final ServerPlayer player;
 		private final String questKey;
 		private final Saga saga;
@@ -333,7 +334,6 @@ public abstract class DMZEvent extends Event {
 	 */
 	@Setter
 	@Getter
-	@Cancelable
 	public static class QuestStartEvent extends QuestLifecycleEvent {
 		private Difficulty difficulty;
 
@@ -348,7 +348,6 @@ public abstract class DMZEvent extends Event {
 	 * Event fired before objective progress is stored.
 	 */
 	@Getter
-	@Cancelable
 	public static class QuestObjectiveProgressEvent extends QuestLifecycleEvent {
 		private final int objectiveIndex;
 		private final int oldProgress;
@@ -371,7 +370,6 @@ public abstract class DMZEvent extends Event {
 	 * Event fired before a quest is marked as failed.
 	 */
 	@Getter
-	@Cancelable
 	public static class QuestFailEvent extends QuestLifecycleEvent {
 		private final FailureReason reason;
 
@@ -394,7 +392,6 @@ public abstract class DMZEvent extends Event {
 	 * Event fired before a quest turn-in action is applied.
 	 */
 	@Getter
-	@Cancelable
 	public static class QuestTurnInEvent extends QuestLifecycleEvent {
 		private final String npcId;
 
@@ -409,7 +406,6 @@ public abstract class DMZEvent extends Event {
 	 * Event fired before an individual reward is claimed.
 	 */
 	@Getter
-	@Cancelable
 	public static class QuestRewardClaimEvent extends QuestLifecycleEvent {
 		private final int rewardIndex;
 
@@ -437,7 +433,7 @@ public abstract class DMZEvent extends Event {
 	 * Event fired when a player's data is being saved.
 	 */
 	@Getter
-	public static class PlayerDataSaveEvent extends Event {
+	public static class PlayerDataSaveEvent extends DMZEvent {
 		private final ServerPlayer player;
 		private final CompoundTag data;
 
@@ -452,7 +448,7 @@ public abstract class DMZEvent extends Event {
 	 * Event fired when a player's data is being loaded.
 	 */
 	@Getter
-	public static class PlayerDataLoadEvent extends Event {
+	public static class PlayerDataLoadEvent extends DMZEvent {
 		private final ServerPlayer player;
 		private final CompoundTag data;
 
@@ -465,8 +461,7 @@ public abstract class DMZEvent extends Event {
 
 	/** Base for the per-second resource regeneration events. Modify {@link #amount} or cancel to suppress. */
 	@Getter
-	@Cancelable
-	public abstract static class ResourceRegenEvent extends Event {
+	public abstract static class ResourceRegenEvent extends DMZEvent {
 		private final Player player;
 		private final StatsData statsData;
 		@Setter
@@ -504,8 +499,7 @@ public abstract class DMZEvent extends Event {
 
 	/** Phase 1: fired pre-mitigation for an outgoing hit. Modify {@link #amount}/{@link #defensePenetration} or cancel. */
 	@Getter
-	@Cancelable
-	public static class DamageModifyEvent extends Event {
+	public static class DamageModifyEvent extends DMZEvent {
 		private final Player attacker;
 		private final LivingEntity victim;
 		@Setter
@@ -527,7 +521,7 @@ public abstract class DMZEvent extends Event {
 	 * Phase 2: notification fired after blocking is resolved for a DMZ hit (pre-mitigation amount).
 	 */
 	@Getter
-	public static class DamageDealtEvent extends Event {
+	public static class DamageDealtEvent extends DMZEvent {
 		private final Player attacker;
 		private final LivingEntity victim;
 		private final double amount;
@@ -547,7 +541,7 @@ public abstract class DMZEvent extends Event {
 
 	/** Fired when resolving a player's crit chance. Listeners may modify {@link #chance} (0..1). */
 	@Getter
-	public static class CritChanceEvent extends Event {
+	public static class CritChanceEvent extends DMZEvent {
 		private final Player player;
 		@Setter
 		private double chance;
@@ -560,7 +554,7 @@ public abstract class DMZEvent extends Event {
 
 	/** Notification fired when a player begins charging (casts) a Ki attack. */
 	@Getter
-	public static class KiAttackCastEvent extends Event {
+	public static class KiAttackCastEvent extends DMZEvent {
 		private final Player player;
 		private final StatsData statsData;
 		private final KiAttackData kiAttack;
@@ -574,7 +568,7 @@ public abstract class DMZEvent extends Event {
 
 	/** Fired when a Ki attack is released (fired). Listeners may modify {@link #cooldownTicks}. */
 	@Getter
-	public static class KiAttackFireEvent extends Event {
+	public static class KiAttackFireEvent extends DMZEvent {
 		private final Player player;
 		private final StatsData statsData;
 		private final KiAttackData kiAttack;
@@ -593,7 +587,7 @@ public abstract class DMZEvent extends Event {
 
 	/** Notification fired when a player initiates (casts) a strike attack. */
 	@Getter
-	public static class StrikeAttackCastEvent extends Event {
+	public static class StrikeAttackCastEvent extends DMZEvent {
 		private final ServerPlayer player;
 		private final StatsData statsData;
 		private final StrikeAttackData strike;
@@ -607,7 +601,7 @@ public abstract class DMZEvent extends Event {
 
 	/** Notification fired when a strike attack connects and begins (fires) on a target. */
 	@Getter
-	public static class StrikeAttackFireEvent extends Event {
+	public static class StrikeAttackFireEvent extends DMZEvent {
 		private final ServerPlayer player;
 		private final StatsData statsData;
 		private final StrikeAttackData strike;
@@ -623,7 +617,7 @@ public abstract class DMZEvent extends Event {
 
 	/** Notification fired when a player's base form changes (transform or untransform). */
 	@Getter
-	public static class FormChangeEvent extends Event {
+	public static class FormChangeEvent extends DMZEvent {
 		private final ServerPlayer player;
 		private final String oldGroup;
 		private final String oldForm;
@@ -644,7 +638,7 @@ public abstract class DMZEvent extends Event {
 
 	/** Notification fired when a player's stack form changes. */
 	@Getter
-	public static class StackFormChangeEvent extends Event {
+	public static class StackFormChangeEvent extends DMZEvent {
 		private final ServerPlayer player;
 		private final String oldGroup;
 		private final String oldForm;
@@ -664,7 +658,7 @@ public abstract class DMZEvent extends Event {
 	}
 
 	@Getter
-	public abstract static class CharacterConfirmedEvent extends Event {
+	public abstract static class CharacterConfirmedEvent extends DMZEvent {
 		private final ServerPlayer player;
 		private final StatsData statsData;
 

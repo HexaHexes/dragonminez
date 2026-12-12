@@ -1,6 +1,7 @@
 package com.dragonminez.common.stats.character;
 
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.init.MainAttributes;
 import lombok.Getter;
@@ -79,7 +80,7 @@ public class Stats {
         int newValue = clampStatValue(value);
         if (oldValue != newValue && player != null) {
             DMZEvent.StatChangeEvent event = new DMZEvent.StatChangeEvent(player, DMZEvent.StatChangeEvent.StatType.STRENGTH, oldValue, newValue);
-            if (!MinecraftForge.EVENT_BUS.post(event)) {
+            if (!DMZBus.post(event)) {
                 setAttributeBaseValue(MainAttributes.STRENGTH.get(), newValue);
             }
         } else {
@@ -92,7 +93,7 @@ public class Stats {
         int newValue = clampStatValue(value);
         if (oldValue != newValue && player != null) {
             DMZEvent.StatChangeEvent event = new DMZEvent.StatChangeEvent(player, DMZEvent.StatChangeEvent.StatType.STRIKE_POWER, oldValue, newValue);
-            if (!MinecraftForge.EVENT_BUS.post(event)) {
+            if (!DMZBus.post(event)) {
                 setAttributeBaseValue(MainAttributes.STRIKE_POWER.get(), newValue);
             }
         } else {
@@ -105,7 +106,7 @@ public class Stats {
         int newValue = clampStatValue(value);
         if (oldValue != newValue && player != null) {
             DMZEvent.StatChangeEvent event = new DMZEvent.StatChangeEvent(player, DMZEvent.StatChangeEvent.StatType.RESISTANCE, oldValue, newValue);
-            if (!MinecraftForge.EVENT_BUS.post(event)) {
+            if (!DMZBus.post(event)) {
                 setAttributeBaseValue(MainAttributes.RESISTANCE.get(), newValue);
             }
         } else {
@@ -118,7 +119,7 @@ public class Stats {
         int newValue = clampStatValue(value);
         if (oldValue != newValue && player != null) {
             DMZEvent.StatChangeEvent event = new DMZEvent.StatChangeEvent(player, DMZEvent.StatChangeEvent.StatType.VITALITY, oldValue, newValue);
-            if (!MinecraftForge.EVENT_BUS.post(event)) {
+            if (!DMZBus.post(event)) {
                 setAttributeBaseValue(MainAttributes.VITALITY.get(), newValue);
             }
         } else {
@@ -131,7 +132,7 @@ public class Stats {
         int newValue = clampStatValue(value);
         if (oldValue != newValue && player != null) {
             DMZEvent.StatChangeEvent event = new DMZEvent.StatChangeEvent(player, DMZEvent.StatChangeEvent.StatType.KI_POWER, oldValue, newValue);
-            if (!MinecraftForge.EVENT_BUS.post(event)) {
+            if (!DMZBus.post(event)) {
                 setAttributeBaseValue(MainAttributes.KI_POWER.get(), newValue);
             }
         } else {
@@ -144,7 +145,7 @@ public class Stats {
         int newValue = clampStatValue(value);
         if (oldValue != newValue && player != null) {
             DMZEvent.StatChangeEvent event = new DMZEvent.StatChangeEvent(player, DMZEvent.StatChangeEvent.StatType.ENERGY, oldValue, newValue);
-            if (!MinecraftForge.EVENT_BUS.post(event)) {
+            if (!DMZBus.post(event)) {
                 setAttributeBaseValue(MainAttributes.ENERGY.get(), newValue);
             }
         } else {

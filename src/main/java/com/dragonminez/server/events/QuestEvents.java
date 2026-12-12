@@ -2,6 +2,7 @@ package com.dragonminez.server.events;
 
 import com.dragonminez.Reference;
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.init.entities.MastersEntity;
 import com.dragonminez.common.init.entities.questnpc.QuestNPCEntity;
@@ -297,7 +298,7 @@ public class QuestEvents {
 				QuestParty.allParticipants(player, questKey),
 				reason
 		);
-		if (MinecraftForge.EVENT_BUS.post(failEvent)) {
+		if (DMZBus.post(failEvent)) {
 			return false;
 		}
 
@@ -332,8 +333,6 @@ public class QuestEvents {
 		forEachSharedQuest(interactor, (member, questKey, quest, pqd) ->
 				processInteractObjectives(member, pqd, questKey, quest, event, finalNpcId));
 	}
-
-	@SubscribeEvent
 	public static void onDragonSummoned(DMZEvent.DragonSummonedEvent event) {
 		if (!(event.getPlayer() instanceof ServerPlayer summoner)) {
 			return;
@@ -726,7 +725,7 @@ public class QuestEvents {
 				newProgress,
 				required
 		);
-		if (MinecraftForge.EVENT_BUS.post(progressEvent)) {
+		if (DMZBus.post(progressEvent)) {
 			return;
 		}
 		newProgress = Math.max(0, progressEvent.getNewProgress());
@@ -769,7 +768,7 @@ public class QuestEvents {
 				quest,
 				QuestParty.allParticipants(player, questKey)
 		);
-		if (MinecraftForge.EVENT_BUS.post(completeEvent)) {
+		if (DMZBus.post(completeEvent)) {
 			return;
 		}
 

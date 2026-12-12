@@ -3,6 +3,7 @@ package com.dragonminez.common.quest;
 import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
 import com.dragonminez.common.alignment.NpcDispositionService;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.init.entities.MastersEntity;
 import com.dragonminez.common.init.entities.ai.AiTierResolver;
@@ -155,7 +156,7 @@ public final class QuestService {
 				joiners,
 				data.getPlayerQuestData().getDifficulty()
 		);
-		if (MinecraftForge.EVENT_BUS.post(startEvent)) {
+		if (DMZBus.post(startEvent)) {
 			return unavailable();
 		}
 
@@ -257,7 +258,7 @@ public final class QuestService {
 				participants,
 				npcId
 		);
-		if (MinecraftForge.EVENT_BUS.post(turnInEvent)) {
+		if (DMZBus.post(turnInEvent)) {
 			return unavailable();
 		}
 
@@ -306,7 +307,7 @@ public final class QuestService {
 				quest,
 				participants
 		);
-		if (MinecraftForge.EVENT_BUS.post(completeEvent)) {
+		if (DMZBus.post(completeEvent)) {
 			return false;
 		}
 
@@ -649,7 +650,7 @@ public final class QuestService {
 				newProgress,
 				required
 		);
-		if (MinecraftForge.EVENT_BUS.post(progressEvent)) {
+		if (DMZBus.post(progressEvent)) {
 			return false;
 		}
 
@@ -812,7 +813,7 @@ public final class QuestService {
 					partyMembers,
 					i
 			);
-			if (MinecraftForge.EVENT_BUS.post(rewardEvent)) {
+			if (DMZBus.post(rewardEvent)) {
 				continue;
 			}
 			pqd.claimReward(questKey, i);

@@ -1,22 +1,39 @@
 package com.dragonminez.client.gui.dialogue;
 
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.events.DMZClientEvent;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.gui.character.minigames.UltimateChallenge;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.client.gui.hair.HairEditorScreen;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.alignment.AlignmentBand;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.hair.HairManager;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.init.MainItems;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.StatsData;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.character.Cooldowns;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.server.util.BabaReviveService;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.client.player.LocalPlayer;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.item.ItemStack;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraftforge.api.distmarker.Dist;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.dragonminez.common.events.DMZBus;
 import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
@@ -79,7 +96,7 @@ final class MasterServices {
 			default -> {
 			}
 		}
-		MinecraftForge.EVENT_BUS.post(new DMZClientEvent.NpcDialogueOptionsEvent(npcId, stats, player, host, options));
+		DMZBus.post(new DMZClientEvent.NpcDialogueOptionsEvent(npcId, stats, player, host, options));
 	}
 
 	private void karin(List<DialogueOption> options, StatsData stats, LocalPlayer player) {

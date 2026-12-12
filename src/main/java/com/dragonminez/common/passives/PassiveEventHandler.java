@@ -37,29 +37,21 @@ public class PassiveEventHandler {
 		passive.onPlayerTick(player, data);
 		if (player.tickCount % 20 == 0) passive.onPlayerSecond(player, data);
 	}
-
-	@SubscribeEvent
 	public static void onHealthRegen(DMZEvent.HealthRegenEvent event) {
 		StatsData data = event.getStatsData();
 		IClassPassive p = ClassPassives.get(data);
 		double amount = (event.getAmount() * p.healthRegenMultiplier(data) + p.bonusHpRegenFromStamina(data)) * p.healingReceivedMultiplier(data);
 		event.setAmount(amount);
 	}
-
-	@SubscribeEvent
 	public static void onStaminaRegen(DMZEvent.StaminaRegenEvent event) {
 		StatsData data = event.getStatsData();
 		event.setAmount(event.getAmount() * ClassPassives.get(data).staminaRegenMultiplier(data));
 	}
-
-	@SubscribeEvent
 	public static void onCritChance(DMZEvent.CritChanceEvent event) {
 		StatsData data = StatsProvider.get(event.getPlayer()).orElse(null);
 		if (data == null) return;
 		event.setChance(event.getChance() + ClassPassives.get(data).critChanceBonus(data));
 	}
-
-	@SubscribeEvent
 	public static void onDamageModify(DMZEvent.DamageModifyEvent event) {
 		StatsData data = StatsProvider.get(event.getAttacker()).orElse(null);
 		if (data == null) return;
@@ -72,8 +64,6 @@ public class PassiveEventHandler {
 		event.setAmount(event.getAmount() * mult);
 		event.setDefensePenetration(event.getDefensePenetration() + p.armorPenBonus(data));
 	}
-
-	@SubscribeEvent
 	public static void onDamageDealt(DMZEvent.DamageDealtEvent event) {
 		if (event.getSourceType() != DMZEvent.DamageSourceType.MELEE) return;
 		if (!(event.getAttacker() instanceof ServerPlayer attacker)) return;
@@ -84,8 +74,6 @@ public class PassiveEventHandler {
 		if (blocked) ClassPassives.get(data).onMeleeHit(attacker, data, event.getVictim(), true);
 		else if (event.getAmount() > 0) ClassPassives.get(data).onMeleeHit(attacker, data, event.getVictim(), false);
 	}
-
-	@SubscribeEvent
 	public static void onKiAttackFire(DMZEvent.KiAttackFireEvent event) {
 		StatsData data = event.getStatsData();
 		IClassPassive passive = ClassPassives.get(data);
@@ -94,8 +82,6 @@ public class PassiveEventHandler {
 		event.setCooldownTicks((int) Math.max(1, Math.round(event.getCooldownTicks() * mult)));
 		if (event.getPlayer() instanceof ServerPlayer player) passive.onKiAttackFired(player, data, event.getKiAttack());
 	}
-
-	@SubscribeEvent
 	public static void onStrikeCast(DMZEvent.StrikeAttackCastEvent event) {
 		StatsData data = event.getStatsData();
 		if (data == null) return;

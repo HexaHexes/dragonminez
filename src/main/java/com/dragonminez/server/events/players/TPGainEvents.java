@@ -52,7 +52,6 @@ public class TPGainEvents {
 
 	private static final ThreadLocal<Boolean> IS_SHARING_TP = ThreadLocal.withInitial(() -> false);
 
-	@SubscribeEvent(priority = EventPriority.HIGH)
 	public static void onTPGain(DMZEvent.TPGainEvent event) {
 		if (!(event.getPlayer() instanceof ServerPlayer player)) return;
 		int baseTP = event.getTpGain();

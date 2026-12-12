@@ -1,25 +1,46 @@
 package com.dragonminez.common.racial.impl;
 
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.config.GeneralServerConfig;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.init.MainDamageTypes;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.init.MainEntities;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.init.MainSounds;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.init.entities.ki.AbstractKiProjectile;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.init.entities.ki.KiBarrierEntity;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.NetworkHandler;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.network.S2C.StatsSyncS2C;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.racial.RacialContext;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.racial.RacialData;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.StatsData;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.StatsProvider;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.character.Cooldowns;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.stats.extras.ActionMode;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.server.events.players.KiSurgeService;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.network.chat.Component;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.server.level.ServerPlayer;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.sounds.SoundSource;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.damagesource.DamageSource;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.entity.Entity;
+import com.dragonminez.common.events.DMZBus;
 import net.minecraft.world.entity.player.Player;
 
 public final class AndroidBarrier {
@@ -90,7 +111,7 @@ public final class AndroidBarrier {
 		ServerPlayer player = ctx.player();
 		StatsData data = ctx.data();
 		GeneralServerConfig.HumanRacialConfig config = ctx.config().getHuman();
-		net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(
+		DMZBus.post(
 				new com.dragonminez.common.events.DMZEvent.BarrierAbsorbEvent(player, player, attacker, (float) rawDamage));
 
 		float maxEnergy = data.getMaxEnergy();

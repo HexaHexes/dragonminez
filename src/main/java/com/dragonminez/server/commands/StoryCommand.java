@@ -1,6 +1,7 @@
 package com.dragonminez.server.commands;
 
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.init.MainEntities;
 import com.dragonminez.common.init.entities.questnpc.QuestNPCEntity;
@@ -923,7 +924,7 @@ public class StoryCommand {
 		Saga saga = resolved != null ? resolved.saga() : null;
 		DMZEvent.QuestCompletedEvent completeEvent = new DMZEvent.QuestCompletedEvent(
 				player, questKey, saga, quest, PartyManager.getAllPartyMembers(player));
-		if (MinecraftForge.EVENT_BUS.post(completeEvent)) return;
+		if (DMZBus.post(completeEvent)) return;
 
 		pqd.completeQuest(questKey);
 		if (questKey.equals(pqd.getTrackedQuestId())) {
@@ -939,7 +940,7 @@ public class StoryCommand {
 				player, questKey, resolved != null ? resolved.saga() : null,
 				quest, PartyManager.getAllPartyMembers(player),
 				DMZEvent.QuestFailEvent.FailureReason.FORCED_RESET);
-		return !MinecraftForge.EVENT_BUS.post(failEvent);
+		return !DMZBus.post(failEvent);
 	}
 
 	/** Posts a fail event as part of a full data reset; returns true when the quest entry can be wiped. */
@@ -950,7 +951,7 @@ public class StoryCommand {
 				player, questKey, resolved != null ? resolved.saga() : null,
 				quest, PartyManager.getAllPartyMembers(player),
 				DMZEvent.QuestFailEvent.FailureReason.FORCED_RESET);
-		return !MinecraftForge.EVENT_BUS.post(failEvent);
+		return !DMZBus.post(failEvent);
 	}
 
 	private static Set<String> collectKnownQuestKeys(PlayerQuestData pqd) {
