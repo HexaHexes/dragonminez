@@ -17,41 +17,76 @@ import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.world.dimension.OtherworldTournamentGrounds;
 import com.dragonminez.server.world.raid.RaidFeedback;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Vec3i;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.Tag;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import com.dragonminez.server.world.structure.helper.StructureFrame;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
@@ -140,7 +175,7 @@ public final class Tournament {
 			if (tags == null) return "";
 			tags.getTag(TagKey.create(Registries.ENTITY_TYPE, tagId)).forEach(type -> {
 				if (type.is(MainTags.EntityTypes.NON_FIGHTERS)) return;
-				ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(type);
+				ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(type);
 				if (key != null) members.add(key.toString());
 			});
 			if (members.isEmpty()) {
@@ -1415,7 +1450,7 @@ public final class Tournament {
 			}
 
 			ResourceLocation wanted = ResourceLocation.tryParse(entityId);
-			ResourceLocation actual = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
+			ResourceLocation actual = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
 			if (wanted == null || !wanted.equals(actual)) {
 				mob.discard();
 				run.setStandingOpponent(null);
@@ -2139,7 +2174,7 @@ public final class Tournament {
 			ResourceLocation id = ResourceLocation.tryParse(entityId);
 			if (id == null) return null;
 
-			EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(id);
+			EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(id);
 			if (type == null) {
 				LogUtil.warn(Env.SERVER, "Tournament fighter '{}' is not a registered entity", entityId);
 				return null;
@@ -2297,7 +2332,7 @@ public final class Tournament {
 			if (slot == null || slot.isEmpty() || Bracket.isPlayerSlot(slot)) return Component.empty();
 
 			ResourceLocation location = ResourceLocation.tryParse(slot);
-			EntityType<?> type = location != null ? ForgeRegistries.ENTITY_TYPES.getValue(location) : null;
+			EntityType<?> type = location != null ? BuiltInRegistries.ENTITY_TYPE.get(location) : null;
 			return type != null ? type.getDescription().copy() : Component.literal(slot);
 		}
 

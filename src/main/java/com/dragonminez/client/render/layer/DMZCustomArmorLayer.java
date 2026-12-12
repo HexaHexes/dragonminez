@@ -15,15 +15,25 @@ import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ArmorItem;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.DyeableArmorItem;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.ForgeHooksClient;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -174,7 +184,7 @@ public class DMZCustomArmorLayer<T extends AbstractClientPlayer & GeoAnimatable>
 
         String logicKey = character.getRenderLogicKey();
 
-        ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(stack.getItem());
         boolean isVanilla = itemKey != null && "minecraft".equals(itemKey.getNamespace());
         boolean isDbzArmor = stack.getItem() instanceof DbzArmorTextured;
         boolean isPothala = stack.getDescriptionId().contains("pothala");
@@ -353,7 +363,7 @@ public class DMZCustomArmorLayer<T extends AbstractClientPlayer & GeoAnimatable>
             domain = split[0];
             materialName = split[1];
         } else {
-            ResourceLocation itemRegistryName = ForgeRegistries.ITEMS.getKey(item);
+            ResourceLocation itemRegistryName = BuiltInRegistries.ITEM.getKey(item);
             if (itemRegistryName != null) domain = itemRegistryName.getNamespace();
         }
         String typeSuffix = (type == null || type.isEmpty()) ? "" : "_" + type;

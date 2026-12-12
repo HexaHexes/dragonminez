@@ -15,10 +15,15 @@ import com.dragonminez.common.stats.extras.ActionMode;
 import com.dragonminez.server.events.players.IStatusEffectHandler;
 import com.dragonminez.server.util.TriggerFormMarker;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -364,7 +369,7 @@ public class TransformStatusHandler implements IStatusEffectHandler {
         if (location == null) {
             return null;
         }
-        return ForgeRegistries.MOB_EFFECTS.getValue(location);
+        return BuiltInRegistries.MOB_EFFECT.get(location);
     }
 
     private static String normalizeEffectId(String effectId) {
@@ -381,7 +386,7 @@ public class TransformStatusHandler implements IStatusEffectHandler {
     }
 
     private static String getEffectId(MobEffect effect) {
-        ResourceLocation key = ForgeRegistries.MOB_EFFECTS.getKey(effect);
+        ResourceLocation key = BuiltInRegistries.MOB_EFFECT.getKey(effect);
         return key != null ? key.toString() : "unknown";
     }
 

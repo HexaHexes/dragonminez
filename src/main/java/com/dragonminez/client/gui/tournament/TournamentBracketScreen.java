@@ -15,19 +15,33 @@ import com.dragonminez.server.world.tournament.Tournament;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -981,7 +995,7 @@ public class TournamentBracketScreen extends ScaledScreen {
 		ResourceLocation location = ResourceLocation.tryParse(id);
 		Minecraft mc = Minecraft.getInstance();
 		if (location != null && mc.level != null) {
-			EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(location);
+			EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(location);
 			if (type != null) {
 				Entity entity = type.create(mc.level);
 				if (entity instanceof LivingEntity living) created = living;
@@ -1122,7 +1136,7 @@ public class TournamentBracketScreen extends ScaledScreen {
 
 		ResourceLocation location = ResourceLocation.tryParse(id);
 		if (location == null) return txt(id);
-		EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(location);
+		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(location);
 		return type != null ? tr(type.getDescriptionId()) : txt(id);
 	}
 

@@ -4,23 +4,41 @@ import com.dragonminez.common.init.block.entity.EnergyCableBlockEntity;
 import com.dragonminez.common.init.MainBlockEntities;
 import java.util.EnumMap;
 import java.util.Map;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -112,7 +130,7 @@ public class EnergyCableBlock extends BaseEntityBlock {
 		}
 
 		if (be != null) {
-			var key = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+			var key = BuiltInRegistries.BLOCK.getKey(state.getBlock());
 			if (key != null && key.getNamespace().equals(com.dragonminez.Reference.MOD_ID)) {
 				return be.getCapability(ForgeCapabilities.ENERGY, side).isPresent();
 			}

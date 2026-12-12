@@ -5,12 +5,19 @@ import com.dragonminez.client.gui.tooltip.dynamic.*;
 import com.dragonminez.common.combat.logic.weapon.WeaponRegistry;
 import com.dragonminez.common.combat.weapon.WeaponAttributesHelper;
 import com.dragonminez.common.combat.weapon.WeaponAttributes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Items;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
@@ -110,7 +117,7 @@ public class GlobalTooltipEnhancer {
 	}
 
 	private static int findAdvancedTooltipStart(List<Component> lines, ItemStack stack) {
-		String registryName = ForgeRegistries.ITEMS.getKey(stack.getItem()).toString();
+		String registryName = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
 
 		for (int i = 0; i < lines.size(); i++) {
 			Component line = lines.get(i);

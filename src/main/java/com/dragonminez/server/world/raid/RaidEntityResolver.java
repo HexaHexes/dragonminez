@@ -3,10 +3,15 @@ package com.dragonminez.server.world.raid;
 import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
 import net.minecraftforge.registries.tags.ITagManager;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -30,7 +35,7 @@ public final class RaidEntityResolver {
 
 		if (!entityId.startsWith("#")) {
 			ResourceLocation location = ResourceLocation.tryParse(entityId);
-			return location != null && location.equals(ForgeRegistries.ENTITY_TYPES.getKey(type));
+			return location != null && location.equals(BuiltInRegistries.ENTITY_TYPE.getKey(type));
 		}
 
 		ResourceLocation tagLocation = ResourceLocation.tryParse(entityId.substring(1));
@@ -47,7 +52,7 @@ public final class RaidEntityResolver {
 			return null;
 		}
 
-		EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(location);
+		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(location);
 		if (type == null) {
 			LogUtil.warn(Env.SERVER, "Raid wave points at unknown entity '{}'; skipping it", entityId);
 		}

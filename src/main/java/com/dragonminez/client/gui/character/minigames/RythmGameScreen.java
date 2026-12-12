@@ -21,17 +21,29 @@ import com.dragonminez.common.training.RhythmChart;
 import com.dragonminez.common.training.RhythmLogic;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.RecordItem;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.lwjgl.glfw.GLFW;
@@ -166,7 +178,7 @@ public class RythmGameScreen extends BaseMinigameScreen {
 			for (ItemStack stack : mc.player.getInventory().offhand) addDisc(discs, stack.getItem(), learned);
 			for (String key : learned) {
 				ResourceLocation id = ResourceLocation.tryParse(key);
-				if (id != null) addDisc(discs, ForgeRegistries.ITEMS.getValue(id), learned);
+				if (id != null) addDisc(discs, BuiltInRegistries.ITEM.get(id), learned);
 			}
 		} else if (!requireDisc) {
 			for (Item item : ForgeRegistries.ITEMS) addDisc(discs, item, learned);
@@ -182,7 +194,7 @@ public class RythmGameScreen extends BaseMinigameScreen {
 
 	private void addDisc(Map<String, Track> discs, Item item, Set<String> learned) {
 		if (!(item instanceof RecordItem record)) return;
-		ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
+		ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
 		if (id == null || discs.containsKey(id.toString())) return;
 		String key = id.toString();
 		boolean isLearned = learned.contains(key);
@@ -309,7 +321,7 @@ public class RythmGameScreen extends BaseMinigameScreen {
 			return song == null ? null : ResourceLocation.tryParse(song.sound());
 		}
 		ResourceLocation id = ResourceLocation.tryParse(track.key());
-		Item item = id == null ? null : ForgeRegistries.ITEMS.getValue(id);
+		Item item = id == null ? null : BuiltInRegistries.ITEM.get(id);
 		return item instanceof RecordItem record ? record.getSound().getLocation() : null;
 	}
 

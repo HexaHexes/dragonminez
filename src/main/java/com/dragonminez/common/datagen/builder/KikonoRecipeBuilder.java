@@ -2,10 +2,15 @@ package com.dragonminez.common.datagen.builder;
 
 import com.dragonminez.common.init.MainRecipes;
 import com.google.gson.JsonObject;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
@@ -74,11 +79,11 @@ public class KikonoRecipeBuilder {
 		@Override
 		public void serializeRecipeData(JsonObject json) {
 			JsonObject patObj = new JsonObject();
-			patObj.addProperty("item", ForgeRegistries.ITEMS.getKey(builder.pattern.asItem()).toString());
+			patObj.addProperty("item", BuiltInRegistries.ITEM.getKey(builder.pattern.asItem()).toString());
 			json.add("pattern", patObj);
 
 			JsonObject tempObj = new JsonObject();
-			tempObj.addProperty("item", ForgeRegistries.ITEMS.getKey(builder.template.asItem()).toString());
+			tempObj.addProperty("item", BuiltInRegistries.ITEM.getKey(builder.template.asItem()).toString());
 			json.add("template", tempObj);
 
 			for(int i=0; i<9; i++) {
@@ -86,14 +91,14 @@ public class KikonoRecipeBuilder {
 					ItemLike inputItem = builder.inputs.get(i);
 					if (inputItem.asItem() != net.minecraft.world.item.Items.AIR) {
 						JsonObject inObj = new JsonObject();
-						inObj.addProperty("item", ForgeRegistries.ITEMS.getKey(inputItem.asItem()).toString());
+						inObj.addProperty("item", BuiltInRegistries.ITEM.getKey(inputItem.asItem()).toString());
 						json.add("slot_" + (i + 1), inObj);
 					}
 				}
 			}
 
 			JsonObject out = new JsonObject();
-			out.addProperty("item", ForgeRegistries.ITEMS.getKey(builder.result).toString());
+			out.addProperty("item", BuiltInRegistries.ITEM.getKey(builder.result).toString());
 			if(builder.count > 1) out.addProperty("count", builder.count);
 			json.add("output", out);
 

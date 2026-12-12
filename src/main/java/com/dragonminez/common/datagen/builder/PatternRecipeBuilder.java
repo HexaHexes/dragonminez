@@ -4,12 +4,19 @@ import com.dragonminez.common.init.MainRecipes;
 import com.dragonminez.server.recipes.PatternRecipe;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
@@ -110,7 +117,7 @@ public class PatternRecipeBuilder {
 			json.add("key", keyObj);
 
 			JsonObject out = new JsonObject();
-			out.addProperty("item", ForgeRegistries.ITEMS.getKey(builder.result).toString());
+			out.addProperty("item", BuiltInRegistries.ITEM.getKey(builder.result).toString());
 			if (builder.count > 1) out.addProperty("count", builder.count);
 			json.add("result", out);
 		}

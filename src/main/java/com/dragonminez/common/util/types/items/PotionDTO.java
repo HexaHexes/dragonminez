@@ -8,11 +8,17 @@ import com.google.gson.annotations.JsonAdapter;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -77,7 +83,7 @@ public class PotionDTO extends GenericItemDTO {
 
 	protected void applyPotionData(ItemStack itemStack) {
 		if (this.potion != null) {
-			Potion resolved = ForgeRegistries.POTIONS.getValue(this.potion);
+			Potion resolved = BuiltInRegistries.POTION.get(this.potion);
 			if (resolved == null) {
 				LogUtil.warn(Env.COMMON, "Unknown potion '{}' on item '{}', skipping.", this.potion, this.itemId);
 			} else {
@@ -101,7 +107,7 @@ public class PotionDTO extends GenericItemDTO {
 			if (entry == null || entry.getEffect() == null) {
 				continue;
 			}
-			MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(entry.getEffect());
+			MobEffect effect = BuiltInRegistries.MOB_EFFECT.get(entry.getEffect());
 			if (effect == null) {
 				LogUtil.warn(Env.COMMON, "Unknown mob effect '{}' on item '{}', skipping.",
 						entry.getEffect(), this.itemId);

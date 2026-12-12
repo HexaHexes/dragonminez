@@ -2,10 +2,15 @@ package com.dragonminez.common.quest.objectives;
 
 import com.dragonminez.common.quest.QuestObjective;
 import lombok.Getter;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -96,7 +101,7 @@ public class KillObjective extends QuestObjective {
 				TagKey<EntityType<?>> tag = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(entityId.substring(1)));
 				return type.builtInRegistryHolder().is(tag);
 			}
-			return type.equals(ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(entityId)));
+			return type.equals(BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(entityId)));
 		} catch (Exception e) {
 			return false;
 		}
@@ -120,7 +125,7 @@ public class KillObjective extends QuestObjective {
 				}
 				return members.get(ThreadLocalRandom.current().nextInt(members.size()));
 			}
-			return ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(entityId));
+			return BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(entityId));
 		} catch (Exception e) {
 			return null;
 		}

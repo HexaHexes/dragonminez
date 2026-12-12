@@ -2,7 +2,9 @@ package com.dragonminez.client.init.entities.model.sagas;
 
 import com.dragonminez.Reference;
 import com.dragonminez.common.init.entities.sagas.DBSagasEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.constant.DataTickets;
@@ -24,13 +26,13 @@ public class DBSaibamanModel<T extends DBSagasEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
-        String name = ForgeRegistries.ENTITY_TYPES.getKey(animatable.getType()).getPath();
+        String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
         return new ResourceLocation(Reference.MOD_ID, "textures/entity/sagas/" + name + ".png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        String name = ForgeRegistries.ENTITY_TYPES.getKey(animatable.getType()).getPath();
+        String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
         return new ResourceLocation(Reference.MOD_ID, "animations/entity/sagas/saga_saibaman.animation.json");
     }
 

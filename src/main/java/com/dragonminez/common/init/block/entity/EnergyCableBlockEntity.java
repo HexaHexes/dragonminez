@@ -3,11 +3,17 @@ package com.dragonminez.common.init.block.entity;
 import com.dragonminez.common.init.MainBlockEntities;
 import com.dragonminez.Reference;
 import com.dragonminez.server.energy.StarEnergyStorage;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -77,7 +83,7 @@ public class EnergyCableBlockEntity extends BlockEntity implements GeoBlockEntit
 	}
 
 	private boolean isDMZBlock(Block block) {
-		var key = ForgeRegistries.BLOCKS.getKey(block);
+		var key = BuiltInRegistries.BLOCK.getKey(block);
 		return key != null && key.getNamespace().equals(Reference.MOD_ID);
 	}
 

@@ -3,9 +3,12 @@ package com.dragonminez.client.init.entities.model;
 
 import com.dragonminez.Reference;
 import com.dragonminez.common.init.entities.MastersEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.constant.DataTickets;
@@ -29,7 +32,7 @@ public class MasterGlobalModel<T extends MastersEntity> extends GeoModel<T> {
     );
 
     private static String assetName(MastersEntity animatable) {
-        String name = ForgeRegistries.ENTITY_TYPES.getKey(animatable.getType()).getPath();
+        String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
         return ASSET_ALIASES.getOrDefault(name, name);
     }
 

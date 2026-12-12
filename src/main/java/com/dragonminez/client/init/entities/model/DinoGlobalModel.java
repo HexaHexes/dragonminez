@@ -2,7 +2,9 @@ package com.dragonminez.client.init.entities.model;
 
 import com.dragonminez.Reference;
 import com.dragonminez.common.init.entities.animal.DinoGlobalEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.constant.DataTickets;
@@ -15,19 +17,19 @@ public class DinoGlobalModel<T extends DinoGlobalEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        String name = ForgeRegistries.ENTITY_TYPES.getKey(animatable.getType()).getPath();
+        String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
         return new ResourceLocation(Reference.MOD_ID, "geo/entity/animal/" + name + ".geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
-        String name = ForgeRegistries.ENTITY_TYPES.getKey(animatable.getType()).getPath();
+        String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
         return new ResourceLocation(Reference.MOD_ID, "textures/entity/animal/" + name + ".png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        String name = ForgeRegistries.ENTITY_TYPES.getKey(animatable.getType()).getPath();
+        String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
         return new ResourceLocation(Reference.MOD_ID, "animations/entity/animal/" + name + ".animation.json");
     }
 

@@ -5,7 +5,9 @@ import com.dragonminez.Reference;
 import com.dragonminez.common.dragonball.DragonAssetDefinition;
 import com.dragonminez.common.dragonball.DragonDefinition;
 import com.dragonminez.common.init.entities.dragon.DragonWishEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.constant.DataTickets;
@@ -20,7 +22,7 @@ public class DragonDBModel<T extends DragonWishEntity> extends GeoModel<T> {
 	public ResourceLocation getModelResource(T animatable) {
 		DragonAssetDefinition assets = resolveAssets(animatable);
 		if (assets != null && assets.getModelPath().isPresent()) return new ResourceLocation(assets.getModelPath().get());
-		String name = ForgeRegistries.ENTITY_TYPES.getKey(animatable.getType()).getPath();
+		String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
 		return new ResourceLocation(Reference.MOD_ID, "geo/entity/dragon/" + name + ".geo.json");
 	}
 
@@ -28,7 +30,7 @@ public class DragonDBModel<T extends DragonWishEntity> extends GeoModel<T> {
 	public ResourceLocation getTextureResource(T animatable) {
 		DragonAssetDefinition assets = resolveAssets(animatable);
 		if (assets != null && assets.getTexturePath().isPresent()) return new ResourceLocation(assets.getTexturePath().get());
-		String name = ForgeRegistries.ENTITY_TYPES.getKey(animatable.getType()).getPath();
+		String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
 		return new ResourceLocation(Reference.MOD_ID, "textures/entity/dragon/" + name + ".png");
 	}
 
@@ -36,7 +38,7 @@ public class DragonDBModel<T extends DragonWishEntity> extends GeoModel<T> {
 	public ResourceLocation getAnimationResource(T animatable) {
 		DragonAssetDefinition assets = resolveAssets(animatable);
 		if (assets != null && assets.getAnimationPath().isPresent()) return new ResourceLocation(assets.getAnimationPath().get());
-		String name = ForgeRegistries.ENTITY_TYPES.getKey(animatable.getType()).getPath();
+		String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
 		return new ResourceLocation(Reference.MOD_ID, "animations/entity/dragon/" + name + ".animation.json");
 	}
 

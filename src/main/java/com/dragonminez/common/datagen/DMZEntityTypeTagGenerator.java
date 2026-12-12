@@ -3,11 +3,17 @@ package com.dragonminez.common.datagen;
 import com.dragonminez.Reference;
 import com.dragonminez.common.init.MainEntities;
 import com.dragonminez.common.init.MainTags;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.common.data.ExistingFileHelper;
@@ -81,7 +87,7 @@ public class DMZEntityTypeTagGenerator extends EntityTypeTagsProvider {
 	private void npc(TagKey<EntityType<?>> tag, String... names) {
 		IntrinsicTagAppender<EntityType<?>> appender = this.tag(tag);
 		for (String name : names) {
-			EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(Reference.MOD_ID, name));
+			EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(Reference.MOD_ID, name));
 			if (type == null) throw new IllegalStateException("Unknown entity for tag " + tag.location() + ": " + name);
 			appender.add(type);
 		}

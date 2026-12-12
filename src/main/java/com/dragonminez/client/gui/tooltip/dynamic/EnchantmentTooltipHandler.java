@@ -1,9 +1,14 @@
 package com.dragonminez.client.gui.tooltip.dynamic;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Style;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -25,7 +30,7 @@ public class EnchantmentTooltipHandler {
 	}
 
 	private static Component getDescription(Enchantment enchantment, int level) {
-		var id = ForgeRegistries.ENCHANTMENTS.getKey(enchantment);
+		var id = BuiltInRegistries.ENCHANTMENT.getKey(enchantment);
 		if (id == null) return null;
 
 		String baseKey = "enchantment." + id.getNamespace() + "." + id.getPath() + ".";

@@ -6,9 +6,13 @@ import com.google.gson.JsonSyntaxException;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -103,7 +107,7 @@ public class EnchantedItemDTO extends GenericItemDTO {
 		if (id == null) {
 			return null;
 		}
-		Enchantment enchantment = ForgeRegistries.ENCHANTMENTS.getValue(id);
+		Enchantment enchantment = BuiltInRegistries.ENCHANTMENT.get(id);
 		if (enchantment == null) {
 			LogUtil.warn(Env.COMMON, "Unknown enchantment '{}' on item '{}', skipping.", id, this.itemId);
 		}

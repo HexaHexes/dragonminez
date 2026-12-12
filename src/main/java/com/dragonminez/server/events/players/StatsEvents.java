@@ -44,21 +44,37 @@ import com.dragonminez.server.util.GravityLogic;
 import com.dragonminez.server.util.MutantManager;
 import com.dragonminez.server.util.PotionEffectHelper;
 import com.dragonminez.server.util.TriggerFormMarker;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.*;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityEvent;
@@ -443,7 +459,7 @@ public class StatsEvents {
 
 	private static boolean isMasteryBlacklisted(Entity entity) {
 		if (entity == null) return false;
-		ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+		ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
 		if (key == null) return false;
 		return ConfigManager.getCombatConfig().getMasteryBlacklistEntities().contains(key.toString());
 	}
@@ -521,7 +537,7 @@ public class StatsEvents {
 
 		Player player = event.getEntity();
 		ItemStack stack = event.getItemStack();
-		ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(stack.getItem());
+		ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(stack.getItem());
 		if (itemKey == null) return;
 		String itemId = itemKey.toString();
 		String namespace = itemKey.getNamespace();
@@ -541,7 +557,7 @@ public class StatsEvents {
 		if (event.getEntity().level().isClientSide || !(event.getEntity() instanceof ServerPlayer player)) return;
 
 		ItemStack stack = event.getItem();
-		ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(stack.getItem());
+		ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(stack.getItem());
 		if (itemKey == null) return;
 		String itemId = itemKey.toString();
 		String namespace = itemKey.getNamespace();
@@ -642,7 +658,7 @@ public class StatsEvents {
 		if (event.getEntity().level().isClientSide || !(event.getEntity() instanceof ServerPlayer player)) return;
 
 		ItemStack stack = event.getItem();
-		ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(stack.getItem());
+		ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(stack.getItem());
 		if (itemKey == null) return;
 		String itemId = itemKey.toString();
 

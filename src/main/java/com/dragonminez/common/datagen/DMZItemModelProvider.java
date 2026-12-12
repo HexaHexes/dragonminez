@@ -9,14 +9,19 @@ import com.dragonminez.common.dragonball.DragonBallSetAssetDefinition;
 import com.dragonminez.common.init.MainBlocks;
 import com.dragonminez.common.init.MainItems;
 import com.dragonminez.common.init.registry.ModHolder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import com.dragonminez.common.init.registry.ModHolder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import com.dragonminez.common.init.registry.ModHolder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ArmorItem;
 import com.dragonminez.common.init.registry.ModHolder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import com.dragonminez.common.init.registry.ModHolder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
@@ -521,26 +526,26 @@ public class DMZItemModelProvider extends ItemModelProvider {
 				new ResourceLocation(Reference.MOD_ID, "item/" + item.getId().getPath()));
 	}
 	public void simpleBlockItem(ModHolder<Block> block) {
-		this.withExistingParent(Reference.MOD_ID + ":" + ForgeRegistries.BLOCKS.getKey(block.get()).getPath(),
-				modLoc("block/" + ForgeRegistries.BLOCKS.getKey(block.get()).getPath()));
+		this.withExistingParent(Reference.MOD_ID + ":" + BuiltInRegistries.BLOCK.getKey(block.get()).getPath(),
+				modLoc("block/" + BuiltInRegistries.BLOCK.getKey(block.get()).getPath()));
 	}
 	public void trapdoorItem(ModHolder<Block> block) {
-		this.withExistingParent(ForgeRegistries.BLOCKS.getKey(block.get()).getPath(),
-				modLoc("block/" + ForgeRegistries.BLOCKS.getKey(block.get()).getPath() + "_bottom"));
+		this.withExistingParent(BuiltInRegistries.BLOCK.getKey(block.get()).getPath(),
+				modLoc("block/" + BuiltInRegistries.BLOCK.getKey(block.get()).getPath() + "_bottom"));
 	}
 
 	public void fenceItem(ModHolder<Block> block, ModHolder<Block> baseBlock) {
-		this.withExistingParent(ForgeRegistries.BLOCKS.getKey(block.get()).getPath(), mcLoc("block/fence_inventory"))
-				.texture("texture",  new ResourceLocation(Reference.MOD_ID, "block/" + ForgeRegistries.BLOCKS.getKey(baseBlock.get()).getPath()));
+		this.withExistingParent(BuiltInRegistries.BLOCK.getKey(block.get()).getPath(), mcLoc("block/fence_inventory"))
+				.texture("texture",  new ResourceLocation(Reference.MOD_ID, "block/" + BuiltInRegistries.BLOCK.getKey(baseBlock.get()).getPath()));
 	}
 
 	public void buttonItem(ModHolder<Block> block, ModHolder<Block> baseBlock) {
-		this.withExistingParent(ForgeRegistries.BLOCKS.getKey(block.get()).getPath(), mcLoc("block/button_inventory"))
-				.texture("texture",  new ResourceLocation(Reference.MOD_ID, "block/" + ForgeRegistries.BLOCKS.getKey(baseBlock.get()).getPath()));
+		this.withExistingParent(BuiltInRegistries.BLOCK.getKey(block.get()).getPath(), mcLoc("block/button_inventory"))
+				.texture("texture",  new ResourceLocation(Reference.MOD_ID, "block/" + BuiltInRegistries.BLOCK.getKey(baseBlock.get()).getPath()));
 	}
 	public void wallItem(ModHolder<Block> block, ModHolder<Block> baseBlock) {
-		this.withExistingParent(ForgeRegistries.BLOCKS.getKey(block.get()).getPath(), mcLoc("block/wall_inventory"))
-				.texture("wall",  new ResourceLocation(Reference.MOD_ID, "block/" + ForgeRegistries.BLOCKS.getKey(baseBlock.get()).getPath()));
+		this.withExistingParent(BuiltInRegistries.BLOCK.getKey(block.get()).getPath(), mcLoc("block/wall_inventory"))
+				.texture("wall",  new ResourceLocation(Reference.MOD_ID, "block/" + BuiltInRegistries.BLOCK.getKey(baseBlock.get()).getPath()));
 	}
 	private void saplingItem(ModHolder<Block> item) {
 		withExistingParent(item.getId().getPath(),
