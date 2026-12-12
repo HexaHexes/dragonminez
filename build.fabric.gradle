@@ -78,7 +78,7 @@ sourceSets.main {
     // The exclusions lift subsystem by subsystem as the ports land.
     java {
         exclude 'com/dragonminez/client/**'
-        exclude 'com/dragonminez/server/**'
+      exclude 'com/dragonminez/server/**'
         exclude 'com/dragonminez/common/events/**'
         exclude 'com/dragonminez/common/compat/**'
         exclude 'com/dragonminez/common/datagen/**'
