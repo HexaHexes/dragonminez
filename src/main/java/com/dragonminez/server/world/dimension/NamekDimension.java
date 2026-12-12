@@ -1,6 +1,7 @@
 package com.dragonminez.server.world.dimension;
 
 import com.dragonminez.Reference;
+import com.dragonminez.common.world.ModDimensions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.resources.ResourceKey;
@@ -13,7 +14,7 @@ import net.minecraft.world.level.dimension.DimensionType;
 import java.util.OptionalLong;
 
 public class NamekDimension {
-	public static final ResourceKey<Level> NAMEK_KEY = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(Reference.MOD_ID, "namek"));
+	public static final ResourceKey<Level> NAMEK_KEY = ModDimensions.NAMEK_KEY;
 	public static final ResourceKey<DimensionType> NAMEK_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, new ResourceLocation(Reference.MOD_ID, "namek"));
 
 	public static void bootstrap(BootstapContext<DimensionType> context) {

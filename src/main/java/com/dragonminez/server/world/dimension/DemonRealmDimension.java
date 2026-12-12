@@ -1,6 +1,7 @@
 package com.dragonminez.server.world.dimension;
 
 import com.dragonminez.Reference;
+import com.dragonminez.common.world.ModDimensions;
 import com.dragonminez.server.world.gen.DemonRealmGeneration;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.dimension.DimensionType;
 import java.util.OptionalLong;
 
 public class DemonRealmDimension {
-	public static final ResourceKey<Level> DEMON_REALM_KEY = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(Reference.MOD_ID, "demon_realm"));
+	public static final ResourceKey<Level> DEMON_REALM_KEY = ModDimensions.DEMON_REALM_KEY;
 	public static final ResourceKey<DimensionType> DEMON_REALM_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, new ResourceLocation(Reference.MOD_ID, "demon_realm"));
 
 	public static void bootstrap(BootstapContext<DimensionType> context) {

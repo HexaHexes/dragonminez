@@ -6,6 +6,7 @@ import com.dragonminez.server.events.players.TickHandler;
 import com.dragonminez.server.events.players.statuseffect.TransformStatusHandler;
 import com.dragonminez.server.util.FusionLogic;
 import com.dragonminez.server.util.PotionEffectHelper;
+import com.dragonminez.common.world.ModDimensions;
 import com.dragonminez.server.world.dimension.HTCDimension;
 import com.dragonminez.server.world.dimension.OtherworldDimension;
 import net.minecraft.core.Holder;
@@ -76,12 +77,12 @@ public class ForgeStatsServerBridge implements StatsServerBridge {
 
 	@Override
 	public ResourceKey<Level> timeChamberKey() {
-		return HTCDimension.HTC_KEY;
+		return ModDimensions.HTC_KEY;
 	}
 
 	@Override
 	public ResourceKey<Level> otherworldKey() {
-		return OtherworldDimension.OTHERWORLD_KEY;
+		return ModDimensions.OTHERWORLD_KEY;
 	}
 
 	@Override
