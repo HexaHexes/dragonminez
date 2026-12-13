@@ -27,6 +27,6 @@ public final class ModDimensions {
 	private ModDimensions() {}
 
 	private static ResourceKey<Level> levelKey(String path) {
-		return ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, path));
+		return ResourceKey.create(Registries.DIMENSION, new ResourceLocation(Reference.MOD_ID, path));
 	}
 }
