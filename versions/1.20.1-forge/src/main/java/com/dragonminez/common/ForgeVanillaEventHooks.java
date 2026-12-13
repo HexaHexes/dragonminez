@@ -22,6 +22,24 @@ public final class ForgeVanillaEventHooks {
 	public static synchronized void registerAll() {
 		VanillaEventHooks.registerDeathHandler(ForgeVanillaEventHooks::onDeath);
 		VanillaEventHooks.registerHealHandler(ForgeVanillaEventHooks::onHeal);
+		VanillaEventHooks.registerLoginHandler(ForgeVanillaEventHooks::onLogin);
+		VanillaEventHooks.registerLogoutHandler(ForgeVanillaEventHooks::onLogout);
+		VanillaEventHooks.registerRespawnHandler(ForgeVanillaEventHooks::onRespawn);
+	}
+
+	private static void onLogin(Player player) {
+		com.dragonminez.server.events.players.TickHandler.onPlayerLogin(
+				new net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent(player));
+	}
+
+	private static void onLogout(Player player) {
+		com.dragonminez.server.events.players.TickHandler.onPlayerLogout(
+				new net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent(player));
+	}
+
+	private static void onRespawn(Player player) {
+		com.dragonminez.server.events.players.TickHandler.onPlayerRespawn(
+				new net.minecraftforge.event.entity.player.PlayerEvent.PlayerRespawnEvent(player, false));
 	}
 
 	private static boolean onDeath(LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {
