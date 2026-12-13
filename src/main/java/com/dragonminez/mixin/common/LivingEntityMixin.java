@@ -121,4 +121,18 @@ public abstract class LivingEntityMixin implements IBattlePower, IHealthFixable,
 	public double dragonminez$takeKnockback_HEAD_changeStrength(double knockbackStrength) {
 		return knockbackStrength * customKnockbackMultiplier;
 	}
+
+	@Inject(method = "die(Lnet/minecraft/world/damagesource/DamageSource;)V", at = @At("HEAD"), cancellable = true)
+	public void dragonminez$onDie(net.minecraft.world.damagesource.DamageSource source, CallbackInfo ci) {
+		if (com.dragonminez.common.events.VanillaEventHooks.fireDeath((LivingEntity) (Object) this, source)) {
+			ci.cancel();
+		}
+	}
+
+	@Inject(method = "heal(F)V", at = @At("HEAD"), cancellable = true)
+	public void dragonminez$onHeal(float amount, CallbackInfo ci) {
+		if (com.dragonminez.common.events.VanillaEventHooks.fireHeal((LivingEntity) (Object) this)) {
+			ci.cancel();
+		}
+	}
 }

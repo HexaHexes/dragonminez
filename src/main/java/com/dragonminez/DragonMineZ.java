@@ -4,6 +4,7 @@ import com.dragonminez.client.DMZClient;
 import com.dragonminez.common.DMZCommon;
 import com.dragonminez.server.DMZServer;
 import com.dragonminez.common.ForgeDMZBusListeners;
+import com.dragonminez.common.ForgeVanillaEventHooks;
 import com.dragonminez.server.world.feature.DemonRealmFeatures;
 import com.dragonminez.server.world.feature.OtherworldFeatures;
 import com.dragonminez.server.world.feature.OverworldFeatures;
@@ -30,6 +31,7 @@ public class DragonMineZ {
 		DMZCommon.init();
 
 		ForgeDMZBusListeners.registerAll();
+		ForgeVanillaEventHooks.registerAll();
 
 		// Worldgen registrar classes are not part of the common init chain; their entries
 		// must be present before the registry events fire, and datagen/biome bootstrap

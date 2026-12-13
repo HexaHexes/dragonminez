@@ -11,8 +11,6 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -21,24 +19,6 @@ import net.minecraftforge.fml.common.Mod;
 public final class BabaReviveEvents {
 
 	private BabaReviveEvents() {
-	}
-
-	@SubscribeEvent(priority = EventPriority.HIGHEST)
-	public static void onPlayerDeath(LivingDeathEvent event) {
-		if (!(event.getEntity() instanceof ServerPlayer player) || player.level().isClientSide) return;
-		if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
-		StatsData stats = StatsProvider.get(player).orElse(null);
-		if (stats == null || !BabaReviveService.tryKnockOut(player, stats, event.getSource())) return;
-		event.setCanceled(true);
-		player.setHealth(1.0F);
-	}
-
-	@SubscribeEvent(priority = EventPriority.HIGHEST)
-	public static void onHeal(LivingHealEvent event) {
-		if (!(event.getEntity() instanceof Player player) || player.level().isClientSide) return;
-		StatsProvider.get(player).ifPresent(data -> {
-			if (BabaReviveService.isHealingBlocked(data)) event.setCanceled(true);
-		});
 	}
 
 	public static void onHealthRegen(DMZEvent.HealthRegenEvent event) {
