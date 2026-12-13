@@ -35,6 +35,16 @@ tasks.withType(AbstractArchiveTask).configureEach {
     reproducibleFileOrder = true
 }
 
+// The test sources reference the excluded main classes - skipped for now
+// (the tests run on the forge node; the fabric tests restore with the port)
+compileTestJava {
+    enabled = false
+}
+
+test {
+    enabled = false
+}
+
 loom {
 
     // Widen what Forge's patch makes public in its own distribution
