@@ -659,7 +659,7 @@ public class TickHandler {
 
 	@SubscribeEvent
 	public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-		playerLogout(event.getEntity());
+		PlayerLifecycleService.playerLogout(event.getEntity());
 	}
 
 	/** The logout logic, loader-neutral (called from the node's connection wiring). */
@@ -690,7 +690,7 @@ public class TickHandler {
 
 	@SubscribeEvent
 	public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
-		playerRespawn(event.getEntity());
+		PlayerLifecycleService.playerRespawn(event.getEntity());
 	}
 
 	/** The respawn logic, loader-neutral (called from the node's respawn wiring). */
