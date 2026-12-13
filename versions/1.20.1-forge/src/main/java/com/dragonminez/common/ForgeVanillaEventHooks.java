@@ -28,18 +28,17 @@ public final class ForgeVanillaEventHooks {
 	}
 
 	private static void onLogin(Player player) {
-		com.dragonminez.server.events.players.TickHandler.onPlayerLogin(
-				new net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent(player));
+		if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+			com.dragonminez.server.events.players.TickHandler.playerLogin(serverPlayer);
+		}
 	}
 
 	private static void onLogout(Player player) {
-		com.dragonminez.server.events.players.TickHandler.onPlayerLogout(
-				new net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent(player));
+		com.dragonminez.server.events.players.TickHandler.playerLogout(player);
 	}
 
 	private static void onRespawn(Player player) {
-		com.dragonminez.server.events.players.TickHandler.onPlayerRespawn(
-				new net.minecraftforge.event.entity.player.PlayerEvent.PlayerRespawnEvent(player, false));
+		com.dragonminez.server.events.players.TickHandler.playerRespawn(player);
 	}
 
 	private static boolean onDeath(LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {

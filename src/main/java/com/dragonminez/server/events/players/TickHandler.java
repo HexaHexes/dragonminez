@@ -65,8 +65,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -160,6 +163,11 @@ public class TickHandler {
 	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
 		if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
 		if (!(event.player instanceof ServerPlayer serverPlayer)) return;
+		tickPlayer(serverPlayer);
+	}
+
+	/** The per-player tick logic, loader-neutral (called from the node's tick wiring). */
+	public static void tickPlayer(ServerPlayer serverPlayer) {
 
 		MeleeWindupTracker.tick(serverPlayer);
 
@@ -623,6 +631,11 @@ public class TickHandler {
     @SubscribeEvent
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
+        playerLogin(serverPlayer);
+    }
+
+    /** The login logic, loader-neutral (called from the node's connection wiring). */
+    public static void playerLogin(ServerPlayer serverPlayer) {
 
         serverPlayer.getPersistentData().putBoolean("dmz_was_executing_ki", false);
         CHARGING_CACHE.remove(serverPlayer.getUUID());
@@ -646,8 +659,13 @@ public class TickHandler {
 
 	@SubscribeEvent
 	public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-		UUID playerId = event.getEntity().getUUID();
-		if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+		playerLogout(event.getEntity());
+	}
+
+	/** The logout logic, loader-neutral (called from the node's connection wiring). */
+	public static void playerLogout(Player player) {
+		UUID playerId = player.getUUID();
+		if (player instanceof ServerPlayer serverPlayer) {
 			serverPlayer.getPersistentData().putBoolean("dmz_was_executing_ki", false);
 			NetworkHandler.sendToTrackingEntityAndSelf(new TriggerAnimationS2C(serverPlayer.getUUID(), TriggerAnimationS2C.AnimationType.KI_ANIMATION_STOP, 0, -1, ""), serverPlayer);
 		}
@@ -664,7 +682,7 @@ public class TickHandler {
 		auraLightLevels.remove(playerId);
 		GravityLogic.clearNpcGravityCache(playerId);
 		GravityStateSync.clear(playerId);
-		if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+		if (player instanceof ServerPlayer serverPlayer) {
 			removeAuraLight(serverPlayer.serverLevel(), playerId);
 			clearHumanKiAccumulators(serverPlayer);
 		}
@@ -672,7 +690,12 @@ public class TickHandler {
 
 	@SubscribeEvent
 	public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
-		UUID playerId = event.getEntity().getUUID();
+		playerRespawn(event.getEntity());
+	}
+
+	/** The respawn logic, loader-neutral (called from the node's respawn wiring). */
+	public static void playerRespawn(Player player) {
+		UUID playerId = player.getUUID();
 		MeleeWindupTracker.clear(playerId);
 		forceKillGraceByPlayer.put(playerId, FORCED_KILL_GRACE_TICKS);
 		otherworldTpGraceByPlayer.put(playerId, OTHERWORLD_TP_GRACE_TICKS - 1);
