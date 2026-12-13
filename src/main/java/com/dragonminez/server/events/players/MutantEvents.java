@@ -1,16 +1,20 @@
 package com.dragonminez.server.events.players;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Reference;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.config.GeneralServerConfig;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.server.util.MutantManager;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.server.world.data.MutantSavedData;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.server.ServerLifecycleHooks;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class MutantEvents {
@@ -21,7 +25,7 @@ public class MutantEvents {
 	public static void onServerTick(TickEvent.ServerTickEvent event) {
 		if (event.phase != TickEvent.Phase.END) return;
 
-		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+		MinecraftServer server = ModPlatforms.getServer();
 		if (server == null) return;
 		if (server.getTickCount() % CHECK_INTERVAL_TICKS != 0) return;
 

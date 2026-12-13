@@ -1,14 +1,24 @@
 package com.dragonminez.server.events.players.combat;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Reference;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.combat.SilentDamage;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.combat.util.MultipartTargeting;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.entities.ki.AbstractKiProjectile;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.entities.ki.HellzoneGrenadeEntity;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.entities.ki.KiBlastEntity;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.entities.ki.KiLaserEntity;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.entities.ki.KillDriverEntity;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.NetworkHandler;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.TriBeamPackets;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -26,7 +36,6 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.server.ServerLifecycleHooks;
 
 import java.util.Iterator;
 import java.util.Map;
@@ -68,7 +77,7 @@ public class KiTechniqueHandler {
 	public static void onServerTick(TickEvent.ServerTickEvent event) {
 		if (event.phase != TickEvent.Phase.END) return;
 
-		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+		MinecraftServer server = ModPlatforms.getServer();
 		if (server == null) {
 			clearAll();
 			return;

@@ -1,24 +1,44 @@
 package com.dragonminez.server.events.players.combat;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Reference;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.combat.logic.player.TargetHelper;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.combat.util.MultipartTargeting;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.MainDamageTypes;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.MainEffects;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.MainSounds;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.entities.ki.GumBindEntity;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.NetworkHandler;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.S2C.AfterimageVfxS2C;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.S2C.CandyVfxS2C;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.S2C.RageScreamVfxS2C;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.S2C.StatsSyncS2C;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.S2C.TaiyokenBlindS2C;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.S2C.TriggerAnimationS2C;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.racial.RacialStatUtil;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsCapability;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsData;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsProvider;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.techniques.EvasionAttackData;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.techniques.TechniqueData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -48,7 +68,6 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.server.ServerLifecycleHooks;
 
 import java.util.HashSet;
 import java.util.Iterator;
@@ -644,7 +663,7 @@ public class EvasionAttackHandler {
 	public static void onServerTick(TickEvent.ServerTickEvent event) {
 		if (event.phase != TickEvent.Phase.END || ACTIVE.isEmpty()) return;
 
-		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+		MinecraftServer server = ModPlatforms.getServer();
 		if (server == null) return;
 
 		Iterator<Map.Entry<UUID, ActiveEvasion>> it = ACTIVE.entrySet().iterator();

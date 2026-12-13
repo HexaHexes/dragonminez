@@ -1,6 +1,8 @@
 package com.dragonminez.server.storage;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Env;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.LogUtil;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -13,7 +15,6 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
-import net.minecraftforge.server.ServerLifecycleHooks;
 
 import java.io.*;
 import java.nio.file.AtomicMoveNotSupportedException;
@@ -28,7 +29,7 @@ public class JsonStorage implements IDataStorage {
 
 	@Override
 	public void init() {
-		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+		MinecraftServer server = ModPlatforms.getServer();
 		if (server != null) {
 			this.storageDir = server.getWorldPath(LevelResource.ROOT).resolve("dragonminez").resolve("playerdata_json");
 			try {

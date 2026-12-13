@@ -1,18 +1,32 @@
 package com.dragonminez.server.events.players;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Env;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.LogUtil;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Reference;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.config.GeneralServerConfig;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.events.DMZEvent;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.MainEffects;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.MainSounds;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.entities.ki.KiBlastEntity;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.NetworkHandler;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.S2C.StatsSyncS2C;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsCapability;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsData;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsProvider;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.util.GodRitualHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -34,7 +48,6 @@ import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.server.ServerLifecycleHooks;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -169,7 +182,7 @@ public final class KiShareService {
 	@SubscribeEvent
 	public static void onServerTick(TickEvent.ServerTickEvent event) {
 		if (event.phase != TickEvent.Phase.END) return;
-		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+		MinecraftServer server = ModPlatforms.getServer();
 		if (server == null) return;
 		GeneralServerConfig.KiTransferConfig cfg = GodRitualHelper.transferConfig();
 		tickGenkiCalls(server, cfg);

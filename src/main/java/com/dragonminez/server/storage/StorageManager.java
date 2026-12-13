@@ -1,20 +1,30 @@
 package com.dragonminez.server.storage;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Env;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.LogUtil;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.config.GeneralServerConfig;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.events.DMZBus;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.events.DMZEvent;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.NetworkHandler;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.S2C.StatsSyncS2C;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsCapability;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsProvider;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.util.TransformationsHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.server.ServerLifecycleHooks;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -59,7 +69,7 @@ public class StorageManager {
 	public static void reload() {
 		LogUtil.info(Env.SERVER, "Reloading Storage Subsystem...");
 
-		var server = ServerLifecycleHooks.getCurrentServer();
+		var server = ModPlatforms.getServer();
 		if (server != null) {
 			LogUtil.info(Env.SERVER, "Saving online players before storage switch...");
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -129,7 +139,7 @@ public class StorageManager {
 		});
 
 		load.whenComplete((loadedData, ex) -> {
-			var server = ServerLifecycleHooks.getCurrentServer();
+			var server = ModPlatforms.getServer();
 			if (server == null) {
 				pendingLoads.remove(uuid, loadToken);
 				return;
@@ -171,7 +181,7 @@ public class StorageManager {
 
 	private static boolean isCurrentOnlinePlayer(ServerPlayer player) {
 		if (player.hasDisconnected()) return false;
-		var server = ServerLifecycleHooks.getCurrentServer();
+		var server = ModPlatforms.getServer();
 		return server != null && server.getPlayerList().getPlayer(player.getUUID()) == player;
 	}
 
@@ -233,7 +243,7 @@ public class StorageManager {
 	}
 
 	private static void performAutoSave() {
-		var server = ServerLifecycleHooks.getCurrentServer();
+		var server = ModPlatforms.getServer();
 		if (server == null || activeStorage == null) return;
 
 		server.execute(() -> {

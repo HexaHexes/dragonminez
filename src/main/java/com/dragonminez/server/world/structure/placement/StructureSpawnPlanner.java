@@ -1,16 +1,23 @@
 package com.dragonminez.server.world.structure.placement;
 
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Env;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.LogUtil;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.config.ConfigManager;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.server.world.data.StructurePlanSavedData;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.server.world.structure.TallJigsawStructure;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.server.world.structure.fitted.FittedTemplateStructure;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.server.world.structure.fitted.HeightSampler;
+import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.server.world.structure.fitted.SitePlan;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraftforge.server.ServerLifecycleHooks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -450,7 +457,7 @@ public final class StructureSpawnPlanner {
 		Map<Integer, ChunkPos> positions = holder.positions;
 		if (positions == null) return;
 
-		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+		MinecraftServer server = ModPlatforms.getServer();
 		if (server == null) return;
 		ServerLevel level = null;
 		for (ServerLevel candidate : server.getAllLevels()) {
@@ -570,7 +577,7 @@ public final class StructureSpawnPlanner {
 
 	private static Map<Integer, Probe> buildProbes(ChunkGeneratorStructureState state, SampleCache cache, boolean relaxed) {
 		Map<Integer, Probe> result = new HashMap<>();
-		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+		MinecraftServer server = ModPlatforms.getServer();
 		if (state == null || server == null || cache.generator == null || cache.heightAccessor == null) return result;
 		StructureTemplateManager templates = server.getStructureManager();
 		for (Holder<StructureSet> holder : state.possibleStructureSets()) {
@@ -861,7 +868,7 @@ public final class StructureSpawnPlanner {
 
 	private static ChunkGenerator resolveGeneratorFromServer(ChunkGeneratorStructureState state) {
 		if (state == null) return null;
-		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+		MinecraftServer server = ModPlatforms.getServer();
 		if (server == null) return null;
 		for (ServerLevel level : server.getAllLevels()) {
 			var chunkSource = level.getChunkSource();
