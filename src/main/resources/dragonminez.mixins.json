@@ -19,7 +19,7 @@
     "common.StructureTemplateAccessor",
     "common.StructureTemplatePaletteInvoker",
     "common.StructureTemplatePoolAccessor",
-    "common.SweepingEdgeEnchantmentMixin"
+    "common.SweepingEdgeEnchantmentMixin",
   ],
   "client": [
     "client.AbstractSoundInstanceAccessor",

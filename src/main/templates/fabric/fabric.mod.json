@@ -18,7 +18,8 @@
     ]
   },
   "mixins": [
-    "dragonminez.mixins.json"
+    "dragonminez.mixins.json",
+      "dragonminez-fabric.mixins.json"
   ],
   "accessWidener": "dragonminez.accesswidener",
   "depends": {

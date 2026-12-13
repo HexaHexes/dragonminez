@@ -1,0 +1,44 @@
+package com.dragonminez.mixin.fabric;
+
+import com.dragonminez.common.events.DamagePipelineHooks;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+
+/**
+ * The fabric node's damage-pipeline mixin (issue HexaHexes/dragonminez#111):
+ * intercepts the vanilla damage methods and calls {@link DamagePipelineHooks},
+ * providing the cancelable/modifiable damage events that fabric-api lacks.
+ *
+ * <p>This mixin is fabric-only (in the fabric node's glue tree). The forge node
+ * uses its native LivingAttackEvent/LivingHurtEvent/LivingDamageEvent.
+ */
+@Mixin(LivingEntity.class)
+public abstract class LivingEntityDamageMixin {
+
+	/**
+	 * Veto check at {@code hurt(DamageSource, float)} HEAD — the
+	 * {@code LivingAttackEvent} equivalent.
+	 */
+	@Inject(method = "hurt(Lnet/minecraft/world/damagesource/DamageSource;F)V",
+			at = @At("HEAD"), cancellable = true)
+	public void dragonminez$onHurt(DamageSource source, float amount,
+			org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		if (!DamagePipelineHooks.fireAttack((LivingEntity) (Object) this, source)) {
+			ci.cancel();
+		}
+	}
+
+	/**
+	 * Damage modification at {@code actuallyHurt} — the
+	 * {@code LivingDamageEvent} equivalent (the final damage before application).
+	 */
+	@ModifyVariable(method = "actuallyHurt(Lnet/minecraft/world/damagesource/DamageSource;F)V",
+			at = @At("HEAD"), ordinal = 1, argsOnly = true)
+	public float dragonminez$modifyActuallyHurt(float amount, DamageSource source) {
+		return DamagePipelineHooks.fireDamageModify((LivingEntity) (Object) this, source, amount);
+	}
+}
