@@ -2,31 +2,18 @@ package com.dragonminez.server.events.players;
 
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Env;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.LogUtil;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Reference;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.config.GeneralServerConfig;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.events.DMZEvent;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.MainEffects;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.MainSounds;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.entities.ki.KiBlastEntity;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.NetworkHandler;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.S2C.StatsSyncS2C;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsCapability;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsData;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.stats.StatsProvider;
-import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.util.GodRitualHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -39,7 +26,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -563,8 +549,8 @@ public final class KiShareService {
 	}
 
 	@SubscribeEvent
-	public static void onDeath(LivingDeathEvent event) {
-		if (event.getEntity() instanceof ServerPlayer player) stop(player.getServer(), player.getUUID(), null);
+	public static void onDeath(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {
+		if (entity instanceof ServerPlayer player) stop(player.getServer(), player.getUUID(), null);
 	}
 
 	@SubscribeEvent
@@ -618,3 +604,4 @@ public final class KiShareService {
 		NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 	}
 }
+

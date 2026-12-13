@@ -79,6 +79,7 @@ sourceSets.main {
     java {
         exclude 'com/dragonminez/client/**'
       exclude 'com/dragonminez/server/**'
+      exclude 'com/dragonminez/server/events/players/combat/CombatEvent.java'
       // : the LivingDeathEvent conversion needs the boolean-return pattern (event.setCanceled -> return true)
       exclude 'com/dragonminez/server/world/worldboss/WorldBossCombatEvents.java'
       // : the LivingDeathEvent conversion needs the boolean-return pattern (event.setCanceled -> return true)

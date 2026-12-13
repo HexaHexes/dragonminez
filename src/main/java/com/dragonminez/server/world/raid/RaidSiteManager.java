@@ -50,7 +50,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -139,8 +138,8 @@ public final class RaidSiteManager {
 	}
 
 	@SubscribeEvent
-	public static void onScoutDeath(LivingDeathEvent event) {
-		LivingEntity entity = event.getEntity();
+	public static void onScoutDeath(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {
+		LivingEntity entity2 = entity;
 		if (!(entity.level() instanceof ServerLevel level)) return;
 		CompoundTag data = entity.getPersistentData();
 		if (!data.contains(SITE_TAG)) return;

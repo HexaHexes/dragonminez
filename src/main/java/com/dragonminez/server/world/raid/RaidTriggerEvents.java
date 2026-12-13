@@ -23,7 +23,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -120,8 +119,8 @@ public class RaidTriggerEvents {
 	}
 
 	@SubscribeEvent
-	public static void onMarkedMobKilled(LivingDeathEvent event) {
-		LivingEntity dead = event.getEntity();
+	public static void onMarkedMobKilled(net.minecraft.world.entity.LivingEntity dead, net.minecraft.world.damagesource.DamageSource source) {
+		LivingEntity dead2 = dead;
 		if (dead.level().isClientSide()) return;
 		if (!dead.getPersistentData().contains(PENDING_RAID_TAG)) return;
 
@@ -129,7 +128,7 @@ public class RaidTriggerEvents {
 		RaidType type = RaidTypes.get(raidId);
 		if (type == null) return;
 
-		ServerPlayer killer = resolveCredit(dead, event, type);
+		ServerPlayer killer = resolveCredit(dead, source, type);
 		if (killer == null) return;
 
 		// Already counting down for something; don't stack omens.
@@ -146,8 +145,8 @@ public class RaidTriggerEvents {
 				killer.getGameProfile().getName(), raidId, type.preparationTicks());
 	}
 
-	private static ServerPlayer resolveCredit(LivingEntity dead, LivingDeathEvent event, RaidType type) {
-		if (event.getSource().getEntity() instanceof ServerPlayer direct) return direct;
+	private static ServerPlayer resolveCredit(LivingEntity dead, net.minecraft.world.damagesource.DamageSource source, RaidType type) {
+		if (source.getEntity() instanceof ServerPlayer direct) return direct;
 		if (dead.getKillCredit() instanceof ServerPlayer credited) return credited;
 
 		if (!(dead.level() instanceof ServerLevel level)) return null;
