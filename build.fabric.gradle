@@ -483,6 +483,7 @@ sourceSets.main {
       exclude 'com/dragonminez/common/stats/FusedData.java'
       exclude 'com/dragonminez/common/stats/GenericAttributes.java'
       exclude 'com/dragonminez/common/stats/StatsData.java'
+	exclude 'com/dragonminez/common/stats/DynamicGrowthHooks.java'
       exclude 'com/dragonminez/common/stats/techniques/TechniqueDispatcher.java'
 	exclude 'com/dragonminez/common/stats/techniques/PredefinedTechniques.java'
       exclude 'com/dragonminez/common/util/gson/WishTypeAdapterFactory.java'

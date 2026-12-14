@@ -4,13 +4,12 @@ import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.stats.StatsData;
-import com.dragonminez.server.dynamicgrowth.DynamicGrowthService;
+import com.dragonminez.common.stats.DynamicGrowthHooks;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.MinecraftForge;
 
 @Getter
 @Setter
@@ -228,13 +227,13 @@ public class Resources {
 
     private void awardDynamicGrowthStamina(float spent) {
         if (spent > 0 && statsData != null && player instanceof ServerPlayer serverPlayer) {
-            DynamicGrowthService.awardStaminaSpent(serverPlayer, statsData, spent);
+            DynamicGrowthHooks.awardStaminaSpent(serverPlayer, statsData, spent);
         }
     }
 
     private void awardDynamicGrowthEnergy(float spent) {
         if (spent > 0 && statsData != null && player instanceof ServerPlayer serverPlayer) {
-            DynamicGrowthService.awardEnergySpent(serverPlayer, statsData, spent);
+            DynamicGrowthHooks.awardEnergySpent(serverPlayer, statsData, spent);
         }
     }
     public void removePoise(float amount) { setCurrentPoise(currentPoise - amount); }
