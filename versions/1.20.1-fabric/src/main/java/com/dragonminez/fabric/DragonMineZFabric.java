@@ -67,13 +67,17 @@ public class DragonMineZFabric implements ModInitializer {
 	 * Runs one init step reflectively, skipping it when its class is not compiled
 	 * into this node ({@link ClassNotFoundException} / {@link LinkageError}) so the
 	 * boot survives the interim exclusions. Other failures are logged, not fatal:
-	 * the forge node is the correctness reference for the full chain.
+	 * the forge node is the correctness reference for the full chain. The cause
+	 * chain is unwrapped to the root so initializer errors report the real reason.
 	 */
 	private static void initStep(String name, String className, String methodName) {
 		try {
 			Class.forName(className).getMethod(methodName).invoke(null);
 		} catch (Throwable t) {
-			LogUtil.warn(Env.COMMON, "Init step {} unavailable on this loader: {}", name, t.toString());
+			Throwable root = t;
+			while (root.getCause() != null) root = root.getCause();
+			LogUtil.warn(Env.COMMON, "Init step {} unavailable on this loader: {} (root cause: {})",
+					name, t.toString(), root.toString());
 		}
 	}
 

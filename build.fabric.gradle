@@ -83,6 +83,25 @@ sourceSets.main.resources.srcDir generateModMetadata
 sourceSets.main {
     // Root-relative: the generated datapack is shared across nodes.
     resources.srcDir(rootProject.file('src/generated/resources'))
+    // The shared mixin config lists classes that are excluded from the fabric
+    // compile - shipping it crashes the boot at mixin PREPARE (a config entry
+    // whose class is missing is fatal). The fabric glue's config
+    // (dragonminez-fabric.mixins.json) ships instead; the shared config returns
+    // with the mixin package port.
+    resources {
+        exclude 'dragonminez.mixins.json'
+        // Dynamic-registry worldgen: the biome JSONs use the custom spawn
+        // category (dragonminez:wild_enemy, a Forge IExtensibleEnum extension
+        // living in the excluded server tree) and spawn costs referencing mod
+        // entities that don't register on fabric yet. Vanilla's MobCategory
+        // codec rejects them, every worldgen JSON fails to parse, and the world
+        // load dies with unbound registry values. The dimensions reference the
+        // same content, so they ride along. All of it returns with the
+        // biome/worldgen subsystem ports (issue HexaHexes/dragonminez#111).
+        exclude 'data/dragonminez/worldgen/**'
+        exclude 'data/dragonminez/dimension/**'
+        exclude 'data/dragonminez/dimension_type/**'
+    }
     // Stonecutter interim scope (issue #111): the forge-glue packages don't compile
     // on fabric until their event/registration/distmarker subsystems are ported.
     // The exclusions lift subsystem by subsystem as the ports land.
@@ -113,7 +132,10 @@ sourceSets.main {
         exclude 'com/dragonminez/common/compat/**'
         exclude 'com/dragonminez/common/datagen/**'
         exclude 'com/dragonminez/common/loot/**'
-        exclude 'com/dragonminez/mixin/**'
+        // The shared mixin classes (targeting the excluded subsystems) stay out;
+        // the fabric glue's own mixins (com/dragonminez/mixin/fabric) compile.
+        exclude 'com/dragonminez/mixin/common/**'
+        exclude 'com/dragonminez/mixin/client/**'
         exclude 'com/dragonminez/common/events/ForgeCommonEvents.java'
         exclude 'com/dragonminez/common/events/ModCommonEvents.java'
         exclude 'com/dragonminez/common/init/armor/client/render/ArmorCapeRenderer.java'
@@ -762,6 +784,13 @@ dependencies {
 
         // TerraBlender's fabric build, matching the forge pin's version line.
         modImplementation "maven.modrinth:terrablender:${property('deps.terrablender')}"
+        // TerraBlender jar-in-jars night-config, but nested jars of classpath
+        // mods don't load in the dev environment - TerraBlenderFabric's static
+        // init then dies on NoClassDefFoundError. On the dev classpath the
+        // classes resolve through parent delegation; production loads the
+        // nested (metadata-carrying) jars normally.
+        implementation 'com.electronwill.night-config:core:3.6.7'
+        implementation 'com.electronwill.night-config:toml:3.6.7'
 
         // Curios has no fabric 1.20.1 build on Modrinth; its CurseMaven fileId is
         // researched when the curios subsystem is ported (issue #111). Until then

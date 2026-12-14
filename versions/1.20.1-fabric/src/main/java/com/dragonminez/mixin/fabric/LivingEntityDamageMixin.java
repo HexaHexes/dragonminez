@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * The fabric node's damage-pipeline mixin (issue HexaHexes/dragonminez#111):
@@ -26,9 +27,9 @@ public abstract class LivingEntityDamageMixin {
 	@Inject(method = "hurt(Lnet/minecraft/world/damagesource/DamageSource;F)V",
 			at = @At("HEAD"), cancellable = true)
 	public void dragonminez$onHurt(DamageSource source, float amount,
-			org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+			CallbackInfoReturnable<Boolean> cir) {
 		if (!DamagePipelineHooks.fireAttack((LivingEntity) (Object) this, source)) {
-			ci.cancel();
+			cir.setReturnValue(false);
 		}
 	}
 
@@ -37,7 +38,7 @@ public abstract class LivingEntityDamageMixin {
 	 * {@code LivingDamageEvent} equivalent (the final damage before application).
 	 */
 	@ModifyVariable(method = "actuallyHurt(Lnet/minecraft/world/damagesource/DamageSource;F)V",
-			at = @At("HEAD"), ordinal = 1, argsOnly = true)
+			at = @At("HEAD"), argsOnly = true)
 	public float dragonminez$modifyActuallyHurt(float amount, DamageSource source) {
 		return DamagePipelineHooks.fireDamageModify((LivingEntity) (Object) this, source, amount);
 	}
