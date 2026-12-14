@@ -65,7 +65,7 @@ public class ConfigManager {
 	public static final String CONFIG_VERSION = "2.2.1";
 	public static final String CLIENT_ONLY_CONFIG = "general-user";
 
-	private static final String PREVIOUS_CONFIGS_ROOT = "/data/dragonminez/previousConfigs/";
+	private static final String PREVIOUS_CONFIGS_ROOT = ConfigLoader.TEMPLATE_ROOT;
 	private static final String OLD_BACKUP_DIR = "oldBackup";
 
 	private static final double DEFENSE_SCALING_FOLD = 0.12;

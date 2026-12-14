@@ -22,6 +22,17 @@ import java.util.Map;
 
 @AllArgsConstructor
 public class ConfigLoader {
+
+	/**
+	 * The classpath root the shipped config templates load from (issue
+	 * HexaHexes/dragonminez#111). The templates live under
+	 * {@code data/dragonminez/previousConfigs/} in the mod's resources - the
+	 * loader used to point at a nonexistent
+	 * {@code /assets/dragonminez/config_defaults/} and every first-run template
+	 * seeding fell back to code defaults behind a "Template not found" error.
+	 */
+	public static final String TEMPLATE_ROOT = "/data/dragonminez/previousConfigs/";
+
 	private final Gson gson;
 
 	public <T> T loadConfig(Path path, Class<T> clazz) throws IOException {
@@ -138,7 +149,7 @@ public class ConfigLoader {
 	}
 
 	public void saveDefaultFromTemplate(Path target, String templateName) {
-		try (var inputStream = getClass().getResourceAsStream("/assets/dragonminez/config_defaults/" + templateName)) {
+		try (var inputStream = getClass().getResourceAsStream(TEMPLATE_ROOT + templateName)) {
 			if (inputStream != null) {
 				Files.copy(inputStream, target);
 				LogUtil.info(Env.COMMON, "Created default config from template: {}", templateName);
