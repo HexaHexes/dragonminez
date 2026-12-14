@@ -21,7 +21,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
-import net.minecraftforge.common.MinecraftForge;
 import com.dragonminez.common.util.CuriosUtil;
 import com.dragonminez.common.util.FusionForms;
 import com.dragonminez.common.util.TransformationsHelper;

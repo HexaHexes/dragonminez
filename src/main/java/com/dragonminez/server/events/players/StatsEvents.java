@@ -118,7 +118,6 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.ForgeRegistries;
 import com.dragonminez.common.util.CuriosUtil;
 import com.dragonminez.common.init.item.consumables.SenzuBeanItem;
 

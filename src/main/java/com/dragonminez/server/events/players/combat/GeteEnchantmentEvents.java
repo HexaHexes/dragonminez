@@ -3,7 +3,6 @@ package com.dragonminez.server.events.players.combat;
 import com.dragonminez.Reference;
 import com.dragonminez.common.init.MainEnchants;
 import com.dragonminez.server.events.players.TickHandler;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
