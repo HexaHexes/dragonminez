@@ -1,14 +1,16 @@
 package com.dragonminez.common.alignment;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.common.combat.logic.player.TargetHelper;
 
-public record NpcAlignmentRule(TargetHelper.Relation defaultRelation,
+public record NpcAlignmentRule(TargetRelation defaultRelation,
 							   Integer minInteractionAlignment,
 							   Integer maxInteractionAlignment,
 							   Integer hostileBelow,
 							   Integer hostileAbove) {
 	public NpcAlignmentRule {
-		defaultRelation = defaultRelation != null ? defaultRelation : TargetHelper.Relation.NEUTRAL;
+		defaultRelation = defaultRelation != null ? defaultRelation : TargetRelation.NEUTRAL;
 	}
 
 	public boolean allowsInteraction(int alignment) {

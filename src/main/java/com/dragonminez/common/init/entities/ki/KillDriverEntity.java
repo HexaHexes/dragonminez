@@ -21,7 +21,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.Vec3;
+import com.dragonminez.common.stats.techniques.KiType;
 
 public class KillDriverEntity extends AbstractKiProjectile {
 

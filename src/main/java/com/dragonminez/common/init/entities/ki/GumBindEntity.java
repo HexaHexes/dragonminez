@@ -1,5 +1,7 @@
 package com.dragonminez.common.init.entities.ki;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.common.combat.logic.player.TargetHelper;
 import com.dragonminez.common.init.entities.IBattlePower;
 import com.dragonminez.common.init.entities.MobBattlePowerHelper;
@@ -433,7 +435,7 @@ public class GumBindEntity extends Entity implements GeoEntity {
 			if (entity == owner) return false;
 			if (this.level().isClientSide) return true;
 			if (!(owner instanceof LivingEntity caster) || !HeldVictim.canHold(caster, living)) return false;
-			if (caster instanceof Player player) return TargetHelper.getRelation(player, living) != TargetHelper.Relation.FRIENDLY;
+			if (caster instanceof Player player) return TargetHelper.getRelation(player, living) != TargetRelation.FRIENDLY;
 			return !caster.isAlliedTo(living) && !(living instanceof DBSagasEntity);
 		}
 

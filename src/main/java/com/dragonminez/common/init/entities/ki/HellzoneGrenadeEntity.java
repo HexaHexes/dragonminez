@@ -1,6 +1,7 @@
 package com.dragonminez.common.init.entities.ki;
 
 import com.dragonminez.common.combat.logic.player.TargetHelper;
+import com.dragonminez.common.combat.logic.player.TargetRelation;
 import com.dragonminez.common.combat.util.MultipartTargeting;
 import com.dragonminez.common.init.MainEffects;
 import com.dragonminez.common.init.MainEntities;
@@ -35,7 +36,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.stats.techniques.KiType;
 
 public class HellzoneGrenadeEntity extends AbstractKiProjectile {
 
@@ -164,7 +166,7 @@ public class HellzoneGrenadeEntity extends AbstractKiProjectile {
 
     private static boolean isValidTarget(LivingEntity owner, LivingEntity target) {
         if (target == owner || !target.isAlive() || target.isSpectator()) return false;
-        if (owner instanceof Player player) return TargetHelper.getRelation(player, target) != TargetHelper.Relation.FRIENDLY;
+        if (owner instanceof Player player) return TargetHelper.getRelation(player, target) != TargetRelation.FRIENDLY;
         return !owner.isAlliedTo(target);
     }
 

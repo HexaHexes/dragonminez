@@ -1,5 +1,7 @@
 package com.dragonminez.common.combat.clash;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.Reference;
 import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.combat.logic.player.TargetHelper;
@@ -168,8 +170,8 @@ public final class StrikeClash implements BeamClashManager.ExternalClash {
 
 	private static boolean areAllies(LivingEntity a, LivingEntity b) {
 		if (a instanceof Player playerA && b instanceof Player playerB) return TargetHelper.areFriendlyPlayers(playerA, playerB);
-		if (a instanceof Player player) return TargetHelper.getRelation(player, b) == TargetHelper.Relation.FRIENDLY || b.isAlliedTo(a);
-		if (b instanceof Player player) return TargetHelper.getRelation(player, a) == TargetHelper.Relation.FRIENDLY || a.isAlliedTo(b);
+		if (a instanceof Player player) return TargetHelper.getRelation(player, b) == TargetRelation.FRIENDLY || b.isAlliedTo(a);
+		if (b instanceof Player player) return TargetHelper.getRelation(player, a) == TargetRelation.FRIENDLY || a.isAlliedTo(b);
 		return a.isAlliedTo(b) || b.isAlliedTo(a);
 	}
 

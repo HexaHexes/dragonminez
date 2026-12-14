@@ -1,5 +1,7 @@
 package com.dragonminez.server.events.players.combat;
 
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
 import com.dragonminez.Reference;
@@ -719,8 +721,8 @@ public class CombatEvent {
 			Entity projectile = source.getDirectEntity();
 
 			if (projectile instanceof AbstractKiProjectile kiProj) {
-				AbstractKiProjectile.KiType type = kiProj.getKiType();
-				return type == AbstractKiProjectile.KiType.GIANT_BALL || type == AbstractKiProjectile.KiType.EXPLOSION;
+				KiType type = kiProj.getKiType();
+				return type == KiType.GIANT_BALL || type == KiType.EXPLOSION;
 			}
 			return true;
 		}

@@ -1,5 +1,9 @@
 package com.dragonminez.common.init.entities.ki;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.combat.HealContext;
 import com.dragonminez.common.combat.logic.player.TargetHelper;
@@ -325,13 +329,13 @@ public abstract class AbstractKiProjectile extends Projectile {
         if (this.isOwner(target)) return this.isHeal();
 
         if (owner instanceof Player playerOwner) {
-            TargetHelper.Relation relation = TargetHelper.getRelation(playerOwner, target);
+            TargetRelation relation = TargetHelper.getRelation(playerOwner, target);
 
-            if (this.isHeal()) return relation == TargetHelper.Relation.FRIENDLY;
+            if (this.isHeal()) return relation == TargetRelation.FRIENDLY;
             else {
-                if (relation == TargetHelper.Relation.FRIENDLY) return false;
+                if (relation == TargetRelation.FRIENDLY) return false;
 
-                if (relation == TargetHelper.Relation.NEUTRAL) {
+                if (relation == TargetRelation.NEUTRAL) {
                     Vec3 viewVector = playerOwner.getViewVector(1.0F).normalize();
                     Vec3 toTarget = target.position().add(0, target.getBbHeight() / 2.0, 0).subtract(playerOwner.getEyePosition()).normalize();
 
@@ -388,7 +392,7 @@ public abstract class AbstractKiProjectile extends Projectile {
         if (target instanceof LivingEntity livingTarget) {
             if (this.isHeal()) {
                 if ((livingTarget.getHealth() < livingTarget.getMaxHealth() && this.getOwner() instanceof Player playerOwner
-                        && TargetHelper.getRelation(playerOwner, target) == TargetHelper.Relation.FRIENDLY) ||
+                        && TargetHelper.getRelation(playerOwner, target) == TargetRelation.FRIENDLY) ||
                         (livingTarget.getHealth() < livingTarget.getMaxHealth() && target.isAlliedTo(this.getOwner()))) {
                     final float healed = resolveMajinKiHealBonus(this.getOwner(), livingTarget, amount);
                     HealContext.asAllyHeal(this.getOwner(), livingTarget, () -> livingTarget.heal(healed));
@@ -499,11 +503,11 @@ public abstract class AbstractKiProjectile extends Projectile {
     }
 
     public double getDestructionMultiplier() {
-        KiAttackData.KiType type;
+        KiType type;
         try {
-            type = KiAttackData.KiType.valueOf(this.getKiType().name());
+            type = KiType.valueOf(this.getKiType().name());
         } catch (IllegalArgumentException e) {
-            type = KiAttackData.KiType.SMALL_BALL;
+            type = KiType.SMALL_BALL;
         }
         return Math.max(0.0, ConfigManager.getTechniqueConfig().getKiTypeConfig(type).getDestructionMultiplier());
     }
@@ -514,11 +518,11 @@ public abstract class AbstractKiProjectile extends Projectile {
     }
 
     private double getMaxDestructionRadius() {
-        KiAttackData.KiType type;
+        KiType type;
         try {
-            type = KiAttackData.KiType.valueOf(this.getKiType().name());
+            type = KiType.valueOf(this.getKiType().name());
         } catch (IllegalArgumentException e) {
-            type = KiAttackData.KiType.SMALL_BALL;
+            type = KiType.SMALL_BALL;
         }
         double configured = ConfigManager.getTechniqueConfig().getKiTypeConfig(type).getMaxDestructionRadius();
         return configured > 0.0 ? configured : Double.MAX_VALUE;
@@ -572,7 +576,7 @@ public abstract class AbstractKiProjectile extends Projectile {
                 StatsProvider.get(player).ifPresent(stats -> {
                     TechniqueData tech = stats.getTechniques().getUnlockedTechniques().get(techId);
                     if (tech instanceof KiAttackData kiAttackData) {
-                        if (kiAttackData.getKiType() == KiAttackData.KiType.BARRAGE) {
+                        if (kiAttackData.getKiType() == KiType.BARRAGE) {
                             float barrageXp = com.dragonminez.common.racial.RacialStatUtil.applyTechniqueXpBonus(stats, kiAttackData.getXpGainPerHit() * BARRAGE_XP_HIT_WEIGHT);
                             stats.getTechniques().addFractionalExperienceToTechnique(techId, barrageXp);
                         } else {
@@ -629,9 +633,9 @@ public abstract class AbstractKiProjectile extends Projectile {
         Entity owner = this.getOwner();
         if (target == owner) return isBuff;
         if (owner instanceof Player playerOwner) {
-            TargetHelper.Relation relation = TargetHelper.getRelation(playerOwner, target);
-            return isBuff ? relation != TargetHelper.Relation.HOSTILE
-                          : relation != TargetHelper.Relation.FRIENDLY;
+            TargetRelation relation = TargetHelper.getRelation(playerOwner, target);
+            return isBuff ? relation != TargetRelation.HOSTILE
+                          : relation != TargetRelation.FRIENDLY;
         }
         if (owner instanceof LivingEntity ownerLiving && target instanceof LivingEntity targetLiving) {
             boolean allied = ownerLiving.isAlliedTo(targetLiving);
@@ -701,7 +705,6 @@ public abstract class AbstractKiProjectile extends Projectile {
 
     }
 
-    public enum KiType { SMALL_BALL, MEDIUM_BALL, GIANT_BALL, WAVE, LASER, BEAM, DISK, EXPLOSION, SHIELD, BARRAGE, AREA }
 
     public KiType getKiType() {
         return KiType.values()[this.entityData.get(KI_TYPE)];
@@ -877,7 +880,7 @@ public abstract class AbstractKiProjectile extends Projectile {
                 StatsProvider.get(sp).ifPresent(data -> {
                     TechniqueData tech = data.getTechniques().getUnlockedTechniques().get(techId);
                     if (tech instanceof KiAttackData kiData) {
-                        if ("_cast".equals(suffix) && kiData.getKiType() == KiAttackData.KiType.LASER) return;
+                        if ("_cast".equals(suffix) && kiData.getKiType() == KiType.LASER) return;
                         String fullAnim = kiData.getAnimationPrefix() + suffix;
                         int hold = this.isMovementRestrictedType() ? 1 : 0;
                         NetworkHandler.sendToTrackingEntityAndSelf(new TriggerAnimationS2C(sp.getUUID(), TriggerAnimationS2C.AnimationType.KI_ANIMATION, hold, -1, fullAnim), sp);

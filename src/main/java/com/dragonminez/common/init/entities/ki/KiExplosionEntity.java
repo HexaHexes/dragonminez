@@ -24,7 +24,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.stats.techniques.KiType;
 
 public class KiExplosionEntity extends AbstractKiProjectile {
 

@@ -1,5 +1,7 @@
 package com.dragonminez.common.racial.impl;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.common.combat.logic.player.TargetHelper;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.config.GeneralServerConfig;
@@ -62,7 +64,7 @@ public class MajinAbsorption implements RacialAbility {
 
 	private static boolean isEligibleTarget(LivingEntity target, ServerPlayer player, GeneralServerConfig.MajinRacialConfig config) {
 		if (target instanceof MastersEntity || target instanceof PunchMachineEntity) return false;
-		if (TargetHelper.getRelation(player, target) == TargetHelper.Relation.FRIENDLY) return false;
+		if (TargetHelper.getRelation(player, target) == TargetRelation.FRIENDLY) return false;
 		return target instanceof ServerPlayer || (target instanceof Mob && config.getAbsorptionOnMobs());
 	}
 

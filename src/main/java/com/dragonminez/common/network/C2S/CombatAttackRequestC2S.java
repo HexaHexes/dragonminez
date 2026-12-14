@@ -1,5 +1,7 @@
 package com.dragonminez.common.network.C2S;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
 import com.dragonminez.common.combat.logic.knockback.ConfigurableKnockback;
@@ -191,7 +193,7 @@ public class CombatAttackRequestC2S {
 					if (!TargetHelper.isAttackableMount(entity) && player.getVehicle() == entity) continue;
 
 					double maxRange = PlayerAttackHelper.getEffectiveAttackRange(player, hand.attributes().attackRange());
-					TargetHelper.Relation relation = TargetHelper.getRelation(player, entity);
+					TargetRelation relation = TargetHelper.getRelation(player, entity);
 					if (!TargetHelper.canAttack(player, entity, maxRange + 4.0D, aims)) continue;
 
 					if (player.distanceToSqr(entity) <= (maxRange * maxRange) + 16.0

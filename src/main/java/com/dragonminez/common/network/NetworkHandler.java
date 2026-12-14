@@ -32,10 +32,12 @@ public class NetworkHandler {
 	public static void register() {
 		populate();
 
-		transport = ServiceLoader.load(NetworkTransport.class).findFirst()
+		NetworkTransport wired = ServiceLoader.load(NetworkTransport.class).findFirst()
 				.orElseThrow(() -> new IllegalStateException(
 						"No NetworkTransport on the classpath - the node's glue sources are missing"));
-		transport.setup();
+		wired.setup();
+		transport = wired;
+		NetworkTransports.set(wired);
 	}
 
 	private static NetworkTransport transport() {

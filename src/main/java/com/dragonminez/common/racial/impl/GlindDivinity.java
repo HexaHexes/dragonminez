@@ -1,5 +1,7 @@
 package com.dragonminez.common.racial.impl;
 
+import com.dragonminez.common.racial.RacialSkillIds;
+
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.config.GeneralServerConfig;
 import com.dragonminez.common.config.RaceCharacterConfig;
@@ -14,7 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
 public class GlindDivinity implements RacialAbility {
-	public static final String ID = "glind";
+	public static final String ID = RacialSkillIds.GLIND_DIVINITY;
 
 	private static final String FROST_DEMON_FAMILY = "frostdemon";
 	private static final String MAJIN_FAMILY = "majin";

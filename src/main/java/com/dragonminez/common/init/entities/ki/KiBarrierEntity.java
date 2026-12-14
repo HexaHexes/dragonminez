@@ -24,7 +24,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.stats.techniques.KiType;
 
 public class KiBarrierEntity extends AbstractKiProjectile {
 

@@ -1,5 +1,7 @@
 package com.dragonminez.server.events.players;
 
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.Env;
 import com.dragonminez.Reference;
 import com.dragonminez.common.combat.SilentDamage;
@@ -1067,7 +1069,7 @@ public class TickHandler {
 
 		if (!techniques.isTechniqueCharging()) return;
 
-		if (kiAttack.getKiType() == KiAttackData.KiType.SHIELD
+		if (kiAttack.getKiType() == KiType.SHIELD
 				&& kiAttack.getEffectiveUtility() == KiAttackData.Utility.HEAL
 				&& techniques.getHomingTargetId() >= 0) {
 			Entity targetEntity = player.serverLevel().getEntity(techniques.getHomingTargetId());

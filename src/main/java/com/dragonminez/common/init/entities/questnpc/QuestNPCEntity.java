@@ -1,5 +1,7 @@
 package com.dragonminez.common.init.entities.questnpc;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.common.alignment.NpcDispositionService;
 import com.dragonminez.common.combat.logic.player.TargetHelper;
 import com.dragonminez.common.dialogue.DialogueService;
@@ -116,7 +118,7 @@ public class QuestNPCEntity extends MastersEntity {
 		if (source.is(DamageTypes.FELL_OUT_OF_WORLD) || source.is(DamageTypes.GENERIC) || source.is(DamageTypes.GENERIC_KILL)) {
 			return super.hurt(source, amount);
 		}
-		if (source.getEntity() instanceof Player player && TargetHelper.getRelation(player, this) == TargetHelper.Relation.HOSTILE) {
+		if (source.getEntity() instanceof Player player && TargetHelper.getRelation(player, this) == TargetRelation.HOSTILE) {
 			return super.hurt(source, amount);
 		}
 

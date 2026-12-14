@@ -1,5 +1,7 @@
 package com.dragonminez.client.collision;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.common.combat.weapon.WeaponAttributes.Attack;
 import com.dragonminez.client.util.AttackRangeExtensions;
 import com.dragonminez.common.combat.collision.CollisionHelper;
@@ -62,7 +64,7 @@ public class TargetFinder {
         return player.level().getEntitiesOfClass(Entity.class, box)
                 .stream()
                 .filter(e -> e != player && e.isAttackable() && !e.isSpectator())
-                .filter(e -> TargetHelper.getRelation(player, e) != TargetHelper.Relation.FRIENDLY)
+                .filter(e -> TargetHelper.getRelation(player, e) != TargetRelation.FRIENDLY)
                 .collect(Collectors.toList());
     }
 

@@ -1,5 +1,7 @@
 package com.dragonminez.server.events.players.combat;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Reference;
 import com.dragonminez.common.init.registry.ModPlatforms;
@@ -470,7 +472,7 @@ public class EvasionAttackHandler {
 		if (living.level() != caster.level() || caster.distanceTo(living) > range) return false;
 		if (living instanceof Player player && (player.isCreative() || player.isSpectator())) return false;
 		if (holdable && !HeldVictim.canHold(caster, living)) return false;
-		if (TargetHelper.getRelation(caster, living) == TargetHelper.Relation.FRIENDLY) return false;
+		if (TargetHelper.getRelation(caster, living) == TargetRelation.FRIENDLY) return false;
 		return caster.hasLineOfSight(living);
 	}
 
@@ -582,7 +584,7 @@ public class EvasionAttackHandler {
 			double distanceFrac = Mth.clamp(distance / TAIYOKEN_RANGE, 0.0, 1.0);
 			double seconds = fullLook ? 12.0 - 3.0 * distanceFrac : 9.0 - 3.0 * distanceFrac;
 
-			if (caster instanceof Player playerCaster && TargetHelper.getRelation(playerCaster, victim) == TargetHelper.Relation.FRIENDLY) seconds *= 0.5;
+			if (caster instanceof Player playerCaster && TargetHelper.getRelation(playerCaster, victim) == TargetRelation.FRIENDLY) seconds *= 0.5;
 			if (npcCaster) seconds *= TAIYOKEN_NPC_DURATION_FACTOR;
 
 			int durationTicks = Math.max(1, (int) Math.round(seconds * 20.0));
@@ -623,7 +625,7 @@ public class EvasionAttackHandler {
 			AABB box = caster.getBoundingBox().inflate(range);
 			for (LivingEntity victim : MultipartTargeting.collectTargets(caster.level(), box)) {
 				if (victim == caster || !victim.isAlive() || !victim.isPickable()) continue;
-				if (victim instanceof Player && TargetHelper.getRelation(caster, victim) == TargetHelper.Relation.FRIENDLY) continue;
+				if (victim instanceof Player && TargetHelper.getRelation(caster, victim) == TargetRelation.FRIENDLY) continue;
 
 				double distance = caster.distanceTo(victim);
 				if (distance > range) continue;

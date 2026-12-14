@@ -9,72 +9,38 @@ public class PredefinedTechniques {
 	public static final Map<String, KiAttackData> REGISTRY = new HashMap<>();
 	public static final Map<String, StrikeAttackData> STRIKE_REGISTRY = new HashMap<>();
 	public static final Map<String, EvasionAttackData> EVASION_REGISTRY = new HashMap<>();
-	public static final List<String> STRIKE_IDS = java.util.List.of(
-			"meteor",
-			"dragon_fist",
-			"deadly_dance_vegetto",
-			"deadly_dance",
-			"kaioken_attack",
-			"wolf_fang",
-			"oozaru_fist",
-			"super_god_fist",
-			"oozaru_slam",
-			"gum_punch",
-			"blue_hurricane",
-			"dimensional_punch",
-			"dimensional_sword_attack",
-			"spirit_breaking_cannon",
-			"grab",
-			"shining_sword_attack",
-			"combo_meteor",
-			"meteor_burst",
-			"mystic_ball",
-			"darkness_eye_beam",
-			"death_chaser",
-			"android_combo",
-			"beam_sword_slash",
-			"perfect_rush",
-			"spirit_breaker"
-	);
-	public static final List<String> EVASION_IDS = java.util.List.of(
-			"taiyoken",
-			"rage_scream",
-			"afterimage",
-			"sleep_recovery",
-			"dimensional_teleport",
-			"candy_beam",
-			"gum_bind"
-	);
+	public static final List<String> STRIKE_IDS = TechniqueIds.STRIKE_IDS;
+	public static final List<String> EVASION_IDS = TechniqueIds.EVASION_IDS;
 
 	public void init() {
-		registerKi("spiritbomb", "technique.dragonminez.spiritbomb", "Goku", KiAttackData.KiType.GIANT_BALL, 3.00F, 0xC4FFFD, 0x00F8FF, 0xFFFFFF, 10.0F, 0.5F, 10, "ki.large_ball");
-		registerKi("supernova", "technique.dragonminez.supernova", "Frieza", KiAttackData.KiType.GIANT_BALL, 3.00F, 0xFF7438, 0xC92620, 0x800E0E, 10.0F, 0.5F, 10, "ki.large_ball");
-		registerKi("supernova_cooler", "technique.dragonminez.supernova_cooler", "Cooler", KiAttackData.KiType.GIANT_BALL, 3.50F, 0xFF3866, 0xA3143A, 0x4A0316, 10.5F, 0.5F, 10, "ki.supernova_cooler");
-		registerKi("big_bang", "technique.dragonminez.big_bang", "Vegeta", KiAttackData.KiType.MEDIUM_BALL, 2.00F, 0xE3FFFF, 0xE3FFFF, 0x889999, 2.5F, 1.7F, 10, "ki.bigbang");
-		registerKi("burning_attack", "technique.dragonminez.burning_attack", "Trunks", KiAttackData.KiType.MEDIUM_BALL, 1.50F, 0xFFF3D0, 0xFF7A1A, 0xC43A00, 2.5F, 1.5F, 10, "ki.burning_attack");
-		registerKi("sokidan", "technique.dragonminez.sokidan", "Yamcha", KiAttackData.KiType.MEDIUM_BALL, 1.25F, 0xFCFC5D, 0xF7F723, 0xF7B736, 1.5F, 1.0F, 12, "ki.bigbang");
-		registerKi("final_flash", "technique.dragonminez.final_flash", "Vegeta", KiAttackData.KiType.WAVE, 2.50F, 0xFFFCD6, 0xFFEB52, 0xF5C020, 0.7F, 1.2F, 10, "ki.finalflash");
-		registerKi("kamehameha", "technique.dragonminez.kamehameha", "Goku", KiAttackData.KiType.WAVE, 2.00F, 0xEDF4FF, 0x29D8FF, 0x0077FF, 0.6F, 1.2F, 10, "ki.kameha");
-		registerKi("galick_gun", "technique.dragonminez.galick_gun", "Vegeta", KiAttackData.KiType.WAVE, 2.00F, 0xFAE5FF, 0xA63EF0, 0x7106BD, 0.6F, 1.2F, 10, "ki.galick");
-		registerKi("heat_dome", "technique.dragonminez.heat_dome", "Trunks", KiAttackData.KiType.WAVE, 2.25F, 0xFFF6C2, 0xFFD23F, 0xF29E0C, 1.0F, 1.8F, 12, "ki.cupula");
-		registerKi("kikoho", "technique.dragonminez.kikoho", "Tien", KiAttackData.KiType.LASER, 2.00F, 0xFFFBD6, 0xFFE45C, 0xF2A900, 0.9F, 1.8F, 12, "ki.kikohu");
-		registerKi("neo_kikoho", "technique.dragonminez.neo_kikoho", "Tien", KiAttackData.KiType.MEDIUM_BALL, 2.50F, 0xFFF4B0, 0xFFB22E, 0xFF6F00, 0.9F, 1.6F, 15, "ki.neo_kikohu");
-		registerKi("masenko", "technique.dragonminez.masenko", "Gohan", KiAttackData.KiType.WAVE, 1.50F, 0xFFFC85, 0xFCE062, 0xFFFFFF, 0.4F, 1.2F, 10, "ki.masenko");
-		registerKi("kienzan", "technique.dragonminez.kienzan", "Krilin", KiAttackData.KiType.DISK, 1.50F, 0xFFFB7D, 0xFFEA00, 0xFFFFFF, 1.0F, 1.5F, 10, "ki.kienzan");
-		registerKi("kienzan_doble", "technique.dragonminez.double_kienzan", "Krilin", KiAttackData.KiType.DISK, 1.75F, 0xFF00AA, 0xFF00AA, 0xA30070, 1.0F, 1.5F, 10, "ki.kienzandoble");
-		registerKi("death_beam", "technique.dragonminez.death_beam", "Frieza", KiAttackData.KiType.LASER, 0.75F, 0xFF59FF, 0xD859FF, 0x9238F2, 0.5F, 2.0F, 10, "ki.laser");
-		registerKi("emperor_death_beam", "technique.dragonminez.emperor_death_beam", "Frieza", KiAttackData.KiType.LASER, 1.25F, 0xFF6B6B, 0xFF1A1A, 0xB00000, 0.6F, 2.0F, 14, "ki.emperor_laser");
-		registerKi("dodonpa", "technique.dragonminez.dodonpa", "Tien", KiAttackData.KiType.LASER, 1.00F, 0xFFF7B0, 0xFFE657, 0xF5B800, 0.5F, 2.5F, 8, "ki.dodonpa");
-		registerKi("makkanko", "technique.dragonminez.makkankosanpo", "Piccolo", KiAttackData.KiType.BEAM, 0.75F, 0xFFE657, 0xF5A627, 0x8B17CF, 1.0F, 2.0F, 14, "ki.makkako");
-		registerKi("ki_barrage", "technique.dragonminez.barrage", "Vegeta", KiAttackData.KiType.BARRAGE, 0.50F, 0xFFFF00, 0xFFFF00, 0xC8A000, 0.4F, 1.5F, 10, "ki.barrage");
-		registerKi("final_explosion", "technique.dragonminez.final_explosion", "Vegeta", KiAttackData.KiType.EXPLOSION, 2.25F, 0xFFFA99, 0xFCF56A, 0xFFFFFC, 25.0F, 0.0F, 10, "ki.explosion");
-		registerKi("soul_punisher", "technique.dragonminez.soul_punisher", "Gogeta", KiAttackData.KiType.MEDIUM_BALL, 3.50F, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 3.5F, 0.5F, 45, "ki.soul_punisher");
-		registerKi("mouth_blast", "technique.dragonminez.mouth_blast", "Oozaru", KiAttackData.KiType.WAVE, 1.75F, 0xF3C9FF, 0xC523DE, 0x7A0FA0, 0.8F, 1.2F, 12, "ki.mouth_blast");
-		registerKi("fake_moon", "technique.dragonminez.fake_moon", "Vegeta", KiAttackData.KiType.MEDIUM_BALL, 0.00F, 0xF5F3D0, 0xFFFFFF, 0xFFFFFF, 2.0F, 0.8F, 45, "ki.bigbang");
-		registerKi("assault_rain", "technique.dragonminez.assault_rain", "Super Buu", KiAttackData.KiType.BARRAGE, 0.70F, 0xFFB8F4, 0x8A2BE2, 0xFF38D4, 0.4F, 1.5F, 15, "ki.assault_rain");
-		registerKi("blaster_meteor", "technique.dragonminez.blaster_meteor", "Broly", KiAttackData.KiType.BARRAGE, 0.70F, 0x9DFF8A, 0x3DF54A, 0x0FBF1B, 0.4F, 1.5F, 15, "ki.blaster_meteor");
-		registerKi("kill_driver", "technique.dragonminez.kill_driver", "Turles", KiAttackData.KiType.DISK, 2.25F, 0xFFF3A0, 0xFFC400, 0xE08A00, 1.0F, 1.2F, 12, "ki.kill_driver");
-		registerKi("hellzone_grenade", "technique.dragonminez.hellzone_grenade", "Piccolo", KiAttackData.KiType.BARRAGE, 2.50F, 0xFFF6B8, 0xFFB52E, 0xFF5A14, 0.8F, 1.5F, 15, "ki.hellzone_grenade");
+		registerKi("spiritbomb", "technique.dragonminez.spiritbomb", "Goku", KiType.GIANT_BALL, 3.00F, 0xC4FFFD, 0x00F8FF, 0xFFFFFF, 10.0F, 0.5F, 10, "ki.large_ball");
+		registerKi("supernova", "technique.dragonminez.supernova", "Frieza", KiType.GIANT_BALL, 3.00F, 0xFF7438, 0xC92620, 0x800E0E, 10.0F, 0.5F, 10, "ki.large_ball");
+		registerKi("supernova_cooler", "technique.dragonminez.supernova_cooler", "Cooler", KiType.GIANT_BALL, 3.50F, 0xFF3866, 0xA3143A, 0x4A0316, 10.5F, 0.5F, 10, "ki.supernova_cooler");
+		registerKi("big_bang", "technique.dragonminez.big_bang", "Vegeta", KiType.MEDIUM_BALL, 2.00F, 0xE3FFFF, 0xE3FFFF, 0x889999, 2.5F, 1.7F, 10, "ki.bigbang");
+		registerKi("burning_attack", "technique.dragonminez.burning_attack", "Trunks", KiType.MEDIUM_BALL, 1.50F, 0xFFF3D0, 0xFF7A1A, 0xC43A00, 2.5F, 1.5F, 10, "ki.burning_attack");
+		registerKi("sokidan", "technique.dragonminez.sokidan", "Yamcha", KiType.MEDIUM_BALL, 1.25F, 0xFCFC5D, 0xF7F723, 0xF7B736, 1.5F, 1.0F, 12, "ki.bigbang");
+		registerKi("final_flash", "technique.dragonminez.final_flash", "Vegeta", KiType.WAVE, 2.50F, 0xFFFCD6, 0xFFEB52, 0xF5C020, 0.7F, 1.2F, 10, "ki.finalflash");
+		registerKi("kamehameha", "technique.dragonminez.kamehameha", "Goku", KiType.WAVE, 2.00F, 0xEDF4FF, 0x29D8FF, 0x0077FF, 0.6F, 1.2F, 10, "ki.kameha");
+		registerKi("galick_gun", "technique.dragonminez.galick_gun", "Vegeta", KiType.WAVE, 2.00F, 0xFAE5FF, 0xA63EF0, 0x7106BD, 0.6F, 1.2F, 10, "ki.galick");
+		registerKi("heat_dome", "technique.dragonminez.heat_dome", "Trunks", KiType.WAVE, 2.25F, 0xFFF6C2, 0xFFD23F, 0xF29E0C, 1.0F, 1.8F, 12, "ki.cupula");
+		registerKi("kikoho", "technique.dragonminez.kikoho", "Tien", KiType.LASER, 2.00F, 0xFFFBD6, 0xFFE45C, 0xF2A900, 0.9F, 1.8F, 12, "ki.kikohu");
+		registerKi("neo_kikoho", "technique.dragonminez.neo_kikoho", "Tien", KiType.MEDIUM_BALL, 2.50F, 0xFFF4B0, 0xFFB22E, 0xFF6F00, 0.9F, 1.6F, 15, "ki.neo_kikohu");
+		registerKi("masenko", "technique.dragonminez.masenko", "Gohan", KiType.WAVE, 1.50F, 0xFFFC85, 0xFCE062, 0xFFFFFF, 0.4F, 1.2F, 10, "ki.masenko");
+		registerKi("kienzan", "technique.dragonminez.kienzan", "Krilin", KiType.DISK, 1.50F, 0xFFFB7D, 0xFFEA00, 0xFFFFFF, 1.0F, 1.5F, 10, "ki.kienzan");
+		registerKi("kienzan_doble", "technique.dragonminez.double_kienzan", "Krilin", KiType.DISK, 1.75F, 0xFF00AA, 0xFF00AA, 0xA30070, 1.0F, 1.5F, 10, "ki.kienzandoble");
+		registerKi("death_beam", "technique.dragonminez.death_beam", "Frieza", KiType.LASER, 0.75F, 0xFF59FF, 0xD859FF, 0x9238F2, 0.5F, 2.0F, 10, "ki.laser");
+		registerKi("emperor_death_beam", "technique.dragonminez.emperor_death_beam", "Frieza", KiType.LASER, 1.25F, 0xFF6B6B, 0xFF1A1A, 0xB00000, 0.6F, 2.0F, 14, "ki.emperor_laser");
+		registerKi("dodonpa", "technique.dragonminez.dodonpa", "Tien", KiType.LASER, 1.00F, 0xFFF7B0, 0xFFE657, 0xF5B800, 0.5F, 2.5F, 8, "ki.dodonpa");
+		registerKi("makkanko", "technique.dragonminez.makkankosanpo", "Piccolo", KiType.BEAM, 0.75F, 0xFFE657, 0xF5A627, 0x8B17CF, 1.0F, 2.0F, 14, "ki.makkako");
+		registerKi("ki_barrage", "technique.dragonminez.barrage", "Vegeta", KiType.BARRAGE, 0.50F, 0xFFFF00, 0xFFFF00, 0xC8A000, 0.4F, 1.5F, 10, "ki.barrage");
+		registerKi("final_explosion", "technique.dragonminez.final_explosion", "Vegeta", KiType.EXPLOSION, 2.25F, 0xFFFA99, 0xFCF56A, 0xFFFFFC, 25.0F, 0.0F, 10, "ki.explosion");
+		registerKi("soul_punisher", "technique.dragonminez.soul_punisher", "Gogeta", KiType.MEDIUM_BALL, 3.50F, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 3.5F, 0.5F, 45, "ki.soul_punisher");
+		registerKi("mouth_blast", "technique.dragonminez.mouth_blast", "Oozaru", KiType.WAVE, 1.75F, 0xF3C9FF, 0xC523DE, 0x7A0FA0, 0.8F, 1.2F, 12, "ki.mouth_blast");
+		registerKi("fake_moon", "technique.dragonminez.fake_moon", "Vegeta", KiType.MEDIUM_BALL, 0.00F, 0xF5F3D0, 0xFFFFFF, 0xFFFFFF, 2.0F, 0.8F, 45, "ki.bigbang");
+		registerKi("assault_rain", "technique.dragonminez.assault_rain", "Super Buu", KiType.BARRAGE, 0.70F, 0xFFB8F4, 0x8A2BE2, 0xFF38D4, 0.4F, 1.5F, 15, "ki.assault_rain");
+		registerKi("blaster_meteor", "technique.dragonminez.blaster_meteor", "Broly", KiType.BARRAGE, 0.70F, 0x9DFF8A, 0x3DF54A, 0x0FBF1B, 0.4F, 1.5F, 15, "ki.blaster_meteor");
+		registerKi("kill_driver", "technique.dragonminez.kill_driver", "Turles", KiType.DISK, 2.25F, 0xFFF3A0, 0xFFC400, 0xE08A00, 1.0F, 1.2F, 12, "ki.kill_driver");
+		registerKi("hellzone_grenade", "technique.dragonminez.hellzone_grenade", "Piccolo", KiType.BARRAGE, 2.50F, 0xFFF6B8, 0xFFB52E, 0xFF5A14, 0.8F, 1.5F, 15, "ki.hellzone_grenade");
 		registerEvasion("taiyoken", 0.00F, 30, 900, false);
 		registerEvasion("rage_scream", 1.2F, 60, 80, true);
 		registerEvasion("afterimage", 0.00F, 60, 200, false);
@@ -150,7 +116,7 @@ public class PredefinedTechniques {
 	 * @param colorBorder the body colour banded around the core
 	 * @param colorOut    the outline colour at the rim
 	 */
-	private void registerKi(String id, String name, String author, KiAttackData.KiType type, float dmgMult, int colorIn, int colorBorder, int colorOut, float size, float speed, int cooldownSeconds, String animPrefix) {
+	private void registerKi(String id, String name, String author, KiType type, float dmgMult, int colorIn, int colorBorder, int colorOut, float size, float speed, int cooldownSeconds, String animPrefix) {
 		KiAttackData data = new KiAttackData();
 		data.setId(id);
 		data.setName(name);

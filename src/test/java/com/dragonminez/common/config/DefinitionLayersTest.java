@@ -11,7 +11,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.dragonminez.common.stats.techniques.KiType;
 
 /**
  * Precedence for the three places a raid or tournament definition can come from
@@ -238,15 +239,15 @@ class DefinitionLayersTest {
 		TechniqueConfig pack = DefinitionLayers.datapackLayer(Map.of("wave", waveKi(3.0)), Map.of(), Map.of());
 
 		TechniqueConfig allThree = DefinitionLayers.mergeTechniques(fileLayer, pack);
-		assertEquals(3.0, allThree.getKiTypeConfig(KiAttackData.KiType.WAVE).getDamageMultiplier(), 0.0,
+		assertEquals(3.0, allThree.getKiTypeConfig(KiType.WAVE).getDamageMultiplier(), 0.0,
 				"the pack wins");
 
 		TechniqueConfig noPack = DefinitionLayers.mergeTechniques(fileLayer, null);
-		assertEquals(1.5, noPack.getKiTypeConfig(KiAttackData.KiType.WAVE).getDamageMultiplier(), 0.0,
+		assertEquals(1.5, noPack.getKiTypeConfig(KiType.WAVE).getDamageMultiplier(), 0.0,
 				"without a pack the config edit wins");
 
 		TechniqueConfig untouched = DefinitionLayers.mergeTechniques(null, null);
-		assertEquals(1.0, untouched.getKiTypeConfig(KiAttackData.KiType.WAVE).getDamageMultiplier(), 0.0,
+		assertEquals(1.0, untouched.getKiTypeConfig(KiType.WAVE).getDamageMultiplier(), 0.0,
 				"with neither layer the shipped default stands");
 	}
 

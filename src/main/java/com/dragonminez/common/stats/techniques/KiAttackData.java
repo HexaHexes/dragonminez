@@ -34,7 +34,6 @@ import java.util.zip.InflaterInputStream;
 @Getter
 @Setter
 public class KiAttackData extends TechniqueData {
-	public enum KiType { SMALL_BALL, MEDIUM_BALL, GIANT_BALL, WAVE, LASER, BEAM, DISK, EXPLOSION, SHIELD, BARRAGE, AREA }
 	public enum Utility { DAMAGE, HEAL }
 
 	public enum SecondaryEffectType { NONE, BUFF, DEBUFF }

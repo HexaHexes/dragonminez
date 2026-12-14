@@ -31,7 +31,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.stats.techniques.KiType;
 
 public class KiDiskEntity extends AbstractKiProjectile {
 

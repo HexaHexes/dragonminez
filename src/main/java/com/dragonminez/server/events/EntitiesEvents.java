@@ -1,5 +1,7 @@
 package com.dragonminez.server.events;
 
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.Reference;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.config.EntitiesConfig;
@@ -178,7 +180,7 @@ public class EntitiesEvents {
 	}
 	private static boolean isSmallKiBlast(DamageSource source) {
 		return source.getDirectEntity() instanceof AbstractKiProjectile projectile
-				&& projectile.getKiType() == AbstractKiProjectile.KiType.SMALL_BALL;
+				&& projectile.getKiType() == KiType.SMALL_BALL;
 	}
 
 	private static void applyStatsToEntity(LivingEntity entity, double health, double melee, double ki) {

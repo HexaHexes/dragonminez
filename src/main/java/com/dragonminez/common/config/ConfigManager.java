@@ -11,9 +11,8 @@ import com.dragonminez.common.config.migration.RacialConfigMigrator;
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.diagnostics.JsonLoadReport;
 import com.dragonminez.common.init.registry.ModPlatforms;
-import com.dragonminez.common.init.MainEntities;
 import com.dragonminez.common.init.registry.ModPlatforms;
-import com.dragonminez.common.util.FusionForms;
+import com.dragonminez.common.util.FormGroups;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -33,7 +32,7 @@ import com.dragonminez.common.init.registry.ModHolder;
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.CompressionUtil;
 import com.dragonminez.common.init.registry.ModPlatforms;
-import com.dragonminez.common.network.NetworkHandler;
+import com.dragonminez.common.network.NetworkTransports;
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.network.S2C.SyncServerConfigS2C;
 import com.dragonminez.common.init.registry.ModPlatforms;
@@ -1073,22 +1072,22 @@ public class ConfigManager {
 		EntitiesConfig config = new EntitiesConfig();
 		Map<String, EntitiesConfig.EntityStats> statsMap = config.getDefaultEntityStats();
 
-		addDefaultEntityStats(statsMap, MainEntities.DINO_KID, 30.0, 4.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.DINOSAUR1, 100.0, 8.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.DINOSAUR2, 150.0, 12.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.DINOSAUR3, 75.0, 10.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.SABERTOOTH, 30.0, 5.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.GIANT_FISH, 80.0, 8.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.GIANT_TURTLE, 40.0, 0.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.BANDIT, 75.0, 10.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.RED_RIBBON_SOLDIER, 40.0, 5.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.RED_RIBBON_ROBOT1, 120.0, 15.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.RED_RIBBON_ROBOT2, 120.0, 15.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.RED_RIBBON_ROBOT3, 120.0, 15.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.MINI_BUU, 60.0, 8.0, 6.0);
-		addDefaultEntityStats(statsMap, MainEntities.SAGA_OGRE_RED, 200.0, 20.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.SAGA_OGRE_BLUE, 200.0, 20.0, 0.0);
-		addDefaultEntityStats(statsMap, MainEntities.MINI_JANEMBA_STAMPEDE, 20.0, 2.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.DINO_KID, 30.0, 4.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.DINOSAUR1, 100.0, 8.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.DINOSAUR2, 150.0, 12.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.DINOSAUR3, 75.0, 10.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.SABERTOOTH, 30.0, 5.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.GIANT_FISH, 80.0, 8.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.GIANT_TURTLE, 40.0, 0.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.BANDIT, 75.0, 10.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.RED_RIBBON_SOLDIER, 40.0, 5.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.RED_RIBBON_ROBOT1, 120.0, 15.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.RED_RIBBON_ROBOT2, 120.0, 15.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.RED_RIBBON_ROBOT3, 120.0, 15.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.MINI_BUU, 60.0, 8.0, 6.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.SAGA_OGRE_RED, 200.0, 20.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.SAGA_OGRE_BLUE, 200.0, 20.0, 0.0);
+		addDefaultEntityStats(statsMap, ModEntityKeys.MINI_JANEMBA_STAMPEDE, 20.0, 2.0, 0.0);
 
 		EntitiesConfig.TransformSettings transform = config.getTransformDefaults();
 		transform.setHealthMultiplier(1.5D);
@@ -1099,12 +1098,12 @@ public class ConfigManager {
 		return config;
 	}
 
-	private static void addDefaultEntityStats(Map<String, EntitiesConfig.EntityStats> map, ModHolder<? extends EntityType<?>> entityType, double health, double meleeDamage, double kiDamage) {
+	private static void addDefaultEntityStats(Map<String, EntitiesConfig.EntityStats> map, String entityKey, double health, double meleeDamage, double kiDamage) {
 		EntitiesConfig.EntityStats stats = new EntitiesConfig.EntityStats();
 		stats.setHealth(health);
 		stats.setMeleeDamage(meleeDamage);
 		stats.setKiDamage(kiDamage);
-		map.put(entityType.getKey().toString(), stats);
+		map.put(entityKey, stats);
 	}
 
 	private static void loadAllRaces() throws IOException {
@@ -1874,13 +1873,20 @@ public class ConfigManager {
 	}
 
 	public static void sendConfigSync(ServerPlayer player) {
+		if (!NetworkTransports.isAvailable()) {
+			// The node's network chain hasn't initialized (the interim fabric
+			// node boots without it) - the sync is a no-op until the port lands
+			// (issue HexaHexes/dragonminez#111).
+			LogUtil.warn(Env.COMMON, "Config sync skipped: the network transport is not initialized");
+			return;
+		}
 		List<SyncPayload> payloads = getSyncPayloads();
 		boolean reset = true;
 		for (SyncPayload payload : payloads) {
-			NetworkHandler.sendToPlayer(new SyncServerConfigS2C(payload.path(), payload.data(), reset), player);
+			NetworkTransports.get().sendToPlayer(new SyncServerConfigS2C(payload.path(), payload.data(), reset), player);
 			reset = false;
 		}
-		NetworkHandler.sendToPlayer(new SyncServerConfigS2C(SYNC_END_MARKER, new byte[0], reset), player);
+		NetworkTransports.get().sendToPlayer(new SyncServerConfigS2C(SYNC_END_MARKER, new byte[0], reset), player);
 	}
 
 	public static boolean applySpecificSyncedConfig(String configFilePath, String json) {
@@ -1957,10 +1963,10 @@ public class ConfigManager {
 	}
 	public static Map<String, FormConfig> getAllFormsForRace(String raceName) { return getAllForms().getOrDefault(raceName.toLowerCase(), new HashMap<>()); }
 	public static FormConfig getFormGroup(String raceName, String groupName) {
-		String qualifierRace = FusionForms.qualifierRace(groupName);
+		String qualifierRace = FormGroups.qualifierRace(groupName);
 		if (qualifierRace != null) {
 			raceName = qualifierRace;
-			groupName = FusionForms.baseGroup(groupName);
+			groupName = FormGroups.baseGroup(groupName);
 		}
 		Map<String, FormConfig> raceForms = getAllFormsForRace(raceName);
 		return raceForms != null ? raceForms.get(groupName.toLowerCase()) : null;

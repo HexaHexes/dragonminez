@@ -1,5 +1,7 @@
 package com.dragonminez.client.gui.character;
 
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.network.C2S.CreateTechniqueC2S;
@@ -25,10 +27,10 @@ public class TechniqueDraft {
 
 	@Setter
 	private String name;
-	private KiAttackData.KiType type = KiAttackData.KiType.SMALL_BALL;
+	private KiType type = KiType.SMALL_BALL;
 	private KiAttackData.Utility utility = KiAttackData.Utility.DAMAGE;
-	private float damage = KiAttackData.getDefaultDamageForType(KiAttackData.KiType.SMALL_BALL);
-	private float size = KiAttackData.getDefaultSizeForType(KiAttackData.KiType.SMALL_BALL);
+	private float damage = KiAttackData.getDefaultDamageForType(KiType.SMALL_BALL);
+	private float size = KiAttackData.getDefaultSizeForType(KiType.SMALL_BALL);
 	private float speed = 1.0f;
 	private int armorPen = 0;
 	private int cast = 20;
@@ -61,7 +63,7 @@ public class TechniqueDraft {
 		colorExterior = ColorUtils.darkenColor(aura, 0.75f);
 	}
 
-	public void setType(KiAttackData.KiType newType) {
+	public void setType(KiType newType) {
 		type = newType;
 		utility = KiAttackData.Utility.DAMAGE;
 		damage = KiAttackData.getDefaultDamageForType(type);
@@ -72,7 +74,7 @@ public class TechniqueDraft {
 	}
 
 	public void cycleType(int direction) {
-		KiAttackData.KiType[] values = KiAttackData.KiType.values();
+		KiType[] values = KiType.values();
 		setType(values[Math.floorMod(type.ordinal() + direction, values.length)]);
 	}
 

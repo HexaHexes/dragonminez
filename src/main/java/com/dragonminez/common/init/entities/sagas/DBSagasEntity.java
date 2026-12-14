@@ -1,5 +1,7 @@
 package com.dragonminez.common.init.entities.sagas;
 
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.common.util.ColorUtils;
 import com.dragonminez.common.combat.clash.BeamClashManager;
 import com.dragonminez.common.combat.clash.StrikeClash;
@@ -2182,7 +2184,7 @@ public abstract class DBSagasEntity extends Monster implements GeoEntity, ITextu
         if (actuallyHurt && !this.level().isClientSide) {
 
             if (pSource.is(MainDamageTypes.KIBLAST)
-                    && !(pSource.getDirectEntity() instanceof AbstractKiProjectile smallKi && smallKi.getKiType() == AbstractKiProjectile.KiType.SMALL_BALL)) {
+                    && !(pSource.getDirectEntity() instanceof AbstractKiProjectile smallKi && smallKi.getKiType() == KiType.SMALL_BALL)) {
                 this.kiHitSlowTicks = KI_HIT_SLOW_TICKS;
             }
 

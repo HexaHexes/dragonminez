@@ -1,8 +1,9 @@
 package com.dragonminez.common.config;
 
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.common.diagnostics.RemovedConfigKeys;
-import com.dragonminez.common.stats.techniques.KiAttackData;
-import com.dragonminez.common.stats.techniques.PredefinedTechniques;
+import com.dragonminez.common.stats.techniques.TechniqueIds;
 import com.google.gson.annotations.SerializedName;
 import lombok.Getter;
 import lombok.Setter;
@@ -29,7 +30,7 @@ public class TechniqueConfig {
 	}
 
 	private void createDefaults() {
-		for (KiAttackData.KiType type : KiAttackData.KiType.values()) {
+		for (KiType type : KiType.values()) {
 			TechniqueTypeConfig cfg = TechniqueTypeConfig.defaults();
 			cfg.setCastTimeTicks(defaultCastTimeTicks(type));
 			cfg.setBaseSizeCap(defaultBaseSizeCap(type));
@@ -37,12 +38,12 @@ public class TechniqueConfig {
 			cfg.setMaxDestructionRadius(defaultMaxDestructionRadius(type));
 			kiAttacks.put(type.name().toLowerCase(), cfg);
 		}
-		for (String strikeId : PredefinedTechniques.STRIKE_IDS) {
+		for (String strikeId : TechniqueIds.STRIKE_IDS) {
 			StrikeAttackConfig cfg = StrikeAttackConfig.defaults();
 			cfg.setCooldownTicks(defaultStrikeCooldownTicks(strikeId));
 			strikeAttacks.put(strikeId, cfg);
 		}
-		for (String evasionId : PredefinedTechniques.EVASION_IDS) {
+		for (String evasionId : TechniqueIds.EVASION_IDS) {
 			EvasionAttackConfig cfg = EvasionAttackConfig.defaults();
 			cfg.setCooldownTicks(defaultEvasionCooldownTicks(evasionId));
 			evasionAttacks.put(evasionId, cfg);
@@ -111,7 +112,7 @@ public class TechniqueConfig {
 	}
 
 	/** 0 means "do not scale this type with ki power" -- lasers keep their authored size. */
-	private static double defaultBaseSizeCap(KiAttackData.KiType type) {
+	private static double defaultBaseSizeCap(KiType type) {
 		return switch (type) {
 			case GIANT_BALL -> 15.0;
 			case EXPLOSION -> 12.0;
@@ -123,7 +124,7 @@ public class TechniqueConfig {
 		};
 	}
 
-	private static double defaultTransformedSizeCap(KiAttackData.KiType type) {
+	private static double defaultTransformedSizeCap(KiType type) {
 		return switch (type) {
 			case GIANT_BALL, EXPLOSION -> 25.0;
 			case MEDIUM_BALL -> 7.0;
@@ -134,7 +135,7 @@ public class TechniqueConfig {
 		};
 	}
 
-	private static double defaultMaxDestructionRadius(KiAttackData.KiType type) {
+	private static double defaultMaxDestructionRadius(KiType type) {
 		return switch (type) {
 			case GIANT_BALL, EXPLOSION -> 32.0;
 			case WAVE, BEAM, AREA -> 12.0;
@@ -142,7 +143,7 @@ public class TechniqueConfig {
 		};
 	}
 
-	private static int defaultCastTimeTicks(KiAttackData.KiType type) {
+	private static int defaultCastTimeTicks(KiType type) {
 		return switch (type) {
 			case SMALL_BALL, LASER -> 0;
 			case MEDIUM_BALL, DISK -> 30;
@@ -152,7 +153,7 @@ public class TechniqueConfig {
 		};
 	}
 
-	public TechniqueTypeConfig getKiTypeConfig(KiAttackData.KiType type) {
+	public TechniqueTypeConfig getKiTypeConfig(KiType type) {
 		if (type == null) return TechniqueTypeConfig.defaults();
 		TechniqueTypeConfig config = kiAttacks.get(type.name().toLowerCase());
 		return config != null ? config : TechniqueTypeConfig.defaults();

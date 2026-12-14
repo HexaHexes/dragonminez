@@ -1,5 +1,7 @@
 package com.dragonminez.server.events.players.combat;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
 import com.dragonminez.Reference;
@@ -598,7 +600,7 @@ public class StrikeAttackHandler {
 		if (!(TargetHelper.resolveHittable(TargetHelper.getEntityOrPart(player.level(), targetId)) instanceof LivingEntity living)) return null;
 		if (living == player || !living.isAlive() || player.distanceTo(living) > RUSH_LOCK_RANGE) return null;
 		if (living instanceof com.dragonminez.common.init.entities.MastersEntity) return null;
-		if (TargetHelper.getRelation(player, living) == TargetHelper.Relation.FRIENDLY) return null;
+		if (TargetHelper.getRelation(player, living) == TargetRelation.FRIENDLY) return null;
 		return living;
 	}
 
@@ -2189,7 +2191,7 @@ public class StrikeAttackHandler {
 
 		@Override
 		public boolean canHitArea(LivingEntity entity) {
-			return TargetHelper.getRelation(this.player, entity) == TargetHelper.Relation.HOSTILE;
+			return TargetHelper.getRelation(this.player, entity) == TargetRelation.HOSTILE;
 		}
 	}
 

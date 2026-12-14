@@ -1,13 +1,11 @@
 package com.dragonminez.common.network.S2C;
 
 import com.dragonminez.common.config.ConfigManager;
-import com.dragonminez.common.network.ClientPacketHandler;
+import com.dragonminez.common.network.ConfigSyncHooks;
 import com.dragonminez.common.network.CompressionUtil;
 import com.dragonminez.common.network.PacketContext;
 import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-
 
 public class SyncServerConfigS2C {
 	private final String configPath;
@@ -40,7 +38,7 @@ public class SyncServerConfigS2C {
 		ctx.enqueueWork(() -> DistGuard.ifClient(ctx, () -> {
 			if (reset) ConfigManager.beginServerSyncBatch();
 			String json = CompressionUtil.decompress(payload);
-			if (ConfigManager.applySpecificSyncedConfig(configPath, json)) ClientPacketHandler.handleConfigSyncCommitted();
+			if (ConfigManager.applySpecificSyncedConfig(configPath, json)) ConfigSyncHooks.fireCommitted();
 		}));
 		ctx.setPacketHandled(true);
 	}

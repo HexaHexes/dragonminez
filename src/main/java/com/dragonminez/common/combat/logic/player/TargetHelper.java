@@ -45,23 +45,13 @@ public class TargetHelper {
         }
         return level.getEntity(id);
     }
-
-    public enum Relation {
-        FRIENDLY, NEUTRAL, HOSTILE;
-
-        public static Relation coalesce(Relation value, Relation fallback) {
-            if (value != null) return value;
-            return fallback;
-        }
-    }
-
-    public static Relation getRelation(Player attacker, Entity target) {
+    public static TargetRelation getRelation(Player attacker, Entity target) {
         target = resolveHittable(target);
-        if (attacker == target) return Relation.FRIENDLY;
+        if (attacker == target) return TargetRelation.FRIENDLY;
 
         if (target instanceof AllMastersEntity.MasterEnmaEntity || target instanceof AllMastersEntity.MasterUranaiEntity
                 || target instanceof AllMastersEntity.MasterUranaiEarthEntity || target instanceof AllMastersEntity.MasterToribotEntity) {
-            return Relation.FRIENDLY;
+            return TargetRelation.FRIENDLY;
         }
 
         if (target instanceof Player targetPlayer) {
@@ -69,15 +59,15 @@ public class TargetHelper {
             // (1.20.1 has no RULE_PVP), and ServerPlayer.canHarmPlayer checks it first. Every
             // DMZ-only path - ki, strikes, projectiles - applies damage without that check, so
             // on a pvp=false server vanilla-attributed hits were rejected while ours landed.
-            if (!isPvpAllowed(attacker)) return Relation.FRIENDLY;
+            if (!isPvpAllowed(attacker)) return TargetRelation.FRIENDLY;
             if (isTournamentRival(attacker, targetPlayer)) {
-                return Relation.HOSTILE;
+                return TargetRelation.HOSTILE;
             }
             if (areWorldBossAllies(attacker, targetPlayer)) {
-                return Relation.FRIENDLY;
+                return TargetRelation.FRIENDLY;
             }
             if (PartyManager.areInSameParty(attacker, targetPlayer)) {
-                return PartyManager.isPartyPvpEnabled(attacker) ? Relation.HOSTILE : Relation.FRIENDLY;
+                return PartyManager.isPartyPvpEnabled(attacker) ? TargetRelation.HOSTILE : TargetRelation.FRIENDLY;
             }
         }
 
@@ -86,7 +76,7 @@ public class TargetHelper {
             if (owner != null) return getRelation(attacker, owner);
         }
 
-        if (target instanceof HangingEntity) return Relation.NEUTRAL;
+        if (target instanceof HangingEntity) return TargetRelation.NEUTRAL;
 
         var interactiveRelation = NpcDispositionService.getInteractiveRelation(attacker, target);
         if (interactiveRelation.isPresent()) return interactiveRelation.get();
@@ -99,10 +89,10 @@ public class TargetHelper {
             var id = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
             var mappedRelation = config.getPlayerRelations().get(id != null ? id.toString() : "");
             if (mappedRelation != null) return mappedRelation;
-            if (target instanceof Animal) return Relation.coalesce(config.getPlayerRelationToPassives(), Relation.HOSTILE);
-            if (target instanceof Monster) return Relation.coalesce(config.getPlayerRelationToHostiles(), Relation.HOSTILE);
-            return Relation.coalesce(config.getPlayerRelationToOther(), Relation.HOSTILE);
-        } else return attacker.isAlliedTo(target) ? Relation.FRIENDLY : Relation.HOSTILE;
+            if (target instanceof Animal) return TargetRelation.coalesce(config.getPlayerRelationToPassives(), TargetRelation.HOSTILE);
+            if (target instanceof Monster) return TargetRelation.coalesce(config.getPlayerRelationToHostiles(), TargetRelation.HOSTILE);
+            return TargetRelation.coalesce(config.getPlayerRelationToOther(), TargetRelation.HOSTILE);
+        } else return attacker.isAlliedTo(target) ? TargetRelation.FRIENDLY : TargetRelation.HOSTILE;
     }
 
     /**
@@ -122,7 +112,7 @@ public class TargetHelper {
 
     public static boolean areFriendlyPlayers(Player a, Player b) {
         if (a == null || b == null) return false;
-        return a == b || getRelation(a, b) == Relation.FRIENDLY;
+        return a == b || getRelation(a, b) == TargetRelation.FRIENDLY;
     }
 
     public static boolean isTournamentRival(Player attacker, Entity target) {
@@ -141,7 +131,7 @@ public class TargetHelper {
 
     public static boolean canAttack(Player attacker, Entity target, double maxRange) {
         target = resolveHittable(target);
-        Relation relation = getRelation(attacker, target);
+        TargetRelation relation = getRelation(attacker, target);
         if (target instanceof MastersEntity) return false;
         return switch (relation) {
             case FRIENDLY -> false;
@@ -152,7 +142,7 @@ public class TargetHelper {
 
     public static boolean canAttack(Player attacker, Entity target, double maxRange, List<MeleeTargetValidator.Aim> aims) {
         target = resolveHittable(target);
-        Relation relation = getRelation(attacker, target);
+        TargetRelation relation = getRelation(attacker, target);
         if (target instanceof MastersEntity) return false;
         return switch (relation) {
             case FRIENDLY -> false;
@@ -174,8 +164,8 @@ public class TargetHelper {
         return target != null && APPROVED_MELEE_TARGET.get() == target;
     }
 
-    public static void onSuccessfulAttack(Player attacker, Entity target, Relation relation) {
-        if (relation == Relation.NEUTRAL && attacker instanceof ServerPlayer serverPlayer && NpcDispositionService.isInteractiveNpc(target)) {
+    public static void onSuccessfulAttack(Player attacker, Entity target, TargetRelation relation) {
+        if (relation == TargetRelation.NEUTRAL && attacker instanceof ServerPlayer serverPlayer && NpcDispositionService.isInteractiveNpc(target)) {
             NpcDispositionService.markHostile(serverPlayer, target);
         }
     }

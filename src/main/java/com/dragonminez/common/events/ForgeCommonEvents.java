@@ -1,5 +1,7 @@
 package com.dragonminez.common.events;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.Env;
 import com.dragonminez.common.events.DMZBus;
@@ -602,7 +604,7 @@ public class ForgeCommonEvents {
 		Level level = attacker.level();
 
 		if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
-			TargetHelper.Relation relation = TargetHelper.getRelation(attacker, target);
+			TargetRelation relation = TargetHelper.getRelation(attacker, target);
 			boolean approved = TargetHelper.isApprovedMeleeTarget(target);
 			Entity hittable = TargetHelper.resolveHittable(target);
 			// Only hits DragonMineZ's own pipeline approved may land - unless

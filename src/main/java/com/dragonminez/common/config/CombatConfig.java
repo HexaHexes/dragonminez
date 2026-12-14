@@ -1,7 +1,9 @@
 package com.dragonminez.common.config;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.common.diagnostics.RemovedConfigKeys;
-import com.dragonminez.common.combat.logic.player.TargetHelper;
+import com.dragonminez.common.combat.logic.player.TargetRelation;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -146,11 +148,11 @@ public class CombatConfig {
 	private Boolean weaponRegistryLogging = false;
 	private Boolean weaponRegistryCompression = true;
 
-	private Map<String, TargetHelper.Relation> playerRelations = new HashMap<>() {{
-		put("minecraft:player", TargetHelper.Relation.HOSTILE);
-		put("minecraft:villager", TargetHelper.Relation.NEUTRAL);
-		put("minecraft:iron_golem", TargetHelper.Relation.NEUTRAL);
-		put("guardvillagers:guard", TargetHelper.Relation.NEUTRAL);
+	private Map<String, TargetRelation> playerRelations = new HashMap<>() {{
+		put("minecraft:player", TargetRelation.HOSTILE);
+		put("minecraft:villager", TargetRelation.NEUTRAL);
+		put("minecraft:iron_golem", TargetRelation.NEUTRAL);
+		put("guardvillagers:guard", TargetRelation.NEUTRAL);
 	}};
 
 	private List<String> masteryBlacklistEntities = new ArrayList<>(Arrays.asList(
@@ -158,9 +160,9 @@ public class CombatConfig {
 			"dummmmmmy:target_dummy"
 	));
 
-	private TargetHelper.Relation playerRelationToPassives = TargetHelper.Relation.HOSTILE;
-	private TargetHelper.Relation playerRelationToHostiles = TargetHelper.Relation.HOSTILE;
-	private TargetHelper.Relation playerRelationToOther = TargetHelper.Relation.HOSTILE;
+	private TargetRelation playerRelationToPassives = TargetRelation.HOSTILE;
+	private TargetRelation playerRelationToHostiles = TargetRelation.HOSTILE;
+	private TargetRelation playerRelationToOther = TargetRelation.HOSTILE;
 
 	private Boolean fallbackCompatibilityEnabled = true;
 	private String blacklistItemIdRegex = "pickaxe";

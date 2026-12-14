@@ -1,5 +1,7 @@
 package com.dragonminez.client.gui.character;
 
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.Reference;
 import com.dragonminez.client.gui.buttons.CustomTextureButton;
 import com.dragonminez.client.gui.buttons.TexturedTextButton;
@@ -165,7 +167,7 @@ public class TechniqueCreatorScreen extends ScaledScreen {
 	}
 
 	private void updateWidgetStates() {
-		KiAttackData.KiType type = draft.getType();
+		KiType type = draft.getType();
 		boolean utility = draft.allowsUtility();
 		utilityLeft.visible = utility;
 		utilityLeft.active = utility;
@@ -290,7 +292,7 @@ public class TechniqueCreatorScreen extends ScaledScreen {
 
 	private void renderBaseEffects(GuiGraphics graphics) {
 		int cx = panelX + 84;
-		KiAttackData.KiType type = draft.getType();
+		KiType type = draft.getType();
 		TextUtil.drawCenteredStringWithBorder(graphics, this.font, tr("gui.dragonminez.technique.base_effects"), cx, panelY + 108, GOLD);
 
 		int damagePercent = Math.round(draft.getDamage() * 100.0f);

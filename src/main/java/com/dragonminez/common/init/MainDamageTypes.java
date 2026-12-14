@@ -1,5 +1,7 @@
 package com.dragonminez.common.init;
 
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.common.init.entities.ki.AbstractKiProjectile;
 import com.dragonminez.common.init.entities.ki.OzaruFistEntity;
 import com.dragonminez.common.init.entities.ki.SPDragonFistEntity;
@@ -39,7 +41,7 @@ public class MainDamageTypes {
 		if (projectile instanceof SPDragonFistEntity) return "strike_attack.dragon_fist";
 		if (projectile instanceof AbstractKiProjectile proj) {
 			if ("soul_punisher".equals(proj.getTechniqueId())) return "soul_punisher";
-			AbstractKiProjectile.KiType type = proj.getKiType();
+			KiType type = proj.getKiType();
 			return "kiblast." + (type != null ? type.name().toLowerCase(Locale.ROOT) : "small_ball");
 		}
 		return "kiblast.small_ball";

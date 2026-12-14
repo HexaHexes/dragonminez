@@ -1,5 +1,7 @@
 package com.dragonminez.common.network.C2S;
 
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.ProgressionSyncS2C;
 import com.dragonminez.common.stats.StatsProvider;
@@ -123,11 +125,11 @@ public class CreateTechniqueC2S {
 					return;
 				}
 
-				KiAttackData.KiType parsedType;
+				KiType parsedType;
 				try {
-					parsedType = KiAttackData.KiType.valueOf(type);
+					parsedType = KiType.valueOf(type);
 				} catch (Exception ignored) {
-					parsedType = KiAttackData.KiType.SMALL_BALL;
+					parsedType = KiType.SMALL_BALL;
 				}
 				technique.setKiType(parsedType);
 
@@ -179,7 +181,7 @@ public class CreateTechniqueC2S {
 		return true;
 	}
 
-	private static boolean allowsUtilityForType(KiAttackData.KiType type) {
+	private static boolean allowsUtilityForType(KiType type) {
 		return KiAttackData.allowsHealUtility(type);
 	}
 }

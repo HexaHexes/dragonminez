@@ -1,5 +1,7 @@
 package com.dragonminez.common.racial.impl;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.common.combat.logic.player.TargetHelper;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.config.GeneralServerConfig;
@@ -116,7 +118,7 @@ public class BioAndroidEvolution implements RacialAbility {
 		LivingEntity target = RacialCapture.findTarget(player, 3.0);
 		if (target == null) return true;
 		if (target instanceof MastersEntity || target instanceof PunchMachineEntity) return true;
-		if (TargetHelper.getRelation(player, target) == TargetHelper.Relation.FRIENDLY) return true;
+		if (TargetHelper.getRelation(player, target) == TargetRelation.FRIENDLY) return true;
 
 		if (!config.getBioAndroidRacialSkill()) return true;
 

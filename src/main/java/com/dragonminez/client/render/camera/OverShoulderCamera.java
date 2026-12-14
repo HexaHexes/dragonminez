@@ -1,5 +1,7 @@
 package com.dragonminez.client.render.camera;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.Reference;
 import com.dragonminez.client.clash.BeamClashCinematicCamera;
 import com.dragonminez.client.events.FlySkillEvent;
@@ -266,7 +268,7 @@ public final class OverShoulderCamera {
 	private static boolean isLockable(LocalPlayer player, Entity entity) {
 		Entity target = TargetHelper.resolveHittable(entity);
 		if (!(target instanceof LivingEntity) || target instanceof ArmorStand || !target.isAttackable()) return false;
-		return TargetHelper.getRelation(player, target) == TargetHelper.Relation.HOSTILE;
+		return TargetHelper.getRelation(player, target) == TargetRelation.HOSTILE;
 	}
 
 	@SubscribeEvent

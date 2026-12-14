@@ -1,7 +1,7 @@
 package com.dragonminez.common.config;
 
-import com.dragonminez.common.racial.impl.GlindDivinity;
-import com.dragonminez.common.util.FusionForms;
+import com.dragonminez.common.racial.RacialSkillIds;
+import com.dragonminez.common.util.FormGroups;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -57,7 +57,17 @@ public class FormConfig {
 
 	public static String sanitizeAura3DPreference(String preference, String race) {
 		String sanitized = sanitizeAura3DPreference(preference);
-		return AURA_3D_GOD.equals(sanitized) && !GlindDivinity.grantsGodAura(race) ? AURA_3D_SMOOTH : sanitized;
+		return AURA_3D_GOD.equals(sanitized) && !grantsGodAura(race) ? AURA_3D_SMOOTH : sanitized;
+	}
+
+	/**
+	 * Whether the race's registered racial skill is the god-ki one (the
+	 * {@code GlindDivinity} policy, evaluated config-side through the shared ID
+	 * constant so this class doesn't import the racial ability classes).
+	 */
+	private static boolean grantsGodAura(String raceName) {
+		RaceCharacterConfig race = ConfigManager.getRaceCharacter(raceName);
+		return race != null && RacialSkillIds.GLIND_DIVINITY.equals(race.getRacialSkill());
 	}
 
 	public static String resolveAura3DType(String type, String preference) {
@@ -412,7 +422,7 @@ public class FormConfig {
 
 		public boolean isIncompatibleWith(String groupId, String formId) {
 			if (groupId == null || formId == null) return false;
-			String key = (FusionForms.baseGroup(groupId) + "." + formId).toLowerCase();
+			String key = (FormGroups.baseGroup(groupId) + "." + formId).toLowerCase();
 			for (String entry : getIncompatibleWith()) {
 				if (entry != null && entry.trim().toLowerCase().equals(key)) return true;
 			}

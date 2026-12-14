@@ -1,5 +1,7 @@
 package com.dragonminez.common.init.entities.ai;
 
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.common.stats.techniques.KiAttackData;
@@ -48,7 +50,7 @@ public final class PlayerRead {
         StatsData data = StatsProvider.get(sp).orElse(null);
         if (data == null) return NONE;
         boolean casting = data.getTechniques().isTechniqueCharging();
-        KiAttackData.KiType chargingType = TechniqueDispatcher.getChargingKiType(data);
+        KiType chargingType = TechniqueDispatcher.getChargingKiType(data);
         boolean committed = chargingType != null && TechniqueDispatcher.restrictsMovementWhileCharging(chargingType);
         return new PlayerRead(true,
                 data.getStatus().isBlocking(),

@@ -1,5 +1,7 @@
 package com.dragonminez.client.render.effects;
 
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
 import com.dragonminez.Reference;
@@ -392,7 +394,7 @@ public final class TechniquePreview {
 		if (entity instanceof KiBlastEntity ball) {
 			ball.fireHability(fire);
 			if (ball.getKiRenderType() == 9) return;
-			if (spec.getKiType() == KiAttackData.KiType.MEDIUM_BALL) {
+			if (spec.getKiType() == KiType.MEDIUM_BALL) {
 				ball.setDeltaMovement(player.getLookAngle().scale(ball.getKiSpeed()));
 			}
 			main.flying = true;
@@ -416,15 +418,15 @@ public final class TechniquePreview {
 	}
 
 	private static void updateFire(ClientLevel level, LocalPlayer player, StatsData stats) {
-		KiAttackData.KiType type = spec.getKiType();
-		if (type == KiAttackData.KiType.SMALL_BALL) {
+		KiType type = spec.getKiType();
+		if (type == KiType.SMALL_BALL) {
 			if (shotsFired < SMALL_BALL_SHOTS && phaseTicks % SMALL_BALL_INTERVAL == 0) {
 				spawnSmallBall(level, player, stats);
 				shotsFired++;
 			}
 			return;
 		}
-		if (type == KiAttackData.KiType.BARRAGE) {
+		if (type == KiType.BARRAGE) {
 			if (phaseTicks % BARRAGE_INTERVAL == 0 && phaseTicks < fireTicks() - BARRAGE_BULLET_LIFE / 2) {
 				for (int i = 0; i < BARRAGE_BULLETS; i++) spawnBarrageBullet(level, player, stats);
 			}
@@ -595,7 +597,7 @@ public final class TechniquePreview {
 	private static void syncAnimation(LocalPlayer player) {
 		if (!(player instanceof IPlayerAnimatable animatable)) return;
 		String wanted = switch (phase) {
-			case CHARGE -> spec.getKiType() == KiAttackData.KiType.LASER ? null : KiAnimations.resolve(spec.getAnimationPrefix() + "_cast");
+			case CHARGE -> spec.getKiType() == KiType.LASER ? null : KiAnimations.resolve(spec.getAnimationPrefix() + "_cast");
 			case FIRE -> KiAnimations.resolve(spec.getAnimationPrefix() + "_fire");
 			case REST -> null;
 		};

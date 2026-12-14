@@ -1,5 +1,7 @@
 package com.dragonminez.common.stats.techniques;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.common.combat.logic.player.TargetHelper;
 import com.dragonminez.common.init.MainSounds;
 import com.dragonminez.common.init.entities.ki.*;
@@ -505,11 +507,11 @@ public class TechniqueDispatcher {
 		return hasOwnedProjectileWithRestriction(player, false);
 	}
 
-	public static KiAttackData.KiType getChargingKiType(StatsData data) {
+	public static KiType getChargingKiType(StatsData data) {
 		return getCurrentChargingKiType(data);
 	}
 
-	private static KiAttackData.KiType getCurrentChargingKiType(StatsData data) {
+	private static KiType getCurrentChargingKiType(StatsData data) {
 		if (data == null) return null;
 		String chargingTechniqueId = data.getTechniques().getChargingTechniqueId();
 		if (chargingTechniqueId == null || chargingTechniqueId.isEmpty()) return null;
@@ -532,7 +534,7 @@ public class TechniqueDispatcher {
             // is "only while firing". Excludes the basic ki blast, which carries no technique id.
             // Excludes LASER: it's an instant, stationary beam meant to be fired freely without pinning the caster.
             if (movementRestriction && ki.isFiring()
-                    && ki.getKiType() != AbstractKiProjectile.KiType.LASER
+                    && ki.getKiType() != KiType.LASER
                     && ki.getTechniqueId() != null && !ki.getTechniqueId().isEmpty()
                     && ki.distanceToSqr(player) <= 9.0D) {
                 return true;
@@ -541,7 +543,7 @@ public class TechniqueDispatcher {
         return false;
     }
 
-	private static boolean isChargingRestrictedTechniqueType(KiAttackData.KiType kiType, boolean movementRestriction) {
+	private static boolean isChargingRestrictedTechniqueType(KiType kiType, boolean movementRestriction) {
 		if (kiType == null) return false;
 		return switch (kiType) {
 			case GIANT_BALL, WAVE, BEAM, EXPLOSION, BARRAGE -> true;
@@ -550,7 +552,7 @@ public class TechniqueDispatcher {
 		};
 	}
 
-	private static boolean isProjectileRestrictedType(AbstractKiProjectile.KiType kiType, boolean movementRestriction) {
+	private static boolean isProjectileRestrictedType(KiType kiType, boolean movementRestriction) {
 		return switch (kiType) {
 			case GIANT_BALL, WAVE, BEAM, EXPLOSION, BARRAGE -> true;
 			case SHIELD, AREA -> !movementRestriction;
@@ -558,7 +560,7 @@ public class TechniqueDispatcher {
 		};
 	}
 
-	public static boolean restrictsMovementWhileCharging(KiAttackData.KiType type) {
+	public static boolean restrictsMovementWhileCharging(KiType type) {
 		return isChargingRestrictedTechniqueType(type, true);
 	}
 
@@ -585,9 +587,9 @@ public class TechniqueDispatcher {
 	private static final double HOMING_RANGE = 30.0;
 
 	private static boolean targetingAllowed(Player attacker, LivingEntity target, boolean heal) {
-		TargetHelper.Relation relation = TargetHelper.getRelation(attacker, target);
-		return heal ? relation != TargetHelper.Relation.HOSTILE
-		            : relation != TargetHelper.Relation.FRIENDLY;
+		TargetRelation relation = TargetHelper.getRelation(attacker, target);
+		return heal ? relation != TargetRelation.HOSTILE
+		            : relation != TargetRelation.FRIENDLY;
 	}
 
 	private static LivingEntity resolveLiving(Level level, int id) {

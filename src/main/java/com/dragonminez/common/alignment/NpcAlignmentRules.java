@@ -1,5 +1,7 @@
 package com.dragonminez.common.alignment;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
 import com.dragonminez.Reference;
@@ -107,7 +109,7 @@ public final class NpcAlignmentRules {
 
 	@Nullable
 	private static NpcAlignmentRule parseRule(JsonObject json) {
-		TargetHelper.Relation defaultRelation = parseRelation(getString(json, "default_relation", "NEUTRAL"));
+		TargetRelation defaultRelation = parseRelation(getString(json, "default_relation", "NEUTRAL"));
 		JsonObject interaction = json.has("interaction") && json.get("interaction").isJsonObject()
 				? json.getAsJsonObject("interaction")
 				: json;
@@ -129,34 +131,34 @@ public final class NpcAlignmentRules {
 	private static JsonObject defaultRulesJson() {
 		JsonObject root = new JsonObject();
 		JsonObject npcs = new JsonObject();
-		addRule(npcs, "goku", TargetHelper.Relation.FRIENDLY, 61, null, 25, null);
-		addRule(npcs, "roshi", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "karin", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "guru", TargetHelper.Relation.FRIENDLY, 61, null, 25, null);
-		addRule(npcs, "dende", TargetHelper.Relation.FRIENDLY, 61, null, 25, null);
-		addRule(npcs, "popo", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "kingkai", TargetHelper.Relation.FRIENDLY, 61, null, 25, null);
-		addRule(npcs, "gero", TargetHelper.Relation.NEUTRAL, null, 60, null, null);
-		addRule(npcs, "enma", TargetHelper.Relation.NEUTRAL, null, null, null, null);
-		addRule(npcs, "baba", TargetHelper.Relation.NEUTRAL, null, null, null, null);
-		addRule(npcs, "toribot", TargetHelper.Relation.NEUTRAL, null, null, null, null);
-		addRule(npcs, "grandkai", TargetHelper.Relation.NEUTRAL, null, null, null, null);
-		addRule(npcs, "otherworld_announcer", TargetHelper.Relation.NEUTRAL, null, null, null, null);
-		addRule(npcs, "world_tournament_announcer", TargetHelper.Relation.NEUTRAL, null, null, null, null);
-		addRule(npcs, "bulma", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "krillin", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "yamcha", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "tien", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "chiaotzu", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "gohan", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "trunks", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "chi_chi", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "videl", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "namek_elder", TargetHelper.Relation.FRIENDLY, 61, null, 25, null);
-		addRule(npcs, "shin", TargetHelper.Relation.FRIENDLY, 41, null, 25, null);
-		addRule(npcs, "mr_satan", TargetHelper.Relation.FRIENDLY, null, null, null, null);
-		addRule(npcs, "piccolo", TargetHelper.Relation.NEUTRAL, 41, null, 20, null);
-		addRule(npcs, "vegeta", TargetHelper.Relation.NEUTRAL, null, null, null, null);
+		addRule(npcs, "goku", TargetRelation.FRIENDLY, 61, null, 25, null);
+		addRule(npcs, "roshi", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "karin", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "guru", TargetRelation.FRIENDLY, 61, null, 25, null);
+		addRule(npcs, "dende", TargetRelation.FRIENDLY, 61, null, 25, null);
+		addRule(npcs, "popo", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "kingkai", TargetRelation.FRIENDLY, 61, null, 25, null);
+		addRule(npcs, "gero", TargetRelation.NEUTRAL, null, 60, null, null);
+		addRule(npcs, "enma", TargetRelation.NEUTRAL, null, null, null, null);
+		addRule(npcs, "baba", TargetRelation.NEUTRAL, null, null, null, null);
+		addRule(npcs, "toribot", TargetRelation.NEUTRAL, null, null, null, null);
+		addRule(npcs, "grandkai", TargetRelation.NEUTRAL, null, null, null, null);
+		addRule(npcs, "otherworld_announcer", TargetRelation.NEUTRAL, null, null, null, null);
+		addRule(npcs, "world_tournament_announcer", TargetRelation.NEUTRAL, null, null, null, null);
+		addRule(npcs, "bulma", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "krillin", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "yamcha", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "tien", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "chiaotzu", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "gohan", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "trunks", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "chi_chi", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "videl", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "namek_elder", TargetRelation.FRIENDLY, 61, null, 25, null);
+		addRule(npcs, "shin", TargetRelation.FRIENDLY, 41, null, 25, null);
+		addRule(npcs, "mr_satan", TargetRelation.FRIENDLY, null, null, null, null);
+		addRule(npcs, "piccolo", TargetRelation.NEUTRAL, 41, null, 20, null);
+		addRule(npcs, "vegeta", TargetRelation.NEUTRAL, null, null, null, null);
 		root.add("npcs", npcs);
 		return root;
 	}
@@ -176,7 +178,7 @@ public final class NpcAlignmentRules {
 		return parsed;
 	}
 
-	private static void addRule(JsonObject npcs, String id, TargetHelper.Relation relation, Integer min, Integer max,
+	private static void addRule(JsonObject npcs, String id, TargetRelation relation, Integer min, Integer max,
 								Integer hostileBelow, Integer hostileAbove) {
 		JsonObject rule = new JsonObject();
 		rule.addProperty("default_relation", relation.name());
@@ -214,14 +216,14 @@ public final class NpcAlignmentRules {
 		return json.get(key).getAsInt();
 	}
 
-	private static TargetHelper.Relation parseRelation(String raw) {
+	private static TargetRelation parseRelation(String raw) {
 		if (raw == null || raw.isBlank()) {
-			return TargetHelper.Relation.NEUTRAL;
+			return TargetRelation.NEUTRAL;
 		}
 		try {
-			return TargetHelper.Relation.valueOf(raw.trim().toUpperCase());
+			return TargetRelation.valueOf(raw.trim().toUpperCase());
 		} catch (IllegalArgumentException ignored) {
-			return TargetHelper.Relation.NEUTRAL;
+			return TargetRelation.NEUTRAL;
 		}
 	}
 }

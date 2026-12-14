@@ -1,5 +1,9 @@
 package com.dragonminez.common.init.entities.ki;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
+import com.dragonminez.common.stats.techniques.KiType;
+
 import com.dragonminez.common.combat.util.MultipartTargeting;
 
 import com.dragonminez.common.util.ColorUtils;
@@ -277,7 +281,7 @@ public class KiBlastEntity extends AbstractKiProjectile {
             if (resolved.isPresent() && resolved.get().getResources().getAlignment() >= 41) reduced = true;
         }
         if (!reduced && this.getOwner() instanceof Player ownerPlayer
-                && TargetHelper.getRelation(ownerPlayer, target) == TargetHelper.Relation.NEUTRAL) {
+                && TargetHelper.getRelation(ownerPlayer, target) == TargetRelation.NEUTRAL) {
             reduced = true;
         }
         return reduced ? baseDamage * 0.25F : baseDamage;
@@ -530,7 +534,7 @@ public class KiBlastEntity extends AbstractKiProjectile {
 
     private float genkiDonationSizeCap() {
         double largest = this.getSize() - this.getGenkiDonatedSize();
-        for (KiAttackData.KiType type : KiAttackData.KiType.values()) {
+        for (KiType type : KiType.values()) {
             TechniqueConfig.TechniqueTypeConfig cfg = ConfigManager.getTechniqueConfig().getKiTypeConfig(type);
             largest = Math.max(largest, Math.max(cfg.getBaseSizeCap(), cfg.getTransformedSizeCap()));
         }

@@ -1,5 +1,7 @@
 package com.dragonminez.common.alignment;
 
+import com.dragonminez.common.combat.logic.player.TargetRelation;
+
 import com.dragonminez.common.combat.logic.player.TargetHelper;
 import com.dragonminez.common.init.entities.MastersEntity;
 import com.dragonminez.common.init.entities.questnpc.QuestNPCEntity;
@@ -40,16 +42,16 @@ public final class NpcDispositionService {
 		return entity instanceof MastersEntity master && master.getMasterName() != null && !master.getMasterName().isBlank();
 	}
 
-	public static Optional<TargetHelper.Relation> getInteractiveRelation(Player player, Entity target) {
+	public static Optional<TargetRelation> getInteractiveRelation(Player player, Entity target) {
 		if (!isInteractiveNpc(target)) {
 			return Optional.empty();
 		}
 		return Optional.of(getRelation(player, target));
 	}
 
-	public static TargetHelper.Relation getRelation(Player player, Entity target) {
+	public static TargetRelation getRelation(Player player, Entity target) {
 		if (player == null || target == null) {
-			return TargetHelper.Relation.HOSTILE;
+			return TargetRelation.HOSTILE;
 		}
 
 		String npcKey = resolveNpcKey(target);
@@ -59,10 +61,10 @@ public final class NpcDispositionService {
 				: null;
 
 		if (stats != null && stats.getPlayerQuestData().isNpcHostile(hostilityKey)) {
-			return TargetHelper.Relation.HOSTILE;
+			return TargetRelation.HOSTILE;
 		}
 
-		TargetHelper.Relation override = readRelationOverride(target.getPersistentData());
+		TargetRelation override = readRelationOverride(target.getPersistentData());
 		if (override != null) {
 			return override;
 		}
@@ -71,7 +73,7 @@ public final class NpcDispositionService {
 		NpcAlignmentRule rule = NpcAlignmentRules.get(npcKey);
 		if (rule != null) {
 			if (rule.isHostileFor(playerAlignment)) {
-				return TargetHelper.Relation.HOSTILE;
+				return TargetRelation.HOSTILE;
 			}
 		}
 
@@ -84,7 +86,7 @@ public final class NpcDispositionService {
 			return rule.defaultRelation();
 		}
 
-		return TargetHelper.Relation.NEUTRAL;
+		return TargetRelation.NEUTRAL;
 	}
 
 	@Nullable
@@ -100,7 +102,7 @@ public final class NpcDispositionService {
 		if (data == null) {
 			return false;
 		}
-		if (npc != null && getRelation(player, npc) == TargetHelper.Relation.HOSTILE) {
+		if (npc != null && getRelation(player, npc) == TargetRelation.HOSTILE) {
 			return true;
 		}
 		return npcAlignmentBlocker(data, npc != null ? resolveNpcKey(npc) : npcId) != null;
@@ -208,11 +210,11 @@ public final class NpcDispositionService {
 		return Component.translatable("message.dragonminez.npc.unavailable");
 	}
 
-	private static TargetHelper.Relation relationFromNpcAlignment(int npcAlignment) {
+	private static TargetRelation relationFromNpcAlignment(int npcAlignment) {
 		return switch (AlignmentBand.fromValue(npcAlignment)) {
-			case GOOD -> TargetHelper.Relation.FRIENDLY;
-			case NEUTRAL -> TargetHelper.Relation.NEUTRAL;
-			case EVIL -> TargetHelper.Relation.HOSTILE;
+			case GOOD -> TargetRelation.FRIENDLY;
+			case NEUTRAL -> TargetRelation.NEUTRAL;
+			case EVIL -> TargetRelation.HOSTILE;
 		};
 	}
 
@@ -225,12 +227,12 @@ public final class NpcDispositionService {
 	}
 
 	@Nullable
-	private static TargetHelper.Relation readRelationOverride(CompoundTag tag) {
+	private static TargetRelation readRelationOverride(CompoundTag tag) {
 		if (!tag.contains(NPC_RELATION_OVERRIDE_TAG, Tag.TAG_STRING)) {
 			return null;
 		}
 		try {
-			return TargetHelper.Relation.valueOf(tag.getString(NPC_RELATION_OVERRIDE_TAG).trim().toUpperCase());
+			return TargetRelation.valueOf(tag.getString(NPC_RELATION_OVERRIDE_TAG).trim().toUpperCase());
 		} catch (IllegalArgumentException ignored) {
 			return null;
 		}

@@ -12,7 +12,7 @@ import java.util.Locale;
 import java.util.Map;
 
 public final class FusionForms {
-	public static final char SEPARATOR = '@';
+	public static final char SEPARATOR = FormGroups.SEPARATOR;
 	public static final String MUTANT_EFFECT = "mutant";
 
 	private FusionForms() {
@@ -27,15 +27,11 @@ public final class FusionForms {
 	}
 
 	public static String baseGroup(String group) {
-		if (group == null) return null;
-		int index = group.indexOf(SEPARATOR);
-		return index > 0 ? group.substring(index + 1) : group;
+	return FormGroups.baseGroup(group);
 	}
 
 	public static String qualifierRace(String group) {
-		if (group == null) return null;
-		int index = group.indexOf(SEPARATOR);
-		return index > 0 ? group.substring(0, index) : null;
+	return FormGroups.qualifierRace(group);
 	}
 
 	public static String raceOf(StatsData data, String group) {
