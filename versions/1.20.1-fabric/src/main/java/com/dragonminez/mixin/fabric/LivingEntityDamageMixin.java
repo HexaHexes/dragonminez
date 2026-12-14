@@ -40,6 +40,10 @@ public abstract class LivingEntityDamageMixin {
 	@ModifyVariable(method = "actuallyHurt(Lnet/minecraft/world/damagesource/DamageSource;F)V",
 			at = @At("HEAD"), argsOnly = true)
 	public float dragonminez$modifyActuallyHurt(float amount, DamageSource source) {
-		return DamagePipelineHooks.fireDamageModify((LivingEntity) (Object) this, source, amount);
+		float modified = DamagePipelineHooks.fireDamageModify((LivingEntity) (Object) this, source, amount);
+		// The damage-applied observer: the same pipeline tail the forge node's
+		// LivingDamageEvent handler covers.
+		DamagePipelineHooks.fireDamageApplied((LivingEntity) (Object) this, modified);
+		return modified;
 	}
 }

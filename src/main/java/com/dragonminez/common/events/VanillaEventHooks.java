@@ -51,6 +51,13 @@ public final class VanillaEventHooks {
 	/** Called when a player respawns (after the new entity is placed). */
 	private static Consumer<Player> respawnHandler = player -> {};
 
+	/** Called after a player changes dimension (the new world is placed). */
+	private static Consumer<Player> dimensionChangeHandler = player -> {};
+
+	public static void registerDimensionChangeHandler(Consumer<Player> handler) {
+		dimensionChangeHandler = handler;
+	}
+
 	public static void registerDeathHandler(BiPredicate<LivingEntity, DamageSource> handler) {
 		deathHandlers.add(handler);
 	}
@@ -104,5 +111,10 @@ public final class VanillaEventHooks {
 	/** Fires the respawn hook. */
 	public static void fireRespawn(Player player) {
 		respawnHandler.accept(player);
+	}
+
+	/** Fires the dimension-change hook. */
+	public static void fireDimensionChange(Player player) {
+		dimensionChangeHandler.accept(player);
 	}
 }

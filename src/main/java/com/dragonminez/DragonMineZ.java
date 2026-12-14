@@ -34,6 +34,7 @@ public class DragonMineZ {
 		ForgeVanillaEventHooks.registerAll();
 		com.dragonminez.common.stats.ForgeDynamicGrowthHooks.register();
 		com.dragonminez.common.ForgeDMZPermissions.register();
+		com.dragonminez.common.ForgeKiShareEvents.register();
 
 		// Worldgen registrar classes are not part of the common init chain; their entries
 		// must be present before the registry events fire, and datagen/biome bootstrap

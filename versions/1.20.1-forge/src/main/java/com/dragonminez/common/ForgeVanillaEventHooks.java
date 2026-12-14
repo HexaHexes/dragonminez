@@ -34,16 +34,26 @@ public final class ForgeVanillaEventHooks {
 		VanillaEventHooks.registerLoginHandler(ForgeVanillaEventHooks::onLogin);
 		VanillaEventHooks.registerLogoutHandler(ForgeVanillaEventHooks::onLogout);
 		VanillaEventHooks.registerRespawnHandler(ForgeVanillaEventHooks::onRespawn);
+		VanillaEventHooks.registerDimensionChangeHandler(
+				player -> {
+					if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+						com.dragonminez.server.events.players.KiShareService.onDimensionChange(serverPlayer);
+					}
+				});
 	}
 
 	private static void onLogin(Player player) {
 		if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
 			com.dragonminez.server.events.players.TickHandler.playerLogin(serverPlayer);
+			com.dragonminez.server.events.players.KiShareService.onLogin(serverPlayer);
 		}
 	}
 
 	private static void onLogout(Player player) {
 		com.dragonminez.server.events.players.TickHandler.playerLogout(player);
+		if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+			com.dragonminez.server.events.players.KiShareService.onLogout(serverPlayer);
+		}
 	}
 
 	private static void onRespawn(Player player) {

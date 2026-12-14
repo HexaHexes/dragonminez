@@ -3,6 +3,7 @@ package com.dragonminez.common.events;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 
+import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
 
@@ -70,6 +71,23 @@ public final class DamagePipelineHooks {
 	public static float fireDamageModify(LivingEntity entity, DamageSource source, float amount) {
 		float modified = damageModify.apply(entity, source, amount);
 		return modified < 0 ? amount : modified;
+	}
+
+	/**
+	 * The damage-applied observer: notified with the final (post-modification)
+	 * amount a living entity is about to take. Forge fires it from the
+	 * {@code LivingDamageEvent} tail, fabric from the {@code actuallyHurt} mixin
+	 * tail - the same pipeline point on both loaders. Bookkeeping observers
+	 * (ki-share interruption counters) register here.
+	 */
+	private static BiConsumer<LivingEntity, Float> damageApplied = (entity, amount) -> {};
+
+	public static void registerDamageApplied(BiConsumer<LivingEntity, Float> observer) {
+		damageApplied = observer;
+	}
+
+	public static void fireDamageApplied(LivingEntity entity, float amount) {
+		damageApplied.accept(entity, amount);
 	}
 
 	/** A three-argument function (for the damage-modify callback). */

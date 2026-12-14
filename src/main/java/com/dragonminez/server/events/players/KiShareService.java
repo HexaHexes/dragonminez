@@ -3,7 +3,6 @@ package com.dragonminez.server.events.players;
 import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.Env;
 import com.dragonminez.LogUtil;
-import com.dragonminez.Reference;
 import com.dragonminez.common.config.GeneralServerConfig;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.init.MainEffects;
@@ -23,17 +22,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -45,7 +33,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class KiShareService {
 	private static final double START_RANGE_TOLERANCE = 2.0;
 	private static final float START_SOUND_VOLUME = 0.6f;
@@ -165,10 +152,7 @@ public final class KiShareService {
 		return drawn;
 	}
 
-	@SubscribeEvent
-	public static void onServerTick(TickEvent.ServerTickEvent event) {
-		if (event.phase != TickEvent.Phase.END) return;
-		MinecraftServer server = ModPlatforms.getServer();
+	public static void onServerTick(MinecraftServer server) {
 		if (server == null) return;
 		GeneralServerConfig.KiTransferConfig cfg = GodRitualHelper.transferConfig();
 		tickGenkiCalls(server, cfg);
@@ -485,64 +469,31 @@ public final class KiShareService {
 		if (messageKey != null) donor.displayClientMessage(Component.translatable(messageKey), true);
 	}
 
-	private static boolean isLocked(Player player) {
+	public static boolean isLocked(Player player) {
 		if (player == null) return false;
 		return StatsProvider.get(player).map(data -> data.getStatus().isKiShareLocked()).orElse(false);
 	}
 
-	@SubscribeEvent(priority = EventPriority.LOWEST)
-	public static void onDamage(LivingDamageEvent event) {
-		if (event.isCanceled() || event.getAmount() <= 0.0f || !(event.getEntity() instanceof ServerPlayer victim)) return;
+	/** The damage-applied observer (registered into DamagePipelineHooks by the node's glue). */
+	public static void onDamageApplied(net.minecraft.world.entity.LivingEntity entity, float amount) {
+	if (!(entity instanceof ServerPlayer victim) || amount <= 0.0f) return;
 		Link link = LINKS.get(victim.getUUID());
 		if (link == null) return;
 		GeneralServerConfig.KiTransferConfig cfg = GodRitualHelper.transferConfig();
 		if (cfg == null) return;
-		link.damageTaken += Math.min(event.getAmount(), victim.getHealth());
+		link.damageTaken += Math.min(amount, victim.getHealth());
 		if (link.damageTaken >= victim.getMaxHealth() * cfg.getInterruptDamageRatio()) {
 			stop(victim.getServer(), victim.getUUID(), "message.dragonminez.kishare.interrupted");
 		}
 	}
 
-	@SubscribeEvent(priority = EventPriority.HIGH)
-	public static void onAttackEntity(AttackEntityEvent event) {
-		if (isLocked(event.getEntity())) event.setCanceled(true);
-	}
 
-	@SubscribeEvent(priority = EventPriority.HIGH)
-	public static void onLivingAttack(LivingAttackEvent event) {
-		if (event.getEntity().level().isClientSide) return;
-		if (event.getSource().getEntity() instanceof Player attacker && isLocked(attacker)) event.setCanceled(true);
-	}
 
-	@SubscribeEvent(priority = EventPriority.HIGH)
-	public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
-		if (isLocked(event.getEntity())) event.setCanceled(true);
-	}
 
-	@SubscribeEvent(priority = EventPriority.HIGH)
-	public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-		if (isLocked(event.getEntity())) event.setCanceled(true);
-	}
 
-	@SubscribeEvent(priority = EventPriority.HIGH)
-	public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-		if (isLocked(event.getEntity())) event.setCanceled(true);
-	}
 
-	@SubscribeEvent(priority = EventPriority.HIGH)
-	public static void onEntityInteractSpecific(PlayerInteractEvent.EntityInteractSpecific event) {
-		if (isLocked(event.getEntity())) event.setCanceled(true);
-	}
 
-	@SubscribeEvent(priority = EventPriority.HIGH)
-	public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
-		if (isLocked(event.getEntity())) event.setCanceled(true);
-	}
 
-	@SubscribeEvent(priority = EventPriority.HIGH)
-	public static void onUseItemStart(LivingEntityUseItemEvent.Start event) {
-		if (event.getEntity() instanceof Player player && isLocked(player)) event.setCanceled(true);
-	}
 
 	public static void onEnergyRegen(DMZEvent.EnergyRegenEvent event) {
 		if (event.getAmount() > 0.0 && isDonating(event.getPlayer())) event.setCanceled(true);
@@ -552,14 +503,11 @@ public final class KiShareService {
 		if (entity instanceof ServerPlayer player) stop(player.getServer(), player.getUUID(), null);
 	}
 
-	@SubscribeEvent
-	public static void onDimensionChange(PlayerEvent.PlayerChangedDimensionEvent event) {
-		if (event.getEntity() instanceof ServerPlayer player) stop(player.getServer(), player.getUUID(), null);
+	public static void onDimensionChange(ServerPlayer player) {
+		stop(player.getServer(), player.getUUID(), null);
 	}
 
-	@SubscribeEvent
-	public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-		if (!(event.getEntity() instanceof ServerPlayer player)) return;
+	public static void onLogin(ServerPlayer player) {
 		StatsData data = stats(player);
 		if (data == null) return;
 		var status = data.getStatus();
@@ -571,9 +519,7 @@ public final class KiShareService {
 		sync(player);
 	}
 
-	@SubscribeEvent
-	public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-		if (!(event.getEntity() instanceof ServerPlayer player)) return;
+	public static void onLogout(ServerPlayer player) {
 		stop(player.getServer(), player.getUUID(), null);
 		BOOSTED.remove(player.getUUID());
 		ATTACK_CREDIT.remove(player.getUUID());
@@ -584,8 +530,7 @@ public final class KiShareService {
 		if (data != null) data.getStatus().setKiTransferDonors(0);
 	}
 
-	@SubscribeEvent
-	public static void onServerStopped(ServerStoppedEvent event) {
+	public static void onServerStopped(MinecraftServer server) {
 		LINKS.clear();
 		BOOSTED.clear();
 		ATTACK_CREDIT.clear();
