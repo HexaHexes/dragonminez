@@ -491,7 +491,6 @@ sourceSets.main {
       exclude 'com/dragonminez/common/init/block/custom/FlammableBlock.java'
       exclude 'com/dragonminez/common/init/block/custom/FlammableLeavesBlock.java'
       exclude 'com/dragonminez/common/init/block/custom/NamekStrippedLogBlock.java'
-      exclude 'com/dragonminez/common/init/effects/DMZEffect.java'
       exclude 'com/dragonminez/common/init/item/consumables/FoodItem.java'
       exclude 'com/dragonminez/common/init/item/weapons/MerusLaserItem.java'
       exclude 'com/dragonminez/common/init/MainTabs.java'
@@ -537,7 +536,6 @@ sourceSets.main {
       exclude 'com/dragonminez/common/init/MainBlockEntities.java'
       exclude 'com/dragonminez/common/init/MainBlocks.java'
 	exclude 'com/dragonminez/common/init/MainVillagers.java' // POI needs MainBlocks' fuel-generator states (MainBlocks is SCC-gated)
-      exclude 'com/dragonminez/common/init/MainEffects.java'
       exclude 'com/dragonminez/common/init/MainEnchants.java'
       exclude 'com/dragonminez/common/init/MainEntities.java'
       exclude 'com/dragonminez/common/init/MainGameRules.java'
