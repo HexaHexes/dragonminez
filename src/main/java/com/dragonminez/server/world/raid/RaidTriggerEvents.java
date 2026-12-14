@@ -118,7 +118,6 @@ public class RaidTriggerEvents {
 		return level.dimension().equals(ResourceKey.create(Registries.DIMENSION, location));
 	}
 
-	@SubscribeEvent
 	public static void onMarkedMobKilled(net.minecraft.world.entity.LivingEntity dead, net.minecraft.world.damagesource.DamageSource source) {
 		LivingEntity dead2 = dead;
 		if (dead.level().isClientSide()) return;

@@ -21,6 +21,15 @@ public final class ForgeVanillaEventHooks {
 	/** Idempotent registration from the mod constructor. */
 	public static synchronized void registerAll() {
 		VanillaEventHooks.registerDeathHandler(ForgeVanillaEventHooks::onDeath);
+		// The non-canceling death observers from the former @SubscribeEvent
+		// handlers - they must run on every death, which the multi-subscriber
+		// registry guarantees.
+		VanillaEventHooks.registerDeathHandler(
+				(entity, source) -> { com.dragonminez.server.events.players.KiShareService.onDeath(entity, source); return false; });
+		VanillaEventHooks.registerDeathHandler(
+				(entity, source) -> { com.dragonminez.server.world.raid.RaidSiteManager.onScoutDeath(entity, source); return false; });
+		VanillaEventHooks.registerDeathHandler(
+				(entity, source) -> { com.dragonminez.server.world.raid.RaidTriggerEvents.onMarkedMobKilled(entity, source); return false; });
 		VanillaEventHooks.registerHealHandler(ForgeVanillaEventHooks::onHeal);
 		VanillaEventHooks.registerLoginHandler(ForgeVanillaEventHooks::onLogin);
 		VanillaEventHooks.registerLogoutHandler(ForgeVanillaEventHooks::onLogout);

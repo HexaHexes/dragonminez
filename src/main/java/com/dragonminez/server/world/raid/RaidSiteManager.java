@@ -137,7 +137,6 @@ public final class RaidSiteManager {
 		for (Kind kind : Kind.forDimension(level.dimension())) scan(level, kind);
 	}
 
-	@SubscribeEvent
 	public static void onScoutDeath(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {
 		LivingEntity entity2 = entity;
 		if (!(entity.level() instanceof ServerLevel level)) return;

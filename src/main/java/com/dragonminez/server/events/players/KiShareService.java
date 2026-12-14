@@ -548,7 +548,6 @@ public final class KiShareService {
 		if (event.getAmount() > 0.0 && isDonating(event.getPlayer())) event.setCanceled(true);
 	}
 
-	@SubscribeEvent
 	public static void onDeath(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {
 		if (entity instanceof ServerPlayer player) stop(player.getServer(), player.getUUID(), null);
 	}

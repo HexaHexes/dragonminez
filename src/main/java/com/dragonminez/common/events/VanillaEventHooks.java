@@ -4,6 +4,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
@@ -26,10 +28,13 @@ public final class VanillaEventHooks {
 	private VanillaEventHooks() {}
 
 	/**
-	 * Called at {@code LivingEntity#die(DamageSource)} HEAD. Return true to prevent
-	 * the death (the entity survives with the damage already applied).
+	 * The death hooks, called at {@code LivingEntity#die(DamageSource)} HEAD in
+	 * registration order. A handler returns true to prevent the death (the entity
+	 * survives with the damage already applied); every registered handler runs
+	 * even after one canceled, so bookkeeping handlers (raid kill counters, link
+	 * teardown) observe every death.
 	 */
-	private static BiPredicate<LivingEntity, DamageSource> deathHandler = (entity, source) -> false;
+	private static final List<BiPredicate<LivingEntity, DamageSource>> deathHandlers = new ArrayList<>();
 
 	/**
 	 * Called at {@code LivingEntity#heal(float)} HEAD. Return true to prevent
@@ -47,7 +52,7 @@ public final class VanillaEventHooks {
 	private static Consumer<Player> respawnHandler = player -> {};
 
 	public static void registerDeathHandler(BiPredicate<LivingEntity, DamageSource> handler) {
-		deathHandler = handler;
+		deathHandlers.add(handler);
 	}
 
 	public static void registerHealHandler(Predicate<LivingEntity> handler) {
@@ -67,10 +72,16 @@ public final class VanillaEventHooks {
 	}
 
 	/**
-	 * Fires the death hook. Returns true if a registered handler canceled the death.
+	 * Fires the death hooks in registration order. Returns true if any handler
+	 * canceled the death; every handler runs regardless, so bookkeeping
+	 * observers see every death.
 	 */
 	public static boolean fireDeath(LivingEntity entity, DamageSource source) {
-		return deathHandler.test(entity, source);
+		boolean canceled = false;
+		for (BiPredicate<LivingEntity, DamageSource> handler : deathHandlers) {
+			if (handler.test(entity, source)) canceled = true;
+		}
+		return canceled;
 	}
 
 	/**

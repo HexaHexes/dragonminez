@@ -24,7 +24,7 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.server.permission.nodes.PermissionNode;
+
 
 import java.util.Collection;
 import java.util.LinkedHashSet;
@@ -75,7 +75,7 @@ public class MasteryCommand {
 										(ctx, targets) -> setMastery(ctx, targets, add)))));
 	}
 
-	private static <T extends ArgumentBuilder<CommandSourceStack, T>> T withTargets(T node, PermissionNode<Boolean> othersPermission, TargetAction action) {
+	private static <T extends ArgumentBuilder<CommandSourceStack, T>> T withTargets(T node, String othersPermission, TargetAction action) {
 		return node
 				.executes(ctx -> action.run(ctx, List.of(ctx.getSource().getPlayerOrException())))
 				.then(Commands.argument("targets", EntityArgument.players())

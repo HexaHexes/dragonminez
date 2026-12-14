@@ -112,7 +112,6 @@ sourceSets.main {
         // their logic extracts to the loader-neutral side (KiTerrainDestruction
         // pattern). The rest of the tree compiles on fabric.
         exclude 'com/dragonminez/server/commands/DebugCommand.java'
-        exclude 'com/dragonminez/server/commands/DMZPermissions.java'
         exclude 'com/dragonminez/server/commands/MasteryCommand.java'
         exclude 'com/dragonminez/server/commands/StoryCommand.java'
         exclude 'com/dragonminez/server/commands/TriggerCommand.java'
