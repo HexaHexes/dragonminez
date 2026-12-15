@@ -4,6 +4,7 @@
   "package": "com.dragonminez.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "fabric.LivingEntityDamageMixin"
   ],
   "injectors": {
     "defaultRequire": 1
