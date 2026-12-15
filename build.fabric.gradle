@@ -2512,6 +2512,10 @@ sourceSets.main {
             exclude 'com/dragonminez/client/gui/hair/HairColorPicker.java'
             exclude 'com/dragonminez/client/gui/tooltip/CustomTooltipRenderers.java'
             exclude 'com/dragonminez/common/hair/HairPresets.java'
+        exclude 'com/dragonminez/common/network/FabricTransport.java' // the PacketTable dep is network-table-gated
+        exclude 'com/dragonminez/common/stats/FabricStatsStorage.java' // the stats seam is SCC-gated
+        exclude 'com/dragonminez/common/stats/FabricStatsServerBridge.java' // the stats seam is SCC-gated
+        exclude 'com/dragonminez/common/stats/FabricGravityBridge.java' // the gravity seam is SCC-gated
         }
     }
 }
@@ -2546,36 +2550,30 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${property('deps.fabric_loader')}"
 
-    // Mod dependencies only on the ported node: Loom resolves modImplementation
-    // at configuration time, and the unported 1.21.1-fabric node's pins are
-    // Loom-1.19-built jars that configuration would refuse (issue #112). Its
-    // dependency set arrives with its port.
-    if (mc == '1.20.1') {
-        modImplementation "net.fabricmc.fabric-api:fabric-api:${property('deps.fabric_api')}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${property('deps.fabric_api')}"
 
-        // GeckoLib's fabric line matches the forge pin's minor version; its POM
-        // carries the fabric-api floor, and mclib stays explicit like on forge.
-        modImplementation "software.bernie.geckolib:geckolib-fabric-${mc}:${property('geckolib_version')}"
-        implementation 'com.eliotlash.mclib:mclib:20'
-        // GeckoLib's POM carries jsr305 at runtime only; the shared sources'
-        // javax.annotation.Nullable needs it at compile time too.
-        compileOnly 'com.google.code.findbugs:jsr305:3.0.1'
+    // GeckoLib's fabric line matches the forge pin's minor version; its POM
+    // carries the fabric-api floor, and mclib stays explicit like on forge.
+    modImplementation "software.bernie.geckolib:geckolib-fabric-${mc}:${property('geckolib_version')}"
+    implementation 'com.eliotlash.mclib:mclib:20'
+    // GeckoLib's POM carries jsr305 at runtime only; the shared sources'
+    // javax.annotation.Nullable needs it at compile time too.
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.1'
     compileOnly 'org.jspecify:jspecify:1.0.0'
 
-        // TerraBlender's fabric build, matching the forge pin's version line.
-        modImplementation "maven.modrinth:terrablender:${property('deps.terrablender')}"
-        // TerraBlender jar-in-jars night-config, but nested jars of classpath
-        // mods don't load in the dev environment - TerraBlenderFabric's static
-        // init then dies on NoClassDefFoundError. On the dev classpath the
-        // classes resolve through parent delegation; production loads the
-        // nested (metadata-carrying) jars normally.
-        implementation 'com.electronwill.night-config:core:3.6.7'
-        implementation 'com.electronwill.night-config:toml:3.6.7'
+    // TerraBlender's fabric build, matching the forge pin's version line.
+    modImplementation "maven.modrinth:terrablender:${property('deps.terrablender')}"
+    // TerraBlender jar-in-jars night-config, but nested jars of classpath
+    // mods don't load in the dev environment - TerraBlenderFabric's static
+    // init then dies on NoClassDefFoundError. On the dev classpath the
+    // classes resolve through parent delegation; production loads the
+    // nested (metadata-carrying) jars normally.
+    implementation 'com.electronwill.night-config:core:3.6.7'
+    implementation 'com.electronwill.night-config:toml:3.6.7'
 
-        // Curios has no fabric 1.20.1 build on Modrinth; its CurseMaven fileId is
-        // researched when the curios subsystem is ported (issue #111). Until then
-        // the curios-touching files are expected to fail this node's compile.
-    }
+    // Curios has no fabric 1.20.1 build on Modrinth; its CurseMaven fileId is
+    // researched when the curios subsystem is ported (issue #111). Until then
+    // the curios-touching files are expected to fail this node's compile.
 
     compileOnly 'org.projectlombok:lombok:1.18.48'
     annotationProcessor 'org.projectlombok:lombok:1.18.48'
