@@ -49,6 +49,7 @@ public class NeoForgeDragonMineZ {
 	public NeoForgeDragonMineZ(ModContainer container) {
 		IEventBus modBus = container.getEventBus();
 		NeoForgeRegistrar.attach(modBus);
+		com.dragonminez.common.network.NeoForgeTransport.attach(modBus);
 
 		com.dragonminez.LogUtil.info(Env.COMMON, "Initializing DragonMineZ (NeoForge)...");
 		for (String[] step : INIT_STEPS) {
