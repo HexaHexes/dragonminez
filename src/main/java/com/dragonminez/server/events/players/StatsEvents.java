@@ -108,23 +108,15 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityEvent;
-import net.minecraftforge.event.entity.living.*;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.common.ForgeMod;
-import net.minecraftforge.fml.common.Mod;
 import com.dragonminez.common.util.CuriosUtil;
 import com.dragonminez.common.init.item.consumables.SenzuBeanItem;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.InteractionHand;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class StatsEvents {
 
 	public static final UUID DMZ_HEALTH_MODIFIER_UUID = UUID.fromString("b065b873-f4c8-4a0f-aa8c-6e778cd410e0");
@@ -195,11 +187,7 @@ public class StatsEvents {
 		}
 	}
 
-	@SubscribeEvent
-	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
-		Player player = event.player;
-		if (!(player instanceof ServerPlayer serverPlayer)) return;
+	public static void onPlayerTick(ServerPlayer serverPlayer) {
 
 		StatsProvider.get(serverPlayer).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
@@ -257,10 +245,9 @@ public class StatsEvents {
 		});
 	}
 
-	@SubscribeEvent
-	public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
-		FOOD_REGEN_QUEUE.remove(event.getEntity().getUUID());
-		StatsProvider.get(event.getEntity()).ifPresent(data -> data.getSkills().setSkillActive("kisense", false));
+	public static void onPlayerLoggedOut(Player player) {
+		FOOD_REGEN_QUEUE.remove(player.getUUID());
+		StatsProvider.get(player).ifPresent(data -> data.getSkills().setSkillActive("kisense", false));
 	}
 
 	public static void applyHealthBonus(ServerPlayer serverPlayer) {
@@ -298,9 +285,8 @@ public class StatsEvents {
 		});
 	}
 
-	@SubscribeEvent
-	public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
-		if (event.getEntity() instanceof ServerPlayer player) {
+	public static void onPlayerRespawn(ServerPlayer player) {
+
 			DragonBallsHandler.syncRadar(player.serverLevel());
 			StatsProvider.get(player).ifPresent(data -> {
 				applyHealthBonus(player);
@@ -310,7 +296,6 @@ public class StatsEvents {
 				data.getSkills().setSkillActive("kisense", false);
 			});
 		}
-	}
 
 	private static boolean addsAlignment(Entity entity) {
 		return entity instanceof RedRibbonSoldierEntity || entity instanceof SagaFriezaSoldier01Entity || entity instanceof SagaFriezaSoldier02Entity
@@ -322,26 +307,22 @@ public class StatsEvents {
 				|| entity instanceof DemonVillagersEntity.Resident;
 	}
 
-	@SubscribeEvent
-	public static void cookDropsOnKiKill(LivingDeathEvent event) {
-		LivingEntity entity = event.getEntity();
+	public static void cookDropsOnKiKill(LivingEntity entity, DamageSource source) {
 		if (entity.level().isClientSide) return;
 		if (entity.fireImmune()) return;
 
-		DamageSource source = event.getSource();
 		boolean isKiKill = MainDamageTypes.isKiblastDamage(source) || MainDamageTypes.isStrikeAttackDamage(source);
 		if (!isKiKill) return;
 
 		if (entity.getRemainingFireTicks() <= 0) entity.setRemainingFireTicks(1);
 	}
 
-	@SubscribeEvent
-	public static void onEntityDeath(LivingDeathEvent event) {
-		if (event.getEntity().level().isClientSide) return;
+	public static void onEntityDeath(LivingEntity entity, DamageSource source) {
+		if (entity.level().isClientSide) return;
 		boolean[] addAlignment = new boolean[]{false};
 		boolean[] removeAlignment = new boolean[]{false};
 
-		if (event.getEntity() instanceof Player victim) {
+		if (entity instanceof Player victim) {
 			StatsProvider.get(victim).ifPresent(victimData -> {
 				if (victimData.getResources().getAlignment() < 50 || !victimData.getStatus().isHasCreatedCharacter())
 					addAlignment[0] = true;
@@ -369,18 +350,18 @@ public class StatsEvents {
 			});
 		}
 
-		Player attacker = resolveAttackerPlayer(event.getSource().getEntity(), event.getSource().getDirectEntity());
+		Player attacker = resolveAttackerPlayer(source.getEntity(), source.getDirectEntity());
 		if (attacker == null) return;
 
-		if (removesAlignment(event.getEntity())) removeAlignment[0] = true;
-		if (addsAlignment(event.getEntity())) addAlignment[0] = true;
+		if (removesAlignment(entity)) removeAlignment[0] = true;
+		if (addsAlignment(entity)) addAlignment[0] = true;
 
-		if (event.getEntity() instanceof ShadowDummyEntity dummyEntity && attacker instanceof ServerPlayer killer) {
+		if (entity instanceof ShadowDummyEntity dummyEntity && attacker instanceof ServerPlayer killer) {
 			StatsProvider.get(killer).ifPresent(killerData ->
 					killerData.getStatus().setShadowDummyKillCount(killerData.getStatus().getShadowDummyKillCount() + 1));
 		}
 
-		if (event.getEntity() instanceof ShadowDummyEntity dummyEntity && dummyEntity.getPersistentData().getBoolean(SummonPlayerShadowDummyC2S.TAG_PLAYER_SHADOW)) {
+		if (entity instanceof ShadowDummyEntity dummyEntity && dummyEntity.getPersistentData().getBoolean(SummonPlayerShadowDummyC2S.TAG_PLAYER_SHADOW)) {
 			SummonPlayerShadowDummyC2S.dismissByDummy(dummyEntity);
 		}
 
@@ -397,7 +378,7 @@ public class StatsEvents {
 				addAlignment[0] = false;
 			}
 
-			grantTechniqueKillXp(data, event.getSource().getDirectEntity());
+			grantTechniqueKillXp(data, source.getDirectEntity());
 		});
 	}
 
@@ -420,15 +401,14 @@ public class StatsEvents {
 		if (xpGain > 0) data.getTechniques().addExperienceToTechnique(techniqueId, xpGain);
 	}
 
-	@SubscribeEvent(priority = EventPriority.LOW)
-	public static void onEntityHit(LivingHurtEvent event) {
-		if (event.getEntity().level().isClientSide) return;
+	public static void onEntityHit(LivingEntity entity, DamageSource source, float amount) {
+		if (entity.level().isClientSide) return;
 
-		if (event.getSource().getEntity() instanceof ServerPlayer attacker) {
+		if (source.getEntity() instanceof ServerPlayer attacker) {
 			StatsProvider.get(attacker).ifPresent(attackerData -> {
 				if (attackerData.getStatus().isHasCreatedCharacter()) {
-					if (event.getAmount() >= 1 && !isMasteryBlacklisted(event.getEntity())) {
-						double damageScale = masteryDamageScale(event.getEntity(), event.getAmount());
+					if (amount >= 1 && !isMasteryBlacklisted(entity)) {
+						double damageScale = masteryDamageScale(entity, amount);
 
 						if (attackerData.getCharacter().hasActiveForm()) {
 							FormConfig.FormData activeForm = attackerData.getCharacter().getActiveFormData();
@@ -455,12 +435,12 @@ public class StatsEvents {
 			});
 		}
 
-		if (event.getEntity() instanceof ServerPlayer victim) {
-			boolean fromEntity = event.getSource().getEntity() instanceof LivingEntity;
+		if (entity instanceof ServerPlayer victim) {
+			boolean fromEntity = source.getEntity() instanceof LivingEntity;
 			StatsProvider.get(victim).ifPresent(victimData -> {
 				if (fromEntity && victimData.getStatus().isHasCreatedCharacter()) {
-					if (event.getAmount() >= 1 && !isMasteryBlacklisted(event.getSource().getEntity())) {
-						double damageScale = masteryDamageScale(victim, event.getAmount());
+					if (amount >= 1 && !isMasteryBlacklisted(source.getEntity())) {
+						double damageScale = masteryDamageScale(victim, amount);
 
 						if (victimData.getCharacter().hasActiveForm()) {
 							FormConfig.FormData activeForm = victimData.getCharacter().getActiveFormData();
@@ -507,10 +487,7 @@ public class StatsEvents {
 	private static final int HEAL_TICKS = 3 * 20;
 	private static final Map<Player, Long> lastHealingTime = new WeakHashMap<>();
 
-	@SubscribeEvent
-	public static void onLivingTick(TickEvent.PlayerTickEvent event) {
-		Player player = event.player;
-		if (player.level().isClientSide || event.phase != TickEvent.Phase.END) return;
+	public static void onLivingTick(ServerPlayer player) {
 		FluidState fluidState = player.level().getFluidState(player.blockPosition());
 		if (fluidState.isEmpty()) return;
 
@@ -562,15 +539,11 @@ public class StatsEvents {
 		}
 	}
 
-	@SubscribeEvent
-	public static void onItemRightClick(PlayerInteractEvent.RightClickItem event) {
-		if (event.getLevel().isClientSide) return;
-
-		Player player = event.getEntity();
-		ItemStack stack = event.getItemStack();
+	public static InteractionResult onItemRightClick(ServerPlayer player, ItemStack stack, Level level, InteractionHand hand) {
 		ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(stack.getItem());
-		if (itemKey == null) return;
+		if (itemKey == null) return InteractionResult.PASS;
 		String itemId = itemKey.toString();
+		if (level.isClientSide) return InteractionResult.PASS;
 		String namespace = itemKey.getNamespace();
 
 		FoodConfig foodConfig = ConfigManager.getServerConfig().getGameplay().getFood();
@@ -578,16 +551,13 @@ public class StatsEvents {
 		boolean isItemBlacklisted = !foodConfig.getBlacklistedItems().isEmpty() && foodConfig.getBlacklistedItems().contains(itemId);
 
 		if (!isModBlacklisted && !isItemBlacklisted) {
-			player.startUsingItem(event.getHand());
-			event.setCancellationResult(InteractionResult.CONSUME);
+			player.startUsingItem(hand);
+			return InteractionResult.CONSUME;
 		}
+		return InteractionResult.PASS;
 	}
 
-	@SubscribeEvent
-	public static void onItemUseFinish(LivingEntityUseItemEvent.Finish event) {
-		if (event.getEntity().level().isClientSide || !(event.getEntity() instanceof ServerPlayer player)) return;
-
-		ItemStack stack = event.getItem();
+	public static void onItemUseFinish(ServerPlayer player, ItemStack stack) {
 		ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(stack.getItem());
 		if (itemKey == null) return;
 		String itemId = itemKey.toString();
@@ -684,61 +654,37 @@ public class StatsEvents {
 		}
 	}
 
-	@SubscribeEvent
-	public static void onItemUseStart(LivingEntityUseItemEvent.Start event) {
-		if (event.getEntity().level().isClientSide || !(event.getEntity() instanceof ServerPlayer player)) return;
-
-		ItemStack stack = event.getItem();
+	/**
+	 * The consumable use-start decision (issue HexaHexes/dragonminez#111):
+	 * {@code blocked} cancels the use; {@code forceShortUse} compresses the
+	 * eat duration to a tick (the senzu/heart-medicine instant consume).
+	 */
+	public static UseStartDecision useStartDecision(ServerPlayer player, ItemStack stack) {
+		boolean useStartBlocked = false;
+		boolean forceShortUse = false;
 		ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(stack.getItem());
-		if (itemKey == null) return;
-		String itemId = itemKey.toString();
+		String itemId = itemKey != null ? itemKey.toString() : "";
 
 		if (stack.getItem() instanceof SenzuBeanItem || itemId.equals("dragonminez:heart_medicine")) {
-			if (player.getCooldowns().isOnCooldown(stack.getItem()) || player.hasEffect(MainEffects.STUN.get()))
-				event.setCanceled(true);
-			else event.setDuration(1);
+			useStartBlocked = player.getCooldowns().isOnCooldown(stack.getItem()) || player.hasEffect(MainEffects.STUN.get());
+			forceShortUse = !useStartBlocked;
 		} else if (stack.is(MainItems.MEDI_BUG_ANT.get()) && player.getCooldowns().isOnCooldown(stack.getItem())) {
-			event.setCanceled(true);
+			useStartBlocked = true;
 		}
+		return new UseStartDecision(useStartBlocked, forceShortUse);
 	}
 
-	private static boolean isStunnedOrDowned(LivingEntity entity) {
+
+	/** The consumable use-start decision record. */
+	public record UseStartDecision(boolean blocked, boolean forceShortUse) {}
+
+	public static boolean isStunnedOrDowned(LivingEntity entity) {
 		if (entity.hasEffect(MainEffects.STUN.get())) return true;
 		if (!(entity instanceof Player player)) return false;
 		return StatsProvider.get(player).map(data -> data.getStatus().isKnockedDown()).orElse(false);
 	}
 
-	@SubscribeEvent
-	public static void onPlayerAttack(AttackEntityEvent event) {
-		if (event.getEntity().level().isClientSide) return;
-		if (isStunnedOrDowned(event.getEntity())) event.setCanceled(true);
-	}
-
-	@SubscribeEvent
-	public static void onLivingAttack(LivingAttackEvent event) {
-		if (event.getEntity().level().isClientSide) return;
-		if (event.getSource().getEntity() instanceof LivingEntity attacker && isStunnedOrDowned(attacker))
-			event.setCanceled(true);
-	}
-
-	@SubscribeEvent
-	public static void onPlayerInteract(PlayerInteractEvent event) {
-		if (event.getLevel().isClientSide) return;
-		if (event.getEntity() == null) return;
-		if (isStunnedOrDowned(event.getEntity())) event.setCanceled(true);
-	}
-
-	@SubscribeEvent
-	public static void onLivingJump(LivingEvent.LivingJumpEvent event) {
-		if (event.getEntity().level().isClientSide) return;
-
-		if (isStunnedOrDowned(event.getEntity()))
-			event.getEntity().setDeltaMovement(event.getEntity().getDeltaMovement().multiply(1, 0, 1));
-	}
-
-	@SubscribeEvent
-	public static void onLivingUpdate(LivingEvent.LivingTickEvent event) {
-		LivingEntity entity = event.getEntity();
+	public static void onLivingUpdate(LivingEntity entity) {
 		if (entity.level().isClientSide) return;
 
 		if (entity.hasEffect(MainEffects.STUN.get())) {
@@ -929,9 +875,19 @@ public class StatsEvents {
 	private static final float FALL_KI_PER_DAMAGE = 3.0f;
 	private static final float FALL_KI_MAX_FRACTION = 0.10f;
 
-	@SubscribeEvent
-	public static void onFall(LivingFallEvent event) {
-		if (!(event.getEntity() instanceof ServerPlayer player)) return;
+	public static FallResult onFall(ServerPlayer player, float distance, float damageMultiplier) {
+		return onFallInner(player, distance, damageMultiplier);
+	}
+
+	/**
+	 * The fall outcome (issue HexaHexes/dragonminez#111): the jump skill
+	 * shortens the fall, the ki absorbs the rest. The glue applies the event
+	 * mutations from this record.
+	 */
+	public static FallResult onFallInner(ServerPlayer player, float distance, float damageMultiplier) {
+		final boolean[] canceled = {false};
+		final float[] outDistance = {distance};
+		final float[] outMultiplier = {damageMultiplier};
 
 		StatsProvider.get(player).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
@@ -940,18 +896,18 @@ public class StatsEvents {
 				int jumpLevel = data.getSkills().getSkillLevel("jump");
 				if (jumpLevel > 0) {
 					float safeHeight = 1.25f + jumpLevel + 1.0f;
-					if (event.getDistance() <= safeHeight) {
+					if (outDistance[0] <= safeHeight) {
 						player.resetFallDistance();
-						event.setCanceled(true);
+						canceled[0] = true;
 						return;
 					}
-					event.setDistance(event.getDistance() - safeHeight);
+					outDistance[0] = outDistance[0] - safeHeight;
 				}
 			}
 
 			MobEffectInstance jumpBoost = player.getEffect(MobEffects.JUMP);
 			float jumpReduction = jumpBoost == null ? 0.0f : jumpBoost.getAmplifier() + 1.0f;
-			float damage = Mth.ceil((event.getDistance() - 3.0f - jumpReduction) * event.getDamageMultiplier());
+			float damage = Mth.ceil((outDistance[0] - 3.0f - jumpReduction) * outMultiplier[0]);
 			if (damage <= 0) return;
 
 			float currentKi = data.getResources().getCurrentEnergy();
@@ -963,46 +919,40 @@ public class StatsEvents {
 
 			if (paid >= cost) {
 				player.resetFallDistance();
-				event.setCanceled(true);
+				canceled[0] = true;
 			} else {
-				event.setDamageMultiplier(event.getDamageMultiplier() * (1.0f - paid / cost));
+				outMultiplier[0] = outMultiplier[0] * (1.0f - paid / cost);
 			}
 
 			StatsDeltaSync.markDirty(player);
 		});
+
+		return new FallResult(canceled[0], outDistance[0], outMultiplier[0]);
 	}
 
+	/** The fall outcome record: the cancel flag, the adjusted distance and multiplier. */
+	public record FallResult(boolean canceled, float distance, float damageMultiplier) {}
+	public static float[] onEntitySize(Player player, Pose pose) {
+		return StatsProvider.get(player).map(data -> {
+			if (pose == Pose.DYING || pose == Pose.SLEEPING) {
+				return new float[]{0.2F, 0.2F, 0.2F};
+			}
 
-    @SubscribeEvent
-    public static void onEntitySize(EntityEvent.Size event) {
-        Entity entity = event.getEntity();
-        if (!(entity instanceof Player)) return;
+			Character character = data.getCharacter();
+			float[] dimensions = formDimensions(character.getResolvedModelScaling(), pose);
 
-        StatsProvider.get(entity).ifPresent(data -> {
-            Pose pose = event.getPose();
+			FormTransition transition = data.getFormTransition();
+			if (transition.isReady()) {
+				double time = transition.observe(data, transition.now());
+				FormTransition.Charge charge = transition.charge(character, time);
+				if (charge != null) dimensions = FormTransition.lerp(dimensions, formDimensions(charge.look().modelScaling(character), pose), charge.factor());
+				FormTransition.Revert revert = transition.revert(time);
+				if (revert != null) dimensions = FormTransition.lerp(dimensions, formDimensions(revert.look().modelScaling(character), pose), revert.factor());
+			}
 
-            if (pose == Pose.DYING || pose == Pose.SLEEPING) {
-                event.setNewSize(EntityDimensions.fixed(0.2F, 0.2F));
-                event.setNewEyeHeight(0.2F);
-                return;
-            }
-
-            Character character = data.getCharacter();
-            float[] dimensions = formDimensions(character.getResolvedModelScaling(), pose);
-
-            FormTransition transition = data.getFormTransition();
-            if (transition.isReady()) {
-                double time = transition.observe(data, transition.now());
-                FormTransition.Charge charge = transition.charge(character, time);
-                if (charge != null) dimensions = FormTransition.lerp(dimensions, formDimensions(charge.look().modelScaling(character), pose), charge.factor());
-                FormTransition.Revert revert = transition.revert(time);
-                if (revert != null) dimensions = FormTransition.lerp(dimensions, formDimensions(revert.look().modelScaling(character), pose), revert.factor());
-            }
-
-            event.setNewSize(EntityDimensions.fixed(dimensions[0], dimensions[1]));
-            event.setNewEyeHeight(dimensions[2]);
-        });
-    }
+			return dimensions;
+		}).orElse(new float[]{0.6F, 1.8F, 1.62F});
+	}
 
     private static float[] formDimensions(Float[] scaling, Pose pose) {
         float finalWidth = Math.round(0.6F * scaling[0] * 10.0F) / 10.0F;
