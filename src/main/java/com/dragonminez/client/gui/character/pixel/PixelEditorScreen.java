@@ -61,7 +61,8 @@ import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class PixelEditorScreen extends ScaledScreen {
@@ -120,10 +121,10 @@ public class PixelEditorScreen extends ScaledScreen {
 
 	private record ViewButton(ViewPreset preset, int x, int y, int width) {}
 
-	private static final ResourceLocation BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation PANORAMA = new ResourceLocation(Reference.MOD_ID, "textures/gui/background/roshi");
-	private static final ResourceLocation PICK_LOCATION = new ResourceLocation(Reference.MOD_ID, "pixels/editor/pick");
-	private static final ResourceLocation HIGHLIGHT_LOCATION = new ResourceLocation(Reference.MOD_ID, "pixels/editor/highlight");
+	private static final ResourceLocation BUTTONS = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation PANORAMA = RLCompat.create(Reference.MOD_ID, "textures/gui/background/roshi");
+	private static final ResourceLocation PICK_LOCATION = RLCompat.create(Reference.MOD_ID, "pixels/editor/pick");
+	private static final ResourceLocation HIGHLIGHT_LOCATION = RLCompat.create(Reference.MOD_ID, "pixels/editor/highlight");
 	private static final CustomHair EMPTY_HAIR = new CustomHair();
 
 	private static final int MARGIN = 8;

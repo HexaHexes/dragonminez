@@ -4,12 +4,13 @@ import com.dragonminez.Reference;
 import com.dragonminez.client.gui.hud.HudRender;
 import com.dragonminez.client.util.PanelSkin;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class HairEditorTextures {
-	public static final ResourceLocation MENU_BIG = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menubig.png");
-	public static final ResourceLocation MENU_SMALL = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menusmall.png");
-	public static final ResourceLocation BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	public static final ResourceLocation MENU_BIG = RLCompat.create(Reference.MOD_ID, "textures/gui/menu/menubig.png");
+	public static final ResourceLocation MENU_SMALL = RLCompat.create(Reference.MOD_ID, "textures/gui/menu/menusmall.png");
+	public static final ResourceLocation BUTTONS = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
 
 	public static final PanelSkin PANEL = PanelSkin.PANEL;
 	public static final PanelSkin SMALL_PANEL = PanelSkin.SMALL_PANEL;

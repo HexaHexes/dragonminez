@@ -18,13 +18,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import java.util.function.Consumer;
+import java.util.function.Consumer;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class OverShoulderCameraScreen extends ScaledScreen {
 
-	private static final ResourceLocation MENU_BIG = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menubig.png");
-	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation MENU_BIG = RLCompat.create(Reference.MOD_ID, "textures/gui/menu/menubig.png");
+	private static final ResourceLocation BUTTONS_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
 
 	private static final int PANEL_W = 141;
 	private static final int PANEL_H = 213;

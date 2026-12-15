@@ -18,7 +18,8 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
-import java.util.UUID;
+import java.util.UUID;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class SkinPixelTextures {
 	private static final int LAYER_BROW = 0;
@@ -187,7 +188,7 @@ public final class SkinPixelTextures {
 		}
 		if (texture != null) release(entry, manager, layer);
 		DynamicTexture created = new DynamicTexture(image);
-		ResourceLocation location = new ResourceLocation(Reference.MOD_ID, "pixels/" + entry.id + "/" + LAYER_NAMES[layer]);
+		ResourceLocation location = RLCompat.create(Reference.MOD_ID, "pixels/" + entry.id + "/" + LAYER_NAMES[layer]);
 		manager.register(location, created);
 		entry.textures[layer] = created;
 		entry.locations[layer] = location;

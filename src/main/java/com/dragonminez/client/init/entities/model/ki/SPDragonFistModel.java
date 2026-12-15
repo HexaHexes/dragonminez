@@ -6,7 +6,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import software.bernie.geckolib.core.molang.MolangParser;
-import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.model.GeoModel;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SPDragonFistModel<T extends SPDragonFistEntity> extends GeoModel<T> {
 
@@ -14,17 +15,17 @@ public class SPDragonFistModel<T extends SPDragonFistEntity> extends GeoModel<T>
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "geo/entity/dragon/shenron.geo.json");
+        return RLCompat.create(Reference.MOD_ID, "geo/entity/dragon/shenron.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "textures/entity/skills/sp_dragonfist_shenron.png");
+        return RLCompat.create(Reference.MOD_ID, "textures/entity/skills/sp_dragonfist_shenron.png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "animations/entity/skills/sp_dragonfist_shenron.animation.json");
+        return RLCompat.create(Reference.MOD_ID, "animations/entity/skills/sp_dragonfist_shenron.animation.json");
     }
 
     @Override

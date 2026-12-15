@@ -22,7 +22,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 
 import java.util.HashMap;
-import java.util.Map;
+import java.util.Map;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class TransformationItemCostHelper {
 	private static final String PERSISTENT_FORM_DURATION_KEY = "dmz_form_duration_item_seconds";
@@ -156,7 +157,7 @@ public class TransformationItemCostHelper {
 	private static ResourceLocation getCachedResourceLocation(String id) {
 		if (id == null || id.isBlank()) return null;
 		if (RESOURCE_LOCATION_CACHE.containsKey(id)) return RESOURCE_LOCATION_CACHE.get(id);
-		ResourceLocation location = ResourceLocation.tryParse(id);
+		ResourceLocation location = RLCompat.tryParse(id);
 		RESOURCE_LOCATION_CACHE.put(id, location);
 		return location;
 	}

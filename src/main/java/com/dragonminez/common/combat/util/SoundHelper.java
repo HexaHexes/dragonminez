@@ -19,7 +19,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Random;
+import java.util.Random;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SoundHelper {
     private static final Random rng = new Random();
@@ -44,9 +45,9 @@ public class SoundHelper {
     public static SoundEvent resolveSoundEvent(WeaponAttributes.Sound sound) {
         if (sound == null || sound.id() == null || sound.id().isBlank()) return null;
 
-        ResourceLocation soundLoc = ResourceLocation.tryParse(sound.id());
+        ResourceLocation soundLoc = RLCompat.tryParse(sound.id());
         if (soundLoc == null) {
-            soundLoc = new ResourceLocation(Reference.MOD_ID, sound.id());
+            soundLoc = RLCompat.create(Reference.MOD_ID, sound.id());
         }
         return BuiltInRegistries.SOUND_EVENT.get(soundLoc);
     }

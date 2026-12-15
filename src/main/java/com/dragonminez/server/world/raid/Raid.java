@@ -47,7 +47,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
+import java.util.UUID;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class Raid {
 
@@ -615,7 +616,7 @@ public class Raid {
 		UUID raidId = tag.getUUID("RaidId");
 		String typeId = tag.getString("Type");
 		ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION,
-				new ResourceLocation(tag.getString("Dimension")));
+				RLCompat.create(tag.getString("Dimension")));
 		BlockPos center = BlockPos.of(tag.getLong("Center"));
 
 		Set<UUID> participants = new HashSet<>();

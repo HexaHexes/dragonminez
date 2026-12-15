@@ -10,7 +10,8 @@ import net.minecraft.world.level.Level;
 
 import java.util.LinkedHashSet;
 import java.util.Optional;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DragonRadarDefinition {
 	private final String id;
@@ -109,7 +110,7 @@ public class DragonRadarDefinition {
 	private Optional<String> itemIdToRegistryName(String itemId) {
 		if (itemId == null || itemId.isBlank()) return Optional.empty();
 
-		ResourceLocation rl = ResourceLocation.tryParse(itemId);
+		ResourceLocation rl = RLCompat.tryParse(itemId);
 		if (rl == null) return Optional.empty();
 
 		if (!Reference.MOD_ID.equals(rl.getNamespace())) return Optional.empty();
@@ -121,7 +122,7 @@ public class DragonRadarDefinition {
 		String id = root.get("id").getAsString();
 		String itemRegistryName = root.get("item_registry_name").getAsString();
 		Set<ResourceLocation> dimensions = new LinkedHashSet<>();
-		for (JsonElement element : root.getAsJsonArray("dimensions")) dimensions.add(new ResourceLocation(element.getAsString()));
+		for (JsonElement element : root.getAsJsonArray("dimensions")) dimensions.add(RLCompat.create(element.getAsString()));
 
 		String ballSetId = root.get("ball_set").getAsString();
 

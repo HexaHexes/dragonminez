@@ -32,13 +32,14 @@ import org.joml.Quaternionf;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
+import java.util.UUID;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class PartyMenuScreen extends BaseMenuScreen {
 
-	private static final ResourceLocation MENU_BIG = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menubig.png");
-	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation MENU_BIG = RLCompat.create(Reference.MOD_ID, "textures/gui/menu/menubig.png");
+	private static final ResourceLocation BUTTONS_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
 	private static final int ITEM_HEIGHT = 16;
 	private static final int MAX_VISIBLE_ITEMS = 10;
 

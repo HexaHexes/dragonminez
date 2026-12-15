@@ -12,11 +12,12 @@ import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoRenderer;
-import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
+import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SagaDragonBallLayer<T extends DBSagasEntity> extends GeoRenderLayer<T> {
 
-	private static final ResourceLocation NAMEK_BALL_MODEL = new ResourceLocation(Reference.MOD_ID, "geo/block/dballnamek.geo.json");
+	private static final ResourceLocation NAMEK_BALL_MODEL = RLCompat.create(Reference.MOD_ID, "geo/block/dballnamek.geo.json");
 	private static final String ANCHOR_BONE = "dball";
 	private static final String BALL_BONE = "esfera";
 	private static final float BALL_SCALE = 0.6f;
@@ -39,7 +40,7 @@ public class SagaDragonBallLayer<T extends DBSagasEntity> extends GeoRenderLayer
 		GeoBone ballBone = ballModel.getBone(BALL_BONE).orElse(null);
 		if (ballBone == null) return;
 
-		ResourceLocation texture = new ResourceLocation(Reference.MOD_ID, "textures/block/custom/" + animatable.getDragonBallTexturePrefix() + stars + ".png");
+		ResourceLocation texture = RLCompat.create(Reference.MOD_ID, "textures/block/custom/" + animatable.getDragonBallTexturePrefix() + stars + ".png");
 		RenderType ballType = RenderType.entityCutoutNoCull(texture);
 
 		poseStack.pushPose();

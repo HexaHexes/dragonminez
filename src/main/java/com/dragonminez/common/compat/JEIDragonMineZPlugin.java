@@ -22,14 +22,15 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @JeiPlugin
 public class JEIDragonMineZPlugin implements IModPlugin {
 
 	@Override
 	public ResourceLocation getPluginUid() {
-		return new ResourceLocation(Reference.MOD_ID, "jei_plugin");
+		return RLCompat.create(Reference.MOD_ID, "jei_plugin");
 	}
 
 	@Override

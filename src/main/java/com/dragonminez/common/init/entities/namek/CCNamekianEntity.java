@@ -16,7 +16,8 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.world.level.saveddata.maps.MapDecoration;
+import net.minecraft.world.level.saveddata.maps.MapDecoration;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class CCNamekianEntity extends NamekTraderEntity {
@@ -25,7 +26,7 @@ public class CCNamekianEntity extends NamekTraderEntity {
 	private static final int MAP_MAX_USES = 8;
 
 	private static final ResourceLocation TEXTURE =
-			new ResourceLocation(Reference.MOD_ID, "textures/entity/enemies/cc_namekian.png");
+			RLCompat.create(Reference.MOD_ID, "textures/entity/enemies/cc_namekian.png");
 
 	public CCNamekianEntity(EntityType<? extends Villager> pEntityType, Level pLevel) {
 		super(pEntityType, pLevel);

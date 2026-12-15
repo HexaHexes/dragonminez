@@ -41,7 +41,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.IntConsumer;
+import java.util.function.IntConsumer;
+import com.dragonminez.common.init.registry.RLCompat;
 
 final class RhythmClientCharts {
 	private static final int GENERATOR_VERSION = 6;
@@ -123,7 +124,7 @@ final class RhythmClientCharts {
 	}
 
 	private static RhythmChart readBundled(String key) {
-		ResourceLocation location = ResourceLocation.tryBuild(Reference.MOD_ID, "rhythm_charts/" + fileStem(key).toLowerCase(java.util.Locale.ROOT) + ".json");
+		ResourceLocation location = RLCompat.tryBuild(Reference.MOD_ID, "rhythm_charts/" + fileStem(key).toLowerCase(java.util.Locale.ROOT) + ".json");
 		if (location == null) return null;
 		try {
 			Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(location);

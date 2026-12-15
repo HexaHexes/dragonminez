@@ -57,13 +57,14 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
+import java.util.UUID;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class TournamentBracketScreen extends ScaledScreen {
 
-	private static final ResourceLocation BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation SLOT_FRAMES = new ResourceLocation(Reference.MOD_ID, "textures/gui/tournament/slots.png");
+	private static final ResourceLocation BUTTONS = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation SLOT_FRAMES = RLCompat.create(Reference.MOD_ID, "textures/gui/tournament/slots.png");
 
 	private static final float PANEL_FRACTION = 0.8f;
 	private static final int PADDING = 10;
@@ -992,7 +993,7 @@ public class TournamentBracketScreen extends ScaledScreen {
 		if (PORTRAIT_CACHE.containsKey(id)) return PORTRAIT_CACHE.get(id);
 
 		LivingEntity created = null;
-		ResourceLocation location = ResourceLocation.tryParse(id);
+		ResourceLocation location = RLCompat.tryParse(id);
 		Minecraft mc = Minecraft.getInstance();
 		if (location != null && mc.level != null) {
 			EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(location);
@@ -1134,7 +1135,7 @@ public class TournamentBracketScreen extends ScaledScreen {
 		if (Tournament.Bracket.HIDDEN_SLOT.equals(id)) return tr("tournament.dragonminez.slot.hidden");
 		if (id == null || id.isEmpty()) return txt("-");
 
-		ResourceLocation location = ResourceLocation.tryParse(id);
+		ResourceLocation location = RLCompat.tryParse(id);
 		if (location == null) return txt(id);
 		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(location);
 		return type != null ? tr(type.getDescriptionId()) : txt(id);

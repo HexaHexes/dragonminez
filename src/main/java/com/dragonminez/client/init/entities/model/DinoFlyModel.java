@@ -8,23 +8,24 @@ import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.model.data.EntityModelData;
+import software.bernie.geckolib.model.data.EntityModelData;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DinoFlyModel extends GeoModel<DinoFlyEntity> {
 
     @Override
     public ResourceLocation getModelResource(DinoFlyEntity animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "geo/entity/animal/dino3.geo.json");
+        return RLCompat.create(Reference.MOD_ID, "geo/entity/animal/dino3.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(DinoFlyEntity animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "textures/entity/animal/dino3.png");
+        return RLCompat.create(Reference.MOD_ID, "textures/entity/animal/dino3.png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(DinoFlyEntity animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "animations/entity/animal/dino3.animation.json");
+        return RLCompat.create(Reference.MOD_ID, "animations/entity/animal/dino3.animation.json");
     }
 
     @Override

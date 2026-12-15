@@ -14,11 +14,12 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.gui.overlay.IGuiOverlay;
+import net.minecraftforge.client.gui.overlay.IGuiOverlay;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class TechniqueChargeOverlay {
-	private static final ResourceLocation CHARGE_HUD_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/hud/kicharge_hud.png");
-	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation CHARGE_HUD_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/hud/kicharge_hud.png");
+	private static final ResourceLocation DMZ_FONT = RLCompat.create(Reference.MOD_ID, "smooth");
 	private static volatile float currentChargePercent = 0.0f;
 
 	public static final IGuiOverlay HUD_TECHNIQUE_CHARGE = (forgeGui, guiGraphics, partialTicks, width, height) -> {

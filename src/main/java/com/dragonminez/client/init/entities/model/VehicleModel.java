@@ -5,7 +5,8 @@ import com.dragonminez.common.init.entities.vehicle.VehicleEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
-import java.util.function.Function;
+import java.util.function.Function;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class VehicleModel<T extends VehicleEntity> extends GeoModel<T> {
 
@@ -21,12 +22,12 @@ public class VehicleModel<T extends VehicleEntity> extends GeoModel<T> {
 	}
 
 	public VehicleModel(String path, Function<T, ResourceLocation> texture) {
-		this.model = new ResourceLocation(Reference.MOD_ID, "geo/entity/" + path + ".geo.json");
+		this.model = RLCompat.create(Reference.MOD_ID, "geo/entity/" + path + ".geo.json");
 		this.texture = texture;
 	}
 
 	public static ResourceLocation texture(String path) {
-		return new ResourceLocation(Reference.MOD_ID, "textures/entity/" + path + ".png");
+		return RLCompat.create(Reference.MOD_ID, "textures/entity/" + path + ".png");
 	}
 
 	@Override

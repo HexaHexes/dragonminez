@@ -12,11 +12,12 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
 
-import java.util.OptionalLong;
+import java.util.OptionalLong;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DemonRealmDimension {
 	public static final ResourceKey<Level> DEMON_REALM_KEY = ModDimensions.DEMON_REALM_KEY;
-	public static final ResourceKey<DimensionType> DEMON_REALM_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, new ResourceLocation(Reference.MOD_ID, "demon_realm"));
+	public static final ResourceKey<DimensionType> DEMON_REALM_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, RLCompat.create(Reference.MOD_ID, "demon_realm"));
 
 	public static void bootstrap(BootstapContext<DimensionType> context) {
 		int height = DemonRealmGeneration.WORLD_TOP - DemonRealmGeneration.WORLD_BOTTOM;

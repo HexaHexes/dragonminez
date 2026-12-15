@@ -39,18 +39,19 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
+import java.util.Map;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class MastersSkillsScreen extends BaseMenuScreen {
 
-	private static final ResourceLocation MENU_BIG = new ResourceLocation(Reference.MOD_ID,
+	private static final ResourceLocation MENU_BIG = RLCompat.create(Reference.MOD_ID,
 			"textures/gui/menu/menubig.png");
-	private static final ResourceLocation MENU_SMALL = new ResourceLocation(Reference.MOD_ID,
+	private static final ResourceLocation MENU_SMALL = RLCompat.create(Reference.MOD_ID,
 			"textures/gui/menu/menusmall.png");
-	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID,
+	private static final ResourceLocation BUTTONS_TEXTURE = RLCompat.create(Reference.MOD_ID,
 			"textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation DMZ_FONT = RLCompat.create(Reference.MOD_ID, "smooth");
 
 	private static final int SKILL_ITEM_HEIGHT = 20;
 	private static final int MAX_VISIBLE_SKILLS = 8;
@@ -82,7 +83,7 @@ public class MastersSkillsScreen extends BaseMenuScreen {
 	private final LivingEntity masterEntity;
 
 	public MastersSkillsScreen(String masterName, LivingEntity masterEntity) {
-		super(Component.literal(masterName).withStyle(Style.EMPTY.withFont(new ResourceLocation(Reference.MOD_ID, "smooth"))));
+		super(Component.literal(masterName).withStyle(Style.EMPTY.withFont(RLCompat.create(Reference.MOD_ID, "smooth"))));
 		this.masterName = masterName;
 		this.masterEntity = masterEntity;
 	}

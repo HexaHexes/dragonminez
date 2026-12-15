@@ -24,6 +24,7 @@ import net.minecraft.server.level.ServerPlayer;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.level.Level;
 import com.dragonminez.common.network.PacketContext;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class InstantTransmissionTravelC2S {
@@ -66,7 +67,7 @@ public class InstantTransmissionTravelC2S {
 					return;
 				}
 
-				ResourceLocation targetId = ResourceLocation.tryParse(masterData.getDimension());
+				ResourceLocation targetId = RLCompat.tryParse(masterData.getDimension());
 				if (targetId == null) {
 					fail(player, "unknown");
 					return;

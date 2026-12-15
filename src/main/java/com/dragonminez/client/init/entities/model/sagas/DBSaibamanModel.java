@@ -11,29 +11,30 @@ import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.model.data.EntityModelData;
+import software.bernie.geckolib.model.data.EntityModelData;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DBSaibamanModel<T extends DBSagasEntity> extends GeoModel<T> {
 
     private static final ResourceLocation[] ANIMATION_FALLBACKS = {
-            new ResourceLocation(Reference.MOD_ID, "animations/entity/races/movement.animation.json")
+            RLCompat.create(Reference.MOD_ID, "animations/entity/races/movement.animation.json")
     };
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "geo/entity/sagas/" + animatable.getGeckolibModelName() + ".geo.json");
+        return RLCompat.create(Reference.MOD_ID, "geo/entity/sagas/" + animatable.getGeckolibModelName() + ".geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
         String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
-        return new ResourceLocation(Reference.MOD_ID, "textures/entity/sagas/" + name + ".png");
+        return RLCompat.create(Reference.MOD_ID, "textures/entity/sagas/" + name + ".png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
         String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
-        return new ResourceLocation(Reference.MOD_ID, "animations/entity/sagas/saga_saibaman.animation.json");
+        return RLCompat.create(Reference.MOD_ID, "animations/entity/sagas/saga_saibaman.animation.json");
     }
 
     @Override

@@ -12,7 +12,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DMZPools {
 	public static final ResourceKey<StructureTemplatePool> GOKU_HOUSE = createKey("goku_house"),
@@ -161,6 +162,6 @@ public class DMZPools {
 	}
 
 	private static ResourceKey<StructureTemplatePool> createKey(String name) {
-		return ResourceKey.create(Registries.TEMPLATE_POOL, new ResourceLocation(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.TEMPLATE_POOL, RLCompat.create(Reference.MOD_ID, name));
 	}
 }

@@ -79,16 +79,17 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
+import java.util.UUID;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class QuestTreeScreen extends BaseMenuScreen {
 
-	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID,
+	private static final ResourceLocation BUTTONS_TEXTURE = RLCompat.create(Reference.MOD_ID,
 			"textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation EXCLAMATION_MARK = new ResourceLocation(Reference.MOD_ID,
+	private static final ResourceLocation EXCLAMATION_MARK = RLCompat.create(Reference.MOD_ID,
 			"textures/gui/quest/exclamation_mark_quest.png");
-	private static final ResourceLocation REWARD_GENERIC_ICON = new ResourceLocation(Reference.MOD_ID,
+	private static final ResourceLocation REWARD_GENERIC_ICON = RLCompat.create(Reference.MOD_ID,
 			"textures/gui/quest/reward_generic.png");
 
 	private static final Style DMZ_STYLE = Style.EMPTY.withFont(DMZ_FONT);
@@ -2368,7 +2369,7 @@ public class QuestTreeScreen extends BaseMenuScreen {
 		switch (reward.getType()) {
 			case ITEM -> {
 				if (reward instanceof ItemReward itemReward) {
-					Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(itemReward.getItemId()));
+					Item item = BuiltInRegistries.ITEM.get(RLCompat.create(itemReward.getItemId()));
 					return new ItemStack(item, Math.max(1, itemReward.getCount()));
 				}
 				return null;

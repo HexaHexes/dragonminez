@@ -5,7 +5,8 @@ import com.dragonminez.common.init.registry.ModPlatforms;
 import com.dragonminez.common.init.registry.ModRegistrar;
 import com.dragonminez.Reference;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvent;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public final class MainSounds {
@@ -197,7 +198,7 @@ public final class MainSounds {
 	public static final ModHolder<SoundEvent> WORLDBOSS_MUSIC_GOMAH = registerSoundEvent("worldboss_music.gomah");
 
 	private static ModHolder<SoundEvent> registerSoundEvent(String name) {
-		ResourceLocation id = new ResourceLocation(Reference.MOD_ID, name);
+		ResourceLocation id = RLCompat.create(Reference.MOD_ID, name);
 
 		return REGISTRAR.sound(name, () -> SoundEvent.createVariableRangeEvent(id));
 	}

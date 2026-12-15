@@ -9,11 +9,12 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
+import com.dragonminez.common.init.registry.RLCompat;
 // Made with Blockbench 5.1.6
 
 public class ArmorPatrollerModel extends HumanoidModel<LivingEntity> {
-    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation(Reference.MOD_ID, "armors"), "patroller");
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(RLCompat.create(Reference.MOD_ID, "armors"), "patroller");
 	private final ModelPart head;
 	private final ModelPart body;
 	private final ModelPart right_arm;

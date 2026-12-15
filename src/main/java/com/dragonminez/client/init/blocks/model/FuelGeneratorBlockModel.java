@@ -5,12 +5,13 @@ import com.dragonminez.common.init.block.custom.FuelGeneratorBlock;
 import com.dragonminez.common.init.block.entity.FuelGeneratorBlockEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
-import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.model.GeoModel;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class FuelGeneratorBlockModel extends GeoModel<FuelGeneratorBlockEntity> {
 	@Override
 	public ResourceLocation getModelResource(FuelGeneratorBlockEntity fuelGeneratorBlockEntity) {
-		return new ResourceLocation(Reference.MOD_ID, "geo/block/fuel_generator.geo.json");
+		return RLCompat.create(Reference.MOD_ID, "geo/block/fuel_generator.geo.json");
 	}
 
 	@Override
@@ -18,11 +19,11 @@ public class FuelGeneratorBlockModel extends GeoModel<FuelGeneratorBlockEntity> 
 		BlockState state = fuelGeneratorBlockEntity.getBlockState();
 		boolean isLit = state.hasProperty(FuelGeneratorBlock.LIT) && state.getValue(FuelGeneratorBlock.LIT);
 		String textureState = isLit ? "_on" : "_off";
-		return new ResourceLocation(Reference.MOD_ID, "textures/block/custom/fuel_generator" + textureState + ".png");
+		return RLCompat.create(Reference.MOD_ID, "textures/block/custom/fuel_generator" + textureState + ".png");
 	}
 
 	@Override
 	public ResourceLocation getAnimationResource(FuelGeneratorBlockEntity fuelGeneratorBlockEntity) {
-		return new ResourceLocation(Reference.MOD_ID, "animations/block/fuel_generator.animation.json");
+		return RLCompat.create(Reference.MOD_ID, "animations/block/fuel_generator.animation.json");
 	}
 }

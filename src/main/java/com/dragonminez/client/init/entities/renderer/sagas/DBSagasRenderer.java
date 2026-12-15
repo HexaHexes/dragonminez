@@ -44,13 +44,14 @@ import org.joml.Matrix4f;
 import software.bernie.geckolib.core.object.Color;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicBoolean;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class DBSagasRenderer<T extends DBSagasEntity> extends GeoEntityRenderer<T> {
 
-    private static final ResourceLocation NAPPA_NORMAL = new ResourceLocation(Reference.MOD_ID, "textures/entity/sagas/saga_nappa.png");
-    private static final ResourceLocation NAPPA_DAMAGED = new ResourceLocation(Reference.MOD_ID, "textures/entity/sagas/saga_nappa2.png");
+    private static final ResourceLocation NAPPA_NORMAL = RLCompat.create(Reference.MOD_ID, "textures/entity/sagas/saga_nappa.png");
+    private static final ResourceLocation NAPPA_DAMAGED = RLCompat.create(Reference.MOD_ID, "textures/entity/sagas/saga_nappa2.png");
     private static final float MOTION_TRAIL_ALPHA = 0.55F;
     private static final int MOTION_TRAIL_SAMPLES = 26;
     private static final float FLIGHT_TRAIL_ALPHA = 0.55F;
@@ -272,7 +273,7 @@ public class DBSagasRenderer<T extends DBSagasEntity> extends GeoEntityRenderer<
         float alphaCurve = (float) Math.sin(progress * Math.PI);
 
         String auraType = safeAuraType(animatable);
-        ResourceLocation crossTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + auraType + "_cross.png");
+        ResourceLocation crossTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/" + auraType + "_cross.png");
 
         ShaderInstance shader = DMZShaders.auraShader;
         if (shader == null) return;
@@ -325,9 +326,9 @@ public class DBSagasRenderer<T extends DBSagasEntity> extends GeoEntityRenderer<
         Matrix4f projectionMatrix = RenderSystem.getProjectionMatrix();
 
         String auraType = safeAuraType(animatable);
-        ResourceLocation mainTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + auraType + "_aura.png");
-        ResourceLocation crossTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + auraType + "_cross.png");
-        ResourceLocation sparkingTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/sparking_effects.png");
+        ResourceLocation mainTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/" + auraType + "_aura.png");
+        ResourceLocation crossTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/" + auraType + "_cross.png");
+        ResourceLocation sparkingTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/sparking_effects.png");
 
         float animSpeed = (animatable.tickCount + partialTick) * 0.5f;
         shader.safeGetUniform("speed").set(animSpeed);
@@ -435,9 +436,9 @@ public class DBSagasRenderer<T extends DBSagasEntity> extends GeoEntityRenderer<
         Matrix4f projectionMatrix = RenderSystem.getProjectionMatrix();
 
         String auraType = safeAuraType(animatable);
-        ResourceLocation mainTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + auraType + "_aura.png");
-        ResourceLocation crossTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + auraType + "_cross.png");
-        ResourceLocation sparkingTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/sparking_effects.png");
+        ResourceLocation mainTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/" + auraType + "_aura.png");
+        ResourceLocation crossTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/" + auraType + "_cross.png");
+        ResourceLocation sparkingTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/sparking_effects.png");
 
         float animSpeed = (animatable.tickCount + partialTick) * 0.5f;
         shader.safeGetUniform("speed").set(animSpeed);

@@ -35,11 +35,12 @@ import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 
 import java.util.List;
-import java.util.Optional;
+import java.util.Optional;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public class LockOnEvent {
-	private static final ResourceLocation LOCK_ICON = new ResourceLocation(Reference.MOD_ID, "textures/gui/lock_on.png");
+	private static final ResourceLocation LOCK_ICON = RLCompat.create(Reference.MOD_ID, "textures/gui/lock_on.png");
 	private static final double NEAR_FOLLOW_BLEND = 1.0;
 	@Getter
 	private static LivingEntity lockedTarget = null;

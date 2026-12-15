@@ -6,7 +6,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.ForgeRegistries;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Getter
 public class ItemObjective extends QuestObjective {
@@ -22,7 +23,7 @@ public class ItemObjective extends QuestObjective {
 	@Override
     public boolean checkProgress(Object... params) {
         if (params.length > 0 && params[0] instanceof ItemStack stack) {
-            Item requiredItem = BuiltInRegistries.ITEM.get(new ResourceLocation(itemId));
+            Item requiredItem = BuiltInRegistries.ITEM.get(RLCompat.create(itemId));
             if (stack.is(requiredItem)) {
                 addProgress(stack.getCount());
                 return isCompleted();

@@ -14,11 +14,12 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class BetaAccessVerificationScreen extends Screen {
-	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation DMZ_FONT = RLCompat.create(Reference.MOD_ID, "smooth");
 	private static final int CONTENT_WIDTH = 320;
 
 	private final Screen parent;

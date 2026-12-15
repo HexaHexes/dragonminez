@@ -42,7 +42,8 @@ import com.dragonminez.common.init.registry.ModRegistrar;
 
 import java.util.List;
 import java.util.function.Supplier;
-import java.util.stream.Stream;
+import java.util.stream.Stream;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DemonRealmFeatures {
 	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
@@ -179,11 +180,11 @@ public class DemonRealmFeatures {
 	}
 
 	private static ResourceKey<ConfiguredFeature<?, ?>> configuredKey(String name) {
-		return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.CONFIGURED_FEATURE, RLCompat.create(Reference.MOD_ID, name));
 	}
 
 	private static ResourceKey<PlacedFeature> placedKey(String name) {
-		return ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.PLACED_FEATURE, RLCompat.create(Reference.MOD_ID, name));
 	}
 
 	private static boolean isEmpty(BlockState state) {

@@ -15,12 +15,13 @@ import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.Mod;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class BeamClashScreenRenderer {
 	private static final FullscreenPostEffect EFFECT = new FullscreenPostEffect(
-			new ResourceLocation(Reference.MOD_ID, "shaders/post/beam_clash.json"), "beam clash speed lines");
+			RLCompat.create(Reference.MOD_ID, "shaders/post/beam_clash.json"), "beam clash speed lines");
 	private static final HudSmoother INTENSITY = new HudSmoother(0.22f, 0.004f);
 	private static final float FALLBACK_BORDER_SHARE = 0.15f;
 	private static final int FALLBACK_INK = 0x050505;

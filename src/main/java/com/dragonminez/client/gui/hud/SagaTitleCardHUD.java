@@ -10,7 +10,8 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.gui.overlay.IGuiOverlay;
+import net.minecraftforge.client.gui.overlay.IGuiOverlay;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * Cinematic title card shown when a saga begins: small header line, then the saga name
@@ -18,7 +19,7 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
  */
 public class SagaTitleCardHUD {
 
-	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation DMZ_FONT = RLCompat.create(Reference.MOD_ID, "smooth");
 
 	private static final long FADE_IN_MS = 600;
 	private static final long HOLD_MS = 2700;

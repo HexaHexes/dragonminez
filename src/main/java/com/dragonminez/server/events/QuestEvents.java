@@ -58,7 +58,8 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 public class QuestEvents {
@@ -434,7 +435,7 @@ public class QuestEvents {
 		if (dimension == null || dimension.isBlank()) {
 			return true;
 		}
-		ResourceLocation id = ResourceLocation.tryParse(dimension);
+		ResourceLocation id = RLCompat.tryParse(dimension);
 		return id != null && player.level().dimension().location().equals(id);
 	}
 
@@ -525,7 +526,7 @@ public class QuestEvents {
 	private static boolean matchesInteractTarget(InteractObjective objective, PlayerInteractEvent.EntityInteract event) {
 		String targetStr = objective.getEntityTypeId();
 		if (targetStr != null) {
-			ResourceLocation id = ResourceLocation.tryParse(targetStr);
+			ResourceLocation id = RLCompat.tryParse(targetStr);
 			if (id == null || !BuiltInRegistries.ENTITY_TYPE.containsKey(id)) return false;
 			EntityType<?> requiredType = BuiltInRegistries.ENTITY_TYPE.get(id);
 			if (!event.getTarget().getType().equals(requiredType)) return false;

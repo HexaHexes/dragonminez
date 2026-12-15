@@ -14,7 +14,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.UUID;
+import java.util.UUID;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Getter
 @Setter
@@ -282,7 +283,7 @@ public class Status {
 	}
 
 	public void markVisitedDimension(String dimensionId) {
-		if (dimensionId == null || dimensionId.isBlank() || ResourceLocation.tryParse(dimensionId) == null) return;
+		if (dimensionId == null || dimensionId.isBlank() || RLCompat.tryParse(dimensionId) == null) return;
 		this.visitedDimensions.add(dimensionId);
 	}
 

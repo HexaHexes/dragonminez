@@ -10,23 +10,24 @@ import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.model.data.EntityModelData;
+import software.bernie.geckolib.model.data.EntityModelData;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class NamekFrogModel<T extends NamekFrogEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "geo/entity/animal/namekfrog.geo.json");
+        return RLCompat.create(Reference.MOD_ID, "geo/entity/animal/namekfrog.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "textures/entity/animal/namekfrog_0.png");
+        return RLCompat.create(Reference.MOD_ID, "textures/entity/animal/namekfrog_0.png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "animations/entity/animal/namekfrog.animation.json");
+        return RLCompat.create(Reference.MOD_ID, "animations/entity/animal/namekfrog.animation.json");
     }
 
     @Override

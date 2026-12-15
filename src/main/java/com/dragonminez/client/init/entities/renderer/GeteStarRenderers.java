@@ -23,7 +23,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix3f;
-import org.joml.Matrix4f;
+import org.joml.Matrix4f;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class GeteStarRenderers {
 
@@ -37,7 +38,7 @@ public final class GeteStarRenderers {
 
     public static class BindRenderer extends EntityRenderer<GeteStarEntities.Bind> {
 
-        private static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/gete_cable.png");
+        private static final ResourceLocation TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/gete_cable.png");
         private static final int SEGMENTS = 10;
         private static final double HALF_WIDTH = 0.16D;
         private static final double ANCHOR_SIDE = 2.4D;
@@ -142,7 +143,7 @@ public final class GeteStarRenderers {
 
     public static class ScrapRenderer extends EntityRenderer<GeteStarEntities.Scrap> {
 
-        private static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/item/gete_scrap.png");
+        private static final ResourceLocation TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/item/gete_scrap.png");
         private static final int PIECES = 9;
 
         private final ItemRenderer itemRenderer;

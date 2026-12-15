@@ -36,11 +36,12 @@ import org.lwjgl.glfw.GLFW;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class NpcDialogueScreen extends ScaledScreen {
-	public static final ResourceLocation FONT =new ResourceLocation(Reference.MOD_ID, "smooth");
+	public static final ResourceLocation FONT =RLCompat.create(Reference.MOD_ID, "smooth");
 
 	private static final int MARGIN = 16;
 	private static final int GAP = 14;

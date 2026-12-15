@@ -4,18 +4,19 @@ import com.dragonminez.common.init.item.weapons.BraveSwordItem;
 import com.dragonminez.common.init.item.weapons.DimensionalSwordItem;
 import com.dragonminez.Reference;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.model.GeoModel;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class DimensionalSwordModel extends GeoModel<DimensionalSwordItem> {
 	@Override
 	public ResourceLocation getModelResource(DimensionalSwordItem animatable) {
-		return new ResourceLocation(Reference.MOD_ID, "geo/weapons/dimensional_sword.geo.json");
+		return RLCompat.create(Reference.MOD_ID, "geo/weapons/dimensional_sword.geo.json");
 	}
 
 	@Override
 	public ResourceLocation getTextureResource(DimensionalSwordItem animatable) {
-		return new ResourceLocation(Reference.MOD_ID, "textures/item/weapons/dimensional_sword.png");
+		return RLCompat.create(Reference.MOD_ID, "textures/item/weapons/dimensional_sword.png");
 	}
 
 	@Override

@@ -42,14 +42,15 @@ import org.joml.Quaternionf;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Map;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class RaceSelectionScreen extends ScaledScreen {
 
-	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID,
+	private static final ResourceLocation BUTTONS_TEXTURE = RLCompat.create(Reference.MOD_ID,
 			"textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation MENU_BIG = new ResourceLocation(Reference.MOD_ID,
+	private static final ResourceLocation MENU_BIG = RLCompat.create(Reference.MOD_ID,
 			"textures/gui/menu/menubig.png");
 
 	private static final int RACIAL_PANEL_WIDTH = 130;
@@ -108,13 +109,13 @@ public class RaceSelectionScreen extends ScaledScreen {
 
 	private PanoramaRenderer getPanorama(String raceName) {
 		return panoramaCache.computeIfAbsent(raceName, k -> {
-			ResourceLocation testLoc = new ResourceLocation(Reference.MOD_ID, "textures/gui/background/" + k + "_panorama_0.png");
+			ResourceLocation testLoc = RLCompat.create(Reference.MOD_ID, "textures/gui/background/" + k + "_panorama_0.png");
 			boolean exists = false;
 			if (Minecraft.getInstance().getResourceManager() != null) exists = Minecraft.getInstance().getResourceManager().getResource(testLoc).isPresent();
 
 			ResourceLocation baseLoc = exists
-					? new ResourceLocation(Reference.MOD_ID, "textures/gui/background/" + k + "_panorama")
-					: new ResourceLocation(Reference.MOD_ID, "textures/gui/background/roshi");
+					? RLCompat.create(Reference.MOD_ID, "textures/gui/background/" + k + "_panorama")
+					: RLCompat.create(Reference.MOD_ID, "textures/gui/background/roshi");
 
 			return new PanoramaRenderer(new CubeMap(baseLoc));
 		});

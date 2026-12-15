@@ -46,7 +46,8 @@ import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.core.object.PlayState;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class NamekWarriorEntity extends PathfinderMob implements GeoEntity {
@@ -63,7 +64,7 @@ public class NamekWarriorEntity extends PathfinderMob implements GeoEntity {
 
     static {
         for (int i = 0; i < VARIANT_COUNT; i++) {
-            TEXTURES[i] = new ResourceLocation(Reference.MOD_ID, "textures/entity/enemies/namek_warrior_" + i + ".png");
+            TEXTURES[i] = RLCompat.create(Reference.MOD_ID, "textures/entity/enemies/namek_warrior_" + i + ".png");
         }
     }
 

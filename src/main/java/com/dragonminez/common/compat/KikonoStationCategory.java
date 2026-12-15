@@ -15,11 +15,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class KikonoStationCategory implements IRecipeCategory<KikonoRecipe> {
-	public static final ResourceLocation UID = new ResourceLocation(Reference.MOD_ID, "kikono_crafting");
-	public static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/screen/kikono_station_gui.png");
+	public static final ResourceLocation UID = RLCompat.create(Reference.MOD_ID, "kikono_crafting");
+	public static final ResourceLocation TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/screen/kikono_station_gui.png");
 
 	public static final RecipeType<KikonoRecipe> TYPE = new RecipeType<>(UID, KikonoRecipe.class);
 

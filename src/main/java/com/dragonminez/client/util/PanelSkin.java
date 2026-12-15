@@ -15,7 +15,8 @@ import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class PanelSkin {
 	private static final ResourceLocation MENU_BIG = texture("textures/gui/menu/menubig.png");
@@ -338,6 +339,6 @@ public final class PanelSkin {
 	}
 
 	private static ResourceLocation texture(String path) {
-		return new ResourceLocation(Reference.MOD_ID, path);
+		return RLCompat.create(Reference.MOD_ID, path);
 	}
 }

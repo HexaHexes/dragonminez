@@ -17,7 +17,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class QuestParty {
 
@@ -81,7 +82,7 @@ public final class QuestParty {
 
 	public static int countItemById(ServerPlayer player, String itemId) {
 		if (player == null || itemId == null) return 0;
-		ResourceLocation id = ResourceLocation.tryParse(itemId);
+		ResourceLocation id = RLCompat.tryParse(itemId);
 		if (id == null || !ForgeRegistries.ITEMS.containsKey(id)) return 0;
 		Item item = BuiltInRegistries.ITEM.get(id);
 		Container inventory = player.getInventory();

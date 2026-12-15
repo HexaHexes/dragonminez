@@ -20,7 +20,8 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletableFuture;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DMZEntityTypeTagGenerator extends EntityTypeTagsProvider {
 	public DMZEntityTypeTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
@@ -87,7 +88,7 @@ public class DMZEntityTypeTagGenerator extends EntityTypeTagsProvider {
 	private void npc(TagKey<EntityType<?>> tag, String... names) {
 		IntrinsicTagAppender<EntityType<?>> appender = this.tag(tag);
 		for (String name : names) {
-			EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(Reference.MOD_ID, name));
+			EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(RLCompat.create(Reference.MOD_ID, name));
 			if (type == null) throw new IllegalStateException("Unknown entity for tag " + tag.location() + ": " + name);
 			appender.add(type);
 		}

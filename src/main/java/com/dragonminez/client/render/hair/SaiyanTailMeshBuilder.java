@@ -13,10 +13,11 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.cache.object.GeoCube;
 import software.bernie.geckolib.cache.object.GeoQuad;
 import software.bernie.geckolib.cache.object.GeoVertex;
-import software.bernie.geckolib.util.RenderUtils;
+import software.bernie.geckolib.util.RenderUtils;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class SaiyanTailMeshBuilder {
-	public static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/tail_fur.png");
+	public static final ResourceLocation TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/races/tail_fur.png");
 
 	private static final int MAX_BONES = 16;
 	private static final float LENGTH_SHADE = 0.55f;

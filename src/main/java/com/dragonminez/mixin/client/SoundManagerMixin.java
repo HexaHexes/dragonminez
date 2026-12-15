@@ -9,12 +9,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mixin(SoundManager.class)
 public class SoundManagerMixin {
 	@Unique
-	private static final ResourceLocation MENU_MUSIC_RESOURCE = new ResourceLocation("minecraft", "music.menu");
+	private static final ResourceLocation MENU_MUSIC_RESOURCE = RLCompat.create("minecraft", "music.menu");
 
 	@Inject(method = "play", at = @At("HEAD"), cancellable = true)
 	private void onPlay(SoundInstance pSound, CallbackInfo ci) {

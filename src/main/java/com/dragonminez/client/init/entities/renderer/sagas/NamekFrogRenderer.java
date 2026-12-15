@@ -14,11 +14,12 @@ import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
-import javax.naming.Name;
+import javax.naming.Name;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class NamekFrogRenderer<T extends NamekFrogEntity> extends GeoEntityRenderer<T> {
 
-    private static final ResourceLocation GINYU_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/animal/namekfrog_0.png");
+    private static final ResourceLocation GINYU_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/animal/namekfrog_0.png");
 
     public NamekFrogRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager, new NamekFrogModel<>());

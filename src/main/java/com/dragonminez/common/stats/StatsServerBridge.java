@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.ServiceLoader;
 import java.util.UUID;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * Per-node server-side services consumed by {@link StatsData} (issue
@@ -69,6 +70,6 @@ public interface StatsServerBridge {
 	/** Loader-neutral key for a mod dimension, shared by both nodes' impls. */
 	static ResourceKey<Level> dimensionKey(String path) {
 		return ResourceKey.create(Registries.DIMENSION,
-				new ResourceLocation(com.dragonminez.Reference.MOD_ID, path));
+				RLCompat.create(com.dragonminez.Reference.MOD_ID, path));
 	}
 }

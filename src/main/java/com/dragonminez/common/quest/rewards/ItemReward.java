@@ -18,7 +18,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.ForgeRegistries;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Getter
 public class ItemReward extends QuestReward {
@@ -38,7 +39,7 @@ public class ItemReward extends QuestReward {
 
 	@Override
 	public void giveReward(ServerPlayer player, double rewardMultiplier) {
-		Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(itemId));
+		Item item = BuiltInRegistries.ITEM.get(RLCompat.create(itemId));
 		if (item == null) return;
 		int scaledCount = scaledCount(rewardMultiplier);
 		if (scaledCount <= 0) return;
@@ -74,7 +75,7 @@ public class ItemReward extends QuestReward {
 	}
 
 	public MutableComponent itemName() {
-		ResourceLocation id = ResourceLocation.tryParse(itemId);
+		ResourceLocation id = RLCompat.tryParse(itemId);
 		if (id == null) return Component.literal(itemId);
 		Item item = BuiltInRegistries.ITEM.get(id);
 		if (item == null || item == Items.AIR) return Component.translatable("item." + id.toLanguageKey());

@@ -23,7 +23,8 @@ import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * A potion: a base potion id, custom effects, or both.
@@ -39,7 +40,7 @@ import java.util.List;
 public class PotionDTO extends GenericItemDTO {
 
 	public static final String ITEM_TYPE = "potion";
-	private static final ResourceLocation POTION_ITEM_ID = new ResourceLocation("minecraft", "potion");
+	private static final ResourceLocation POTION_ITEM_ID = RLCompat.create("minecraft", "potion");
 
 	protected ResourceLocation potion;
 

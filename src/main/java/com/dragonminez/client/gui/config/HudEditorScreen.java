@@ -42,7 +42,8 @@ import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
+import java.util.Map;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class HudEditorScreen extends Screen {
@@ -57,8 +58,8 @@ public class HudEditorScreen extends Screen {
 	private static final float SCREEN_MARGIN = 2.0f;
 	private static final float ELEMENT_GAP = 2.0f;
 	private static final float HANDLE = 5.0f;
-	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
-	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation DMZ_FONT = RLCompat.create(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation BUTTONS_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
 	private static final int BUTTON_WIDTH = 74;
 	private static final int BUTTON_GAP = 4;
 	private static final int TITLE_Y = 6;

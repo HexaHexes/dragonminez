@@ -22,7 +22,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
+import java.util.function.Function;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class ModelMorph {
 	private static final String KEY_PREFIX = "morph/";
@@ -117,7 +118,7 @@ public final class ModelMorph {
 		private Blend blend;
 
 		private Entry(int id) {
-			this.key = new ResourceLocation(Reference.MOD_ID, KEY_PREFIX + id);
+			this.key = RLCompat.create(Reference.MOD_ID, KEY_PREFIX + id);
 		}
 	}
 

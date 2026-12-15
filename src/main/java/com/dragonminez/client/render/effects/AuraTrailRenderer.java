@@ -27,7 +27,8 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class AuraTrailRenderer {
 	private static final int MAX_SAMPLES = 40;
@@ -45,7 +46,7 @@ public final class AuraTrailRenderer {
 	private static final float ENTITY_CORE_WHITE = 0.20f;
 	private static final float ENTITY_BLOOM = 0.35f;
 
-	private static final ResourceLocation DUMMY_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/null.png");
+	private static final ResourceLocation DUMMY_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/races/null.png");
 
 	private static final Map<Integer, Trail> TRAILS = new ConcurrentHashMap<>();
 	private static VertexBuffer buffer;

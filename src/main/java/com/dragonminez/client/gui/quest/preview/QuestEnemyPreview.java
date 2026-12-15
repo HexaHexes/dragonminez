@@ -45,7 +45,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * Rotating enemy preview for main (SAGA) quests with KILL objectives.
@@ -58,7 +59,7 @@ import java.util.Set;
 @OnlyIn(Dist.CLIENT)
 public class QuestEnemyPreview {
 
-	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation DMZ_FONT = RLCompat.create(Reference.MOD_ID, "smooth");
 
 	private static final float YAW_DEG_PER_SEC = 55.0f;
 	private static final int CYCLE_TICKS = 110; // ~5.5s per target before advancing
@@ -398,7 +399,7 @@ public class QuestEnemyPreview {
 
 	private static EntityType<?> resolveType(String id) {
 		if (id != null && id.startsWith("#")) {
-			ResourceLocation tagId = ResourceLocation.tryParse(id.substring(1));
+			ResourceLocation tagId = RLCompat.tryParse(id.substring(1));
 			if (tagId == null) return null;
 			TagKey<EntityType<?>> tag = TagKey.create(Registries.ENTITY_TYPE, tagId);
 			var tags = ForgeRegistries.ENTITY_TYPES.tags();
@@ -409,7 +410,7 @@ public class QuestEnemyPreview {
 			}
 			return null;
 		}
-		ResourceLocation rl = ResourceLocation.tryParse(id);
+		ResourceLocation rl = RLCompat.tryParse(id);
 		return rl == null ? null : BuiltInRegistries.ENTITY_TYPE.get(rl);
 	}
 

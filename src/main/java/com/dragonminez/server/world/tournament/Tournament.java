@@ -103,7 +103,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
-import java.util.UUID;
+import java.util.UUID;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class Tournament {
 
@@ -168,7 +169,7 @@ public final class Tournament {
 				used.add(FighterIdentity.of(entityId));
 				return entityId;
 			}
-			ResourceLocation tagId = ResourceLocation.tryParse(entityId.substring(1));
+			ResourceLocation tagId = RLCompat.tryParse(entityId.substring(1));
 			if (tagId == null) return "";
 			List<String> members = new ArrayList<>();
 			var tags = ForgeRegistries.ENTITY_TYPES.tags();
@@ -640,7 +641,7 @@ public final class Tournament {
 			run.finished = tag.getBoolean("finished");
 			run.ringCentre = new BlockPos(tag.getInt("ringX"), tag.getInt("ringY"), tag.getInt("ringZ"));
 
-			ResourceLocation dim = ResourceLocation.tryParse(tag.getString("dimension"));
+			ResourceLocation dim = RLCompat.tryParse(tag.getString("dimension"));
 			if (dim != null) run.dimension = ResourceKey.create(Registries.DIMENSION, dim);
 			return run;
 		}
@@ -1449,7 +1450,7 @@ public final class Tournament {
 				return null;
 			}
 
-			ResourceLocation wanted = ResourceLocation.tryParse(entityId);
+			ResourceLocation wanted = RLCompat.tryParse(entityId);
 			ResourceLocation actual = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
 			if (wanted == null || !wanted.equals(actual)) {
 				mob.discard();
@@ -2171,7 +2172,7 @@ public final class Tournament {
 		@Nullable
 		private static Mob spawnOpponent(ServerLevel level, TournamentDefinition.Fighter fighter, String entityId,
 										 BlockPos ringCentre, int radius, int round, ServerPlayer target) {
-			ResourceLocation id = ResourceLocation.tryParse(entityId);
+			ResourceLocation id = RLCompat.tryParse(entityId);
 			if (id == null) return null;
 
 			EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(id);
@@ -2331,7 +2332,7 @@ public final class Tournament {
 			}
 			if (slot == null || slot.isEmpty() || Bracket.isPlayerSlot(slot)) return Component.empty();
 
-			ResourceLocation location = ResourceLocation.tryParse(slot);
+			ResourceLocation location = RLCompat.tryParse(slot);
 			EntityType<?> type = location != null ? BuiltInRegistries.ENTITY_TYPE.get(location) : null;
 			return type != null ? type.getDescription().copy() : Component.literal(slot);
 		}

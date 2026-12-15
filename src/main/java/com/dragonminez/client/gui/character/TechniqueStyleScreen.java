@@ -22,12 +22,13 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import org.lwjgl.glfw.GLFW;
 
 import java.text.NumberFormat;
-import java.util.Locale;
+import java.util.Locale;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class TechniqueStyleScreen extends ScaledScreen {
-	private static final ResourceLocation MENU_BIG = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menubig.png");
-	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation MENU_BIG = RLCompat.create(Reference.MOD_ID, "textures/gui/menu/menubig.png");
+	private static final ResourceLocation BUTTONS_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
 	private static final NumberFormat COST_FORMAT = NumberFormat.getIntegerInstance(new Locale("es", "ES"));
 
 	private static final int PANEL_W = 141;

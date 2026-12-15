@@ -21,12 +21,13 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import java.io.IOException;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class TaiyokenFlashHandler {
 
-	private static final ResourceLocation EFFECT = new ResourceLocation(Reference.MOD_ID, "shaders/post/taiyoken_flash.json");
+	private static final ResourceLocation EFFECT = RLCompat.create(Reference.MOD_ID, "shaders/post/taiyoken_flash.json");
 
 	private static PostChain shader = null;
 	private static int lastWidth = 0;

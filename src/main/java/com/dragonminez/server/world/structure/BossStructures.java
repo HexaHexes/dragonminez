@@ -69,7 +69,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class BossStructures {
 
@@ -2533,7 +2534,7 @@ public final class BossStructures {
 		}
 
 		private static ResourceLocation template(String path) {
-			return new ResourceLocation(Reference.MOD_ID, path);
+			return RLCompat.create(Reference.MOD_ID, path);
 		}
 
 		@Override

@@ -10,7 +10,8 @@ import net.minecraft.world.level.Level;
 
 import java.util.LinkedHashSet;
 import java.util.Optional;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DragonDefinition {
 	private final String id;
@@ -74,7 +75,7 @@ public class DragonDefinition {
 		float entityWidth = root.get("entity_width").getAsFloat();
 		float entityHeight = root.get("entity_height").getAsFloat();
 		Set<ResourceLocation> dimensions = new LinkedHashSet<>();
-		for (JsonElement element : root.getAsJsonArray("dimensions")) dimensions.add(new ResourceLocation(element.getAsString()));
+		for (JsonElement element : root.getAsJsonArray("dimensions")) dimensions.add(RLCompat.create(element.getAsString()));
 		String ballSetId = root.get("ball_set").getAsString();
 		String wishScreenId = root.get("wish_screen_id").getAsString();
 		int wishCount = root.get("wish_count").getAsInt();

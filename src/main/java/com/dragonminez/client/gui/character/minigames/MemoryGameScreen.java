@@ -8,10 +8,11 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.glfw.GLFW;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class MemoryGameScreen extends BaseMinigameScreen {
-	private static final ResourceLocation SHEET = new ResourceLocation(Reference.MOD_ID, "textures/gui/minigame/memory.png");
+	private static final ResourceLocation SHEET = RLCompat.create(Reference.MOD_ID, "textures/gui/minigame/memory.png");
 	private static final int CAP_W = 22, CAP_H = 24;
 	private static final int PRESSED_U = 24;
 	private static final int LETTER_IDLE = 0x2A2A34;

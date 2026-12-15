@@ -50,16 +50,17 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
+import java.util.Map;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class SkillsMenuScreen extends BaseMenuScreen {
 
-	private static final ResourceLocation STAT_BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation MENU_BIG = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menubig.png");
-	private static final ResourceLocation MENU_SMALL = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menusmall.png");
-	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation EXCLAMATION_MARK = new ResourceLocation(Reference.MOD_ID, "textures/gui/quest/exclamation_mark_quest.png");
+	private static final ResourceLocation STAT_BUTTONS = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation MENU_BIG = RLCompat.create(Reference.MOD_ID, "textures/gui/menu/menubig.png");
+	private static final ResourceLocation MENU_SMALL = RLCompat.create(Reference.MOD_ID, "textures/gui/menu/menusmall.png");
+	private static final ResourceLocation BUTTONS_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation EXCLAMATION_MARK = RLCompat.create(Reference.MOD_ID, "textures/gui/quest/exclamation_mark_quest.png");
 
 	private static final int SKILL_ITEM_HEIGHT = 20;
 	private static final int MAX_VISIBLE_SKILLS = 8;
@@ -1027,7 +1028,7 @@ public class SkillsMenuScreen extends BaseMenuScreen {
 			HudRender.rect(graphics, nx - 2, ny - 2, size + 4, size + 4, borderColor);
 			HudRender.rect(graphics, nx, ny, size, size, bgColor);
 
-			ResourceLocation icon = new ResourceLocation(Reference.MOD_ID, "textures/gui/icons/" + node.formType.toLowerCase(Locale.ROOT) + ".png");
+			ResourceLocation icon = RLCompat.create(Reference.MOD_ID, "textures/gui/icons/" + node.formType.toLowerCase(Locale.ROOT) + ".png");
 
 			if (unlocked) {
 				float[] rgb = node.data.getRgbAuraColor();

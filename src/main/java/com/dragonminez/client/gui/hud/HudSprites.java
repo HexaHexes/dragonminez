@@ -1,7 +1,8 @@
 package com.dragonminez.client.gui.hud;
 
 import com.dragonminez.Reference;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class HudSprites {
 	public static final float TEXELS_PER_PIXEL = 2.0f;
@@ -96,7 +97,7 @@ public final class HudSprites {
 	}
 
 	private static ResourceLocation sheet(String name) {
-		return new ResourceLocation(Reference.MOD_ID, "textures/gui/hud/" + name + ".png");
+		return RLCompat.create(Reference.MOD_ID, "textures/gui/hud/" + name + ".png");
 	}
 
 	private static Sprite def(int u, int v, int width, int height) {

@@ -4,23 +4,24 @@ import com.dragonminez.Reference;
 import com.dragonminez.common.init.entities.FlyingNimbusEntity;
 import com.dragonminez.common.init.entities.PunchMachineEntity;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.model.GeoModel;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class PunchMachineModel<T extends PunchMachineEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "geo/entity/punchstation.geo.json");
+        return RLCompat.create(Reference.MOD_ID, "geo/entity/punchstation.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "textures/entity/punchmachine.png");
+        return RLCompat.create(Reference.MOD_ID, "textures/entity/punchmachine.png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "animations/entity/punchmachine.animation.json");
+        return RLCompat.create(Reference.MOD_ID, "animations/entity/punchmachine.animation.json");
     }
 
 }

@@ -46,7 +46,8 @@ import org.lwjgl.opengl.GL11;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class AuraRenderer {
 	private static final float HALF_SQRT_3 = (float) (Math.sqrt(3.0D) / 2.0D);
@@ -317,8 +318,8 @@ public class AuraRenderer {
 		if (shader == null) return;
 
 		String typeStr = layer.type != null && !layer.type.isEmpty() ? layer.type.toLowerCase() : "kakarot";
-		ResourceLocation mainTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_aura.png");
-		ResourceLocation sparkingTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/sparking_effects.png");
+		ResourceLocation mainTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_aura.png");
+		ResourceLocation sparkingTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/sparking_effects.png");
 
 		float animSpeed = auraPhase(player, partialTick);
 		float alpha = layer.alpha;
@@ -1089,9 +1090,9 @@ public class AuraRenderer {
 		float finalAlpha = maxAlpha * alphaMultiplier * layer.alpha;
 
 		String typeStr = layer.type != null && !layer.type.isEmpty() ? layer.type.toLowerCase() : "kakarot";
-		ResourceLocation mainTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_aura.png");
-		ResourceLocation crossTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_cross.png");
-		ResourceLocation sparkingTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/sparking_effects.png");
+		ResourceLocation mainTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_aura.png");
+		ResourceLocation crossTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_cross.png");
+		ResourceLocation sparkingTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/sparking_effects.png");
 
 		float animSpeed = auraPhase(player, partialTick);
 
@@ -1525,7 +1526,7 @@ public class AuraRenderer {
 		float alphaCurve = (float) Math.sin(progress * Math.PI);
 
 		String typeStr = topLayer.type != null && !topLayer.type.isEmpty() ? topLayer.type.toLowerCase() : "kakarot";
-		ResourceLocation crossTex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_cross.png");
+		ResourceLocation crossTex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/" + typeStr + "_cross.png");
 
 		ShaderInstance shader = DMZShaders.auraShader;
 		if (shader == null) return;

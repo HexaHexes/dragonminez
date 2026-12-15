@@ -36,7 +36,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class WeaponRegistry {
     /**
@@ -69,7 +70,7 @@ public class WeaponRegistry {
 
     public static WeaponAttributes getAttributes(ItemStack itemStack) {
         if (itemStack == null) return null;
-        if (itemStack.isEmpty()) return getAttributes(new ResourceLocation("minecraft:air"));
+        if (itemStack.isEmpty()) return getAttributes(RLCompat.create("minecraft:air"));
 
         var inStackAttributes = WeaponAttributesHelper.getContainerFromNBT(itemStack);
         if (inStackAttributes != null) {
@@ -99,7 +100,7 @@ public class WeaponRegistry {
 
     private static ResourceLocation parseId(String id) {
         if (id == null) return null;
-        var parsed = ResourceLocation.tryParse(id.trim().toLowerCase(Locale.ROOT));
+        var parsed = RLCompat.tryParse(id.trim().toLowerCase(Locale.ROOT));
         if (parsed == null) LogUtil.warn(Env.COMMON, "Skipping invalid weapon attribute ResourceLocation: " + id);
         return parsed;
     }
@@ -287,7 +288,7 @@ public class WeaponRegistry {
             Map<ResourceLocation, WeaponAttributes> newRegistrations = new HashMap<>();
 
             if (readRegistrations == null) throw new IllegalArgumentException("registry payload parsed to null");
-            readRegistrations.forEach((key, value) -> newRegistrations.put(new ResourceLocation(key), value));
+            readRegistrations.forEach((key, value) -> newRegistrations.put(RLCompat.create(key), value));
             registrations = Collections.unmodifiableMap(newRegistrations);
         } catch (Exception e) {
             LogUtil.error(Env.COMMON, "Rejected malformed Weapon Attribute registry payload; keeping the previous registry", e);

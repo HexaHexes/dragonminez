@@ -8,7 +8,8 @@ import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DemonRealmBiomes {
 	public static final ResourceKey<Biome> FIRST_DEMON_WORLD = key("first_demon_world");
@@ -92,6 +93,6 @@ public class DemonRealmBiomes {
 	}
 
 	private static ResourceKey<Biome> key(String name) {
-		return ResourceKey.create(Registries.BIOME, new ResourceLocation(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.BIOME, RLCompat.create(Reference.MOD_ID, name));
 	}
 }

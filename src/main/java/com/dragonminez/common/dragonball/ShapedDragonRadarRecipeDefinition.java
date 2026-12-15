@@ -19,7 +19,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.ForgeRegistries;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class ShapedDragonRadarRecipeDefinition extends DragonRadarRecipeDefinition {
 	private final String chipItemId;
@@ -36,8 +37,8 @@ public class ShapedDragonRadarRecipeDefinition extends DragonRadarRecipeDefiniti
 
 	@Override
 	public void buildRecipes(Consumer<FinishedRecipe> output, DragonRadarDefinition radarDefinition) {
-		Item chipItem = BuiltInRegistries.ITEM.get(new ResourceLocation(chipItemId));
-		Item cpuItem = BuiltInRegistries.ITEM.get(new ResourceLocation(cpuItemId));
+		Item chipItem = BuiltInRegistries.ITEM.get(RLCompat.create(chipItemId));
+		Item cpuItem = BuiltInRegistries.ITEM.get(RLCompat.create(cpuItemId));
 		if (chipItem == null || cpuItem == null) throw new IllegalStateException("Missing radar recipe ingredient for radar '" + radarDefinition.getId() + "'");
 		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, MainItems.getDragonRadarItemOrThrow(radarDefinition.getId()).get(), 1)
 			.pattern("OCO")

@@ -10,7 +10,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 
 import java.util.List;
-import java.util.Locale;
+import java.util.Locale;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public abstract class AbstractRadialNode implements RadialNode {
 
@@ -39,7 +40,7 @@ public abstract class AbstractRadialNode implements RadialNode {
 	}
 
 	protected static ResourceLocation icon(String name) {
-		return new ResourceLocation(Reference.MOD_ID, "textures/gui/radial/" + name + ".png");
+		return RLCompat.create(Reference.MOD_ID, "textures/gui/radial/" + name + ".png");
 	}
 
 	protected static ResourceLocation iconForFormType(String type) {

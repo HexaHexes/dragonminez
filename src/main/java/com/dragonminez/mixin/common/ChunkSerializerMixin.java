@@ -21,7 +21,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.HashMap;
-import java.util.Map;
+import java.util.Map;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mixin(ChunkSerializer.class)
 public abstract class ChunkSerializerMixin {
@@ -36,7 +37,7 @@ public abstract class ChunkSerializerMixin {
 
 		Map<Structure, LongSet> result = new HashMap<>();
 		for (String key : references.getAllKeys()) {
-			ResourceLocation id = ResourceLocation.tryParse(key);
+			ResourceLocation id = RLCompat.tryParse(key);
 			Structure structure = registry.get(id);
 			if (structure == null) {
 				LOGGER.warn("Found reference to unknown structure '{}' in chunk {}, discarding", id, pos);
@@ -61,7 +62,7 @@ public abstract class ChunkSerializerMixin {
 
 	private static boolean dragonminez$hasDistantIncremental(Registry<Structure> registry, ChunkPos pos, CompoundTag references) {
 		for (String key : references.getAllKeys()) {
-			if (!(registry.get(ResourceLocation.tryParse(key)) instanceof IncrementalStructure)) continue;
+			if (!(registry.get(RLCompat.tryParse(key)) instanceof IncrementalStructure)) continue;
 			for (long origin : references.getLongArray(key)) {
 				int distance = new ChunkPos(origin).getChessboardDistance(pos);
 				if (distance > 8 && distance <= StructureRepairManager.COMPLETION_RANGE) return true;

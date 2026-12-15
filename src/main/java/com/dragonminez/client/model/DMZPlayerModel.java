@@ -43,67 +43,68 @@ import software.bernie.geckolib.model.data.EntityModelData;
 
 import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DMZPlayerModel<T extends AbstractClientPlayer & GeoAnimatable> extends GeoModel<T> {
 
     private static final String EXPLODE_ANIMATION = "base.explodecell";
     private static final float EXPLODE_RESET_EASE = 0.25f;
     private static final float EXPLODE_RESET_EPSILON = 0.01f;
-    private static final ResourceLocation BASE_DEFAULT = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/human.geo.json");
-    private static final ResourceLocation BASE_SLIM = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/human_slim.geo.json");
-    private static final ResourceLocation MAJIN_FAT = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/majin.geo.json");
-    private static final ResourceLocation MAJIN_SLIM = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/majin_slim.geo.json");
-    private static final ResourceLocation JANEMBA_SUPER = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/janemba_super.geo.json");
-    private static final ResourceLocation JANEMBA_IMPERFECT = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/janemba_imperfect.geo.json");
-    private static final ResourceLocation JANEMBA_FAT = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/janemba_fat.geo.json");
+    private static final ResourceLocation BASE_DEFAULT = RLCompat.create(Reference.MOD_ID, "geo/entity/races/human.geo.json");
+    private static final ResourceLocation BASE_SLIM = RLCompat.create(Reference.MOD_ID, "geo/entity/races/human_slim.geo.json");
+    private static final ResourceLocation MAJIN_FAT = RLCompat.create(Reference.MOD_ID, "geo/entity/races/majin.geo.json");
+    private static final ResourceLocation MAJIN_SLIM = RLCompat.create(Reference.MOD_ID, "geo/entity/races/majin_slim.geo.json");
+    private static final ResourceLocation JANEMBA_SUPER = RLCompat.create(Reference.MOD_ID, "geo/entity/races/janemba_super.geo.json");
+    private static final ResourceLocation JANEMBA_IMPERFECT = RLCompat.create(Reference.MOD_ID, "geo/entity/races/janemba_imperfect.geo.json");
+    private static final ResourceLocation JANEMBA_FAT = RLCompat.create(Reference.MOD_ID, "geo/entity/races/janemba_fat.geo.json");
 
-    private static final ResourceLocation FROST_DEMON = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/frostdemon.geo.json");
-    private static final ResourceLocation FROST_DEMON_SECOND = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/frostdemon_second.geo.json");
-    private static final ResourceLocation FROST_DEMON_THIRD = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/frostdemon_third.geo.json");
-    private static final ResourceLocation FROST_DEMON_FIFTH = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/frostdemon_fifth.geo.json");
-    private static final ResourceLocation FROSTDEMON_BUFFED = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/frostdemon_fp.geo.json");
-    private static final ResourceLocation FROSTDEMON_METALCORE = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/frostdemon_metalcore.geo.json");
+    private static final ResourceLocation FROST_DEMON = RLCompat.create(Reference.MOD_ID, "geo/entity/races/frostdemon.geo.json");
+    private static final ResourceLocation FROST_DEMON_SECOND = RLCompat.create(Reference.MOD_ID, "geo/entity/races/frostdemon_second.geo.json");
+    private static final ResourceLocation FROST_DEMON_THIRD = RLCompat.create(Reference.MOD_ID, "geo/entity/races/frostdemon_third.geo.json");
+    private static final ResourceLocation FROST_DEMON_FIFTH = RLCompat.create(Reference.MOD_ID, "geo/entity/races/frostdemon_fifth.geo.json");
+    private static final ResourceLocation FROSTDEMON_BUFFED = RLCompat.create(Reference.MOD_ID, "geo/entity/races/frostdemon_fp.geo.json");
+    private static final ResourceLocation FROSTDEMON_METALCORE = RLCompat.create(Reference.MOD_ID, "geo/entity/races/frostdemon_metalcore.geo.json");
 
-    private static final ResourceLocation BIO_ANDROID = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/bioandroid.geo.json");
-    private static final ResourceLocation BIO_ANDROID_SEMI = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/bioandroid_semi.geo.json");
-    private static final ResourceLocation BIO_ANDROID_PERFECT = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/bioandroid_perfect.geo.json");
-    private static final ResourceLocation BIO_ANDROID_ULTRA = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/bioandroid_ultra.geo.json");
-    private static final ResourceLocation BIO_ANDROID_XENO = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/bioandroid_xeno.geo.json");
-    private static final ResourceLocation BIO_ANDROID_XENO_FP = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/bioandroid_xenofp.geo.json");
+    private static final ResourceLocation BIO_ANDROID = RLCompat.create(Reference.MOD_ID, "geo/entity/races/bioandroid.geo.json");
+    private static final ResourceLocation BIO_ANDROID_SEMI = RLCompat.create(Reference.MOD_ID, "geo/entity/races/bioandroid_semi.geo.json");
+    private static final ResourceLocation BIO_ANDROID_PERFECT = RLCompat.create(Reference.MOD_ID, "geo/entity/races/bioandroid_perfect.geo.json");
+    private static final ResourceLocation BIO_ANDROID_ULTRA = RLCompat.create(Reference.MOD_ID, "geo/entity/races/bioandroid_ultra.geo.json");
+    private static final ResourceLocation BIO_ANDROID_XENO = RLCompat.create(Reference.MOD_ID, "geo/entity/races/bioandroid_xeno.geo.json");
+    private static final ResourceLocation BIO_ANDROID_XENO_FP = RLCompat.create(Reference.MOD_ID, "geo/entity/races/bioandroid_xenofp.geo.json");
 
-    private static final ResourceLocation OOZARU = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/oozaru.geo.json");
-    private static final ResourceLocation HUMAN_SAIYAN_BUFFED = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/hbuffed.geo.json");
-    private static final ResourceLocation HUMAN_SAIYAN_SLIM_BUFFED = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/hbuffed_slim.geo.json");
-    private static final ResourceLocation HUMAN_SAIYAN_FEMALE_BUFFED = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/hbuffed_fem.geo.json");
-    private static final ResourceLocation HUMAN_SAIYAN_BUFFED_G3 = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/hbuffedg3.geo.json");
-    private static final ResourceLocation HUMAN_SAIYAN_SLIM_BUFFED_G3 = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/hbuffed_slimg3.geo.json");
-    private static final ResourceLocation HUMAN_SAIYAN_FEMALE_BUFFED_G3 = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/hbuffed_femg3.geo.json");
-    private static final ResourceLocation GLIND_TRUE_FORM = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/glindtrueform.geo.json");
-    private static final ResourceLocation GLIND_TRANSCENDED = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/trascended.geo.json");
-    private static final ResourceLocation GLIND_TRANSCENDED_FEMALE = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/trascended_fem.geo.json");
-    private static final ResourceLocation GLIND_DARK = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/glinddark.geo.json");
+    private static final ResourceLocation OOZARU = RLCompat.create(Reference.MOD_ID, "geo/entity/races/oozaru.geo.json");
+    private static final ResourceLocation HUMAN_SAIYAN_BUFFED = RLCompat.create(Reference.MOD_ID, "geo/entity/races/hbuffed.geo.json");
+    private static final ResourceLocation HUMAN_SAIYAN_SLIM_BUFFED = RLCompat.create(Reference.MOD_ID, "geo/entity/races/hbuffed_slim.geo.json");
+    private static final ResourceLocation HUMAN_SAIYAN_FEMALE_BUFFED = RLCompat.create(Reference.MOD_ID, "geo/entity/races/hbuffed_fem.geo.json");
+    private static final ResourceLocation HUMAN_SAIYAN_BUFFED_G3 = RLCompat.create(Reference.MOD_ID, "geo/entity/races/hbuffedg3.geo.json");
+    private static final ResourceLocation HUMAN_SAIYAN_SLIM_BUFFED_G3 = RLCompat.create(Reference.MOD_ID, "geo/entity/races/hbuffed_slimg3.geo.json");
+    private static final ResourceLocation HUMAN_SAIYAN_FEMALE_BUFFED_G3 = RLCompat.create(Reference.MOD_ID, "geo/entity/races/hbuffed_femg3.geo.json");
+    private static final ResourceLocation GLIND_TRUE_FORM = RLCompat.create(Reference.MOD_ID, "geo/entity/races/glindtrueform.geo.json");
+    private static final ResourceLocation GLIND_TRANSCENDED = RLCompat.create(Reference.MOD_ID, "geo/entity/races/trascended.geo.json");
+    private static final ResourceLocation GLIND_TRANSCENDED_FEMALE = RLCompat.create(Reference.MOD_ID, "geo/entity/races/trascended_fem.geo.json");
+    private static final ResourceLocation GLIND_DARK = RLCompat.create(Reference.MOD_ID, "geo/entity/races/glinddark.geo.json");
 
-    private static final ResourceLocation HUMAN_SAIYAN_4ARMS = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/h4arms.geo.json");
-    private static final ResourceLocation HUMAN_SAIYAN_4ARMS_SLIM = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/h4armsslim.geo.json");
-    private static final ResourceLocation HUMAN_SAIYAN_4ARMS_FEM = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/h4armsfem.geo.json");
+    private static final ResourceLocation HUMAN_SAIYAN_4ARMS = RLCompat.create(Reference.MOD_ID, "geo/entity/races/h4arms.geo.json");
+    private static final ResourceLocation HUMAN_SAIYAN_4ARMS_SLIM = RLCompat.create(Reference.MOD_ID, "geo/entity/races/h4armsslim.geo.json");
+    private static final ResourceLocation HUMAN_SAIYAN_4ARMS_FEM = RLCompat.create(Reference.MOD_ID, "geo/entity/races/h4armsfem.geo.json");
 
-    private static final ResourceLocation CANDY_MODEL = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/candy.geo.json");
-    private static final ResourceLocation CANDY_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/candy.png");
+    private static final ResourceLocation CANDY_MODEL = RLCompat.create(Reference.MOD_ID, "geo/entity/races/candy.geo.json");
+    private static final ResourceLocation CANDY_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/races/candy.png");
 
     private static final Map<ResourceLocation, Boolean> FILE_EXISTS_CACHE = new ConcurrentHashMap<>();
     private static final Map<String, ResourceLocation> MODEL_RESOLUTION_CACHE = new ConcurrentHashMap<>();
 
-    private static final ResourceLocation ANIM_PRIMARY = new ResourceLocation(Reference.MOD_ID, "animations/entity/races/movement.animation.json");
+    private static final ResourceLocation ANIM_PRIMARY = RLCompat.create(Reference.MOD_ID, "animations/entity/races/movement.animation.json");
     private static final ResourceLocation[] ANIM_FALLBACKS = {
-        new ResourceLocation(Reference.MOD_ID, "animations/entity/races/combat.animation.json"),
-        new ResourceLocation(Reference.MOD_ID, "animations/entity/races/ki.animation.json"),
-        new ResourceLocation(Reference.MOD_ID, "animations/entity/races/transf.animation.json"),
-        new ResourceLocation(Reference.MOD_ID, "animations/entity/races/skp.animation.json"),
-        new ResourceLocation(Reference.MOD_ID, "animations/entity/races/evs.animation.json")
+        RLCompat.create(Reference.MOD_ID, "animations/entity/races/combat.animation.json"),
+        RLCompat.create(Reference.MOD_ID, "animations/entity/races/ki.animation.json"),
+        RLCompat.create(Reference.MOD_ID, "animations/entity/races/transf.animation.json"),
+        RLCompat.create(Reference.MOD_ID, "animations/entity/races/skp.animation.json"),
+        RLCompat.create(Reference.MOD_ID, "animations/entity/races/evs.animation.json")
     };
 
-    private static final ResourceLocation PUPPET_ANIM_PRIMARY = new ResourceLocation(Reference.MOD_ID, "animations/entity/sagas/saga_base.animation.json");
+    private static final ResourceLocation PUPPET_ANIM_PRIMARY = RLCompat.create(Reference.MOD_ID, "animations/entity/sagas/saga_base.animation.json");
     private static final ResourceLocation[] PUPPET_ANIM_FALLBACKS = {
         ANIM_PRIMARY,
         ANIM_FALLBACKS[0],
@@ -119,7 +120,7 @@ public class DMZPlayerModel<T extends AbstractClientPlayer & GeoAnimatable> exte
 
     public DMZPlayerModel(String raceName, String customModel) {
         this.customModel = customModel;
-        this.textureLocation = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/null.png");
+        this.textureLocation = RLCompat.create(Reference.MOD_ID, "textures/entity/races/null.png");
     }
 
     @Override
@@ -305,7 +306,7 @@ public class DMZPlayerModel<T extends AbstractClientPlayer & GeoAnimatable> exte
         // ResourceLocation constructor throw during model resolution.
         String geoPath = "geo/entity/races/" + modelName + suffix + ".geo.json";
         if (ResourceIdentifiers.isValidResourceSegment(geoPath)) {
-            ResourceLocation customLoc = new ResourceLocation(Reference.MOD_ID, geoPath);
+            ResourceLocation customLoc = RLCompat.create(Reference.MOD_ID, geoPath);
             if (fileExists(customLoc)) return customLoc;
         }
 

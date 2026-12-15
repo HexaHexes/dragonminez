@@ -3,23 +3,24 @@ package com.dragonminez.client.init.entities.model;
 import com.dragonminez.Reference;
 import com.dragonminez.common.init.entities.SpacePodEntity;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.model.GeoModel;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SpacePodModel<T extends SpacePodEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "geo/entity/spacepod.geo.json");
+        return RLCompat.create(Reference.MOD_ID, "geo/entity/spacepod.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "textures/entity/spacepod.png");
+        return RLCompat.create(Reference.MOD_ID, "textures/entity/spacepod.png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "animations/entity/spacepod.animation.json");
+        return RLCompat.create(Reference.MOD_ID, "animations/entity/spacepod.animation.json");
     }
 
 }

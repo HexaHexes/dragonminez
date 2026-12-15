@@ -8,10 +8,11 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class HairEditorUi {
-	public static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
+	public static final ResourceLocation DMZ_FONT = RLCompat.create(Reference.MOD_ID, "smooth");
 
 	public static final int TITLE = 0xFFFFD700;
 	public static final int TEXT = 0xFFFFFFFF;

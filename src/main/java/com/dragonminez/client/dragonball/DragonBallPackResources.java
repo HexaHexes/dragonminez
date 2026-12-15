@@ -15,7 +15,8 @@ import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.*;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DragonBallPackResources implements PackResources {
 	private final String packId;
@@ -179,14 +180,14 @@ public class DragonBallPackResources implements PackResources {
 
 	private String getChipTexture(DragonRadarDefinition radarDefinition) {
 		String source = radarDefinition.getChipModelItemId().orElse("dragonminez:t1_radar_chip");
-		ResourceLocation rl = ResourceLocation.tryParse(source);
+		ResourceLocation rl = RLCompat.tryParse(source);
 		if (rl == null) return Reference.MOD_ID + ":item/t1_radar_chip";
 		return rl.getNamespace() + ":item/" + rl.getPath();
 	}
 
 	private String getCpuTexture(DragonRadarDefinition radarDefinition) {
 		String source = radarDefinition.getCpuModelItemId().orElse("dragonminez:t1_radar_cpu");
-		ResourceLocation rl = ResourceLocation.tryParse(source);
+		ResourceLocation rl = RLCompat.tryParse(source);
 		if (rl == null) return Reference.MOD_ID + ":item/t1_radar_cpu";
 		return rl.getNamespace() + ":item/" + rl.getPath();
 	}
@@ -296,7 +297,7 @@ public class DragonBallPackResources implements PackResources {
 
 	private void publishIfMatches(String requestedPath, String fullPath, ResourceOutput resourceOutput) {
 		if (!fullPath.startsWith(requestedPath)) return;
-		resourceOutput.accept(new ResourceLocation(Reference.MOD_ID, fullPath), () -> {
+		resourceOutput.accept(RLCompat.create(Reference.MOD_ID, fullPath), () -> {
 			String json = getGeneratedJson(fullPath);
 			byte[] bytes = json == null ? new byte[0] : json.getBytes(StandardCharsets.UTF_8);
 			return new ByteArrayInputStream(bytes);

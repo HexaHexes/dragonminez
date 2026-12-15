@@ -14,10 +14,11 @@ import net.minecraft.world.entity.player.Player;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class CombatAnimationResolver {
-    private static final ResourceLocation BASE_ANIMATION_FILE = new ResourceLocation(Reference.MOD_ID, "animations/entity/races/combat.animation.json");
+    private static final ResourceLocation BASE_ANIMATION_FILE = RLCompat.create(Reference.MOD_ID, "animations/entity/races/combat.animation.json");
 
     private static final Set<String> AVAILABLE_RAW = new HashSet<>();
 

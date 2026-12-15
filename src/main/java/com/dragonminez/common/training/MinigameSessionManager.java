@@ -45,7 +45,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
+import java.util.UUID;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 public final class MinigameSessionManager {
@@ -174,7 +175,7 @@ public final class MinigameSessionManager {
 		if (RhythmLogic.ID.equals(id) && !track.isEmpty() && origin != MinigameOrigin.CHALLENGE) {
 			String problem = null;
 			BuiltinSongs.Song song = BuiltinSongs.find(track);
-			ResourceLocation itemId = song == null ? ResourceLocation.tryParse(track) : null;
+			ResourceLocation itemId = song == null ? RLCompat.tryParse(track) : null;
 			Item item = itemId == null ? null : BuiltInRegistries.ITEM.get(itemId);
 			String soundId = song != null ? song.sound() : item instanceof RecordItem record ? record.getSound().getLocation().toString() : null;
 			int lengthMs = song != null ? song.durationMs() : item instanceof RecordItem record ? record.getLengthInTicks() * 50 : 0;

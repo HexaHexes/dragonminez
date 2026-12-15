@@ -27,11 +27,12 @@ import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DemonRealmGeneration {
-	public static final ResourceKey<LevelStem> DEMON_REALM_STEM = ResourceKey.create(Registries.LEVEL_STEM, new ResourceLocation(Reference.MOD_ID, "demon_realm"));
-	public static final ResourceKey<NoiseGeneratorSettings> DEMON_REALM_NOISE_SETTINGS = ResourceKey.create(Registries.NOISE_SETTINGS, new ResourceLocation(Reference.MOD_ID, "demon_realm"));
+	public static final ResourceKey<LevelStem> DEMON_REALM_STEM = ResourceKey.create(Registries.LEVEL_STEM, RLCompat.create(Reference.MOD_ID, "demon_realm"));
+	public static final ResourceKey<NoiseGeneratorSettings> DEMON_REALM_NOISE_SETTINGS = ResourceKey.create(Registries.NOISE_SETTINGS, RLCompat.create(Reference.MOD_ID, "demon_realm"));
 
 	public static final int WORLD_BOTTOM = -64;
 	public static final int WORLD_TOP = 768;
@@ -374,7 +375,7 @@ public class DemonRealmGeneration {
 	}
 
 	private static ResourceKey<NormalNoise.NoiseParameters> noiseKey(String name) {
-		return ResourceKey.create(Registries.NOISE, new ResourceLocation(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.NOISE, RLCompat.create(Reference.MOD_ID, name));
 	}
 
 	private static DensityFunction scaled(double factor, DensityFunction function) {

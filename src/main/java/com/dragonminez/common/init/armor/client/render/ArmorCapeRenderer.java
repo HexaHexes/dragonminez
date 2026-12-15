@@ -11,7 +11,8 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.renderer.GeoArmorRenderer;
+import software.bernie.geckolib.renderer.GeoArmorRenderer;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class ArmorCapeRenderer extends GeoArmorRenderer<DbzArmorCapeItem> {
@@ -33,7 +34,7 @@ public class ArmorCapeRenderer extends GeoArmorRenderer<DbzArmorCapeItem> {
         String itemId = animatable.getItemId();
 
         if (itemId.contains("pothala") || itemId.contains("scouter"))
-            return new ResourceLocation(Reference.MOD_ID, "textures/armor/blank.png");
+            return RLCompat.create(Reference.MOD_ID, "textures/armor/blank.png");
 
         return ArmorTextureResolver.resolve(modId, itemId, this.getCurrentSlot(), this.getCurrentStack());
     }

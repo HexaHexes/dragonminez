@@ -3,18 +3,19 @@ package com.dragonminez.common.init.item.weapons.model;
 import com.dragonminez.common.init.item.weapons.TamagamiHammerItem;
 import com.dragonminez.Reference;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.model.GeoModel;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class TamagamiHammerModel extends GeoModel<TamagamiHammerItem> {
 	@Override
 	public ResourceLocation getModelResource(TamagamiHammerItem animatable) {
-		return new ResourceLocation(Reference.MOD_ID, "geo/weapons/tamagami_hammer.geo.json");
+		return RLCompat.create(Reference.MOD_ID, "geo/weapons/tamagami_hammer.geo.json");
 	}
 
 	@Override
 	public ResourceLocation getTextureResource(TamagamiHammerItem animatable) {
-		return new ResourceLocation(Reference.MOD_ID, "textures/item/weapons/tamagami_hammer.png");
+		return RLCompat.create(Reference.MOD_ID, "textures/item/weapons/tamagami_hammer.png");
 	}
 
 	@Override

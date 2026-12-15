@@ -6,10 +6,11 @@ import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import org.joml.Matrix4f;
+import org.joml.Matrix4f;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class TooltipDecor {
-	public static final ResourceLocation DEFAULT_BORDERS = new ResourceLocation(Reference.MOD_ID, "textures/gui/tooltip_borders.png");
+	public static final ResourceLocation DEFAULT_BORDERS = RLCompat.create(Reference.MOD_ID, "textures/gui/tooltip_borders.png");
 
 	public static int currentBorderStart = 0;
 	public static int currentBorderEnd = 0;

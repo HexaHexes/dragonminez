@@ -31,7 +31,8 @@ import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraftforge.registries.ForgeRegistries;
 import com.dragonminez.common.init.registry.ModHolder;
 
-import java.util.Map;
+import java.util.Map;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DMZItemModelProvider extends ItemModelProvider {
 	private static final ExistingFileHelper.ResourceType ITEM_TEXTURE =
@@ -52,11 +53,11 @@ public class DMZItemModelProvider extends ItemModelProvider {
 			ModHolder<Item> item = MainItems.getDragonRadarItemOrThrow(radarDefinition.getId());
 			// Varios radares comparten la misma asset definition (y por tanto la misma textura).
 			// Si existe un icono propio con el nombre de registro del item, ese manda.
-			ResourceLocation ownTexture = new ResourceLocation(Reference.MOD_ID, "item/" + item.getId().getPath());
+			ResourceLocation ownTexture = RLCompat.create(Reference.MOD_ID, "item/" + item.getId().getPath());
 			if (files.exists(ownTexture, ITEM_TEXTURE)) {
 				withExistingParent(item.getId().getPath(), mcLoc("item/generated")).texture("layer0", ownTexture);
 			} else if (assets != null && assets.getItemTexturePath().isPresent()) {
-				withExistingParent(item.getId().getPath(), mcLoc("item/generated")).texture("layer0", new ResourceLocation(assets.getItemTexturePath().get()));
+				withExistingParent(item.getId().getPath(), mcLoc("item/generated")).texture("layer0", RLCompat.create(assets.getItemTexturePath().get()));
 			} else {
 				simpleItem(item);
 			}
@@ -121,7 +122,7 @@ public class DMZItemModelProvider extends ItemModelProvider {
 				int star = entry.getKey();
 				ModHolder<Item> item = entry.getValue();
 				if (assets != null && assets.getInventoryTexturePathForStar(star).isPresent()) {
-					withExistingParent(item.getId().getPath(), mcLoc("item/generated")).texture("layer0", new ResourceLocation(assets.getInventoryTexturePathForStar(star).get()));
+					withExistingParent(item.getId().getPath(), mcLoc("item/generated")).texture("layer0", RLCompat.create(assets.getInventoryTexturePathForStar(star).get()));
 				} else {
 					simpleItem(item);
 				}
@@ -502,28 +503,28 @@ public class DMZItemModelProvider extends ItemModelProvider {
 
 	private void simpleItem(ModHolder<Item> item) {
 		withExistingParent(item.getId().getPath(),
-				new ResourceLocation("item/generated")).texture("layer0",
-				new ResourceLocation(Reference.MOD_ID, "item/" + item.getId().getPath()));
+				RLCompat.create("item/generated")).texture("layer0",
+				RLCompat.create(Reference.MOD_ID, "item/" + item.getId().getPath()));
 	}
 	private void armorItem(ModHolder<Item> item) {
 		withExistingParent(item.getId().getPath(),
-				new ResourceLocation("item/generated")).texture("layer0",
-				new ResourceLocation(Reference.MOD_ID, "item/armors/" + item.getId().getPath()));
+				RLCompat.create("item/generated")).texture("layer0",
+				RLCompat.create(Reference.MOD_ID, "item/armors/" + item.getId().getPath()));
 	}
 	private void patternItem(ModHolder<Item> item) {
 		withExistingParent(item.getId().getPath(),
-				new ResourceLocation("item/generated")).texture("layer0",
-				new ResourceLocation(Reference.MOD_ID, "item/patterns/" + item.getId().getPath()));
+				RLCompat.create("item/generated")).texture("layer0",
+				RLCompat.create(Reference.MOD_ID, "item/patterns/" + item.getId().getPath()));
 	}
 	private void blockItem(ModHolder<Block> item) {
 		withExistingParent(item.getId().getPath(),
-				new ResourceLocation("item/generated")).texture("layer0",
-				new ResourceLocation(Reference.MOD_ID, "block/" + item.getId().getPath()));
+				RLCompat.create("item/generated")).texture("layer0",
+				RLCompat.create(Reference.MOD_ID, "block/" + item.getId().getPath()));
 	}
 	private void blockAsItem(ModHolder<Block> item) {
 		withExistingParent(item.getId().getPath(),
-				new ResourceLocation("item/generated")).texture("layer0",
-				new ResourceLocation(Reference.MOD_ID, "item/" + item.getId().getPath()));
+				RLCompat.create("item/generated")).texture("layer0",
+				RLCompat.create(Reference.MOD_ID, "item/" + item.getId().getPath()));
 	}
 	public void simpleBlockItem(ModHolder<Block> block) {
 		this.withExistingParent(Reference.MOD_ID + ":" + BuiltInRegistries.BLOCK.getKey(block.get()).getPath(),
@@ -536,21 +537,21 @@ public class DMZItemModelProvider extends ItemModelProvider {
 
 	public void fenceItem(ModHolder<Block> block, ModHolder<Block> baseBlock) {
 		this.withExistingParent(BuiltInRegistries.BLOCK.getKey(block.get()).getPath(), mcLoc("block/fence_inventory"))
-				.texture("texture",  new ResourceLocation(Reference.MOD_ID, "block/" + BuiltInRegistries.BLOCK.getKey(baseBlock.get()).getPath()));
+				.texture("texture",  RLCompat.create(Reference.MOD_ID, "block/" + BuiltInRegistries.BLOCK.getKey(baseBlock.get()).getPath()));
 	}
 
 	public void buttonItem(ModHolder<Block> block, ModHolder<Block> baseBlock) {
 		this.withExistingParent(BuiltInRegistries.BLOCK.getKey(block.get()).getPath(), mcLoc("block/button_inventory"))
-				.texture("texture",  new ResourceLocation(Reference.MOD_ID, "block/" + BuiltInRegistries.BLOCK.getKey(baseBlock.get()).getPath()));
+				.texture("texture",  RLCompat.create(Reference.MOD_ID, "block/" + BuiltInRegistries.BLOCK.getKey(baseBlock.get()).getPath()));
 	}
 	public void wallItem(ModHolder<Block> block, ModHolder<Block> baseBlock) {
 		this.withExistingParent(BuiltInRegistries.BLOCK.getKey(block.get()).getPath(), mcLoc("block/wall_inventory"))
-				.texture("wall",  new ResourceLocation(Reference.MOD_ID, "block/" + BuiltInRegistries.BLOCK.getKey(baseBlock.get()).getPath()));
+				.texture("wall",  RLCompat.create(Reference.MOD_ID, "block/" + BuiltInRegistries.BLOCK.getKey(baseBlock.get()).getPath()));
 	}
 	private void saplingItem(ModHolder<Block> item) {
 		withExistingParent(item.getId().getPath(),
-				new ResourceLocation("item/generated")).texture("layer0",
-				new ResourceLocation(Reference.MOD_ID, "block/" + item.getId().getPath()));
+				RLCompat.create("item/generated")).texture("layer0",
+				RLCompat.create(Reference.MOD_ID, "block/" + item.getId().getPath()));
 	}
 	private void generateArmorSetModels(Map<ArmorItem.Type, ModHolder<Item>> armorSet) {
 		for (ModHolder<Item> piece : armorSet.values()) {
@@ -559,7 +560,7 @@ public class DMZItemModelProvider extends ItemModelProvider {
 	}
 	private void handheldItem(ModHolder<Item> item) {
 		withExistingParent(item.getId().getPath(),
-				new ResourceLocation("item/handheld")).texture("layer0",
-				new ResourceLocation(Reference.MOD_ID, "item/" + item.getId().getPath()));
+				RLCompat.create("item/handheld")).texture("layer0",
+				RLCompat.create(Reference.MOD_ID, "item/" + item.getId().getPath()));
 	}
 }

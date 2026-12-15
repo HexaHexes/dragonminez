@@ -16,7 +16,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class RaidEntityResolver {
 
@@ -34,11 +35,11 @@ public final class RaidEntityResolver {
 		if (type == null || entityId == null || entityId.isBlank()) return false;
 
 		if (!entityId.startsWith("#")) {
-			ResourceLocation location = ResourceLocation.tryParse(entityId);
+			ResourceLocation location = RLCompat.tryParse(entityId);
 			return location != null && location.equals(BuiltInRegistries.ENTITY_TYPE.getKey(type));
 		}
 
-		ResourceLocation tagLocation = ResourceLocation.tryParse(entityId.substring(1));
+		ResourceLocation tagLocation = RLCompat.tryParse(entityId.substring(1));
 		if (tagLocation == null) return false;
 
 		ITagManager<EntityType<?>> tags = ForgeRegistries.ENTITY_TYPES.tags();
@@ -46,7 +47,7 @@ public final class RaidEntityResolver {
 	}
 
 	private static EntityType<?> resolveDirect(String entityId) {
-		ResourceLocation location = ResourceLocation.tryParse(entityId);
+		ResourceLocation location = RLCompat.tryParse(entityId);
 		if (location == null) {
 			LogUtil.warn(Env.SERVER, "Raid wave has a malformed entity id '{}'; skipping it", entityId);
 			return null;
@@ -60,7 +61,7 @@ public final class RaidEntityResolver {
 	}
 
 	private static EntityType<?> resolveFromTag(String tagId, RandomSource random) {
-		ResourceLocation location = ResourceLocation.tryParse(tagId);
+		ResourceLocation location = RLCompat.tryParse(tagId);
 		if (location == null) {
 			LogUtil.warn(Env.SERVER, "Raid wave has a malformed entity tag '#{}'; skipping it", tagId);
 			return null;

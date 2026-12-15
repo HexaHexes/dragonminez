@@ -7,7 +7,8 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class ArmorTextureResolver {
 
@@ -42,6 +43,6 @@ public final class ArmorTextureResolver {
     }
 
     private static ResourceLocation texture(String modId, String itemId, String suffix) {
-        return new ResourceLocation(modId, "textures/armor/" + itemId + suffix + ".png");
+        return RLCompat.create(modId, "textures/armor/" + itemId + suffix + ".png");
     }
 }

@@ -12,7 +12,8 @@ import net.minecraft.client.renderer.PostChain;
 import net.minecraft.client.renderer.PostPass;
 import net.minecraft.resources.ResourceLocation;
 
-import java.io.IOException;
+import java.io.IOException;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * Full-screen red distortion post effect applied while the local player stands inside an active
@@ -21,7 +22,7 @@ import java.io.IOException;
  */
 public final class GravityRedManager {
 
-	private static final ResourceLocation EFFECT = new ResourceLocation(Reference.MOD_ID, "shaders/post/gravity_red.json");
+	private static final ResourceLocation EFFECT = RLCompat.create(Reference.MOD_ID, "shaders/post/gravity_red.json");
 
 	private static PostChain chain = null;
 	private static RenderTarget depthHolder = null;

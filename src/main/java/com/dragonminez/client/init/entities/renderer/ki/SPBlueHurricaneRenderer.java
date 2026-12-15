@@ -18,11 +18,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
+import org.joml.Matrix4f;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SPBlueHurricaneRenderer extends EntityRenderer<SPBlueHurricaneEntity> {
 
-    private static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/ki/ki_laser.png");
+    private static final ResourceLocation TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/ki/ki_laser.png");
 
     private static final float HEIGHT = 13.0F;
     private static final float GROUND_RADIUS = 6.5F;

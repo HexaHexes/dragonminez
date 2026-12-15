@@ -13,7 +13,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.*;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class OverworldPlacedFeatures {
 	public static final ResourceKey<PlacedFeature> STONE_SPIKE_PLACED_KEY = createKey("stone_spike_placed");
@@ -78,6 +79,6 @@ public class OverworldPlacedFeatures {
 	}
 
 	private static ResourceKey<PlacedFeature> createKey(String name) {
-		return ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.PLACED_FEATURE, RLCompat.create(Reference.MOD_ID, name));
 	}
 }

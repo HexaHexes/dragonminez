@@ -10,7 +10,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.ForgeRegistries;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public final class RaidMusicManager {
@@ -27,7 +28,7 @@ public final class RaidMusicManager {
 		stop(mc);
 		if (soundId == null || soundId.isBlank()) return;
 
-		ResourceLocation location = ResourceLocation.tryParse(soundId);
+		ResourceLocation location = RLCompat.tryParse(soundId);
 		if (location == null) {
 			LogUtil.warn(Env.CLIENT, "Raid asked for a malformed sound id '{}'", soundId);
 			return;

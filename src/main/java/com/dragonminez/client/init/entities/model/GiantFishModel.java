@@ -8,13 +8,14 @@ import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.model.data.EntityModelData;
+import software.bernie.geckolib.model.data.EntityModelData;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class GiantFishModel<T extends GiantFishEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "geo/entity/animal/giantfish.geo.json");
+        return RLCompat.create(Reference.MOD_ID, "geo/entity/animal/giantfish.geo.json");
     }
 
     @Override
@@ -24,6 +25,6 @@ public class GiantFishModel<T extends GiantFishEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "animations/entity/animal/giantfish.animation.json");
+        return RLCompat.create(Reference.MOD_ID, "animations/entity/animal/giantfish.animation.json");
     }
 }

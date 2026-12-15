@@ -52,7 +52,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
+import java.util.UUID;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * Loads and enforces world-editable friendly NPC placements.
@@ -188,7 +189,7 @@ public final class NPCPlacementManager {
 
 		ResourceKey<Level> dimensionKey;
 		try {
-			dimensionKey = ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, new ResourceLocation(dimension));
+			dimensionKey = ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, RLCompat.create(dimension));
 		} catch (Exception ignored) {
 			return null;
 		}
@@ -220,7 +221,7 @@ public final class NPCPlacementManager {
 		boolean overridePlacement = placement.override() || shouldForceManualSpawn(placement);
 		ResourceLocation entityId;
 		try {
-			entityId = new ResourceLocation(placement.entity());
+			entityId = RLCompat.create(placement.entity());
 		} catch (Exception ignored) {
 			LogUtil.warn(Env.SERVER, "NPCPlacementManager: invalid entity id '{}' for placement '{}'", placement.entity(), placement.id());
 			return;

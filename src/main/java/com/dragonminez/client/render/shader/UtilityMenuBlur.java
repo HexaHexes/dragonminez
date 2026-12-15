@@ -3,11 +3,12 @@ package com.dragonminez.client.render.shader;
 import com.dragonminez.Reference;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.PostChain;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class UtilityMenuBlur {
 	public static boolean ENABLED = true;
-	private static final ResourceLocation EFFECT = new ResourceLocation(Reference.MOD_ID, "shaders/post/utility_blur.json");
+	private static final ResourceLocation EFFECT = RLCompat.create(Reference.MOD_ID, "shaders/post/utility_blur.json");
 	private static boolean loadedByUs = false;
 
 	private UtilityMenuBlur() {}

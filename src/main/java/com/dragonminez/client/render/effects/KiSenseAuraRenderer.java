@@ -37,7 +37,8 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
-import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL11;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class KiSenseAuraRenderer {
@@ -81,7 +82,7 @@ public final class KiSenseAuraRenderer {
 		double myBP = KiSenseScan.getMyBP();
 		if (myBP <= 0) myBP = Math.max(1, myData.getBattlePower());
 
-		ResourceLocation tex = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/aura/kakarot_cross.png");
+		ResourceLocation tex = RLCompat.create(Reference.MOD_ID, "textures/entity/races/aura/kakarot_cross.png");
 
 		Camera camera = mc.gameRenderer.getMainCamera();
 		Vec3 camPos = camera.getPosition();

@@ -8,7 +8,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DMZProcessorLists {
 	public static final ResourceKey<StructureProcessorList> FOUNDATION = createKey("foundation");
@@ -20,6 +21,6 @@ public class DMZProcessorLists {
 	}
 
 	private static ResourceKey<StructureProcessorList> createKey(String name) {
-		return ResourceKey.create(Registries.PROCESSOR_LIST, new ResourceLocation(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.PROCESSOR_LIST, RLCompat.create(Reference.MOD_ID, name));
 	}
 }

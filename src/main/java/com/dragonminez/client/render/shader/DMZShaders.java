@@ -9,7 +9,8 @@ import net.minecraftforge.client.event.RegisterShadersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import java.io.IOException;
+import java.io.IOException;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DMZShaders {
@@ -43,127 +44,127 @@ public class DMZShaders {
 	public static void onRegisterShaders(RegisterShadersEvent event) throws IOException {
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "aura"),
+						RLCompat.create(Reference.MOD_ID, "aura"),
 						DefaultVertexFormat.POSITION_TEX),
 				shaderInstance -> auraShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "aura_smooth"),
+						RLCompat.create(Reference.MOD_ID, "aura_smooth"),
 						DefaultVertexFormat.POSITION),
 				shaderInstance -> auraSmooth3DShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "aura_sparking"),
+						RLCompat.create(Reference.MOD_ID, "aura_sparking"),
 						DefaultVertexFormat.POSITION_COLOR_NORMAL),
 				shaderInstance -> auraSparking3DShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "aura_god"),
+						RLCompat.create(Reference.MOD_ID, "aura_god"),
 						DefaultVertexFormat.POSITION_TEX),
 				shaderInstance -> auraGod3DShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "aura_trail"),
+						RLCompat.create(Reference.MOD_ID, "aura_trail"),
 						DefaultVertexFormat.POSITION_COLOR_NORMAL),
 				shaderInstance -> auraTrailShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "aura_border"),
+						RLCompat.create(Reference.MOD_ID, "aura_border"),
 						DefaultVertexFormat.POSITION),
 				shaderInstance -> auraBorderShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "aura_border_field"),
+						RLCompat.create(Reference.MOD_ID, "aura_border_field"),
 						DefaultVertexFormat.POSITION),
 				shaderInstance -> auraBorderFieldShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "bloom_down"),
+						RLCompat.create(Reference.MOD_ID, "bloom_down"),
 						DefaultVertexFormat.POSITION),
 				shaderInstance -> bloomDownShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "bloom_blur"),
+						RLCompat.create(Reference.MOD_ID, "bloom_blur"),
 						DefaultVertexFormat.POSITION),
 				shaderInstance -> bloomBlurShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "bloom_composite"),
+						RLCompat.create(Reference.MOD_ID, "bloom_composite"),
 						DefaultVertexFormat.POSITION),
 				shaderInstance -> bloomCompositeShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "lightning"),
+						RLCompat.create(Reference.MOD_ID, "lightning"),
 						DefaultVertexFormat.POSITION_COLOR_NORMAL),
 				shaderInstance -> lightningShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "lightning_bolt"),
+						RLCompat.create(Reference.MOD_ID, "lightning_bolt"),
 						DefaultVertexFormat.POSITION_TEX_COLOR),
 				shaderInstance -> lightningBoltShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "transformation_mask"),
+						RLCompat.create(Reference.MOD_ID, "transformation_mask"),
 						DefaultVertexFormat.NEW_ENTITY),
 				shaderInstance -> outlineShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "transformation_mask_tex"),
+						RLCompat.create(Reference.MOD_ID, "transformation_mask_tex"),
 						DefaultVertexFormat.NEW_ENTITY),
 				shaderInstance -> outlineMaskTexShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "kiattack"),
+						RLCompat.create(Reference.MOD_ID, "kiattack"),
 						DefaultVertexFormat.NEW_ENTITY),
 				shaderInstance -> ki3dShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "shockwave"),
+						RLCompat.create(Reference.MOD_ID, "shockwave"),
 						DefaultVertexFormat.POSITION_TEX),
 				shaderInstance -> shockwaveShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "claw_slash"),
+						RLCompat.create(Reference.MOD_ID, "claw_slash"),
 						DefaultVertexFormat.POSITION_TEX),
 				shaderInstance -> clawSlashShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "impact_burst"),
+						RLCompat.create(Reference.MOD_ID, "impact_burst"),
 						DefaultVertexFormat.POSITION_TEX),
 				shaderInstance -> impactBurstShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "charge_rays"),
+						RLCompat.create(Reference.MOD_ID, "charge_rays"),
 						DefaultVertexFormat.POSITION_TEX),
 				shaderInstance -> chargeRaysShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "afterimage"),
+						RLCompat.create(Reference.MOD_ID, "afterimage"),
 						DefaultVertexFormat.NEW_ENTITY),
 				shaderInstance -> afterimageShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "blue_hurricane"),
+						RLCompat.create(Reference.MOD_ID, "blue_hurricane"),
 						DefaultVertexFormat.POSITION_TEX),
 				shaderInstance -> blueHurricaneShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "ki_blade"),
+						RLCompat.create(Reference.MOD_ID, "ki_blade"),
 						DefaultVertexFormat.POSITION_COLOR_TEX),
 				shaderInstance -> kiBladeShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "solaris_smoke"),
+						RLCompat.create(Reference.MOD_ID, "solaris_smoke"),
 						DefaultVertexFormat.POSITION_COLOR_TEX),
 				shaderInstance -> solarisSmokeShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "time_halo"),
+						RLCompat.create(Reference.MOD_ID, "time_halo"),
 						DefaultVertexFormat.POSITION_COLOR_TEX),
 				shaderInstance -> timeHaloShader = shaderInstance);
 
 		event.registerShader(new ShaderInstance(event.getResourceProvider(),
-						new ResourceLocation(Reference.MOD_ID, "assimilation_sketch"),
+						RLCompat.create(Reference.MOD_ID, "assimilation_sketch"),
 						DefaultVertexFormat.NEW_ENTITY),
 				shaderInstance -> assimilationSketchShader = shaderInstance);
 	}

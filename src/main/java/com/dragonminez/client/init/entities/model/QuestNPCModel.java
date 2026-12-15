@@ -14,7 +14,8 @@ import software.bernie.geckolib.model.data.EntityModelData;
 
 import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * Dynamic GeckoLib model for QuestNPCEntity.
@@ -152,7 +153,7 @@ public class QuestNPCModel extends GeoModel<QuestNPCEntity> {
 		return new AssetPaths(
 				assetFromKey(modelKey, "geo/entity/sagas/", ".geo.json"),
 				assetFromKey(safeTexture, "textures/entity/sagas/", ".png"),
-				new ResourceLocation(Reference.MOD_ID, SAGA_BASE_ANIMATION)
+				RLCompat.create(Reference.MOD_ID, SAGA_BASE_ANIMATION)
 		);
 	}
 
@@ -167,12 +168,12 @@ public class QuestNPCModel extends GeoModel<QuestNPCEntity> {
 	private static ResourceLocation assetFromKey(String key, String prefix, String suffix) {
 		String safeKey = key == null || key.isBlank() ? FALLBACK_MODEL : key;
 		if (safeKey.contains(":")) {
-			return new ResourceLocation(safeKey);
+			return RLCompat.create(safeKey);
 		}
 		if (safeKey.contains("/")) {
-			return new ResourceLocation(Reference.MOD_ID, safeKey);
+			return RLCompat.create(Reference.MOD_ID, safeKey);
 		}
-		return new ResourceLocation(Reference.MOD_ID, prefix + safeKey + suffix);
+		return RLCompat.create(Reference.MOD_ID, prefix + safeKey + suffix);
 	}
 
 	private static ResourceLocation fallbackModel() {

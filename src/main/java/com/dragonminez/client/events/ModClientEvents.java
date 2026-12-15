@@ -110,7 +110,8 @@ import org.lwjgl.system.MemoryUtil;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ModClientEvents {
@@ -249,7 +250,7 @@ public class ModClientEvents {
 			ItemBlockRenderTypes.setRenderLayer(MainBlocks.POTTED_SACRED_SAPLING.get(), RenderType.cutout());
 
 
-			ItemProperties.registerGeneric(new ResourceLocation(Reference.MOD_ID, "loaded"),
+			ItemProperties.registerGeneric(RLCompat.create(Reference.MOD_ID, "loaded"),
 					(stack, level, entity, seed) -> {
 						return 1.0F; // Loaded items :D
 					});
@@ -409,7 +410,7 @@ public class ModClientEvents {
 
 		if (Minecraft.ON_OSX) {
 			try {
-				ResourceLocation macLoc = new ResourceLocation(Reference.MOD_ID, "icons/minecraft.icns");
+				ResourceLocation macLoc = RLCompat.create(Reference.MOD_ID, "icons/minecraft.icns");
 				var res = mc.getResourceManager().getResource(macLoc);
 				if (res.isPresent()) MacosUtil.loadIcon(res.get()::open);
 			} catch (Exception ignored) {}
@@ -422,7 +423,7 @@ public class ModClientEvents {
 
 		for (String name : iconNames) {
 			try {
-				ResourceLocation loc = new ResourceLocation(Reference.MOD_ID, "icons/" + name);
+				ResourceLocation loc = RLCompat.create(Reference.MOD_ID, "icons/" + name);
 				var resource = mc.getResourceManager().getResource(loc);
 				if (resource.isPresent()) {
 					try (InputStream is = resource.get().open()) {

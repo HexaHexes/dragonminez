@@ -21,7 +21,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.List;
-import java.util.function.Supplier;
+import java.util.function.Supplier;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public abstract class BaseMenuScreen extends ScaledScreen {
@@ -38,7 +39,7 @@ public abstract class BaseMenuScreen extends ScaledScreen {
 
 	protected static boolean GLOBAL_SWITCHING = false;
 	protected boolean isSwitchingMenu = false;
-	private static final ResourceLocation SCREEN_BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/menubuttons.png");
+	private static final ResourceLocation SCREEN_BUTTONS = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/menubuttons.png");
 	private static final long PANEL_ENTER_ANIMATION_DURATION = 520;
 	private static final long PANEL_EXIT_ANIMATION_DURATION = 140;
 	private static final long MENU_CLOSE_ANIMATION_DURATION = 180;

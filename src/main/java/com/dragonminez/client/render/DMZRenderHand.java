@@ -51,7 +51,8 @@ import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class DMZRenderHand extends LivingEntityRenderer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
@@ -183,7 +184,7 @@ public class DMZRenderHand extends LivingEntityRenderer<AbstractClientPlayer, Pl
 		ModelPart geoPart = KiWeaponModelLoader.get(lower);
 		if (geoPart == null) return;
 
-		ResourceLocation tex = new ResourceLocation(Reference.MOD_ID, "textures/entity/weapons/kiweapon_" + lower + ".png");
+		ResourceLocation tex = RLCompat.create(Reference.MOD_ID, "textures/entity/weapons/kiweapon_" + lower + ".png");
 		ps.pushPose();
 		ps.translate(KI_GEO_TX, KI_GEO_TY, KI_GEO_TZ);
 		if (KI_GEO_RX != 0.0F) ps.mulPose(Axis.XP.rotationDegrees(KI_GEO_RX));
@@ -261,7 +262,7 @@ public class DMZRenderHand extends LivingEntityRenderer<AbstractClientPlayer, Pl
 	}
 
 	private ResourceLocation loc(String path) {
-		return new ResourceLocation(Reference.MOD_ID, path);
+		return RLCompat.create(Reference.MOD_ID, path);
 	}
 
 	private static HumanoidModel.ArmPose getArmPose(AbstractClientPlayer pPlayer, InteractionHand pHand) {

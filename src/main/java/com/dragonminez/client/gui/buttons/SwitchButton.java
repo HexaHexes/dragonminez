@@ -7,7 +7,8 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class SwitchButton extends Button implements SubpixelWidget {
@@ -15,7 +16,7 @@ public class SwitchButton extends Button implements SubpixelWidget {
     private boolean isActive;
     private float subpixelX;
     private float subpixelY;
-    private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID,
+    private static final ResourceLocation BUTTONS_TEXTURE = RLCompat.create(Reference.MOD_ID,
             "textures/gui/buttons/characterbuttons.png");
 
     public SwitchButton(int x, int y, boolean active, Component message, OnPress onPress) {

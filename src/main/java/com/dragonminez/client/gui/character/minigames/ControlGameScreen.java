@@ -6,10 +6,11 @@ import com.dragonminez.common.training.KiControlLogic;
 import com.dragonminez.common.training.MinigameEvent;
 import com.dragonminez.common.training.MinigameOrigin;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class ControlGameScreen extends BaseMinigameScreen {
-	private static final ResourceLocation SHEET = new ResourceLocation(Reference.MOD_ID, "textures/gui/minigame/control.png");
+	private static final ResourceLocation SHEET = RLCompat.create(Reference.MOD_ID, "textures/gui/minigame/control.png");
 	private static final float FIELD_WIDTH = 140f;
 	private static final float TRACK_X = 36f;
 	private static final int TRACK_W = 40;

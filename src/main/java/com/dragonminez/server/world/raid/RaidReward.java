@@ -16,7 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class RaidReward {
 
@@ -82,7 +83,7 @@ public final class RaidReward {
 	private static <T> T resolve(net.minecraftforge.registries.IForgeRegistry<T> registry, String id, String what) {
 		if (id == null || id.isBlank()) return null;
 
-		ResourceLocation location = ResourceLocation.tryParse(id);
+		ResourceLocation location = RLCompat.tryParse(id);
 		if (location == null) {
 			LogUtil.warn(Env.SERVER, "Raid reward has a malformed {} id '{}'; skipping it", what, id);
 			return null;

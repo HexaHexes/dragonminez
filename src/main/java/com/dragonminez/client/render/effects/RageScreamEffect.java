@@ -29,7 +29,8 @@ import org.lwjgl.opengl.GL11;
 
 import java.util.Iterator;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class RageScreamEffect {
@@ -44,7 +45,7 @@ public final class RageScreamEffect {
 	private static final float LENGTH_VARIANCE_MAX = 1.3f;
 
 	private static final ResourceLocation TEXTURE =
-			new ResourceLocation(Reference.MOD_ID, "textures/skills/rage_scream.png");
+			RLCompat.create(Reference.MOD_ID, "textures/skills/rage_scream.png");
 
 	private static final class Entry {
 		int ticksRemaining;

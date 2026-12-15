@@ -12,11 +12,12 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.gui.overlay.IGuiOverlay;
+import net.minecraftforge.client.gui.overlay.IGuiOverlay;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class WorldBossReviveOverlay {
-	private static final ResourceLocation CHARGE_HUD_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/hud/kicharge_hud.png");
-	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation CHARGE_HUD_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/hud/kicharge_hud.png");
+	private static final ResourceLocation DMZ_FONT = RLCompat.create(Reference.MOD_ID, "smooth");
 	private static final float SCALE = 1.125f;
 	private static final float BAR_WIDTH = 145.0f;
 	private static final float FILL_WIDTH = 148.0f;

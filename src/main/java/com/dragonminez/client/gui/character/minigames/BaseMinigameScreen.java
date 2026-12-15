@@ -39,15 +39,16 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
+import java.util.Map;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public abstract class BaseMinigameScreen extends Screen {
-	protected static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
+	protected static final ResourceLocation DMZ_FONT = RLCompat.create(Reference.MOD_ID, "smooth");
 	private static final int FLUSH_INTERVAL_TICKS = 20;
 	private static final int CONNECT_TIMEOUT_TICKS = 100;
 	private static final int VERIFY_TIMEOUT_TICKS = 100;
 	private static final int MOUSE_KEY_BASE = -1000;
-	private static final ResourceLocation BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation BUTTONS = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
 	protected static final int BUTTON_W = 74, BUTTON_H = 20;
 	private static final float PAUSE_FADE = 0.3f;
 	private static final float PAUSE_CLOSE = 0.25f;

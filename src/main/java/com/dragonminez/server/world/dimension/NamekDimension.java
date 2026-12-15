@@ -11,11 +11,12 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
 
-import java.util.OptionalLong;
+import java.util.OptionalLong;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class NamekDimension {
 	public static final ResourceKey<Level> NAMEK_KEY = ModDimensions.NAMEK_KEY;
-	public static final ResourceKey<DimensionType> NAMEK_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, new ResourceLocation(Reference.MOD_ID, "namek"));
+	public static final ResourceKey<DimensionType> NAMEK_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, RLCompat.create(Reference.MOD_ID, "namek"));
 
 	public static void bootstrap(BootstapContext<DimensionType> context) {
 		context.register(NAMEK_TYPE, new DimensionType(

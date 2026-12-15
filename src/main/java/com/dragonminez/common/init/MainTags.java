@@ -8,7 +8,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class MainTags {
@@ -18,7 +19,7 @@ public class MainTags {
         public static final TagKey<Structure> BUILD_PROTECTED = create("build_protected");
 
 		private static TagKey<Structure> create(String name) {
-			return TagKey.create(Registries.STRUCTURE, new ResourceLocation(Reference.MOD_ID, name));
+			return TagKey.create(Registries.STRUCTURE, RLCompat.create(Reference.MOD_ID, name));
 		}
 	}
 
@@ -59,7 +60,7 @@ public class MainTags {
 		public static final TagKey<EntityType<?>> NON_FIGHTERS = create("non_fighters");
 
 		private static TagKey<EntityType<?>> create(String name) {
-			return TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(Reference.MOD_ID, name));
+			return TagKey.create(Registries.ENTITY_TYPE, RLCompat.create(Reference.MOD_ID, name));
 		}
 	}
 
@@ -72,7 +73,7 @@ public class MainTags {
 		IS_GEROLAB = create("is_gerolab"), IS_PLAINS = create("is_plains"), IS_SWAMPLIKE = create("is_swamplike");
 
 		private static TagKey<Biome> create(String name) {
-			return TagKey.create(Registries.BIOME, new ResourceLocation(Reference.MOD_ID, name));
+			return TagKey.create(Registries.BIOME, RLCompat.create(Reference.MOD_ID, name));
 		}
 	}
 
@@ -81,7 +82,7 @@ public class MainTags {
 		NAMEKSTONE_REPLACEABLES = create("namek_stone_ore_replaceables"), NEEDS_GETE_TOOL = create("needs_gete_tool");
 
 		private static TagKey<Block> create(String name) {
-		    return TagKey.create(Registries.BLOCK, new ResourceLocation(Reference.MOD_ID, name));
+		    return TagKey.create(Registries.BLOCK, RLCompat.create(Reference.MOD_ID, name));
 		}
 	}
 
@@ -91,7 +92,7 @@ public class MainTags {
 		SENZU_BEANS = create("senzu_beans");
 
 		private static TagKey<Item> create(String name) {
-		    return TagKey.create(Registries.ITEM, new ResourceLocation(Reference.MOD_ID, name));
+		    return TagKey.create(Registries.ITEM, RLCompat.create(Reference.MOD_ID, name));
 		}
 	}
 }

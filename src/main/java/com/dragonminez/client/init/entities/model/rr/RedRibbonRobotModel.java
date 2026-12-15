@@ -11,24 +11,25 @@ import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.model.data.EntityModelData;
+import software.bernie.geckolib.model.data.EntityModelData;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class RedRibbonRobotModel<T extends RedRibbonEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "geo/entity/enemies/robot1.geo.json");
+        return RLCompat.create(Reference.MOD_ID, "geo/entity/enemies/robot1.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
         String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
-        return new ResourceLocation(Reference.MOD_ID, "textures/entity/enemies/" + name + ".png");
+        return RLCompat.create(Reference.MOD_ID, "textures/entity/enemies/" + name + ".png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "animations/entity/enemies/robot1.animation.json");
+        return RLCompat.create(Reference.MOD_ID, "animations/entity/enemies/robot1.animation.json");
     }
 
     @Override

@@ -34,7 +34,8 @@ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 
 import java.util.Map;
-import java.util.Optional;
+import java.util.Optional;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DMZStructures {
 	private static final float RED_RIBBON_BASE_MAX_DEVIATION = 2.5F;
@@ -86,7 +87,7 @@ public class DMZStructures {
 
 		context.register(BUDOKAI_TENKAICHI, new IncrementalFittedTemplateStructure(
 				new Structure.StructureSettings(budokaiOceans(biomes), Map.of(), GenerationStep.Decoration.TOP_LAYER_MODIFICATION, TerrainAdjustment.NONE),
-				new ResourceLocation(Reference.MOD_ID, "budokai_tenkaichi"), BUDOKAI_TENKAICHI_FIT,
+				RLCompat.create(Reference.MOD_ID, "budokai_tenkaichi"), BUDOKAI_TENKAICHI_FIT,
 				Optional.of(Rotation.NONE), BUDOKAI_TENKAICHI_MIN_WATER, BUDOKAI_TENKAICHI_SAMPLE_STEP));
 
 		context.register(GERO_LAB, new JigsawStructure(
@@ -202,7 +203,7 @@ public class DMZStructures {
 							   String template, TerrainFit fit, Optional<Rotation> rotation, float maxDeviation) {
 		context.register(key, new FittedTemplateStructure(
 				new Structure.StructureSettings(biomes, Map.of(), GenerationStep.Decoration.TOP_LAYER_MODIFICATION, TerrainAdjustment.NONE),
-				new ResourceLocation(Reference.MOD_ID, template), fit, rotation, maxDeviation));
+				RLCompat.create(Reference.MOD_ID, template), fit, rotation, maxDeviation));
 	}
 
 	public static HolderSet<Biome> budokaiOceans(HolderGetter<Biome> biomes) {
@@ -212,6 +213,6 @@ public class DMZStructures {
 	}
 
 	private static ResourceKey<Structure> createKey(String name) {
-		return ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.STRUCTURE, RLCompat.create(Reference.MOD_ID, name));
 	}
 }

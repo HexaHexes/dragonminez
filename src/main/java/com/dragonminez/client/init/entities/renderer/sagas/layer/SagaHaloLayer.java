@@ -15,12 +15,13 @@ import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoRenderer;
-import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
+import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SagaHaloLayer<T extends DBSagasEntity> extends GeoRenderLayer<T> {
 
-	private static final ResourceLocation RACES_PARTS_MODEL = new ResourceLocation(Reference.MOD_ID, "geo/entity/raceparts.geo.json");
-	private static final ResourceLocation RACES_PARTS_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/raceparts.png");
+	private static final ResourceLocation RACES_PARTS_MODEL = RLCompat.create(Reference.MOD_ID, "geo/entity/raceparts.geo.json");
+	private static final ResourceLocation RACES_PARTS_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/races/raceparts.png");
 	private static final float[] HALO_COLOR = ColorUtils.hexToRgb("#FFF461");
 	private static final float HALO_ALPHA = 0.75f;
 	private static final float PLAYER_HEAD_TOP = 2.0f;

@@ -24,7 +24,8 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -147,7 +148,7 @@ public final class QuestStructureHints {
 	private static String normalize(String structureId) {
 		if (structureId == null || structureId.isBlank() || !structureId.contains(":")) return null;
 		try {
-			return new ResourceLocation(structureId).toString();
+			return RLCompat.create(structureId).toString();
 		} catch (Exception e) {
 			return null;
 		}

@@ -28,7 +28,8 @@ import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import java.util.UUID;
+import java.util.UUID;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 public class RaidTriggerEvents {
@@ -113,7 +114,7 @@ public class RaidTriggerEvents {
 		String dimension = trigger.getDimension();
 		if (dimension == null || dimension.isBlank()) return true;
 
-		ResourceLocation location = ResourceLocation.tryParse(dimension);
+		ResourceLocation location = RLCompat.tryParse(dimension);
 		if (location == null) return false;
 		return level.dimension().equals(ResourceKey.create(Registries.DIMENSION, location));
 	}

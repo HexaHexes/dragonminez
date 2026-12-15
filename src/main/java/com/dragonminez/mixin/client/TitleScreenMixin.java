@@ -51,7 +51,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
-import java.util.Random;
+import java.util.Random;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mixin(TitleScreen.class)
 public abstract class TitleScreenMixin extends Screen {
@@ -60,7 +61,7 @@ public abstract class TitleScreenMixin extends Screen {
 	@Unique
 	private static final String dragonminez$PATREON_URL = "https://www.patreon.com/cw/DragonMineZ";
 	@Unique
-	private static final ResourceLocation dragonminez$PATREON_LOGO = new ResourceLocation("minecraft", "textures/gui/title/patreon_logo.png");
+	private static final ResourceLocation dragonminez$PATREON_LOGO = RLCompat.create("minecraft", "textures/gui/title/patreon_logo.png");
 	@Unique
 	private static final List<ModHolder<SoundEvent>> dragonminez$MENU_PLAYLIST = List.of(
 			MainSounds.MENU_MUSIC_1,

@@ -6,11 +6,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Inventory;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class PatternStationScreen extends AbstractContainerScreen<PatternStationMenu> {
 	private static final ResourceLocation TEXTURE =
-			new ResourceLocation(Reference.MOD_ID, "textures/gui/screen/pattern_station_gui.png");
+			RLCompat.create(Reference.MOD_ID, "textures/gui/screen/pattern_station_gui.png");
 	private static final int TEXTURE_SIZE = 512;
 
 	public static final int ARROW_X = 182;

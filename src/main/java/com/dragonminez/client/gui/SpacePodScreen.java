@@ -24,14 +24,15 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class SpacePodScreen extends ScaledScreen {
 
-	private static final ResourceLocation MENU_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menubig.png");
-	private static final ResourceLocation BUTTON_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation ICONS_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/spaceshipicons.png");
+	private static final ResourceLocation MENU_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/menu/menubig.png");
+	private static final ResourceLocation BUTTON_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation ICONS_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/spaceshipicons.png");
 
 	private static final int PANEL_WIDTH = 141;
 	private static final int PANEL_HEIGHT = 213;
@@ -53,7 +54,7 @@ public class SpacePodScreen extends ScaledScreen {
 	private TexturedTextButton travelButton;
 
 	public SpacePodScreen() {
-		super(Component.literal("Space Pod").withStyle(Style.EMPTY.withFont(new ResourceLocation(Reference.MOD_ID, "smooth"))));
+		super(Component.literal("Space Pod").withStyle(Style.EMPTY.withFont(RLCompat.create(Reference.MOD_ID, "smooth"))));
 	}
 
 	@Override
@@ -90,7 +91,7 @@ public class SpacePodScreen extends ScaledScreen {
 				continue;
 			}
 
-			ResourceLocation iconTexture = definition.iconTexture() != null ? ResourceLocation.tryParse(definition.iconTexture()) : null;
+			ResourceLocation iconTexture = definition.iconTexture() != null ? RLCompat.tryParse(definition.iconTexture()) : null;
 			destinations.add(new PlanetDestination(
 					definition.id(),
 					definition.name(),

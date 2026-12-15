@@ -7,11 +7,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 final class DialogueSkin {
-	static final ResourceLocation SHEET = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/npcdialogue.png");
+	static final ResourceLocation SHEET = RLCompat.create(Reference.MOD_ID, "textures/gui/menu/npcdialogue.png");
 	private static final int SHEET_SIZE = 256;
 	static final int LINE_H = 5;
 

@@ -13,13 +13,14 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
-import net.minecraftforge.client.gui.overlay.IGuiOverlay;
+import net.minecraftforge.client.gui.overlay.IGuiOverlay;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public final class TournamentOverlay {
 
 	private static final ResourceLocation DMZ_FONT =
-			new ResourceLocation(Reference.MOD_ID, "smooth");
+			RLCompat.create(Reference.MOD_ID, "smooth");
 
 	private static final int FIGHT_TICKS = 30;
 	private static final int GOLD = 0xFFFFD700;

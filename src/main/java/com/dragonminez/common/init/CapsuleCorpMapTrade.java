@@ -24,7 +24,8 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
-import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class CapsuleCorpMapTrade implements VillagerTrades.ItemListing {
@@ -135,12 +136,12 @@ public class CapsuleCorpMapTrade implements VillagerTrades.ItemListing {
 		ResourceLocation id = null;
 		CompoundTag tag = map.getTag();
 		if (tag != null && tag.contains(STRUCTURE_TAG, Tag.TAG_STRING)) {
-			id = ResourceLocation.tryParse(tag.getString(STRUCTURE_TAG));
+			id = RLCompat.tryParse(tag.getString(STRUCTURE_TAG));
 		} else if (map.getHoverName().getContents() instanceof TranslatableContents translatable) {
 			String prefix = "filled_map." + Reference.MOD_ID + ".";
 			String translationKey = translatable.getKey();
 			if (translationKey.startsWith(prefix)) {
-				id = new ResourceLocation(Reference.MOD_ID,
+				id = RLCompat.create(Reference.MOD_ID,
 						translationKey.substring(prefix.length()));
 			}
 		}

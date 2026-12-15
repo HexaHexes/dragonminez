@@ -5,10 +5,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.biome.*;
+import net.minecraft.world.level.biome.*;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class HTCBiomes {
-	public static final ResourceKey<Biome> TIME_CHAMBER = ResourceKey.create(Registries.BIOME, new ResourceLocation(Reference.MOD_ID, "hyperbolic_time_chamber"));
+	public static final ResourceKey<Biome> TIME_CHAMBER = ResourceKey.create(Registries.BIOME, RLCompat.create(Reference.MOD_ID, "hyperbolic_time_chamber"));
 
 	public static void bootstrap(BootstapContext<Biome> context) {
 		context.register(TIME_CHAMBER, timeChamber(context));

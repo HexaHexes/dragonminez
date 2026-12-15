@@ -16,11 +16,12 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Inventory;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class GravityDeviceScreen extends AbstractContainerScreen<GravityDeviceMenu> {
-	protected static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
-	private static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/screen/gravity_device_gui.png");
+	protected static final ResourceLocation DMZ_FONT = RLCompat.create(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/screen/gravity_device_gui.png");
 
 	private EditBox gravityInput;
 	private Button toggleButton;

@@ -1,11 +1,12 @@
 package com.dragonminez.client.render.shader;
 
 import com.dragonminez.Reference;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class KnockoutShaderManager {
 	private static final FullscreenPostEffect EFFECT = new FullscreenPostEffect(
-			new ResourceLocation(Reference.MOD_ID, "shaders/post/knockout.json"), "knockout screen");
+			RLCompat.create(Reference.MOD_ID, "shaders/post/knockout.json"), "knockout screen");
 
 	private KnockoutShaderManager() {}
 

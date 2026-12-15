@@ -58,7 +58,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DemonVillageStructure extends Structure {
 	public static final Codec<DemonVillageStructure> CODEC = simpleCodec(DemonVillageStructure::new);
@@ -111,7 +112,7 @@ public class DemonVillageStructure extends Structure {
 	}
 
 	private static ResourceLocation template(String path) {
-		return new ResourceLocation(Reference.MOD_ID, path);
+		return RLCompat.create(Reference.MOD_ID, path);
 	}
 
 	@Override

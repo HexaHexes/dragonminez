@@ -66,7 +66,8 @@ import java.util.Set;
 import com.dragonminez.common.util.ColorUtils;
 import java.util.concurrent.ConcurrentHashMap;
 import com.dragonminez.common.util.ColorUtils;
-import java.util.function.BiConsumer;
+import java.util.function.BiConsumer;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SkinGathererProvider {
 
@@ -163,7 +164,7 @@ public class SkinGathererProvider {
 	private Character fusionScratch;
 
 	public static ResourceLocation getCachedTexture(String path) {
-		return TEXTURE_CACHE.computeIfAbsent(path, p -> new ResourceLocation(Reference.MOD_ID, p));
+		return TEXTURE_CACHE.computeIfAbsent(path, p -> RLCompat.create(Reference.MOD_ID, p));
 	}
 
 	private void emitFadingLayer(BiConsumer<ResourceLocation, float[]> consumer, String layerId, ResourceLocation texture, float[] color) {
@@ -189,7 +190,7 @@ public class SkinGathererProvider {
 	}
 
 	private ResourceLocation resolveConfiguredTexture(String path) {
-		if (path.contains(":")) return ResourceLocation.tryParse(path);
+		if (path.contains(":")) return RLCompat.tryParse(path);
 		return getCachedTexture(path);
 	}
 
@@ -557,7 +558,7 @@ public class SkinGathererProvider {
     private static ResourceLocation registerShaded(ResourceLocation layer, String suffix, NativeImage image) {
         String path = layer.getPath();
         if (path.endsWith(".png")) path = path.substring(0, path.length() - ".png".length());
-        ResourceLocation location = new ResourceLocation(Reference.MOD_ID, "shaded/" + layer.getNamespace() + "/" + path + suffix);
+        ResourceLocation location = RLCompat.create(Reference.MOD_ID, "shaded/" + layer.getNamespace() + "/" + path + suffix);
         Minecraft.getInstance().getTextureManager().register(location, new DynamicTexture(image));
         return location;
     }

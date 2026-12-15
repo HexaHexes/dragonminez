@@ -9,7 +9,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.ForgeRegistries;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public final class MobBattlePowerHelper {
@@ -20,8 +21,8 @@ public final class MobBattlePowerHelper {
 	private static final double RANGED_WEIGHT = 5.0;
 	private static final double MOVEMENT_WEIGHT = 15.0;
 
-	private static final ResourceLocation AUTOLEVELING_PROJECTILE_DAMAGE = new ResourceLocation("autoleveling", "monster.projectile_damage_bonus");
-	private static final ResourceLocation AUTOLEVELING_EXPLOSION_DAMAGE = new ResourceLocation("autoleveling", "monster.explosion_damage_bonus");
+	private static final ResourceLocation AUTOLEVELING_PROJECTILE_DAMAGE = RLCompat.create("autoleveling", "monster.projectile_damage_bonus");
+	private static final ResourceLocation AUTOLEVELING_EXPLOSION_DAMAGE = RLCompat.create("autoleveling", "monster.explosion_damage_bonus");
 
 	private MobBattlePowerHelper() {}
 

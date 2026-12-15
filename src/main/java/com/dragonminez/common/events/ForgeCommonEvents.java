@@ -373,7 +373,8 @@ import com.dragonminez.common.events.DMZBus;
 import java.util.*;
 
 import com.dragonminez.common.events.DMZBus;
-import static com.dragonminez.common.diagnostics.JsonLoadReport.logConsoleReport;
+import static com.dragonminez.common.diagnostics.JsonLoadReport.logConsoleReport;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ForgeCommonEvents {
@@ -907,7 +908,7 @@ public class ForgeCommonEvents {
 			String argument = nodes.get(2).getRange().get(parse.getReader().getString());
 			if (argument.isEmpty() || argument.charAt(0) == '#') return;
 
-			ResourceLocation id = ResourceLocation.tryParse(argument);
+			ResourceLocation id = RLCompat.tryParse(argument);
 			if (id == null || !id.getNamespace().equals(Reference.MOD_ID)) return;
 
 			CommandSourceStack source = parse.getContext().getSource();

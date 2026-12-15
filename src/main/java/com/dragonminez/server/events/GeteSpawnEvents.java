@@ -40,14 +40,15 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class GeteSpawnEvents {
 
 	private static final List<ResourceKey<Structure>> VILLAGES = List.of(
-			ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(Reference.MOD_ID, "village_ajissa")),
-			ResourceKey.create(Registries.STRUCTURE, new ResourceLocation(Reference.MOD_ID, "village_sacred")));
+			ResourceKey.create(Registries.STRUCTURE, RLCompat.create(Reference.MOD_ID, "village_ajissa")),
+			ResourceKey.create(Registries.STRUCTURE, RLCompat.create(Reference.MOD_ID, "village_sacred")));
 
 	private static final int SCAN_INTERVAL_TICKS = 400;
 	private static final int SCAN_RADIUS_CHUNKS = 6;

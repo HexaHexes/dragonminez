@@ -13,11 +13,12 @@ import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
-import org.joml.Matrix4f;
+import org.joml.Matrix4f;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class KillDriverRenderer extends EntityRenderer<KillDriverEntity> {
 
-    private static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/ki/kidisc.png");
+    private static final ResourceLocation TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/ki/kidisc.png");
     private static final float SPIN_SPEED = 18.0F;
     private static final float PULSE_SPEED = 0.45F;
     private static final float PULSE_AMOUNT = 0.06F;

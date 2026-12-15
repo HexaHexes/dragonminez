@@ -9,12 +9,13 @@ import net.minecraft.data.worldgen.Carvers;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SacredKaiBiomes {
-	public static final ResourceKey<Biome> SACREDKAI_PLAINS = ResourceKey.create(Registries.BIOME, new ResourceLocation(Reference.MOD_ID, "sacredkai_plains"));
-	public static final ResourceKey<Biome> SACREDKAI_HILLS = ResourceKey.create(Registries.BIOME, new ResourceLocation(Reference.MOD_ID, "sacredkai_hills"));
-	public static final ResourceKey<Biome> SACREDKAI_RIVERS = ResourceKey.create(Registries.BIOME, new ResourceLocation(Reference.MOD_ID, "sacredkai_rivers"));
+	public static final ResourceKey<Biome> SACREDKAI_PLAINS = ResourceKey.create(Registries.BIOME, RLCompat.create(Reference.MOD_ID, "sacredkai_plains"));
+	public static final ResourceKey<Biome> SACREDKAI_HILLS = ResourceKey.create(Registries.BIOME, RLCompat.create(Reference.MOD_ID, "sacredkai_hills"));
+	public static final ResourceKey<Biome> SACREDKAI_RIVERS = ResourceKey.create(Registries.BIOME, RLCompat.create(Reference.MOD_ID, "sacredkai_rivers"));
 
 	public static void bootstrap(BootstapContext<Biome> context) {
 		context.register(SACREDKAI_PLAINS, plains(context));

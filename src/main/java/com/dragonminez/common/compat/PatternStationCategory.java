@@ -17,10 +17,11 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Ingredient;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class PatternStationCategory implements IRecipeCategory<PatternRecipe> {
-	public static final ResourceLocation UID = new ResourceLocation(Reference.MOD_ID, "pattern_crafting");
+	public static final ResourceLocation UID = RLCompat.create(Reference.MOD_ID, "pattern_crafting");
 	public static final RecipeType<PatternRecipe> TYPE = new RecipeType<>(UID, PatternRecipe.class);
 
 	private static final int GRID = PatternRecipe.MAX_SIZE * 18;

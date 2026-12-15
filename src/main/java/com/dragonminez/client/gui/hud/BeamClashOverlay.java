@@ -10,11 +10,12 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.gui.overlay.IGuiOverlay;
+import net.minecraftforge.client.gui.overlay.IGuiOverlay;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class BeamClashOverlay {
 	private static final ResourceLocation BAR_TEXTURE =
-			new ResourceLocation(Reference.MOD_ID, "textures/gui/hud/kicharge_hud.png");
+			RLCompat.create(Reference.MOD_ID, "textures/gui/hud/kicharge_hud.png");
 
 	private static final int SRC_W = 148;
 	private static final int SRC_H = 14;

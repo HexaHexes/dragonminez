@@ -15,11 +15,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
-import org.joml.Vector3f;
+import org.joml.Vector3f;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SPMajinCandyRenderer extends EntityRenderer<SPMajinCandyEntity> {
 
-    private static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/null.png");
+    private static final ResourceLocation TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/races/null.png");
     private static final float[] COLOR = new float[]{1.0f, 0.4f, 0.8f};
     private static final float CAST_HEIGHT = 0.9f;
     private static final float CAST_RADIUS = 0.35f;

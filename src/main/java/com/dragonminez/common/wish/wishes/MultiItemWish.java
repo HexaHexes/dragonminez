@@ -17,7 +17,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class MultiItemWish extends Wish {
 	private final List<Tuple<String, Integer>> items;
@@ -30,7 +31,7 @@ public class MultiItemWish extends Wish {
 	@Override
 	public void grant(ServerPlayer player) {
 		for (Tuple<String, Integer> itemInfo : items) {
-			Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(itemInfo.getA()));
+			Item item = BuiltInRegistries.ITEM.get(RLCompat.create(itemInfo.getA()));
 			if (item != null) {
 				giveOrDrop(player, new ItemStack(item, itemInfo.getB()));
 			} else {

@@ -37,7 +37,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class SkinCacheManager {
     public enum State { OK, NO_PREMIUM, NO_SKIN, TIMEOUT }
@@ -349,7 +350,7 @@ public final class SkinCacheManager {
                 image.close();
                 return;
             }
-            ResourceLocation loc = new ResourceLocation(Reference.MOD_ID, "skins/" + key);
+            ResourceLocation loc = RLCompat.create(Reference.MOD_ID, "skins/" + key);
             Minecraft.getInstance().getTextureManager().register(loc, new DynamicTexture(image));
             registered.put(key, loc);
         });

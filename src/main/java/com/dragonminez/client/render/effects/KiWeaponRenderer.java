@@ -39,7 +39,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Consumer;
+import java.util.function.Consumer;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class KiWeaponRenderer {
 	public static final float BLADE_WRIST_OFFSET = 3.0f / 16.0f;
@@ -73,13 +74,13 @@ public class KiWeaponRenderer {
 	private static final float BURST_HALF_SIZE = 10.0f / 16.0f;
 
 	private static ResourceLocation weaponModel(String type) {
-		ResourceLocation loc = new ResourceLocation(Reference.MOD_ID, "geo/weapons/kiweapon_" + type.toLowerCase() + ".geo.json");
+		ResourceLocation loc = RLCompat.create(Reference.MOD_ID, "geo/weapons/kiweapon_" + type.toLowerCase() + ".geo.json");
 		if (Minecraft.getInstance().getResourceManager().getResource(loc).isPresent()) return loc;
 		return null;
 	}
 
 	private static ResourceLocation weaponTexture(String type) {
-		ResourceLocation loc = new ResourceLocation(Reference.MOD_ID, "textures/entity/weapons/kiweapon_" + type.toLowerCase() + ".png");
+		ResourceLocation loc = RLCompat.create(Reference.MOD_ID, "textures/entity/weapons/kiweapon_" + type.toLowerCase() + ".png");
 		if (Minecraft.getInstance().getResourceManager().getResource(loc).isPresent()) return loc;
 		return null;
 	}

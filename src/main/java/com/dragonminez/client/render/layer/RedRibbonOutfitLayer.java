@@ -9,10 +9,11 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoRenderer;
-import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
+import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class RedRibbonOutfitLayer<T extends RedRibbonSoldierEntity> extends GeoRenderLayer<T> {
-    private static final ResourceLocation OUTFIT_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/enemies/redribbon_outfit.png");
+    private static final ResourceLocation OUTFIT_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/enemies/redribbon_outfit.png");
 
     public RedRibbonOutfitLayer(GeoRenderer<T> renderer) {
         super(renderer);

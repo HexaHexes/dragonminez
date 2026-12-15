@@ -8,11 +8,12 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Inventory;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class KikonoStationScreen extends AbstractContainerScreen<KikonoStationMenu> {
 	private static final ResourceLocation TEXTURE =
-			new ResourceLocation(Reference.MOD_ID, "textures/gui/screen/kikono_station_gui.png");
+			RLCompat.create(Reference.MOD_ID, "textures/gui/screen/kikono_station_gui.png");
 
 	public KikonoStationScreen(KikonoStationMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
 		super(pMenu, pPlayerInventory, pTitle);

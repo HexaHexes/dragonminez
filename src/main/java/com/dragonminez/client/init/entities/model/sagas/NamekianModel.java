@@ -10,23 +10,24 @@ import software.bernie.geckolib.core.animatable.GeoAnimatable;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.model.data.EntityModelData;
+import software.bernie.geckolib.model.data.EntityModelData;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class NamekianModel<T extends PathfinderMob & GeoAnimatable> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "geo/entity/enemies/namekian.geo.json");
+        return RLCompat.create(Reference.MOD_ID, "geo/entity/enemies/namekian.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "textures/entity/enemies/namek_trader_0.png");
+        return RLCompat.create(Reference.MOD_ID, "textures/entity/enemies/namek_trader_0.png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "animations/entity/enemies/namekian.animation.json");
+        return RLCompat.create(Reference.MOD_ID, "animations/entity/enemies/namekian.animation.json");
     }
 
     @Override

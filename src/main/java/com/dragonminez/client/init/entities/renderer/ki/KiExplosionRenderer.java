@@ -12,11 +12,12 @@ import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
-import org.joml.Matrix4f;
+import org.joml.Matrix4f;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class KiExplosionRenderer extends EntityRenderer<KiExplosionEntity> {
 
-    private static final ResourceLocation TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/ki/ki_laser.png");
+    private static final ResourceLocation TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/ki/ki_laser.png");
 
     public KiExplosionRenderer(EntityRendererProvider.Context pContext) {
         super(pContext);

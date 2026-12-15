@@ -11,11 +11,12 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class KiAnimations {
 	private static final ResourceLocation ANIMATION_FILE =
-			new ResourceLocation(Reference.MOD_ID, "animations/entity/races/ki.animation.json");
+			RLCompat.create(Reference.MOD_ID, "animations/entity/races/ki.animation.json");
 
 	private static final Map<String, String> FALLBACKS = Map.of(
 			"ki.laser_fire", "ki.makkako_fire",

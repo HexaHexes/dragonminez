@@ -6,7 +6,8 @@ import net.minecraft.resources.ResourceLocation;
 
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class RacialIcons {
 	public static final int SIZE = 16;
@@ -15,7 +16,7 @@ public final class RacialIcons {
 	public static final int FILL_V = 16;
 
 	private static final String FOLDER = "textures/gui/hud/racial_icons/";
-	private static final ResourceLocation CUSTOM = new ResourceLocation(Reference.MOD_ID, FOLDER + "custom.png");
+	private static final ResourceLocation CUSTOM = RLCompat.create(Reference.MOD_ID, FOLDER + "custom.png");
 	private static final Map<String, ResourceLocation> CANDIDATES = new ConcurrentHashMap<>();
 
 	private RacialIcons() {}
@@ -23,7 +24,7 @@ public final class RacialIcons {
 	public static ResourceLocation forRace(String raceName) {
 		String race = raceName == null ? "" : raceName.toLowerCase(Locale.ROOT);
 		ResourceLocation candidate = CANDIDATES.computeIfAbsent(race, key -> {
-			ResourceLocation location = ResourceLocation.tryBuild(Reference.MOD_ID, FOLDER + key + ".png");
+			ResourceLocation location = RLCompat.tryBuild(Reference.MOD_ID, FOLDER + key + ".png");
 			return location != null ? location : CUSTOM;
 		});
 		return DMZSkinLayer.getSafeTexture(candidate, CUSTOM);

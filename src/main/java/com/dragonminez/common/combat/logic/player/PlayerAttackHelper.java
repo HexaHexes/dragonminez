@@ -19,7 +19,8 @@ import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-import static net.minecraft.world.entity.EquipmentSlot.MAINHAND;
+import static net.minecraft.world.entity.EquipmentSlot.MAINHAND;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class PlayerAttackHelper {
 
@@ -296,12 +297,12 @@ public class PlayerAttackHelper {
         String comboRaw = formCombo.trim().toLowerCase();
         Set<ResourceLocation> candidates = new LinkedHashSet<>();
 
-        ResourceLocation parsed = ResourceLocation.tryParse(comboRaw);
+        ResourceLocation parsed = RLCompat.tryParse(comboRaw);
         if (parsed != null) candidates.add(parsed);
 
         if (!comboRaw.contains(":")) {
-            candidates.add(new ResourceLocation("dragonminez", comboRaw));
-            candidates.add(new ResourceLocation("minecraft", comboRaw));
+            candidates.add(RLCompat.create("dragonminez", comboRaw));
+            candidates.add(RLCompat.create("minecraft", comboRaw));
         }
 
         for (ResourceLocation candidate : candidates) {
@@ -345,13 +346,13 @@ public class PlayerAttackHelper {
         var cfg = ConfigManager.getCombatConfig().getKiWeaponConfig(type);
         String combo = cfg != null ? cfg.getWeaponCombo() : null;
         if (combo != null && !combo.isBlank()) {
-            ResourceLocation comboId = ResourceLocation.tryParse(combo.trim().toLowerCase());
+            ResourceLocation comboId = RLCompat.tryParse(combo.trim().toLowerCase());
             if (comboId != null) {
                 var attributes = WeaponRegistry.getAttributes(comboId);
                 if (attributes != null && attributes.attacks() != null) return attributes;
             }
         }
-        return WeaponRegistry.getAttributes(new ResourceLocation("dragonminez", "fist"));
+        return WeaponRegistry.getAttributes(RLCompat.create("dragonminez", "fist"));
     }
 
     @Nullable
@@ -362,7 +363,7 @@ public class PlayerAttackHelper {
         }
         var attributes = getActiveFormComboAttributes(player);
         if (attributes == null || attributes.attacks() == null) {
-            attributes = WeaponRegistry.getAttributes(new ResourceLocation("dragonminez", "fist"));
+            attributes = WeaponRegistry.getAttributes(RLCompat.create("dragonminez", "fist"));
         }
         return attributes;
     }

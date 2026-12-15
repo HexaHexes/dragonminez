@@ -16,7 +16,8 @@ import net.minecraft.world.item.Items;
 import com.dragonminez.common.init.registry.ModHolder;
 
 import java.util.Map;
-import java.util.function.Consumer;
+import java.util.function.Consumer;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DMZKikonoRecipeProvider {
 	private final Consumer<FinishedRecipe> consumer;
@@ -163,7 +164,7 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(200)
 				.energy(1000)
-				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_armor_helmet"));
+				.save(this.consumer, RLCompat.create(Reference.MOD_ID, name + "_armor_helmet"));
 	}
 
 	protected void buildChestplateRecipes(String name, Item output, Item pattern) {
@@ -181,7 +182,7 @@ public class DMZKikonoRecipeProvider {
 				.input(MainItems.KIKONO_CLOTH.get())
 				.time(200)
 				.energy(1000)
-				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_armor_chestplate"));
+				.save(this.consumer, RLCompat.create(Reference.MOD_ID, name + "_armor_chestplate"));
 	}
 
 	protected void buildLeggingsRecipes(String name, Item output, Item pattern) {
@@ -199,7 +200,7 @@ public class DMZKikonoRecipeProvider {
 				.input(MainItems.KIKONO_STRING.get())
 				.time(200)
 				.energy(1000)
-				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_armor_leggings"));
+				.save(this.consumer, RLCompat.create(Reference.MOD_ID, name + "_armor_leggings"));
 	}
 
 	protected void buildBootsRecipes(String name, Item output, Item pattern) {
@@ -217,7 +218,7 @@ public class DMZKikonoRecipeProvider {
 				.input(MainItems.KIKONO_STRING.get())
 				.time(200)
 				.energy(1000)
-				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_armor_boots"));
+				.save(this.consumer, RLCompat.create(Reference.MOD_ID, name + "_armor_boots"));
 	}
 
 	protected void buildPickaxeRecipes(String name, Item output, Item pattern, Item material, Item stick) {
@@ -235,7 +236,7 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(100)
 				.energy(1000)
-				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_pickaxe"));
+				.save(this.consumer, RLCompat.create(Reference.MOD_ID, name + "_pickaxe"));
 	}
 
 	protected void buildAxeRecipes(String name, Item output, Item pattern, Item material, Item stick) {
@@ -253,7 +254,7 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(100)
 				.energy(1000)
-				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_axe"));
+				.save(this.consumer, RLCompat.create(Reference.MOD_ID, name + "_axe"));
 	}
 
 	protected void buildSwordRecipes(String name, Item output, Item pattern, Item material, Item stick) {
@@ -271,7 +272,7 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(100)
 				.energy(1000)
-				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_sword"));
+				.save(this.consumer, RLCompat.create(Reference.MOD_ID, name + "_sword"));
 	}
 
 	protected void buildShovelRecipes(String name, Item output, Item pattern, Item material, Item stick) {
@@ -289,7 +290,7 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(100)
 				.energy(1000)
-				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_shovel"));
+				.save(this.consumer, RLCompat.create(Reference.MOD_ID, name + "_shovel"));
 	}
 
 	protected void buildHoeRecipes(String name, Item output, Item pattern, Item material, Item stick) {
@@ -307,7 +308,7 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(100)
 				.energy(1000)
-				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_hoe"));
+				.save(this.consumer, RLCompat.create(Reference.MOD_ID, name + "_hoe"));
 	}
 
 	protected void buildScytheRecipes(String name, Item output, Item pattern, Item material, Item stick) {
@@ -325,6 +326,6 @@ public class DMZKikonoRecipeProvider {
 				.input(Items.AIR)
 				.time(100)
 				.energy(1000)
-				.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name + "_scythe"));
+				.save(this.consumer, RLCompat.create(Reference.MOD_ID, name + "_scythe"));
 	}
 }

@@ -19,7 +19,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
-import java.util.stream.Stream;
+import java.util.stream.Stream;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class LocateCommand {
 
@@ -44,8 +45,8 @@ public class LocateCommand {
 
 	private static int locateByName(CommandSourceStack source, String name) {
 		ResourceLocation id = name.indexOf(':') >= 0
-				? ResourceLocation.tryParse(name)
-				: new ResourceLocation(Reference.MOD_ID, name);
+				? RLCompat.tryParse(name)
+				: RLCompat.create(Reference.MOD_ID, name);
 		if (id != null && id.getNamespace().equals(Reference.MOD_ID) && id.getPath().equals(OTHERWORLD_TOURNAMENT)) {
 			return locateOtherworldTournament(source);
 		}

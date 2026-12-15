@@ -16,7 +16,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.*;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SacredKaiPlacedFeatures {
 	public static final ResourceKey<PlacedFeature> OAK_TREE_PLACED = registerKey("sacredkai_oak_tree_placed");
@@ -79,7 +80,7 @@ public class SacredKaiPlacedFeatures {
 	}
 
 	private static ResourceKey<PlacedFeature> registerKey(String name) {
-		return ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.PLACED_FEATURE, RLCompat.create(Reference.MOD_ID, name));
 	}
 
 	private static void register(BootstapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> configuration, List<PlacementModifier> modifiers) {

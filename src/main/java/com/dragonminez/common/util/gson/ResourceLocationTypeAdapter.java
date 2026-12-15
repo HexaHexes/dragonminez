@@ -7,7 +7,8 @@ import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
 import net.minecraft.resources.ResourceLocation;
 
-import java.io.IOException;
+import java.io.IOException;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * Reads and writes {@link ResourceLocation} as a plain {@code "namespace:path"} string.
@@ -37,7 +38,7 @@ public final class ResourceLocationTypeAdapter extends TypeAdapter<ResourceLocat
 		}
 
 		String id = in.nextString();
-		ResourceLocation location = ResourceLocation.tryParse(id);
+		ResourceLocation location = RLCompat.tryParse(id);
 		if (location == null) {
 			throw new JsonSyntaxException("Invalid resource location: '" + id + "'");
 		}

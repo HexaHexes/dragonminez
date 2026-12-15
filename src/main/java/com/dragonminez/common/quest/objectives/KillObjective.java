@@ -18,7 +18,8 @@ import javax.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.ThreadLocalRandom;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Getter
 public class KillObjective extends QuestObjective {
@@ -98,10 +99,10 @@ public class KillObjective extends QuestObjective {
 		}
 		try {
 			if (isTag()) {
-				TagKey<EntityType<?>> tag = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(entityId.substring(1)));
+				TagKey<EntityType<?>> tag = TagKey.create(Registries.ENTITY_TYPE, RLCompat.create(entityId.substring(1)));
 				return type.builtInRegistryHolder().is(tag);
 			}
-			return type.equals(BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(entityId)));
+			return type.equals(BuiltInRegistries.ENTITY_TYPE.get(RLCompat.create(entityId)));
 		} catch (Exception e) {
 			return false;
 		}
@@ -111,7 +112,7 @@ public class KillObjective extends QuestObjective {
 	public EntityType<?> resolveEntityType() {
 		try {
 			if (isTag()) {
-				TagKey<EntityType<?>> tag = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(entityId.substring(1)));
+				TagKey<EntityType<?>> tag = TagKey.create(Registries.ENTITY_TYPE, RLCompat.create(entityId.substring(1)));
 				var tags = ForgeRegistries.ENTITY_TYPES.tags();
 				if (tags == null) {
 					return null;
@@ -125,7 +126,7 @@ public class KillObjective extends QuestObjective {
 				}
 				return members.get(ThreadLocalRandom.current().nextInt(members.size()));
 			}
-			return BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(entityId));
+			return BuiltInRegistries.ENTITY_TYPE.get(RLCompat.create(entityId));
 		} catch (Exception e) {
 			return null;
 		}

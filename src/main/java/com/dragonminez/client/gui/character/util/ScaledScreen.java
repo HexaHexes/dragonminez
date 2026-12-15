@@ -17,7 +17,8 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public abstract class ScaledScreen extends Screen implements TutorialHost {
@@ -26,7 +27,7 @@ public abstract class ScaledScreen extends Screen implements TutorialHost {
 	public static final float MAX_MENU_SCALE_MULTIPLIER = 2.5f;
 	private static final double HIDDEN_MOUSE = -10000.0;
 
-	protected static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
+	protected static final ResourceLocation DMZ_FONT = RLCompat.create(Reference.MOD_ID, "smooth");
 
 	private float uiScale = 1.0f;
 	private float fitScale = 1.0f;

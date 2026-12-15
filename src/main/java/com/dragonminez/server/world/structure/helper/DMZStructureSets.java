@@ -26,7 +26,8 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 
-import java.util.Optional;
+import java.util.Optional;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DMZStructureSets {
 	public static final ResourceKey<StructureSet> GOKU_HOUSE = createKey("goku_house"),
@@ -222,6 +223,6 @@ public class DMZStructureSets {
 	}
 
 	private static ResourceKey<StructureSet> createKey(String name) {
-		return ResourceKey.create(Registries.STRUCTURE_SET, new ResourceLocation(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.STRUCTURE_SET, RLCompat.create(Reference.MOD_ID, name));
 	}
 }

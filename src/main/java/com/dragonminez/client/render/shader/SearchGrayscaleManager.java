@@ -10,11 +10,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.PostChain;
 import net.minecraft.resources.ResourceLocation;
 
-import java.io.IOException;
+import java.io.IOException;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class SearchGrayscaleManager {
 
-	private static final ResourceLocation EFFECT = new ResourceLocation(Reference.MOD_ID, "shaders/post/kisense_grayscale.json");
+	private static final ResourceLocation EFFECT = RLCompat.create(Reference.MOD_ID, "shaders/post/kisense_grayscale.json");
 
 	private static PostChain chain = null;
 	private static RenderTarget depthHolder = null;

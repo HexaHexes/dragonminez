@@ -21,11 +21,12 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
+import org.joml.Matrix4f;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class KiWaveRenderer extends EntityRenderer<KiWaveEntity> {
-    private static final ResourceLocation TEXTURE_WAVE_CORE = new ResourceLocation(Reference.MOD_ID, "textures/entity/ki/kiwave.png");
+    private static final ResourceLocation TEXTURE_WAVE_CORE = RLCompat.create(Reference.MOD_ID, "textures/entity/ki/kiwave.png");
 
     private static final float MUZZLE_FLAME_SCALE = 1.55F;
     private static final float DOUBLE_WAVE_BALL_SCALE = 0.82F;

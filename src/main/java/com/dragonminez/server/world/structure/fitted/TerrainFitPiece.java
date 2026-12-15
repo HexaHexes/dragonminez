@@ -24,7 +24,8 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
-import javax.annotation.Nullable;
+import javax.annotation.Nullable;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class TerrainFitPiece extends StructurePiece {
 	private static final BlockState AIR = Blocks.AIR.defaultBlockState();
@@ -55,7 +56,7 @@ public class TerrainFitPiece extends StructurePiece {
 
 	public TerrainFitPiece(CompoundTag tag) {
 		super(MainStructureTypes.TERRAIN_FIT_PIECE.get(), tag);
-		this.template = new ResourceLocation(tag.getString("Template"));
+		this.template = RLCompat.create(tag.getString("Template"));
 		this.origin = new BlockPos(tag.getInt("OX"), tag.getInt("OY"), tag.getInt("OZ"));
 		this.rotation = Rotation.valueOf(tag.getString("Rot"));
 		this.groundLevel = tag.getInt("Ground");

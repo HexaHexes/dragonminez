@@ -6,7 +6,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public final class CharacterTab {
@@ -28,7 +29,7 @@ public final class CharacterTab {
 	private final CharacterTabDefinition definition;
 
 	private CharacterTab(String path, String titleKey, ModelView modelView, int modelOffsetX) {
-		this.id = new ResourceLocation(Reference.MOD_ID, path);
+		this.id = RLCompat.create(Reference.MOD_ID, path);
 		this.title = Component.translatable(titleKey);
 		this.modelView = modelView;
 		this.modelOffsetX = modelOffsetX;

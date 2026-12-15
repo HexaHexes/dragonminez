@@ -18,7 +18,8 @@ import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.model.data.EntityModelData;
 
 import java.util.HashMap;
-import java.util.Map;
+import java.util.Map;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class MasterGlobalModel<T extends MastersEntity> extends GeoModel<T> {
 
@@ -39,28 +40,28 @@ public class MasterGlobalModel<T extends MastersEntity> extends GeoModel<T> {
     @Override
     public ResourceLocation getModelResource(T animatable) {
         String name = assetName(animatable);
-        ResourceLocation original = new ResourceLocation(Reference.MOD_ID, "geo/entity/master/" + name + ".geo.json");
+        ResourceLocation original = RLCompat.create(Reference.MOD_ID, "geo/entity/master/" + name + ".geo.json");
 
         boolean exists = MODEL_CACHE.computeIfAbsent(name, k -> resourceExists(original));
-        return exists ? original : new ResourceLocation(Reference.MOD_ID, "geo/entity/enemies/robotxv.geo.json");
+        return exists ? original : RLCompat.create(Reference.MOD_ID, "geo/entity/enemies/robotxv.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
         String name = assetName(animatable);
-        ResourceLocation original = new ResourceLocation(Reference.MOD_ID, "textures/entity/master/" + name + ".png");
+        ResourceLocation original = RLCompat.create(Reference.MOD_ID, "textures/entity/master/" + name + ".png");
 
         boolean exists = TEXTURE_CACHE.computeIfAbsent(name, k -> resourceExists(original));
-        return exists ? original : new ResourceLocation(Reference.MOD_ID, "textures/entity/enemies/robotxv.png");
+        return exists ? original : RLCompat.create(Reference.MOD_ID, "textures/entity/enemies/robotxv.png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
         String name = assetName(animatable);
-        ResourceLocation original = new ResourceLocation(Reference.MOD_ID, "animations/entity/master/masters.animation.json");
+        ResourceLocation original = RLCompat.create(Reference.MOD_ID, "animations/entity/master/masters.animation.json");
 
         boolean exists = ANIM_CACHE.computeIfAbsent(name, k -> resourceExists(original));
-        return exists ? original : new ResourceLocation(Reference.MOD_ID, "animations/entity/master/master_goku.animation.json");
+        return exists ? original : RLCompat.create(Reference.MOD_ID, "animations/entity/master/master_goku.animation.json");
     }
 
     @Override

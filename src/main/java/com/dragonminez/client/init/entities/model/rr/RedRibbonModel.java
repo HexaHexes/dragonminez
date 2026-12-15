@@ -11,26 +11,27 @@ import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.model.data.EntityModelData;
+import software.bernie.geckolib.model.data.EntityModelData;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class RedRibbonModel<T extends RedRibbonEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
         String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
-        return new ResourceLocation(Reference.MOD_ID, "geo/entity/enemies/" + name + ".geo.json");
+        return RLCompat.create(Reference.MOD_ID, "geo/entity/enemies/" + name + ".geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(T animatable) {
         String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
-        return new ResourceLocation(Reference.MOD_ID, "textures/entity/enemies/" + name + ".png");
+        return RLCompat.create(Reference.MOD_ID, "textures/entity/enemies/" + name + ".png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
         String name = BuiltInRegistries.ENTITY_TYPE.getKey(animatable.getType()).getPath();
-        return new ResourceLocation(Reference.MOD_ID, "animations/entity/enemies/" + name + ".animation.json");
+        return RLCompat.create(Reference.MOD_ID, "animations/entity/enemies/" + name + ".animation.json");
     }
 
     @Override

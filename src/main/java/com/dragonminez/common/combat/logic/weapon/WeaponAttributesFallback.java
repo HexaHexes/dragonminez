@@ -10,7 +10,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class WeaponAttributesFallback {
     public static void initialize() {
@@ -25,7 +26,7 @@ public class WeaponAttributesFallback {
 
             for (var fallbackOption : specifiers) {
                 if (WeaponRegistry.getAttributes(itemId) == null && PatternMatching.matches(itemId.toString(), fallbackOption.getItem_id_regex())) {
-                    var container = WeaponRegistry.containers.get(new ResourceLocation(fallbackOption.getWeapon_attributes()));
+                    var container = WeaponRegistry.containers.get(RLCompat.create(fallbackOption.getWeapon_attributes()));
                     if (container != null) {
                         WeaponRegistry.resolveAndRegisterAttributes(itemId, container);
                         break;

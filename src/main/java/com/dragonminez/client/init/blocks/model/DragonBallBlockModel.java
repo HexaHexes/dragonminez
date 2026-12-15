@@ -5,7 +5,8 @@ import com.dragonminez.common.dragonball.DragonBallDefinitions;
 import com.dragonminez.common.dragonball.DragonBallSetAssetDefinition;
 import com.dragonminez.common.init.block.entity.DragonBallBlockEntity;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.model.GeoModel;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DragonBallBlockModel extends GeoModel<DragonBallBlockEntity> {
 	@Override
@@ -14,10 +15,10 @@ public class DragonBallBlockModel extends GeoModel<DragonBallBlockEntity> {
 			? DragonBallDefinitions.getBallSet(blockEntity.getBallSetId()).resolveAssetDefinition()
 			: null;
 		if (assets != null && assets.getGeoModelPath().isPresent()) {
-			return new ResourceLocation(assets.getGeoModelPath().get());
+			return RLCompat.create(assets.getGeoModelPath().get());
 		}
 		String modelName = blockEntity.isNamekian() ? "dballnamek" : "dball";
-		return new ResourceLocation(Reference.MOD_ID, "geo/block/" + modelName + ".geo.json");
+		return RLCompat.create(Reference.MOD_ID, "geo/block/" + modelName + ".geo.json");
 	}
 
 	@Override
@@ -26,11 +27,11 @@ public class DragonBallBlockModel extends GeoModel<DragonBallBlockEntity> {
 			? DragonBallDefinitions.getBallSet(blockEntity.getBallSetId()).resolveAssetDefinition()
 			: null;
 		if (assets != null && assets.getGeoTexturePathForStar(blockEntity.getBallType().getStars()).isPresent()) {
-			return new ResourceLocation(assets.getGeoTexturePathForStar(blockEntity.getBallType().getStars()).get());
+			return RLCompat.create(assets.getGeoTexturePathForStar(blockEntity.getBallType().getStars()).get());
 		}
 		String prefix = blockEntity.isNamekian() ? "dballnamekblock" : "dballblock";
 		int starNumber = blockEntity.getBallType().getStars();
-		return new ResourceLocation(Reference.MOD_ID, "textures/block/custom/" + prefix + starNumber + ".png");
+		return RLCompat.create(Reference.MOD_ID, "textures/block/custom/" + prefix + starNumber + ".png");
 	}
 
 	@Override
@@ -39,8 +40,8 @@ public class DragonBallBlockModel extends GeoModel<DragonBallBlockEntity> {
 			? DragonBallDefinitions.getBallSet(blockEntity.getBallSetId()).resolveAssetDefinition()
 			: null;
 		if (assets != null && assets.getAnimationPath().isPresent()) {
-			return new ResourceLocation(assets.getAnimationPath().get());
+			return RLCompat.create(assets.getAnimationPath().get());
 		}
-		return new ResourceLocation(Reference.MOD_ID, "animations/block/dball.animation.json");
+		return RLCompat.create(Reference.MOD_ID, "animations/block/dball.animation.json");
 	}
 }

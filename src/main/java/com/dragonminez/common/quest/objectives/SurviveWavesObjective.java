@@ -8,7 +8,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import javax.annotation.Nullable;
+import javax.annotation.Nullable;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * Defeat successive waves of enemies (progress = waves cleared). Waves spawn around the quest
@@ -50,7 +51,7 @@ public class SurviveWavesObjective extends QuestObjective {
 	@Nullable
 	public EntityType<?> resolveEntityType() {
 		try {
-			return BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(entityId));
+			return BuiltInRegistries.ENTITY_TYPE.get(RLCompat.create(entityId));
 		} catch (Exception e) {
 			return null;
 		}

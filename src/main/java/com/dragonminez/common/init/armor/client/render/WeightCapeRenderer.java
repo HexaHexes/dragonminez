@@ -7,7 +7,8 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.renderer.GeoArmorRenderer;
+import software.bernie.geckolib.renderer.GeoArmorRenderer;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class WeightCapeRenderer extends GeoArmorRenderer<WeightItem> {
@@ -17,7 +18,7 @@ public class WeightCapeRenderer extends GeoArmorRenderer<WeightItem> {
 
     @Override
     public ResourceLocation getTextureLocation(WeightItem animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "textures/entity/races/weighted_items.png");
+        return RLCompat.create(Reference.MOD_ID, "textures/entity/races/weighted_items.png");
     }
 
     @Override

@@ -43,7 +43,8 @@ import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.core.object.PlayState;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class GiantTurtleEntity extends Animal implements GeoEntity, ITextureVariant {
@@ -56,7 +57,7 @@ public class GiantTurtleEntity extends Animal implements GeoEntity, ITextureVari
 
     static {
         for (int i = 0; i < VARIANT_COUNT; i++) {
-            TEXTURES[i] = new ResourceLocation(Reference.MOD_ID, "textures/entity/animal/giantturtle_" + i + ".png");
+            TEXTURES[i] = RLCompat.create(Reference.MOD_ID, "textures/entity/animal/giantturtle_" + i + ".png");
         }
     }
 

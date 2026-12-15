@@ -14,7 +14,8 @@ import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.*;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DragonBallDataPackResources implements PackResources {
     private final String packId;
@@ -113,7 +114,7 @@ public class DragonBallDataPackResources implements PackResources {
 
     private void publishIfMatches(String requestedPath, String fullPath, ResourceOutput resourceOutput) {
         if (!fullPath.startsWith(requestedPath)) return;
-        resourceOutput.accept(new ResourceLocation(Reference.MOD_ID, fullPath), () -> {
+        resourceOutput.accept(RLCompat.create(Reference.MOD_ID, fullPath), () -> {
             String json = getGeneratedJson(fullPath);
             byte[] bytes = json == null ? new byte[0] : json.getBytes(StandardCharsets.UTF_8);
             return new ByteArrayInputStream(bytes);

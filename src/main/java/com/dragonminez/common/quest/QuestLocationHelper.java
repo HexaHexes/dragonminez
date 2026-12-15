@@ -15,7 +15,8 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * Shared helpers for quest objectives that depend on player world position.
@@ -79,7 +80,7 @@ public final class QuestLocationHelper {
 				if (!tagId.contains(":")) {
 					return false;
 				}
-				ResourceLocation tagRL = new ResourceLocation(tagId);
+				ResourceLocation tagRL = RLCompat.create(tagId);
 				TagKey<Biome> tagKey = TagKey.create(Registries.BIOME, tagRL);
 				return biomeHolder.is(tagKey);
 			}
@@ -88,7 +89,7 @@ public final class QuestLocationHelper {
 				return false;
 			}
 
-			return biomeHolder.is(new ResourceLocation(targetBiome));
+			return biomeHolder.is(RLCompat.create(targetBiome));
 		} catch (Exception e) {
 			return false;
 		}
@@ -100,7 +101,7 @@ public final class QuestLocationHelper {
 		}
 
 		try {
-			ResourceLocation structRL = new ResourceLocation(targetStructure);
+			ResourceLocation structRL = RLCompat.create(targetStructure);
 			ResourceKey<Structure> structKey = ResourceKey.create(Registries.STRUCTURE, structRL);
 			return level.structureManager().getStructureWithPieceAt(pos, structKey).isValid();
 		} catch (Exception e) {
@@ -114,7 +115,7 @@ public final class QuestLocationHelper {
 		}
 
 		try {
-			ResourceLocation dimensionRL = new ResourceLocation(targetDimension);
+			ResourceLocation dimensionRL = RLCompat.create(targetDimension);
 			return level.dimension().location().equals(dimensionRL);
 		} catch (Exception e) {
 			return false;

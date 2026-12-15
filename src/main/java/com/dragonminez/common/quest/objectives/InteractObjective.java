@@ -5,7 +5,8 @@ import lombok.Getter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityType;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Getter
 public class InteractObjective extends QuestObjective {
@@ -21,7 +22,7 @@ public class InteractObjective extends QuestObjective {
 	@Override
     public boolean checkProgress(Object... params) {
         if (params.length > 0 && params[0] instanceof Entity entity) {
-            EntityType<?> requiredType = entityTypeId != null ? BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(entityTypeId)) : null;
+            EntityType<?> requiredType = entityTypeId != null ? BuiltInRegistries.ENTITY_TYPE.get(RLCompat.create(entityTypeId)) : null;
             if (requiredType == null || entity.getType().equals(requiredType)) {
                 if (entityName == null || entity.getName().getString().equals(entityName)) {
                     setProgress(1);

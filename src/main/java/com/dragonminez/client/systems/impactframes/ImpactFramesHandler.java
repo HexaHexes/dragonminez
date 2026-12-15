@@ -25,7 +25,8 @@ import org.lwjgl.opengl.GL11;
 import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.List;
-import java.util.Queue;
+import java.util.Queue;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ImpactFramesHandler {
@@ -75,7 +76,7 @@ public class ImpactFramesHandler {
 		Minecraft mc = Minecraft.getInstance();
 		if (impactFrameShader == null) {
 			try {
-				impactFrameShader = new PostChain(mc.getTextureManager(), mc.getResourceManager(), mc.getMainRenderTarget(), new ResourceLocation(Reference.MOD_ID, "shaders/post/impact_frame.json"));
+				impactFrameShader = new PostChain(mc.getTextureManager(), mc.getResourceManager(), mc.getMainRenderTarget(), RLCompat.create(Reference.MOD_ID, "shaders/post/impact_frame.json"));
 				impactFrameShader.resize(mc.getWindow().getWidth(), mc.getWindow().getHeight());
 				lastWidth = mc.getWindow().getWidth();
 				lastHeight = mc.getWindow().getHeight();

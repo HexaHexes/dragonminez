@@ -9,7 +9,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 
-import java.util.Map;
+import java.util.Map;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * An enchanted book. Unlike a regular enchanted item these go in the
@@ -22,7 +23,7 @@ import java.util.Map;
 public class EnchantedBookDTO extends EnchantedItemDTO {
 
 	public static final String ITEM_TYPE = "enchanted_book";
-	private static final ResourceLocation ENCHANTED_BOOK_ID = new ResourceLocation("minecraft", "enchanted_book");
+	private static final ResourceLocation ENCHANTED_BOOK_ID = RLCompat.create("minecraft", "enchanted_book");
 
 	public EnchantedBookDTO(Map<ResourceLocation, Integer> enchantments) {
 		super(ITEM_TYPE, ENCHANTED_BOOK_ID, 1, enchantments);

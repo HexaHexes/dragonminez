@@ -33,11 +33,12 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
+import java.util.Optional;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class OtherworldTournamentGrounds {
 
-	public static final ResourceLocation SCHEMATIC = new ResourceLocation(Reference.MOD_ID, "schematics/otherworld_tournament.schem");
+	public static final ResourceLocation SCHEMATIC = RLCompat.create(Reference.MOD_ID, "schematics/otherworld_tournament.schem");
 	public static final int REVISION = 1;
 	public static final BlockPos RING_CENTER = new BlockPos(0, 355, -1200);
 	public static final Vec3 ARRIVAL = new Vec3(-25.5, 352, -1161.5);

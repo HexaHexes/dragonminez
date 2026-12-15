@@ -11,10 +11,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.*;
-import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class OverworldBiomes {
-	public static final ResourceKey<Biome> ROCKY = ResourceKey.create(Registries.BIOME, new ResourceLocation(Reference.MOD_ID, "rocky"));
+	public static final ResourceKey<Biome> ROCKY = ResourceKey.create(Registries.BIOME, RLCompat.create(Reference.MOD_ID, "rocky"));
 
 	public static void bootstrap(BootstapContext<Biome> context) {
 		context.register(ROCKY, rockyBiome(context));

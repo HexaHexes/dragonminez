@@ -16,7 +16,8 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
-import org.joml.Vector3f;
+import org.joml.Vector3f;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class HudRender {
 	private static float alphaScale = 1.0f;
@@ -187,7 +188,7 @@ public final class HudRender {
 	public static final int PANEL_FRAME_RGB = 0x070A0F;
 	public static final float PANEL_FRAME_ALPHA = 0.92f;
 	public static final float PANEL_FRAME_WIDTH = 1.0f;
-	private static final ResourceLocation DMZ_FONT = new ResourceLocation(com.dragonminez.Reference.MOD_ID, "smooth");
+	private static final ResourceLocation DMZ_FONT = RLCompat.create(com.dragonminez.Reference.MOD_ID, "smooth");
 
 	public static void panel(GuiGraphics graphics, float x, float y, float width, float height, float alpha) {
 		panel(graphics, x, y, width, height, PANEL_FILL_RGB, alpha);

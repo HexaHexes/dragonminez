@@ -5,7 +5,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Getter
 @Setter
@@ -13,7 +14,7 @@ import java.util.List;
 public class LingeringPotionDTO extends PotionDTO {
 
 	public static final String ITEM_TYPE = "lingering_potion";
-	private static final ResourceLocation LINGERING_POTION_ID = new ResourceLocation("minecraft", "lingering_potion");
+	private static final ResourceLocation LINGERING_POTION_ID = RLCompat.create("minecraft", "lingering_potion");
 
 	public LingeringPotionDTO(ResourceLocation potion, int count, List<PotionEffectDTO> mobEffects) {
 		super(ITEM_TYPE, LINGERING_POTION_ID, count, potion, mobEffects);

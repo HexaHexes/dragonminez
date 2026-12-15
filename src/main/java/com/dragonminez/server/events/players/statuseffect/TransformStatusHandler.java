@@ -30,7 +30,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class TransformStatusHandler implements IStatusEffectHandler {
 
@@ -364,7 +365,7 @@ public class TransformStatusHandler implements IStatusEffectHandler {
         }
 
         String normalized = normalizeEffectId(rawEffectId.trim().toLowerCase());
-        ResourceLocation location = ResourceLocation.tryParse(normalized);
+        ResourceLocation location = RLCompat.tryParse(normalized);
         if (location == null) {
             return null;
         }

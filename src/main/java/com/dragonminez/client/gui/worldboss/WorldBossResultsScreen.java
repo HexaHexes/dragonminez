@@ -36,12 +36,13 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
+import java.util.UUID;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class WorldBossResultsScreen extends ScaledScreen {
-	private static final ResourceLocation BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation REWARD_GENERIC_ICON = new ResourceLocation(Reference.MOD_ID, "textures/gui/quest/reward_generic.png");
+	private static final ResourceLocation BUTTONS = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation REWARD_GENERIC_ICON = RLCompat.create(Reference.MOD_ID, "textures/gui/quest/reward_generic.png");
 
 	private static final int PANEL_WIDTH = 340;
 	private static final int PANEL_HEIGHT = 216;
@@ -438,7 +439,7 @@ public class WorldBossResultsScreen extends ScaledScreen {
 	private static ItemStack rewardIcon(QuestReward reward) {
 		return switch (reward.getType()) {
 			case ITEM -> reward instanceof ItemReward item
-					? new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(item.getItemId())), Math.max(1, item.getCount()))
+					? new ItemStack(BuiltInRegistries.ITEM.get(RLCompat.create(item.getItemId())), Math.max(1, item.getCount()))
 					: null;
 			case GENERIC_ITEM -> reward instanceof GenericItemReward generic && !generic.getItemReward().getItemStack().isEmpty()
 					? generic.getItemReward().getItemStack()

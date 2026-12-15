@@ -12,7 +12,8 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
+import java.util.Locale;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public interface SpacePodUnlockExpression {
 
@@ -55,7 +56,7 @@ public interface SpacePodUnlockExpression {
 		}
 		if (object.has("visited_dimension")) {
 			String dimension = getRequiredString(object, "visited_dimension");
-			if (ResourceLocation.tryParse(dimension) == null) {
+			if (RLCompat.tryParse(dimension) == null) {
 				throw new IllegalArgumentException("unlock_rules.visited_dimension must be a valid resource location");
 			}
 			return new VisitedDimension(dimension);

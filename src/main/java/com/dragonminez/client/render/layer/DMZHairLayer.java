@@ -56,10 +56,11 @@ import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 import software.bernie.geckolib.util.RenderUtils;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DMZHairLayer<T extends AbstractClientPlayer & GeoAnimatable> extends GeoRenderLayer<T> {
-	private static final ResourceLocation HAIR_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/hair.png");
+	private static final ResourceLocation HAIR_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/races/hair.png");
 	private static final double FULL_PHYSICS_DISTANCE_SQR = 24.0 * 24.0;
 	private static final double REDUCED_PHYSICS_DISTANCE_SQR = 48.0 * 48.0;
 	private static final double PIXEL_DETAIL_DISTANCE_SQR = 32.0 * 32.0;

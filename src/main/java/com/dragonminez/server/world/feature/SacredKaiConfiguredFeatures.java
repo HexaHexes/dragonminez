@@ -17,7 +17,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.*;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SacredKaiConfiguredFeatures {
 	public static final ResourceKey<ConfiguredFeature<?, ?>> ROCK_CLUSTER = key("sacredkai_rock_cluster");
@@ -55,7 +56,7 @@ public class SacredKaiConfiguredFeatures {
 	}
 
 	public static ResourceKey<ConfiguredFeature<?, ?>> key(String name) {
-		return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.CONFIGURED_FEATURE, RLCompat.create(Reference.MOD_ID, name));
 	}
 
 	private static <FC extends FeatureConfiguration, F extends Feature<FC>> void register(BootstapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, F feature, FC configuration) {

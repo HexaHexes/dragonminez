@@ -21,11 +21,12 @@ import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
-import java.util.List;
+import java.util.List;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SacredKaiGeneration {
-	public static final ResourceKey<LevelStem> SACREDKAI_STEM = ResourceKey.create(Registries.LEVEL_STEM, new ResourceLocation(Reference.MOD_ID, "sacredkaiplanet"));
-	public static final ResourceKey<NoiseGeneratorSettings> SACREDKAI_NOISE_SETTINGS = ResourceKey.create(Registries.NOISE_SETTINGS, new ResourceLocation(Reference.MOD_ID, "sacredkaiplanet"));
+	public static final ResourceKey<LevelStem> SACREDKAI_STEM = ResourceKey.create(Registries.LEVEL_STEM, RLCompat.create(Reference.MOD_ID, "sacredkaiplanet"));
+	public static final ResourceKey<NoiseGeneratorSettings> SACREDKAI_NOISE_SETTINGS = ResourceKey.create(Registries.NOISE_SETTINGS, RLCompat.create(Reference.MOD_ID, "sacredkaiplanet"));
 
 	public static void bootstrap(BootstapContext<LevelStem> context) {
 		HolderGetter<Biome> biomeRegistry = context.lookup(Registries.BIOME);

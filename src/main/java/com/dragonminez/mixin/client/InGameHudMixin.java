@@ -17,11 +17,12 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mixin(Gui.class)
 public abstract class InGameHudMixin {
-	private static final ResourceLocation DMZ$BLOCK_SHIELD = new ResourceLocation(Reference.MOD_ID, "textures/gui/hud/block_shield.png");
+	private static final ResourceLocation DMZ$BLOCK_SHIELD = RLCompat.create(Reference.MOD_ID, "textures/gui/hud/block_shield.png");
 	private static final int DMZ$SHIELD_SIZE = 18;
 
 	@Unique

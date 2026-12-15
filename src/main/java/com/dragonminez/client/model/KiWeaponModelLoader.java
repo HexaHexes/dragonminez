@@ -15,7 +15,8 @@ import net.minecraft.resources.ResourceLocation;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
-import java.util.Map;
+import java.util.Map;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class KiWeaponModelLoader {
 
@@ -35,7 +36,7 @@ public class KiWeaponModelLoader {
     }
 
     private static ModelPart build(String type) {
-        ResourceLocation loc = new ResourceLocation(Reference.MOD_ID, "geo/weapons/kiweapon_" + type + ".geo.json");
+        ResourceLocation loc = RLCompat.create(Reference.MOD_ID, "geo/weapons/kiweapon_" + type + ".geo.json");
         var resource = Minecraft.getInstance().getResourceManager().getResource(loc);
         if (resource.isEmpty()) return null;
 

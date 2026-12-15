@@ -17,7 +17,8 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraftforge.common.data.ExistingFileHelper;
 
 import javax.annotation.Nullable;
-import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletableFuture;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DMZBiomeTagGenerator extends BiomeTagsProvider {
 	public DMZBiomeTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> pProvider, @Nullable ExistingFileHelper existingFileHelper) {
@@ -156,6 +157,6 @@ public class DMZBiomeTagGenerator extends BiomeTagsProvider {
 	}
 
 	private static ResourceLocation forge(String path) {
-		return new ResourceLocation("forge", path);
+		return RLCompat.create("forge", path);
 	}
 }

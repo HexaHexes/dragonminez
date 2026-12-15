@@ -8,11 +8,12 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Inventory;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMenu> {
 	private static final ResourceLocation TEXTURE =
-			new ResourceLocation(Reference.MOD_ID, "textures/gui/screen/fuel_generator_gui.png");
+			RLCompat.create(Reference.MOD_ID, "textures/gui/screen/fuel_generator_gui.png");
 
 	public FuelGeneratorScreen(FuelGeneratorMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
 		super(pMenu, pPlayerInventory, pTitle);

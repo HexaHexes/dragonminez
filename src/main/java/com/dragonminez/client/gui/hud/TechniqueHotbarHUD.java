@@ -21,10 +21,11 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 import net.minecraftforge.client.settings.KeyModifier;
 
 import java.util.Locale;
-import java.util.Objects;
+import java.util.Objects;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class TechniqueHotbarHUD {
-	private static final ResourceLocation DMZ_FONT = new ResourceLocation(Reference.MOD_ID, "smooth");
+	private static final ResourceLocation DMZ_FONT = RLCompat.create(Reference.MOD_ID, "smooth");
 
 	private static final int SLOTS = Techniques.SLOT_COUNT;
 	private static final int BAR_SLOTS = 4;

@@ -3,13 +3,14 @@ package com.dragonminez.client.init.entities.model;
 import com.dragonminez.Reference;
 import com.dragonminez.common.init.entities.animal.GiantTurtleEntity;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.model.GeoModel;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class GiantTurtleModel<T extends GiantTurtleEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getModelResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "geo/entity/animal/giantturtle.geo.json");
+        return RLCompat.create(Reference.MOD_ID, "geo/entity/animal/giantturtle.geo.json");
     }
 
     @Override
@@ -19,6 +20,6 @@ public class GiantTurtleModel<T extends GiantTurtleEntity> extends GeoModel<T> {
 
     @Override
     public ResourceLocation getAnimationResource(T animatable) {
-        return new ResourceLocation(Reference.MOD_ID, "animations/entity/animal/giantturtle.animation.json");
+        return RLCompat.create(Reference.MOD_ID, "animations/entity/animal/giantturtle.animation.json");
     }
 }

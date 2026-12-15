@@ -36,7 +36,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.regex.Pattern;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class QuestTextFormatter {
 
@@ -494,7 +495,7 @@ public final class QuestTextFormatter {
 		}
 
 		try {
-			return new ResourceLocation(id);
+			return RLCompat.create(id);
 		} catch (Exception ignored) {
 			return null;
 		}

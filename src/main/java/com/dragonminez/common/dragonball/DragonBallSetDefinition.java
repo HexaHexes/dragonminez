@@ -20,7 +20,8 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.IntSupplier;
+import java.util.function.IntSupplier;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DragonBallSetDefinition {
 	private final String id;
@@ -119,7 +120,7 @@ public class DragonBallSetDefinition {
 	public static DragonBallSetDefinition fromJson(JsonObject root) {
 		String id = root.get("id").getAsString();
 		Set<ResourceLocation> dimensions = new java.util.LinkedHashSet<>();
-		for (JsonElement element : root.getAsJsonArray("dimensions")) dimensions.add(new ResourceLocation(element.getAsString()));
+		for (JsonElement element : root.getAsJsonArray("dimensions")) dimensions.add(RLCompat.create(element.getAsString()));
 		int copies = root.has("copies") ? root.get("copies").getAsInt() : 5;
 		int spawnRange = root.get("spawn_range").getAsInt();
 		int summonRadius = root.get("summon_radius").getAsInt();

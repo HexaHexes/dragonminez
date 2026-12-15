@@ -8,13 +8,14 @@ import com.dragonminez.server.recipes.KikonoRecipe;
 import com.dragonminez.server.recipes.PatternRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.RecipeType;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class MainRecipes {
 	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
-	private static final ResourceLocation RECIPE_SERIALIZERS = new ResourceLocation("minecraft", "recipe_serializer");
-	private static final ResourceLocation RECIPE_TYPES = new ResourceLocation("minecraft", "recipe_type");
+	private static final ResourceLocation RECIPE_SERIALIZERS = RLCompat.create("minecraft", "recipe_serializer");
+	private static final ResourceLocation RECIPE_TYPES = RLCompat.create("minecraft", "recipe_type");
 
 	public static final ModHolder<RecipeSerializer<KikonoRecipe>> KIKONO_SERIALIZER =
 			REGISTRAR.register(RECIPE_SERIALIZERS, "kikono_crafting", () -> KikonoRecipe.Serializer.INSTANCE);

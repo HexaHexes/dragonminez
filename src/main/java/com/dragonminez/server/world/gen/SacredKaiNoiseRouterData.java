@@ -8,12 +8,13 @@ import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.NoiseRouterData;
-import net.minecraft.world.level.levelgen.synth.NormalNoise;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class SacredKaiNoiseRouterData extends NoiseRouterData {
 
 	private static final ResourceKey<DensityFunction> SLOPED_CHEESE =
-			ResourceKey.create(Registries.DENSITY_FUNCTION, new ResourceLocation("minecraft", "overworld/sloped_cheese"));
+			ResourceKey.create(Registries.DENSITY_FUNCTION, RLCompat.create("minecraft", "overworld/sloped_cheese"));
 
 	public static NoiseRouter createSacredKaiRouter(HolderGetter<DensityFunction> density, HolderGetter<NormalNoise.NoiseParameters> noise) {
 		NoiseRouter base = overworld(density, noise, false, false);

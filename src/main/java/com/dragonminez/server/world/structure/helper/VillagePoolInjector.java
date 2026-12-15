@@ -11,7 +11,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class VillagePoolInjector {
 
@@ -22,14 +23,14 @@ public class VillagePoolInjector {
 				.registryOrThrow(Registries.PROCESSOR_LIST);
 
 		Holder<StructureProcessorList> empty = procs.getHolderOrThrow(
-				ResourceKey.create(Registries.PROCESSOR_LIST, new ResourceLocation("minecraft", "empty")));
+				ResourceKey.create(Registries.PROCESSOR_LIST, RLCompat.create("minecraft", "empty")));
 
 		inject(pools, empty, "minecraft:village/plains/houses", "dragonminez:cc_villager", 20);
 	}
 
 	private static void inject(Registry<StructureTemplatePool> pools, Holder<StructureProcessorList> processors,
 							   String poolId, String pieceId, int weight) {
-		StructureTemplatePool pool = pools.get(new ResourceLocation(poolId));
+		StructureTemplatePool pool = pools.get(RLCompat.create(poolId));
 		if (pool == null) {
 			LogUtil.warn(Env.SERVER, "VillagePoolInjector: pool '" + poolId + "' not found, skipping '" + pieceId + "'.");
 			return;

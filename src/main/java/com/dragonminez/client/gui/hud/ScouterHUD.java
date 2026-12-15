@@ -41,14 +41,15 @@ import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
+import java.util.Optional;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public class ScouterHUD {
-	private static final ResourceLocation SCOUTER_GREEN = new ResourceLocation(Reference.MOD_ID, "textures/gui/scouter/scouter_green.png");
-	private static final ResourceLocation SCOUTER_RED = new ResourceLocation(Reference.MOD_ID, "textures/gui/scouter/scouter_red.png");
-	private static final ResourceLocation SCOUTER_BLUE = new ResourceLocation(Reference.MOD_ID, "textures/gui/scouter/scouter_blue.png");
-	private static final ResourceLocation SCOUTER_PURPLE = new ResourceLocation(Reference.MOD_ID, "textures/gui/scouter/scouter_purple.png");
+	private static final ResourceLocation SCOUTER_GREEN = RLCompat.create(Reference.MOD_ID, "textures/gui/scouter/scouter_green.png");
+	private static final ResourceLocation SCOUTER_RED = RLCompat.create(Reference.MOD_ID, "textures/gui/scouter/scouter_red.png");
+	private static final ResourceLocation SCOUTER_BLUE = RLCompat.create(Reference.MOD_ID, "textures/gui/scouter/scouter_blue.png");
+	private static final ResourceLocation SCOUTER_PURPLE = RLCompat.create(Reference.MOD_ID, "textures/gui/scouter/scouter_purple.png");
 
 	private static final float FRAME_WIDTH = 70.0f;
 	private static final float FRAME_HEIGHT = 41.0f;

@@ -57,7 +57,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
-import java.util.Set;
+import java.util.Set;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class RythmGameScreen extends BaseMinigameScreen {
 	private static final int[] LANE_COLORS = {0x5AD0E8, 0x6FD08A, 0xE8C75A, 0xB07CE8};
@@ -70,7 +71,7 @@ public class RythmGameScreen extends BaseMinigameScreen {
 	private static final float TOP_SCALE = 0.5f;
 	private static final float BOARD_HEIGHT_FRACTION = 0.75f;
 	private static final int EFFECT_TICKS = 8;
-	private static final ResourceLocation SHEET = new ResourceLocation(Reference.MOD_ID, "textures/gui/minigame/rhythm.png");
+	private static final ResourceLocation SHEET = RLCompat.create(Reference.MOD_ID, "textures/gui/minigame/rhythm.png");
 	private static final int NOTES_U = 112;
 	private static final int KEY_W = 36, KEY_H = 22;
 	private static final int NOTE_W = 36, NOTE_H = 12;
@@ -177,7 +178,7 @@ public class RythmGameScreen extends BaseMinigameScreen {
 			for (ItemStack stack : mc.player.getInventory().items) addDisc(discs, stack.getItem(), learned);
 			for (ItemStack stack : mc.player.getInventory().offhand) addDisc(discs, stack.getItem(), learned);
 			for (String key : learned) {
-				ResourceLocation id = ResourceLocation.tryParse(key);
+				ResourceLocation id = RLCompat.tryParse(key);
 				if (id != null) addDisc(discs, BuiltInRegistries.ITEM.get(id), learned);
 			}
 		} else if (!requireDisc) {
@@ -318,9 +319,9 @@ public class RythmGameScreen extends BaseMinigameScreen {
 		if (track == null || track.kind() == Kind.FREE) return null;
 		if (track.kind() == Kind.BUILTIN) {
 			BuiltinSongs.Song song = BuiltinSongs.find(track.key());
-			return song == null ? null : ResourceLocation.tryParse(song.sound());
+			return song == null ? null : RLCompat.tryParse(song.sound());
 		}
-		ResourceLocation id = ResourceLocation.tryParse(track.key());
+		ResourceLocation id = RLCompat.tryParse(track.key());
 		Item item = id == null ? null : BuiltInRegistries.ITEM.get(id);
 		return item instanceof RecordItem record ? record.getSound().getLocation() : null;
 	}
@@ -829,7 +830,7 @@ public class RythmGameScreen extends BaseMinigameScreen {
 
 	private void startMusic(RhythmChart chart) {
 		musicStarted = true;
-		ResourceLocation soundId = ResourceLocation.tryParse(chart.sound);
+		ResourceLocation soundId = RLCompat.tryParse(chart.sound);
 		if (soundId == null) return;
 		music = new SimpleSoundInstance(soundId, SoundSource.RECORDS, 1.0f, 1.0f, SoundInstance.createUnseededRandom(),
 				false, 0, SoundInstance.Attenuation.NONE, 0, 0, 0, true);

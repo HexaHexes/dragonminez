@@ -68,7 +68,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public final class StructureNpcs extends SimpleJsonResourceReloadListener {
 	private static final Gson GSON = new GsonBuilder().create();
@@ -117,7 +118,7 @@ public final class StructureNpcs extends SimpleJsonResourceReloadListener {
 			JsonObject root = entry.getValue().getAsJsonObject();
 			JsonKeys.checkObject(REPORT, label, "", root, ROOT_KEYS);
 			ResourceLocation structure = root.has("structure")
-					? ResourceLocation.tryParse(root.get("structure").getAsString())
+					? RLCompat.tryParse(root.get("structure").getAsString())
 					: entry.getKey();
 			if (structure == null || !root.has("npcs") || !root.get("npcs").isJsonArray()) {
 				JsonLoadReport.error(REPORT, label, "needs a valid 'structure' and an 'npcs' array");
@@ -149,9 +150,9 @@ public final class StructureNpcs extends SimpleJsonResourceReloadListener {
 		if (!json.has("id") || !json.has("entity") || !json.has("pos") || !json.get("pos").isJsonArray()) return null;
 		JsonArray pos = json.getAsJsonArray("pos");
 		if (pos.size() != 3) return null;
-		ResourceLocation entity = ResourceLocation.tryParse(json.get("entity").getAsString());
+		ResourceLocation entity = RLCompat.tryParse(json.get("entity").getAsString());
 		if (entity == null) return null;
-		ResourceLocation template = json.has("template") ? ResourceLocation.tryParse(json.get("template").getAsString()) : null;
+		ResourceLocation template = json.has("template") ? RLCompat.tryParse(json.get("template").getAsString()) : null;
 		return new Definition(structure, json.get("id").getAsString(), entity,
 				json.has("npc_id") ? json.get("npc_id").getAsString() : null,
 				json.has("model") ? json.get("model").getAsString() : "",

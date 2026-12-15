@@ -6,7 +6,8 @@ import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class OverworldConfiguredFeatures {
 	public static final ResourceKey<ConfiguredFeature<?, ?>> STONE_SPIKE_KEY = createKey("stone_spike");
@@ -24,6 +25,6 @@ public class OverworldConfiguredFeatures {
 	}
 
 	private static ResourceKey<ConfiguredFeature<?, ?>> createKey(String name) {
-		return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(Reference.MOD_ID, name));
+		return ResourceKey.create(Registries.CONFIGURED_FEATURE, RLCompat.create(Reference.MOD_ID, name));
 	}
 }

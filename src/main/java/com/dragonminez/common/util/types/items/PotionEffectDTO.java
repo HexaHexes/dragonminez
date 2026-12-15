@@ -4,7 +4,8 @@ import com.google.gson.JsonSyntaxException;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * One custom effect on a potion, splash potion, lingering potion or tipped arrow.
@@ -32,7 +33,7 @@ public class PotionEffectDTO {
 
 	/** Reads a legacy {@code {"<effect id>": <duration>}} entry. */
 	public static PotionEffectDTO fromLegacyEntry(String effectId, int duration) {
-		ResourceLocation parsed = ResourceLocation.tryParse(effectId);
+		ResourceLocation parsed = RLCompat.tryParse(effectId);
 		if (parsed == null) {
 			throw new JsonSyntaxException("Invalid mob effect id: '" + effectId + "'");
 		}

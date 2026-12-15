@@ -20,11 +20,12 @@ import net.minecraft.resources.ResourceLocation;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
+import java.util.Locale;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class TechniqueCreatorScreen extends ScaledScreen {
-	private static final ResourceLocation MENU_NPC = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menunpc.png");
-	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation MENU_NPC = RLCompat.create(Reference.MOD_ID, "textures/gui/menu/menunpc.png");
+	private static final ResourceLocation BUTTONS_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
 	private static final NumberFormat COST_NUMBER_FORMAT = NumberFormat.getIntegerInstance(new Locale("es", "ES"));
 
 	private static final int PANEL_W = 345;

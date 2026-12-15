@@ -17,7 +17,8 @@ import net.minecraft.world.level.ItemLike;
 import com.dragonminez.common.init.registry.ModHolder;
 
 import java.util.*;
-import java.util.function.Consumer;
+import java.util.function.Consumer;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class DMZPatternRecipeProvider {
 	private static final Map<Character, ItemLike> PALETTE = new LinkedHashMap<>();
@@ -658,7 +659,7 @@ public class DMZPatternRecipeProvider {
 		}
 
 		checkUnique(name, blankPattern, rows);
-		builder.save(this.consumer, new ResourceLocation(Reference.MOD_ID, name));
+		builder.save(this.consumer, RLCompat.create(Reference.MOD_ID, name));
 	}
 
 	private void checkUnique(String name, ItemLike blankPattern, String[] rows) {

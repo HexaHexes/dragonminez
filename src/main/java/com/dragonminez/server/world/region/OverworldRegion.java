@@ -11,7 +11,8 @@ import net.minecraft.world.level.biome.Climate;
 import terrablender.api.Region;
 import terrablender.api.RegionType;
 
-import java.util.function.Consumer;
+import java.util.function.Consumer;
+import com.dragonminez.common.init.registry.RLCompat;
 
 /**
  * TerraBlender region that ADDS the rocky biome to the overworld without replacing any vanilla biome.
@@ -40,7 +41,7 @@ public class OverworldRegion extends Region {
 	private static final Climate.Parameter DEPTH_SURFACE = Climate.Parameter.point(0.0F);
 
 	public OverworldRegion(int weight) {
-		super(new ResourceLocation(Reference.MOD_ID, "overworld_region"), RegionType.OVERWORLD, weight);
+		super(RLCompat.create(Reference.MOD_ID, "overworld_region"), RegionType.OVERWORLD, weight);
 	}
 
 	@Override

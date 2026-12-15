@@ -72,12 +72,13 @@ import org.lwjgl.opengl.GL11;
 
 import java.util.*;
 import java.util.function.IntConsumer;
-import java.util.function.IntPredicate;
+import java.util.function.IntPredicate;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class CharacterCustomizationScreen extends ScaledScreen {
-	private static final ResourceLocation BUTTONS_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation MENU_BIG = new ResourceLocation(Reference.MOD_ID, "textures/gui/menu/menubig.png");
+	private static final ResourceLocation BUTTONS_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation MENU_BIG = RLCompat.create(Reference.MOD_ID, "textures/gui/menu/menubig.png");
 
 	private static final int LEFT_PANEL_X = 12;
 	private static final int LEFT_PANEL_WIDTH = 141;
@@ -277,13 +278,13 @@ public class CharacterCustomizationScreen extends ScaledScreen {
 
 	private PanoramaRenderer getPanorama(String raceName) {
 		return panoramaCache.computeIfAbsent(raceName, k -> {
-			ResourceLocation testLoc = new ResourceLocation(Reference.MOD_ID, "textures/gui/background/" + k + "_panorama_0.png");
+			ResourceLocation testLoc = RLCompat.create(Reference.MOD_ID, "textures/gui/background/" + k + "_panorama_0.png");
 			boolean exists = false;
 			if (Minecraft.getInstance().getResourceManager() != null) exists = Minecraft.getInstance().getResourceManager().getResource(testLoc).isPresent();
 
 			ResourceLocation baseLoc = exists
-					? new ResourceLocation(Reference.MOD_ID, "textures/gui/background/" + k + "_panorama")
-					: new ResourceLocation(Reference.MOD_ID, "textures/gui/background/roshi");
+					? RLCompat.create(Reference.MOD_ID, "textures/gui/background/" + k + "_panorama")
+					: RLCompat.create(Reference.MOD_ID, "textures/gui/background/roshi");
 
 			return new PanoramaRenderer(new CubeMap(baseLoc));
 		});

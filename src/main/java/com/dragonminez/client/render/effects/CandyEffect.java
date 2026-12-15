@@ -40,13 +40,14 @@ import software.bernie.geckolib.util.RenderUtils;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Map;
+import com.dragonminez.common.init.registry.RLCompat;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class CandyEffect {
 
-	private static final ResourceLocation CANDY_MODEL = new ResourceLocation(Reference.MOD_ID, "geo/entity/races/candy.geo.json");
-	private static final ResourceLocation CANDY_TEXTURE = new ResourceLocation(Reference.MOD_ID, "textures/entity/races/candy.png");
+	private static final ResourceLocation CANDY_MODEL = RLCompat.create(Reference.MOD_ID, "geo/entity/races/candy.geo.json");
+	private static final ResourceLocation CANDY_TEXTURE = RLCompat.create(Reference.MOD_ID, "textures/entity/races/candy.png");
 	private static final float[] BOLT_COLOR = new float[]{1.0F, 0.4F, 0.8F};
 	private static final float BOLT_RADIUS = 0.3F;
 	private static final float BOLT_SPEED = 1.8F;

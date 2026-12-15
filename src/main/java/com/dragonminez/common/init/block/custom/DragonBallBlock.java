@@ -67,7 +67,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.registries.ForgeRegistries;
-import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class DragonBallBlock extends BaseEntityBlock implements EntityBlock {
@@ -181,7 +182,7 @@ public class DragonBallBlock extends BaseEntityBlock implements EntityBlock {
 	}
 
 	private DragonWishEntity summonDragon(ServerLevel serverLevel, BlockPos pos, Player player, DragonDefinition dragonDefinition) {
-		EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation("dragonminez", dragonDefinition.getId()));
+		EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.get(RLCompat.create("dragonminez", dragonDefinition.getId()));
 		if (entityType == null) {
 			return null;
 		}

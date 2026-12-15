@@ -20,7 +20,8 @@ import net.minecraft.world.entity.Entity;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraft.world.level.Level;
 import com.dragonminez.common.network.PacketContext;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.Vec3;
+import com.dragonminez.common.init.registry.RLCompat;
 
 
 public class TravelToPlanetC2S {
@@ -51,7 +52,7 @@ public class TravelToPlanetC2S {
 				return;
 			}
 
-			ResourceLocation targetId = ResourceLocation.tryParse(destination.dimension());
+			ResourceLocation targetId = RLCompat.tryParse(destination.dimension());
 			if (targetId == null) {
 				return;
 			}

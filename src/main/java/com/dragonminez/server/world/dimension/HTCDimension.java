@@ -10,11 +10,12 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
 
-import java.util.OptionalLong;
+import java.util.OptionalLong;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class HTCDimension {
-	public static final ResourceKey<Level> HTC_KEY = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(Reference.MOD_ID, "time_chamber"));
-	public static final ResourceKey<DimensionType> HTC_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, new ResourceLocation(Reference.MOD_ID, "time_chamber"));
+	public static final ResourceKey<Level> HTC_KEY = ResourceKey.create(Registries.DIMENSION, RLCompat.create(Reference.MOD_ID, "time_chamber"));
+	public static final ResourceKey<DimensionType> HTC_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, RLCompat.create(Reference.MOD_ID, "time_chamber"));
 
 	public static void bootstrap(BootstapContext<DimensionType> context) {
 		context.register(HTC_TYPE, new DimensionType(

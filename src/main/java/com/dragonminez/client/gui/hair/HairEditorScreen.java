@@ -33,11 +33,12 @@ import net.minecraft.util.Mth;
 import org.joml.Quaternionf;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.EnumMap;
+import java.util.EnumMap;
+import com.dragonminez.common.init.registry.RLCompat;
 
 public class HairEditorScreen extends ScaledScreen {
-	private static final ResourceLocation STAT_BUTTONS = new ResourceLocation(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
-	private static final ResourceLocation PANORAMA = new ResourceLocation(Reference.MOD_ID, "textures/gui/background/roshi");
+	private static final ResourceLocation STAT_BUTTONS = RLCompat.create(Reference.MOD_ID, "textures/gui/buttons/characterbuttons.png");
+	private static final ResourceLocation PANORAMA = RLCompat.create(Reference.MOD_ID, "textures/gui/background/roshi");
 	private static final String HAIR_SALON_URL = "https://dragonminez.com/hairsalon";
 
 	private static final int MARGIN = 8;
