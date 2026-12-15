@@ -1,11 +1,19 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.dragonminez.mixin.fabric",
+  "package": "com.dragonminez.mixin",
   "compatibilityLevel": "JAVA_17",
-  "refmap": "dragonminez-fabric.refmap.json",
   "mixins": [
-    "LivingEntityDamageMixin"
+    "common.LivingEntityAccessor",
+    "common.LivingEntityMixin",
+    "common.PlayerListMixin",
+    "common.RangedAttributeMixin",
+    "common.SinglePoolElementAccessor",
+    "common.StructureTemplateAccessor",
+    "common.StructureTemplatePaletteInvoker",
+    "common.StructureTemplatePoolAccessor",
+    "common.SweepingEdgeEnchantmentMixin",
+    "fabric.LivingEntityDamageMixin"
   ],
   "injectors": {
     "defaultRequire": 1

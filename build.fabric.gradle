@@ -106,9 +106,20 @@ sourceSets.main {
     // on fabric until their event/registration/distmarker subsystems are ported.
     // The exclusions lift subsystem by subsystem as the ports land.
     java {
-        // The shared mixin classes (targeting the excluded subsystems) stay out;
-        // the fabric glue's own mixins (com/dragonminez/mixin/fabric) compile.
-        exclude 'com/dragonminez/mixin/common/**'
+        // its StructureRepairManager dep is forge-wired
+        exclude 'com/dragonminez/mixin/common/ChunkSerializerMixin.java'
+        // PlayerAttackHelper is SCC-gated
+        exclude 'com/dragonminez/mixin/common/EnchantmentMixin.java'
+        // stats core SCC-gated
+        exclude 'com/dragonminez/mixin/common/EntityMixin.java'
+        // the C2S packet is network-table-gated
+        exclude 'com/dragonminez/mixin/common/InventoryMixin.java'
+        // the weapon attributes are SCC-gated
+        exclude 'com/dragonminez/mixin/common/ItemStackMixin.java'
+        // server-tree-owned half (stats/combat refs)
+        exclude 'com/dragonminez/mixin/common/LivingEntityCombatMixin.java'
+        // stats core SCC-gated
+        exclude 'com/dragonminez/mixin/common/PlayerMixin.java'
         exclude 'com/dragonminez/mixin/client/**'
       // fabric stats glue: implements the stats core (SCC chain still gated)
       // dragonball defs chain: ConfigManager/FusionForms deps (SCC)
