@@ -2517,6 +2517,15 @@ sourceSets.main {
         exclude 'com/dragonminez/common/stats/FabricStatsServerBridge.java' // the stats seam is SCC-gated
         exclude 'com/dragonminez/common/stats/FabricGravityBridge.java' // the gravity seam is SCC-gated
         }
+        // The dynamic-registry worldgen (same rationale as the 1.20.1 node): the
+        // biome JSONs use the custom spawn category and reference entities that
+        // don't register on the interim node - the world load dies on unbound
+        // registry values. Returns with the biome/worldgen subsystem ports.
+        resources {
+            exclude 'data/dragonminez/worldgen/**'
+            exclude 'data/dragonminez/dimension/**'
+            exclude 'data/dragonminez/dimension_type/**'
+        }
     }
 }
 
