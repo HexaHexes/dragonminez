@@ -28,6 +28,45 @@ java {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 21
+    // javac's 100-error default hides the shape of what is left to port.
+    options.compilerArgs.addAll(['-Xmaxerrs', '10000', '-Xmaxwarns', '10000'])
+}
+
+// The exclusion gate seed (issue #106, phase 2): the shared sources are out
+// until this node's migration converges its own gate - the neoforge glue and
+// the 1.21.1 API seams land with it. Same shape the 1.21.1-fabric node seeded
+// with; the pin set is already researched in the node's gradle.properties.
+sourceSets.main {
+    java {
+        exclude 'com/dragonminez/common/**'
+        exclude 'com/dragonminez/server/**'
+        exclude 'com/dragonminez/client/**'
+        exclude 'com/dragonminez/mixin/**'
+        exclude 'com/dragonminez/DragonMineZ.java'
+        exclude 'com/dragonminez/api/DMZCombat.java'
+        exclude 'com/dragonminez/LogUtil.java' // its ModPlatforms dep is gated with the core
+    }
+}
+
+// The shared tests reference the excluded main classes (and the forge node
+// runs them) - skipped until the port restores them, mirroring the fabric node.
+compileTestJava {
+    enabled = false
+}
+
+test {
+    enabled = false
+}
+
+// The static-analysis plugins ride the upstream template's config files
+// (config/checkstyle, config/spotbugs-exclude) which this fork does not carry
+// yet - disabled rather than failing the build; they return when the fork
+// adopts the configs.
+tasks.withType(Checkstyle).configureEach {
+    enabled = false
+}
+spotbugsMain {
+    enabled = false
 }
 
 // Game tests compile against main but are never part of it, so the jar cannot
@@ -82,6 +121,7 @@ def modMetadataProps = [
             mod_license            : property('mod_license'),
             mod_version            : property('mod_version'),
             mod_authors            : property('mod_authors'),
+            mod_credits            : property('mod_credits'),
             mod_description        : property('mod_description'),
             pack_format            : property('pack_format'),
 ]
