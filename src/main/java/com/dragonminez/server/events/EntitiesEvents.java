@@ -2,7 +2,6 @@ package com.dragonminez.server.events;
 
 import com.dragonminez.common.stats.techniques.KiType;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.config.EntitiesConfig;
 import com.dragonminez.common.init.EntityAttributes;
@@ -23,38 +22,18 @@ import com.dragonminez.common.quest.Difficulty;
 import com.dragonminez.common.stats.StatsCapability;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.world.dimension.SacredKaiDimension;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.animal.MushroomCow;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import com.dragonminez.common.quest.QuestService;
 import com.dragonminez.server.world.data.PartySavedData;
@@ -63,7 +42,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+/**
+ * The entity-lifecycle logic (issue HexaHexes/dragonminez#111): the quest-entity
+ * stats configuration, the stun mechanics, the ki-hit slow, the quest tethering
+ * and the Instant-Transmission master interactions.
+ *
+ * <p>Converted to loader-neutral methods (the former {@code @SubscribeEvent}
+ * handlers now live in the forge glue as thin delegations). The cancel-shaped
+ * queries (the stunned-attacker veto) return booleans; the observers take the
+ * vanilla arguments directly. The fabric wiring lands with this file's
+ * compile - the stats/quest refs keep it gated for now.
+ */
 public class EntitiesEvents {
 
 	private static final double QUEST_TETHER_RANGE_SQR = 31250.0;
@@ -72,9 +61,8 @@ public class EntitiesEvents {
 	private static final int QUEST_COMBAT_TICK_INTERVAL = 20;
 	private static final int QUEST_COMBAT_GRACE_TICKS = 100;
 
-	@SubscribeEvent
-	public static void onEntityJoinWorld(EntityJoinLevelEvent event) {
-		if (event.getLevel().isClientSide() || !(event.getEntity() instanceof LivingEntity entity)) return;
+	public static void onEntityJoinWorld(Level level, Entity eventEntity) {
+		if (level.isClientSide() || !(eventEntity instanceof LivingEntity entity)) return;
 		if (entity.getPersistentData().getBoolean("dmz_stats_configured")) return;
 
 		Difficulty difficulty = Difficulty.fromName(entity.getPersistentData().getString("dmz_difficulty"));
@@ -117,11 +105,10 @@ public class EntitiesEvents {
 		entity.getPersistentData().putBoolean("dmz_stats_configured", true);
 	}
 
-	@SubscribeEvent
-	public static void onMooshroomSpawnVariant(EntityJoinLevelEvent event) {
-		if (event.getLevel().isClientSide()) return;
-		if (!(event.getEntity() instanceof MushroomCow cow)) return;
-		if (!event.getLevel().dimension().equals(SacredKaiDimension.SACREDKAI_KEY)) return;
+	public static void onMooshroomSpawnVariant(Level level, Entity eventEntity) {
+		if (level.isClientSide()) return;
+		if (!(eventEntity instanceof MushroomCow cow)) return;
+		if (!level.dimension().equals(SacredKaiDimension.SACREDKAI_KEY)) return;
 		if (cow.getPersistentData().getBoolean("dmz_mooshroom_variant")) return;
 		cow.getPersistentData().putBoolean("dmz_mooshroom_variant", true);
 		if (cow.getRandom().nextBoolean()) {
@@ -129,20 +116,19 @@ public class EntitiesEvents {
 		}
 	}
 
-	@SubscribeEvent
-	public static void onStunnedEntityAttack(LivingAttackEvent event) {
-		if (event.getEntity().level().isClientSide()) return;
-		if (event.getSource().getDirectEntity() instanceof LivingEntity attacker
-				&& attacker.hasEffect(MainEffects.STUN.get())) {
-			event.setCanceled(true);
-		}
+	/**
+	 * The stunned-attacker veto: {@code true} when the attack must be canceled
+	 * because the direct attacker carries the stun effect.
+	 */
+	public static boolean shouldCancelAttack(Level targetLevel, DamageSource source) {
+		if (targetLevel.isClientSide()) return false;
+		return source.getDirectEntity() instanceof LivingEntity attacker
+				&& attacker.hasEffect(MainEffects.STUN.get());
 	}
 
-	@SubscribeEvent
-	public static void onStunApplied(MobEffectEvent.Added event) {
-		LivingEntity entity = event.getEntity();
+	public static void onStunApplied(LivingEntity entity, MobEffectInstance effect) {
 		if (entity.level().isClientSide() || entity instanceof Player) return;
-		if (event.getEffectInstance().getEffect() != MainEffects.STUN.get()) return;
+		if (effect.getEffect() != MainEffects.STUN.get()) return;
 
 		if (entity instanceof DBSagasEntity saga && saga.isCasting()) {
 			saga.stopCasting();
@@ -154,9 +140,7 @@ public class EntitiesEvents {
 		for (AbstractKiProjectile projectile : owned) projectile.discard();
 	}
 
-	@SubscribeEvent
-	public static void onStunnedEntityTick(LivingEvent.LivingTickEvent event) {
-		LivingEntity entity = event.getEntity();
+	public static void onStunnedEntityTick(LivingEntity entity) {
 		if (entity.level().isClientSide() || entity instanceof Player) return;
 		if (!entity.hasEffect(MainEffects.STUN.get())) return;
 
@@ -170,13 +154,14 @@ public class EntitiesEvents {
 
 	private static final int KI_SLOW_DURATION_TICKS = 30;
 
-	@SubscribeEvent
-	public static void onKiHitSlow(LivingHurtEvent event) {
-		if (event.getEntity().level().isClientSide()) return;
-		if (!MainDamageTypes.isKiblastDamage(event.getSource())) return;
-		if (isSmallKiBlast(event.getSource())) return;
-		event.getEntity().addEffect(new MobEffectInstance(MainEffects.KI_SLOW.get(), KI_SLOW_DURATION_TICKS, 0, false, false, true));
+	public static void onKiHitSlow(LivingEntity entity, DamageSource source, float amount) {
+		if (entity.level().isClientSide()) return;
+		if (amount <= 0.0f) return;
+		if (!MainDamageTypes.isKiblastDamage(source)) return;
+		if (isSmallKiBlast(source)) return;
+		entity.addEffect(new MobEffectInstance(MainEffects.KI_SLOW.get(), KI_SLOW_DURATION_TICKS, 0, false, false, true));
 	}
+
 	private static boolean isSmallKiBlast(DamageSource source) {
 		return source.getDirectEntity() instanceof AbstractKiProjectile projectile
 				&& projectile.getKiType() == KiType.SMALL_BALL;
@@ -195,31 +180,26 @@ public class EntitiesEvents {
 		}
 	}
 
-	@SubscribeEvent
-	public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
-		if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof ServerPlayer player) {
+	public static void onPlayerLoggedOut(ServerPlayer player) {
+		if (!player.level().isClientSide()) {
 			cleanupQuestEntities(player.serverLevel(), player.getUUID());
 		}
 	}
 
-	@SubscribeEvent
-	public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
-		if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof ServerPlayer player) {
-			ServerLevel oldLevel = player.getServer().getLevel(event.getFrom());
+	public static void onPlayerChangedDimension(ServerPlayer player, net.minecraft.resources.ResourceKey<Level> from) {
+		if (!player.level().isClientSide()) {
+			ServerLevel oldLevel = player.getServer().getLevel(from);
 			if (oldLevel != null) cleanupQuestEntities(oldLevel, player.getUUID());
 		}
 	}
 
-	@SubscribeEvent
-	public static void onPlayerDeath(PlayerEvent.PlayerRespawnEvent event) {
-		if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof ServerPlayer player) {
+	public static void onPlayerRespawn(ServerPlayer player) {
+		if (!player.level().isClientSide()) {
 			cleanupQuestEntities(player.serverLevel(), player.getUUID());
 		}
 	}
 
-	@SubscribeEvent
-	public static void onEntityTick(LivingEvent.LivingTickEvent event) {
-		LivingEntity entity = event.getEntity();
+	public static void onEntityTick(LivingEntity entity) {
 		if (entity.level().isClientSide() || entity.tickCount % 1000 != 0) return;
 
 		if (!entity.getPersistentData().contains("dmz_quest_owner")) return;
@@ -253,9 +233,7 @@ public class EntitiesEvents {
 		}
 	}
 
-	@SubscribeEvent
-	public static void onQuestCombatTick(LivingEvent.LivingTickEvent event) {
-		LivingEntity entity = event.getEntity();
+	public static void onQuestCombatTick(LivingEntity entity) {
 		if (entity.level().isClientSide() || entity.tickCount % QUEST_COMBAT_TICK_INTERVAL != 0) return;
 		if (!(entity instanceof Mob mob)) return;
 		if (!mob.getPersistentData().contains(QuestService.QUEST_KEY_TAG)
@@ -348,26 +326,26 @@ public class EntitiesEvents {
 		if (owner != null) guardians.add(owner);
 		return guardians;
 	}
-	@SubscribeEvent
-	public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-		if (!event.getLevel().isClientSide && event.getTarget() instanceof MastersEntity master) {
-			ServerPlayer player = (ServerPlayer) event.getEntity();
-			StatsProvider.get(player).ifPresent(data -> {
-				// Only players who know Instant Transmission can memorize a master's Ki signature.
-				if (data.getSkills().getSkillLevel("instant_transmission") < 1) return;
 
-				String masterId = master.getStringUUID();
-				boolean alreadyKnown = data.getCharacter().getInteractedMasters().containsKey(masterId);
+	public static void onEntityInteract(Player player, Entity target, Level level) {
+		if (level.isClientSide) return;
+		if (!(target instanceof MastersEntity master)) return;
+		if (!(player instanceof ServerPlayer serverPlayer)) return;
+		StatsProvider.get(serverPlayer).ifPresent(data -> {
+			// Only players who know Instant Transmission can memorize a master's Ki signature.
+			if (data.getSkills().getSkillLevel("instant_transmission") < 1) return;
 
-				String dimId = player.level().dimension().location().toString();
-				data.getCharacter().addInteractedMaster(masterId, master.getName().getString(), dimId, master.blockPosition());
-				NetworkHandler.sendToTrackingEntityAndSelf(new AppearanceSyncS2C(player), player);
+			String masterId = master.getStringUUID();
+			boolean alreadyKnown = data.getCharacter().getInteractedMasters().containsKey(masterId);
 
-				if (!alreadyKnown) {
-					player.displayClientMessage(
-							Component.translatable("message.dragonminez.instant_transmission.ki_learned", master.getName()), false);
-				}
-			});
-		}
+			String dimId = serverPlayer.level().dimension().location().toString();
+			data.getCharacter().addInteractedMaster(masterId, master.getName().getString(), dimId, master.blockPosition());
+			NetworkHandler.sendToTrackingEntityAndSelf(new AppearanceSyncS2C(serverPlayer), serverPlayer);
+
+			if (!alreadyKnown) {
+				serverPlayer.displayClientMessage(
+						Component.translatable("message.dragonminez.instant_transmission.ki_learned", master.getName()), false);
+			}
+		});
 	}
 }
