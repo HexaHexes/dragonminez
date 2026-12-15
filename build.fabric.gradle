@@ -80,6 +80,12 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 }
 sourceSets.main.resources.srcDir generateModMetadata
 
+// The exclusion gate is per-node: the 1.20.1 gate is the converged honest
+// set (every entry a javac-verified failure); the 1.21.1 node seeds with the
+// shared tree out - its migration (issue #106, phase 4) converges its own
+// gate as the 1.21.1 API seams land (ResourceLocation construction, the
+// Registry/NBT API shifts).
+if (stonecutter.current.version == "1.20.1") {
 sourceSets.main {
     // Root-relative: the generated datapack is shared across nodes.
     resources.srcDir(rootProject.file('src/generated/resources'))
@@ -1240,6 +1246,22 @@ sourceSets.main {
         exclude 'com/dragonminez/server/world/biome/OverworldBiomes.java'
         exclude 'com/dragonminez/server/world/region/OverworldRegion.java'
         exclude 'com/dragonminez/server/world/feature/OtherworldConfiguredFeatures.java'
+    }
+}
+} else {
+    // The 1.21.1 seed gate: everything shared is out until the 1.21.1
+    // migration converges this node's own gate. The fabric glue and the
+    // fabric-only mixin land with it.
+    sourceSets.main {
+        java {
+            exclude 'com/dragonminez/common/**'
+            exclude 'com/dragonminez/server/**'
+            exclude 'com/dragonminez/client/**'
+            exclude 'com/dragonminez/mixin/**'
+            exclude 'com/dragonminez/DragonMineZ.java'
+            exclude 'com/dragonminez/api/DMZCombat.java'
+            exclude 'com/dragonminez/LogUtil.java'
+        }
     }
 }
 
