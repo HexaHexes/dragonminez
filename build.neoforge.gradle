@@ -39,7 +39,6 @@ tasks.withType(JavaCompile).configureEach {
 sourceSets.main {
     java {
         exclude 'com/dragonminez/DragonMineZ.java' // the forge @Mod class
-        exclude 'com/dragonminez/LogUtil.java' // its ModPlatforms dep is gated with the core
         exclude 'com/dragonminez/client/animation/BaseAnimations.java'
         exclude 'com/dragonminez/client/clash/BeamClashCinematicCamera.java'
         exclude 'com/dragonminez/client/clash/ClientBeamClashState.java'
