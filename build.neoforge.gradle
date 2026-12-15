@@ -1309,6 +1309,15 @@ sourceSets.main {
         exclude 'com/dragonminez/server/world/structure/processor/ExteriorAirProcessor.java'
         exclude 'com/dragonminez/server/world/structure/processor/FoundationProcessor.java'
     }
+    // The dynamic-registry worldgen (the 1.20.1-fabric rationale): the biome
+    // JSONs reference entities/biomes that don't register on the interim node -
+    // the world load dies on unbound registry values. Returns with the
+    // biome/worldgen subsystem ports.
+    resources {
+        exclude 'data/dragonminez/worldgen/**'
+        exclude 'data/dragonminez/dimension/**'
+        exclude 'data/dragonminez/dimension_type/**'
+    }
 }
 
 // The shared tests reference the excluded main classes (and the forge node
@@ -1406,9 +1415,27 @@ neoForge.ideSyncTask generateModMetadata
 // every derived repo.
 repositories {
     mavenCentral()
+    maven {
+        name = 'GeckoLib'
+        url = uri('https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/')
+        content {
+            includeGroupByRegex('software\\.bernie.*')
+            includeGroup('com.eliotlash.mclib')
+        }
+    }
+    maven {
+        name = 'Modrinth'
+        url = uri('https://api.modrinth.com/maven')
+        content { includeGroup('maven.modrinth') }
+    }
 }
 
 dependencies {
+    // The mod dependencies (issue #106, phase 2): ModDevGradle puts the jars on
+    // the compile+runtime classpaths; the dev run picks the mods up from the
+    // gradle-managed mod folder automatically.
+    implementation "software.bernie.geckolib:geckolib-neoforge-${mc}:${property('geckolib_version')}"
+    implementation "maven.modrinth:terrablender:${property('deps.terrablender')}"
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
