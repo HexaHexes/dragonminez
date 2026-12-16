@@ -99,16 +99,28 @@ public class RelicItemsStatusHandler implements IStatusEffectHandler {
 		player.refreshDimensions();
 	}
 
+	/** The forge-shaped entry: unwraps the event and delegates to the loader-neutral core. */
 	public static void onFinalDamage(LivingDamageEvent event) {
 		if (event.isCanceled() || event.getAmount() <= 0.0f) return;
 		if (!(event.getEntity() instanceof ServerPlayer victim)) return;
 		DamageSource source = event.getSource();
 		if (!(source.getEntity() instanceof LivingEntity attacker) || attacker == victim) return;
-		if (MainDamageTypes.isKiblastDamage(source)) return;
-		if (source.getDirectEntity() != null && source.getDirectEntity() != attacker) return;
+		onFinalDamage(victim, attacker, source, event.getAmount());
+	}
+
+	/**
+	 * The demon-eye back-hit logic (issue HexaHexes/dragonminez#111).
+	 * Returns {@code true} when the eye was knocked off (the forge glue
+	 * carries no extra event mutation; the knock-off drops the item).
+	 */
+	public static boolean onFinalDamage(ServerPlayer victim, LivingEntity attacker, DamageSource source, float amount) {
+		if (amount <= 0.0f) return false;
+		if (attacker == victim) return false;
+		if (MainDamageTypes.isKiblastDamage(source)) return false;
+		if (source.getDirectEntity() != null && source.getDirectEntity() != attacker) return false;
 
 		int required = ConfigManager.getServerConfig().getGameplay().getDemonEyeBackHitsToRemove();
-		if (required <= 0 || !isWearingDemonEye(victim) || !isBehind(victim, attacker)) return;
+		if (required <= 0 || !isWearingDemonEye(victim) || !isBehind(victim, attacker)) return false;
 
 		CompoundTag persistent = victim.getPersistentData();
 		long now = victim.level().getGameTime();
@@ -120,12 +132,12 @@ public class RelicItemsStatusHandler implements IStatusEffectHandler {
 			persistent.putLong(BACK_HIT_TICK_KEY, now);
 			victim.displayClientMessage(Component.translatable("item.dragonminez.demon_eye.back_hit", hits, required)
 					.withStyle(ChatFormatting.RED), true);
-			return;
+			return false;
 		}
 
 		persistent.remove(BACK_HITS_KEY);
 		persistent.remove(BACK_HIT_TICK_KEY);
-		if (!knockOffDemonEye(victim)) return;
+		if (!knockOffDemonEye(victim)) return false;
 
 		victim.level().playSound(null, victim.getX(), victim.getY(), victim.getZ(), SoundEvents.ENDER_EYE_DEATH, SoundSource.PLAYERS, 1.2F, 0.6F);
 		victim.displayClientMessage(Component.translatable("item.dragonminez.demon_eye.knocked_off")
@@ -134,6 +146,7 @@ public class RelicItemsStatusHandler implements IStatusEffectHandler {
 			attackerPlayer.displayClientMessage(Component.translatable("item.dragonminez.demon_eye.knocked_off_attacker", victim.getDisplayName())
 					.withStyle(ChatFormatting.GOLD), true);
 		}
+		return false;
 	}
 
 	private static boolean isBehind(ServerPlayer victim, LivingEntity attacker) {
