@@ -64,20 +64,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
-import net.minecraftforge.event.entity.ProjectileImpactEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingHealEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.minecraft.world.level.Level;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -85,7 +72,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class CombatEvent {
 	private static final Map<String, Long> LAST_PLAYER_HIT_GUARD_MS = new HashMap<>();
 	public static final String DMZ_LAST_ATTACKER_ID_TAG = "dmz_last_attacker_id";
@@ -126,24 +112,22 @@ public class CombatEvent {
 		});
 	}
 
-	@SubscribeEvent(priority = EventPriority.HIGH)
-	public static void onLivingHurt(LivingHurtEvent event) {
-		DamageSource source = event.getSource();
-		final double[] currentDamage = {event.getAmount()};
+	public static HurtResult onLivingHurt(LivingEntity entity, DamageSource source, float amount) {
+		final double[] currentDamage = {amount};
+		final boolean[] canceled = {false};
 		final boolean[] wasBlocked = {false};
 		final boolean[] wasParry = {false};
 		final boolean[] canceledByBlocking = {false};
 		final double[] passiveDefensePen = {0.0};
-
 		if (source.getEntity() instanceof LivingEntity livingAttacker && livingAttacker.hasEffect(MainEffects.STUN.get())) {
-			event.setCanceled(true);
-			return;
+			canceled[0] = true;
+			return new HurtResult(canceled[0], (float) currentDamage[0]);
 		}
 
-		if (event.getEntity() instanceof Player victim) {
+		if (entity instanceof Player victim) {
 			StatsProvider.get(victim).ifPresent(victimData -> {
 				if (victimData.getCooldowns().hasCooldown(Cooldowns.ZENKAI_KNOCKOUT)) {
-					event.setCanceled(true);
+					canceled[0] = true;
 					return;
 				}
 				if (victimData.getStatus().isKnockedDown()) {
@@ -153,14 +137,14 @@ public class CombatEvent {
 								.map(data -> data.getStatus().isFriendlyFistEnabled())
 								.orElse(false);
 
-						if (isSamePartyPvp || isFriendlyFist) event.setCanceled(true);
+						if (isSamePartyPvp || isFriendlyFist) canceled[0] = true;
 					}
 				}
 			});
-			if (event.isCanceled()) return;
+			if (canceled[0]) return new HurtResult(canceled[0], (float) currentDamage[0]);
 		}
 
-		if (isSpecificKiAttack(source)) NetworkHandler.sendToTrackingEntityAndSelf(new TriggerImpactFrameS2C(0.7f, 0.1f, 2, true), event.getEntity());
+		if (isSpecificKiAttack(source)) NetworkHandler.sendToTrackingEntityAndSelf(new TriggerImpactFrameS2C(0.7f, 0.1f, 2, true), entity);
 
 		if (source.getEntity() instanceof Player attacker && source.getMsgId().equals("player")) {
 			// Server-side authority only. Better Combat predicts its hits by
@@ -169,31 +153,31 @@ public class CombatEvent {
 			// is a plain static map shared by both threads in singleplayer, so
 			// the client's prediction would trip it and cancel the real
 			// server-side hit. Client prediction is never authoritative here.
-			if (attacker.level().isClientSide) return;
+			if (attacker.level().isClientSide) return new HurtResult(canceled[0], (float) currentDamage[0]);
 			if (attacker.hasEffect(MainEffects.STUN.get()) || attacker.isBlocking()) {
-				event.setCanceled(true);
-				return;
+				canceled[0] = true;
+				return new HurtResult(canceled[0], (float) currentDamage[0]);
 			}
 
-			LivingEntity livingTarget = event.getEntity();
+			LivingEntity livingTarget = entity;
 			long now = System.currentTimeMillis();
 			String hitKey = attacker.getUUID() + ":" + livingTarget.getUUID();
 			long lastHit = LAST_PLAYER_HIT_GUARD_MS.getOrDefault(hitKey, 0L);
 			if ((now - lastHit) <= 35L) {
-				event.setCanceled(true);
-				return;
+				canceled[0] = true;
+				return new HurtResult(canceled[0], (float) currentDamage[0]);
 			}
 			LAST_PLAYER_HIT_GUARD_MS.put(hitKey, now);
 
 			attacker.getPersistentData().putInt(DMZ_LAST_HIT_TARGET_ID_TAG, livingTarget.getId());
 			attacker.getPersistentData().putLong(DMZ_LAST_HIT_TARGET_TIME_TAG, now);
 
-			boolean isPunchMachine = event.getEntity() instanceof PunchMachineEntity;
+			boolean isPunchMachine = entity instanceof PunchMachineEntity;
 
 			StatsProvider.get(attacker).ifPresent(attackerData -> {
 				if (!attackerData.getStatus().isHasCreatedCharacter()) return;
 				if (attackerData.getStatus().isBlocking()) {
-					event.setCanceled(true);
+					canceled[0] = true;
 					canceledByBlocking[0] = true;
 					return;
 				}
@@ -201,11 +185,11 @@ public class CombatEvent {
 				var attackerMainHand = attacker.getMainHandItem();
 				if (!attackerMainHand.isEmpty() && WeaponRegistry.getAttributes(attackerMainHand) == null) {
 					if (isPunchMachine) {
-						((PunchMachineEntity) event.getEntity()).processHit((float) currentDamage[0], attacker);
+						((PunchMachineEntity) entity).processHit((float) currentDamage[0], attacker);
 						attackerData.getResources().addTrainingPoints(ConfigManager.getServerConfig().getGameplay().getTpPerHit());
 					}
-					event.setCanceled(true);
-					event.setAmount(0);
+					canceled[0] = true;
+					currentDamage[0] = 0;
 					return;
 				}
 
@@ -336,15 +320,15 @@ public class CombatEvent {
 				attacker.getPersistentData().putBoolean("dmz_growth_ki_weapon", kiWeaponInUse);
 				attacker.getPersistentData().putBoolean("dmz_growth_ki_infuse", kiInfuseActive);
 
-				if (ConfigManager.getCombatConfig().getKillPlayersOnCombatLogout() && event.getEntity() instanceof Player) {
+				if (ConfigManager.getCombatConfig().getKillPlayersOnCombatLogout() && entity instanceof Player) {
 					attackerData.getCooldowns().addCooldown(Cooldowns.COMBAT, 200);
 				}
 
 				if (isPunchMachine) {
-					((PunchMachineEntity) event.getEntity()).processHit((float) currentDamage[0], attacker);
+					((PunchMachineEntity) entity).processHit((float) currentDamage[0], attacker);
 					attackerData.getResources().addTrainingPoints(ConfigManager.getServerConfig().getGameplay().getTpPerHit());
-					event.setCanceled(true);
-					event.setAmount(0);
+					canceled[0] = true;
+					currentDamage[0] = 0;
 					return;
 				}
 
@@ -354,14 +338,14 @@ public class CombatEvent {
 			});
 		}
 
-		if (canceledByBlocking[0]) return;
+		if (canceledByBlocking[0]) return new HurtResult(canceled[0], (float) currentDamage[0]);
 
 		if (source.getEntity() instanceof Player glindAttacker && !isExcludedSource(source)) {
-			currentDamage[0] *= GlindDivinity.alignmentDamageMultiplier(glindAttacker, event.getEntity());
+			currentDamage[0] *= GlindDivinity.alignmentDamageMultiplier(glindAttacker, entity);
 		}
 
-		if (event.getEntity() instanceof Player victim) {
-			if (isExcludedSource(source)) return;
+		if (entity instanceof Player victim) {
+			if (isExcludedSource(source)) return new HurtResult(canceled[0], (float) currentDamage[0]);
 
 			double finalDefensePenetration;
 			double healingReduction = 0.0;
@@ -582,32 +566,36 @@ public class CombatEvent {
 			if (penetration > 0.0) currentDamage[0] *= (1.0 + penetration);
 		}
 
-		if (currentDamage[0] >= 200 && currentDamage[0] >= event.getEntity().getMaxHealth() * 0.5) {
-			NetworkHandler.sendToTrackingEntityAndSelf(new TriggerImpactFrameS2C(0.8f, 0.05f, 2, true), event.getEntity());
+		if (currentDamage[0] >= 200 && currentDamage[0] >= entity.getMaxHealth() * 0.5) {
+			NetworkHandler.sendToTrackingEntityAndSelf(new TriggerImpactFrameS2C(0.8f, 0.05f, 2, true), entity);
 		}
 
-		event.setAmount((float) currentDamage[0]);
+		currentDamage[0] = currentDamage[0];
 
-		if (!event.isCanceled() && source.getMsgId().equals("player")
+		if (!canceled[0] && source.getMsgId().equals("player")
 				&& source.getEntity() instanceof Player dmgAttacker) {
 			DMZBus.post(new DMZEvent.DamageDealtEvent(
-					dmgAttacker, event.getEntity(), currentDamage[0], wasBlocked[0], wasParry[0], DMZEvent.DamageSourceType.MELEE));
+					dmgAttacker, entity, currentDamage[0], wasBlocked[0], wasParry[0], DMZEvent.DamageSourceType.MELEE));
 		}
 
-		if (!event.isCanceled()
+		if (!canceled[0]
 				&& source.getMsgId().equals("player")
 				&& source.getEntity() instanceof Player attacker
 				&& attacker.level() instanceof ServerLevel serverLevel
-				&& event.getAmount() > 0.0F
+				&& currentDamage[0] > 0.0F
 				&& !wasBlocked[0]
 				&& !wasParry[0]
 				&& attacker instanceof Player_DMZ dmzAttacker) {
 			var currentAttack = dmzAttacker.getCurrentAttack();
 			if (currentAttack != null && currentAttack.attack() != null) {
-				SoundHelper.playSound(serverLevel, event.getEntity(), currentAttack.attack().impactSound());
+				SoundHelper.playSound(serverLevel, entity, currentAttack.attack().impactSound());
 			}
 		}
+		return new HurtResult(canceled[0], (float) currentDamage[0]);
 	}
+
+	/** The hurt outcome record: the cancel flag and the final damage amount. */
+	public record HurtResult(boolean canceled, float amount) {}
 
 	private static void divertKiProjectile(DamageSource source, Player defender) {
 		Entity direct = source.getDirectEntity();
@@ -627,18 +615,15 @@ public class CombatEvent {
 		NetworkHandler.sendToTrackingEntityAndSelf(new TriggerAnimationS2C(player.getUUID(), TriggerAnimationS2C.AnimationType.KI_ANIMATION, 0, -1, PARRIED_ANIM), player);
 	}
 
-	@SubscribeEvent
-	public static void stopParriedAnimation(TickEvent.PlayerTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
+	public static void stopParriedAnimation(ServerPlayer player) {
 		Long until = PARRIED_ANIM_UNTIL.get(player.getUUID());
 		if (until == null || player.level().getGameTime() < until) return;
 		PARRIED_ANIM_UNTIL.remove(player.getUUID());
 		NetworkHandler.sendToTrackingEntityAndSelf(new TriggerAnimationS2C(player.getUUID(), TriggerAnimationS2C.AnimationType.KI_ANIMATION_STOP, 0, -1, ""), player);
 	}
 
-	@SubscribeEvent
-	public static void clearParriedAnimation(PlayerEvent.PlayerLoggedOutEvent event) {
-		PARRIED_ANIM_UNTIL.remove(event.getEntity().getUUID());
+	public static void clearParriedAnimation(Player player) {
+		PARRIED_ANIM_UNTIL.remove(player.getUUID());
 	}
 
 	private static void playParriedStun(LivingEntity entity) {
@@ -655,9 +640,7 @@ public class CombatEvent {
 		PARRIED_STUN_ACTIVE.add(entity.getUUID());
 	}
 
-	@SubscribeEvent
-	public static void stopParriedStun(LivingEvent.LivingTickEvent event) {
-		LivingEntity entity = event.getEntity();
+	public static void stopParriedStun(LivingEntity entity) {
 		if (entity.level().isClientSide || !PARRIED_STUN_ACTIVE.contains(entity.getUUID()) || entity.hasEffect(MainEffects.STUN.get())) return;
 		PARRIED_STUN_ACTIVE.remove(entity.getUUID());
 		if (entity instanceof ServerPlayer player) {
@@ -667,9 +650,8 @@ public class CombatEvent {
 		}
 	}
 
-	@SubscribeEvent
-	public static void clearParriedStun(EntityLeaveLevelEvent event) {
-		if (!event.getLevel().isClientSide()) PARRIED_STUN_ACTIVE.remove(event.getEntity().getUUID());
+	public static void clearParriedStun(Entity entity, Level level) {
+		if (!level.isClientSide()) PARRIED_STUN_ACTIVE.remove(entity.getUUID());
 	}
 
 	private static void applyStrikeCounterGuardBreak(Entity sourceEntity) {
@@ -760,32 +742,33 @@ public class CombatEvent {
 		return tech instanceof KiAttackData kiData ? kiData.getActualArmorPenetration() / 100.0 : 0.0;
 	}
 
-	@SubscribeEvent(priority = EventPriority.HIGHEST)
-	public static void blockSelfHealingDuringExplosionRecovery(LivingHealEvent event) {
-		if (!(event.getEntity() instanceof Player victim) || victim.level().isClientSide) return;
-		if (HealContext.isAllyTechniqueHeal()) return;
+	public static boolean blockSelfHealingDuringExplosionRecovery(LivingEntity entity) {
+		if (!(entity instanceof Player victim) || victim.level().isClientSide) return false;
+		if (HealContext.isAllyTechniqueHeal()) return false;
 
+		final boolean[] blocked = {false};
 		StatsProvider.get(victim).ifPresent(data -> {
-			if (BioAndroidEvolution.isExplosionRecovering(data)) event.setCanceled(true);
+			if (BioAndroidEvolution.isExplosionRecovering(data)) blocked[0] = true;
 		});
+		return blocked[0];
 	}
 
-	@SubscribeEvent(priority = EventPriority.HIGHEST)
-	public static void protectKnockedDownPlayers(LivingAttackEvent event) {
-		if (!(event.getEntity() instanceof Player victim) || victim.level().isClientSide) return;
-		if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+	public static boolean protectKnockedDownPlayers(LivingEntity entity, DamageSource source) {
+		if (!(entity instanceof Player victim) || victim.level().isClientSide) return false;
+		if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
 
+		final boolean[] knockedDownInvuln = {false};
 		StatsProvider.get(victim).ifPresent(data -> {
 			if (data.getStatus().isKnockedDown() && data.getCooldowns().hasCooldown(Cooldowns.KNOCKDOWN_INVULN)) {
-				event.setCanceled(true);
+				knockedDownInvuln[0] = true;
 			}
 		});
+		return knockedDownInvuln[0];
 	}
 
-	@SubscribeEvent
-	public static void onKnockoutEffectRemoved(MobEffectEvent.Remove event) {
-		if (event.getEffect() != MainEffects.KNOCKOUT.get()) return;
-		if (!(event.getEntity() instanceof ServerPlayer player)) return;
+	public static void onKnockoutEffectRemoved(LivingEntity entity, MobEffectInstance effect) {
+		if (effect.getEffect() != MainEffects.KNOCKOUT.get()) return;
+		if (!(entity instanceof ServerPlayer player)) return;
 		StatsProvider.get(player).ifPresent(data -> releaseKnockdown(player, data));
 	}
 
@@ -800,213 +783,185 @@ public class CombatEvent {
 		NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 	}
 
-	@SubscribeEvent
-	public static void deflectProjectilesWhileCharging(ProjectileImpactEvent event) {
-		if (!(event.getRayTraceResult() instanceof EntityHitResult hit)) return;
-		if (!(hit.getEntity() instanceof Player victim) || victim.level().isClientSide) return;
-		if (event.getProjectile() instanceof AbstractKiProjectile) return;
+	public static boolean deflectProjectilesWhileCharging(AbstractKiProjectile projectile, Entity shooter, Player victim) {
+		if (victim.level().isClientSide) return false;
+		if (shooter != null && shooter.is(victim)) return false;
 
-		Entity shooter = event.getProjectile().getOwner();
-		if (shooter != null && shooter.is(victim)) return;
-
+		final boolean[] deflected = {false};
 		StatsProvider.get(victim).ifPresent(data -> {
 			if (!data.getStatus().isHasCreatedCharacter()) return;
+			if (AndroidBarrier.isActive(data)) { deflected[0] = true; return; }
+			if (!ConfigManager.getCombatConfig().getKiChargeDeflectsProjectiles()) return;
+			if (!data.getStatus().isChargingKi() || data.getStatus().isStunned()) return;
+			deflected[0] = true;
+		});
+		return deflected[0];
+	}
 
-			if (AndroidBarrier.isActive(data)) {
-				event.setCanceled(true);
+	public static float keepSurgeBurstNonLethal(LivingEntity entity, float amount) {
+		if (entity.level().isClientSide) return amount;
+		if (!entity.getPersistentData().getBoolean(KiSurgeService.NON_LETHAL_TAG)) return amount;
+
+		float headroom = entity.getHealth() - 1.0f;
+		if (headroom <= 0.0f) return 0.0f;
+		return Math.min(amount, headroom);
+	}
+
+	public static float captureKnockdownForNonPlayers(LivingEntity entity, float amount, ServerPlayer attacker) {
+		if (entity.level().isClientSide || entity instanceof Player) return amount;
+		if (entity.getHealth() - amount > 0) return amount;
+		if (attacker == null || !RacialCapture.forcesKnockdown(attacker)) return amount;
+
+		long now = entity.level().getGameTime();
+		if (entity.getPersistentData().getLong(CAPTURE_KNOCKDOWN_UNTIL_TAG) > now) return amount;
+
+		int stunTicks = ConfigManager.getCombatConfig().getKnockdownDurationSeconds() * 20;
+		entity.addEffect(new MobEffectInstance(MainEffects.STUN.get(), stunTicks, 0, false, false, true));
+		entity.getPersistentData().putLong(CAPTURE_KNOCKDOWN_UNTIL_TAG, now + stunTicks);
+		return Math.max(0.0F, entity.getHealth() - 1.0F);
+	}
+
+	public static Float overrideVanillaArmorReduction(ServerPlayer victim, DamageSource source, float rawDamage) {
+		if (!victim.getPersistentData().contains("dmz_raw_damage")) return null;
+		double defensePenetration = victim.getPersistentData().contains("dmz_defense_pen") ?
+				victim.getPersistentData().getDouble("dmz_defense_pen") : 0.0;
+
+		final Float[] result = {null};
+
+		StatsProvider.get(victim).ifPresent(stats -> {
+			boolean isGuardBroken = stats.getStatus().isStunEffect() && stats.getResources().getCurrentPoise() <= 0;
+			double postMitigation = stats.calculatePostMitigationDamage(rawDamage, isGuardBroken, defensePenetration);
+			boolean defenseFullyNegated = postMitigation <= 0.0;
+			double afterDefense = postMitigation;
+
+			if (victim.getPersistentData().contains("dmz_block_multiplier")) {
+				postMitigation *= victim.getPersistentData().getDouble("dmz_block_multiplier");
+				victim.getPersistentData().remove("dmz_block_multiplier");
+			}
+			double afterBlock = postMitigation;
+
+			int kiProtectionLevel = stats.getSkills().getSkillLevel("kiprotection");
+			if (kiProtectionLevel > 0 && stats.getSkills().isSkillActive("kiprotection")) {
+				double mitigationPerLevel = ConfigManager.getCombatConfig().getKiProtectionMitigationPerLevel();
+				double costRatio = ConfigManager.getCombatConfig().getKiProtectionCostRatio();
+				double mitigationPct = kiProtectionLevel * mitigationPerLevel;
+				int kiCost = (int) Math.ceil(postMitigation * costRatio);
+				float currentEnergy = stats.getResources().getCurrentEnergy();
+
+				if (kiCost > 0) {
+					if (currentEnergy >= kiCost) {
+						postMitigation *= (1.0 - mitigationPct);
+						if (!victim.isCreative()) stats.getResources().removeEnergy(kiCost);
+					} else if (currentEnergy > 0) {
+						double affordableRatio = (double) currentEnergy / kiCost;
+						postMitigation *= (1.0 - (mitigationPct * affordableRatio));
+						if (!victim.isCreative()) stats.getResources().setCurrentEnergy(0);
+					}
+				}
+			}
+
+		{
+				var racialAbility = RacialRegistry.forPlayer(stats);
+				if (racialAbility.isPresent()) {
+					postMitigation = racialAbility.get().modifyDamageTaken(new RacialContext(victim, stats), postMitigation, rawDamage, source);
+				}
+			}
+
+			float finalDamage = (float) postMitigation;
+			if (!Float.isFinite(finalDamage) || finalDamage < 0.0f) finalDamage = 0.0f;
+			float mitigatedFinal = finalDamage;
+
+
+			if (victim.getHealth() - finalDamage <= 0) {
+				Entity damageSource = source.getEntity();
+
+				boolean racialCancelled = false;
+
+				boolean tournamentKnockout = !racialCancelled
+						&& Tournament.Manager.isInNonLethalMatch(victim);
+				if (tournamentKnockout) Tournament.Manager.knockOut(victim);
+
+				boolean worldBossKnockout = !racialCancelled && !tournamentKnockout
+						&& com.dragonminez.server.world.worldboss.WorldBossManager.tryKnockOut(victim, stats, source);
+				boolean babaKnockout = !racialCancelled && !tournamentKnockout && !worldBossKnockout
+						&& com.dragonminez.server.util.BabaReviveService.tryKnockOut(victim, stats, source);
+				boolean sparKnockout = !racialCancelled && !tournamentKnockout && !worldBossKnockout && !babaKnockout
+						&& com.dragonminez.server.events.QuestEvents.tryKnockOutSpar(victim, stats, source);
+
+				if (tournamentKnockout) {
+					finalDamage = 0.0F;
+				} else if (racialCancelled || worldBossKnockout || babaKnockout || sparKnockout) {
+					finalDamage = Math.max(0.0F, victim.getHealth() - 1.0F);
+				} else {
+					boolean shadowKnockdown = damageSource instanceof ShadowDummyEntity dummy
+							&& dummy.getPersistentData().getBoolean(SummonPlayerShadowDummyC2S.TAG_PLAYER_SHADOW);
+					boolean friendlyKnockdown = false;
+					boolean captureKnockdown = false;
+					if (damageSource instanceof Player attacker) {
+						boolean isSamePartyPvp = PartyManager.areInSameParty(attacker, victim)
+								&& (PartyManager.isPartyPvpEnabled(attacker) || Tournament.Manager.arePvpRivals(attacker.getUUID(), victim.getUUID()));
+						boolean isFriendlyFist = StatsProvider.get(attacker)
+								.map(data -> data.getStatus().isFriendlyFistEnabled())
+								.orElse(false);
+						captureKnockdown = RacialCapture.forcesKnockdown(attacker) && !stats.getStatus().isKnockedDown();
+						friendlyKnockdown = isSamePartyPvp || isFriendlyFist || captureKnockdown;
+					}
+
+					if (shadowKnockdown || friendlyKnockdown) {
+						finalDamage = Math.max(0.0F, victim.getHealth() - 1.0F);
+
+						int knockdownTicks = ConfigManager.getCombatConfig().getKnockdownDurationSeconds() * 20;
+						stats.getStatus().setKnockedDown(true);
+						stats.getCooldowns().setCooldown(Cooldowns.KNOCKDOWN_DURATION, knockdownTicks);
+						if (!captureKnockdown) stats.getCooldowns().setCooldown(Cooldowns.KNOCKDOWN_INVULN, knockdownTicks);
+						stats.getCharacter().clearActiveForm();
+						stats.getCharacter().clearActiveStackForm();
+
+							StatsDeltaSync.markDirty(victim);
+
+						if (shadowKnockdown) {
+							SummonPlayerShadowDummyC2S.dismissByDummy((ShadowDummyEntity) damageSource);
+						}
+					}
+				}
+
+				if (stats.getStatus().isKnockedDown()) {
+					Tournament.Manager.onKnockedDown(victim, damageSource);
+				}
+			}
+
+				double blockMitigated = Math.max(0.0, afterDefense - afterBlock);
+				double defenseMitigated = Math.max(0.0, rawDamage - mitigatedFinal - blockMitigated);
+				DMZBus.post(new DMZEvent.PlayerDamageMitigatedEvent(victim, source,
+						rawDamage, defenseMitigated, blockMitigated, mitigatedFinal));
+
+			if (defenseFullyNegated && rawDamage > 0.0
+					&& ConfigManager.getCombatConfig().getCancelDamageEventIfMitigationTooHigh()) {
+				applyFullNegation(victim);
+				if (ConfigManager.getCombatConfig().getEnableDamageScaledKnockback()) markHitKnockback(victim, 0.0);
+				result[0] = 0.0f;
 				return;
 			}
 
-			if (!ConfigManager.getCombatConfig().getKiChargeDeflectsProjectiles()) return;
-			if (!data.getStatus().isChargingKi() || data.getStatus().isStunned()) return;
-			event.setCanceled(true);
-		});
-	}
-
-	@SubscribeEvent(priority = EventPriority.LOWEST)
-	public static void keepSurgeBurstNonLethal(LivingDamageEvent event) {
-		LivingEntity victim = event.getEntity();
-		if (victim.level().isClientSide) return;
-		if (!victim.getPersistentData().getBoolean(KiSurgeService.NON_LETHAL_TAG)) return;
-
-		float headroom = victim.getHealth() - 1.0f;
-		if (headroom <= 0.0f) {
-			event.setCanceled(true);
-			return;
-		}
-		if (event.getAmount() > headroom) event.setAmount(headroom);
-	}
-
-	@SubscribeEvent(priority = EventPriority.LOWEST)
-	public static void captureKnockdownForNonPlayers(LivingDamageEvent event) {
-		LivingEntity victim = event.getEntity();
-		if (victim.level().isClientSide || victim instanceof Player) return;
-		if (victim.getHealth() - event.getAmount() > 0) return;
-		if (!(event.getSource().getEntity() instanceof ServerPlayer attacker)) return;
-		if (!RacialCapture.forcesKnockdown(attacker)) return;
-
-		long now = victim.level().getGameTime();
-		if (victim.getPersistentData().getLong(CAPTURE_KNOCKDOWN_UNTIL_TAG) > now) return;
-
-		int stunTicks = ConfigManager.getCombatConfig().getKnockdownDurationSeconds() * 20;
-		event.setAmount(Math.max(0.0F, victim.getHealth() - 1.0F));
-		victim.addEffect(new MobEffectInstance(MainEffects.STUN.get(), stunTicks, 0, false, false, true));
-		victim.getPersistentData().putLong(CAPTURE_KNOCKDOWN_UNTIL_TAG, now + stunTicks);
-	}
-
-	@SubscribeEvent(priority = EventPriority.LOWEST)
-	public static void overrideVanillaArmorReduction(LivingDamageEvent event) {
-		if (event.getEntity() instanceof Player victim) {
-			if (victim.getPersistentData().contains("dmz_raw_damage")) {
-				double rawDamage = victim.getPersistentData().getDouble("dmz_raw_damage");
-				double defensePenetration = victim.getPersistentData().contains("dmz_defense_pen") ?
-						victim.getPersistentData().getDouble("dmz_defense_pen") : 0.0;
-
-				StatsProvider.get(victim).ifPresent(stats -> {
-					boolean isGuardBroken = stats.getStatus().isStunEffect() && stats.getResources().getCurrentPoise() <= 0;
-					double postMitigation = stats.calculatePostMitigationDamage(rawDamage, isGuardBroken, defensePenetration);
-					boolean defenseFullyNegated = postMitigation <= 0.0;
-					double afterDefense = postMitigation;
-
-					if (victim.getPersistentData().contains("dmz_block_multiplier")) {
-						postMitigation *= victim.getPersistentData().getDouble("dmz_block_multiplier");
-						victim.getPersistentData().remove("dmz_block_multiplier");
-					}
-					double afterBlock = postMitigation;
-
-					int kiProtectionLevel = stats.getSkills().getSkillLevel("kiprotection");
-					if (kiProtectionLevel > 0 && stats.getSkills().isSkillActive("kiprotection")) {
-						double mitigationPerLevel = ConfigManager.getCombatConfig().getKiProtectionMitigationPerLevel();
-						double costRatio = ConfigManager.getCombatConfig().getKiProtectionCostRatio();
-						double mitigationPct = kiProtectionLevel * mitigationPerLevel;
-						int kiCost = (int) Math.ceil(postMitigation * costRatio);
-						float currentEnergy = stats.getResources().getCurrentEnergy();
-
-						if (kiCost > 0) {
-							if (currentEnergy >= kiCost) {
-								postMitigation *= (1.0 - mitigationPct);
-								if (!victim.isCreative()) stats.getResources().removeEnergy(kiCost);
-							} else if (currentEnergy > 0) {
-								double affordableRatio = (double) currentEnergy / kiCost;
-								postMitigation *= (1.0 - (mitigationPct * affordableRatio));
-								if (!victim.isCreative()) stats.getResources().setCurrentEnergy(0);
-							}
-						}
-					}
-
-					if (victim instanceof ServerPlayer serverVictim) {
-						var racialAbility = RacialRegistry.forPlayer(stats);
-						if (racialAbility.isPresent()) {
-							postMitigation = racialAbility.get().modifyDamageTaken(new RacialContext(serverVictim, stats), postMitigation, rawDamage, event.getSource());
-						}
-					}
-
-					float finalDamage = (float) postMitigation;
-					if (!Float.isFinite(finalDamage) || finalDamage < 0.0f) finalDamage = 0.0f;
-					float mitigatedFinal = finalDamage;
-
-					if (victim instanceof ServerPlayer serverVictim) {
-						float damageTaken = finalDamage;
-						RacialRegistry.forPlayer(stats).ifPresent(ability ->
-								ability.onDamageTakenPost(new RacialContext(serverVictim, stats), damageTaken));
-					}
-
-					if (victim.getHealth() - finalDamage <= 0) {
-						Entity damageSource = event.getSource().getEntity();
-
-						boolean racialCancelled = false;
-						if (victim instanceof ServerPlayer serverVictim) {
-							LethalContext lc = new LethalContext((float) rawDamage, finalDamage, event.getSource(), damageSource);
-							racialCancelled = RacialRegistry.forPlayer(stats)
-									.map(ability -> ability.onLethalDamage(new RacialContext(serverVictim, stats), lc))
-									.orElse(false);
-						}
-
-						boolean tournamentKnockout = !racialCancelled && victim instanceof ServerPlayer tournamentVictim
-								&& Tournament.Manager.isInNonLethalMatch(tournamentVictim);
-						if (tournamentKnockout) Tournament.Manager.knockOut((ServerPlayer) victim);
-
-						boolean worldBossKnockout = !racialCancelled && !tournamentKnockout && victim instanceof ServerPlayer bossVictim
-								&& com.dragonminez.server.world.worldboss.WorldBossManager.tryKnockOut(bossVictim, stats, event.getSource());
-						boolean babaKnockout = !racialCancelled && !tournamentKnockout && !worldBossKnockout && victim instanceof ServerPlayer babaVictim
-								&& com.dragonminez.server.util.BabaReviveService.tryKnockOut(babaVictim, stats, event.getSource());
-						boolean sparKnockout = !racialCancelled && !tournamentKnockout && !worldBossKnockout && !babaKnockout && victim instanceof ServerPlayer sparVictim
-								&& com.dragonminez.server.events.QuestEvents.tryKnockOutSpar(sparVictim, stats, event.getSource());
-
-						if (tournamentKnockout) {
-							finalDamage = 0.0F;
-						} else if (racialCancelled || worldBossKnockout || babaKnockout || sparKnockout) {
-							finalDamage = Math.max(0.0F, victim.getHealth() - 1.0F);
-						} else {
-							boolean shadowKnockdown = damageSource instanceof ShadowDummyEntity dummy
-									&& dummy.getPersistentData().getBoolean(SummonPlayerShadowDummyC2S.TAG_PLAYER_SHADOW);
-							boolean friendlyKnockdown = false;
-							boolean captureKnockdown = false;
-							if (damageSource instanceof Player attacker) {
-								boolean isSamePartyPvp = PartyManager.areInSameParty(attacker, victim)
-										&& (PartyManager.isPartyPvpEnabled(attacker) || Tournament.Manager.arePvpRivals(attacker.getUUID(), victim.getUUID()));
-								boolean isFriendlyFist = StatsProvider.get(attacker)
-										.map(data -> data.getStatus().isFriendlyFistEnabled())
-										.orElse(false);
-								captureKnockdown = RacialCapture.forcesKnockdown(attacker) && !stats.getStatus().isKnockedDown();
-								friendlyKnockdown = isSamePartyPvp || isFriendlyFist || captureKnockdown;
-							}
-
-							if (shadowKnockdown || friendlyKnockdown) {
-								finalDamage = Math.max(0.0F, victim.getHealth() - 1.0F);
-
-								int knockdownTicks = ConfigManager.getCombatConfig().getKnockdownDurationSeconds() * 20;
-								stats.getStatus().setKnockedDown(true);
-								stats.getCooldowns().setCooldown(Cooldowns.KNOCKDOWN_DURATION, knockdownTicks);
-								if (!captureKnockdown) stats.getCooldowns().setCooldown(Cooldowns.KNOCKDOWN_INVULN, knockdownTicks);
-								stats.getCharacter().clearActiveForm();
-								stats.getCharacter().clearActiveStackForm();
-
-								if (victim instanceof ServerPlayer serverPlayer) {
-									StatsDeltaSync.markDirty(serverPlayer);
-								}
-
-								if (shadowKnockdown) {
-									SummonPlayerShadowDummyC2S.dismissByDummy((ShadowDummyEntity) damageSource);
-								}
-							}
-						}
-
-						if (victim instanceof ServerPlayer knockedPlayer && stats.getStatus().isKnockedDown()) {
-							Tournament.Manager.onKnockedDown(knockedPlayer, damageSource);
-						}
-					}
-
-					if (victim instanceof ServerPlayer mitigatedVictim) {
-						double blockMitigated = Math.max(0.0, afterDefense - afterBlock);
-						double defenseMitigated = Math.max(0.0, rawDamage - mitigatedFinal - blockMitigated);
-						DMZBus.post(new DMZEvent.PlayerDamageMitigatedEvent(mitigatedVictim, event.getSource(),
-								rawDamage, defenseMitigated, blockMitigated, mitigatedFinal));
-					}
-
-					if (defenseFullyNegated && rawDamage > 0.0
-							&& ConfigManager.getCombatConfig().getCancelDamageEventIfMitigationTooHigh()) {
-						applyFullNegation(victim);
-						if (ConfigManager.getCombatConfig().getEnableDamageScaledKnockback()) markHitKnockback(victim, 0.0);
-						event.setAmount(0.0f);
-						event.setCanceled(true);
-						return;
-					}
-
-					if (rawDamage > 0.0 && ConfigManager.getCombatConfig().getEnableDamageScaledKnockback()) {
-						markHitKnockback(victim, computeDamageScaledKnockback(rawDamage, mitigatedFinal, victim.getMaxHealth()));
-					}
-
-					event.setAmount(finalDamage);
-				});
-
-				victim.getPersistentData().remove("dmz_raw_damage");
-				victim.getPersistentData().remove("dmz_defense_pen");
+			if (rawDamage > 0.0 && ConfigManager.getCombatConfig().getEnableDamageScaledKnockback()) {
+				markHitKnockback(victim, computeDamageScaledKnockback(rawDamage, mitigatedFinal, victim.getMaxHealth()));
 			}
+
+			result[0] = finalDamage;
+		});
+
+		victim.getPersistentData().remove("dmz_raw_damage");
+		victim.getPersistentData().remove("dmz_defense_pen");
+
+		// the three chained cores (the rage/false-SSJ/relic stat loops)
+		if (result[0] != null) {
+			var attacker = source.getEntity() instanceof LivingEntity le ? le : null;
+			RageEvents.onFinalDamage(victim, source, rawDamage);
+			FalseSuperSaiyanEvents.onFinalDamage(victim, source, rawDamage);
+			if (attacker != null) RelicItemsStatusHandler.onFinalDamage(victim, attacker, source, result[0].floatValue());
 		}
-		RageEvents.onFinalDamage(event);
-		FalseSuperSaiyanEvents.onFinalDamage(event);
-		RelicItemsStatusHandler.onFinalDamage(event);
+
+		return result[0];
 	}
 
 	private static double computeDamageScaledKnockback(double rawDamage, double finalDamage, float maxHealth) {
@@ -1028,24 +983,19 @@ public class CombatEvent {
 		victim.getPersistentData().putLong(HIT_KNOCKBACK_TICK_TAG, victim.level().getGameTime());
 	}
 
-	@SubscribeEvent
-	public static void scaleKnockbackByDamage(LivingKnockBackEvent event) {
-		LivingEntity target = event.getEntity();
-		if (target.level().isClientSide) return;
-		if (!target.getPersistentData().contains(HIT_KNOCKBACK_MULT_TAG)) return;
+	public static Float scaleKnockbackByDamage(LivingEntity target, float knockbackStrength, float amount) {
+		if (target.level().isClientSide) return null;
+		if (!target.getPersistentData().contains(HIT_KNOCKBACK_MULT_TAG)) return null;
 
 		if (target.getPersistentData().getLong(HIT_KNOCKBACK_TICK_TAG) != target.level().getGameTime()) {
 			target.getPersistentData().remove(HIT_KNOCKBACK_MULT_TAG);
 			target.getPersistentData().remove(HIT_KNOCKBACK_TICK_TAG);
-			return;
+			return null;
 		}
 
 		double multiplier = target.getPersistentData().getDouble(HIT_KNOCKBACK_MULT_TAG);
-		if (multiplier <= 0.0) {
-			event.setCanceled(true);
-			return;
-		}
-		event.setStrength((float) (event.getStrength() * multiplier));
+		if (multiplier <= 0.0) return 0.0f;
+		return (float) (knockbackStrength * multiplier);
 	}
 
 	private static final Map<java.util.UUID, Long> LAST_NEGATION_SOUND_TICK = new HashMap<>();
