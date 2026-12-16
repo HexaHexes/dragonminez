@@ -47,14 +47,14 @@ public class RageEvents {
 	}
 
 	public static void onFinalDamage(LivingDamageEvent event) {
-		if (event.isCanceled() || event.getAmount() <= 0.0f) return;
-		LivingEntity victim = event.getEntity();
+		onFinalDamage(event.getEntity(), event.getSource(), Math.min(event.getAmount(), event.getEntity().getHealth()));
+	}
+
+	public static void onFinalDamage(LivingEntity victim, DamageSource source, float amount) {
 		if (victim.level().isClientSide) return;
 		GeneralServerConfig.RageConfig cfg = config();
 		if (cfg == null) return;
 
-		float amount = Math.min(event.getAmount(), victim.getHealth());
-		DamageSource source = event.getSource();
 
 		if (victim instanceof ServerPlayer hurt) {
 			withMutant(hurt, data -> {
