@@ -20,7 +20,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -31,10 +30,6 @@ public class FalseSuperSaiyanEvents {
 
 	private static GeneralServerConfig.FalseSuperSaiyanConfig config() {
 		return FalseSuperSaiyanHelper.config();
-	}
-
-	public static void onFinalDamage(LivingDamageEvent event) {
-		onFinalDamage(event.getEntity(), event.getSource(), Math.min(event.getAmount(), event.getEntity().getHealth()));
 	}
 
 	public static void onFinalDamage(LivingEntity victim, DamageSource source, float amount) {

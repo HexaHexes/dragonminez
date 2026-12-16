@@ -20,7 +20,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
 public class RelicItemsStatusHandler implements IStatusEffectHandler {
@@ -97,15 +96,6 @@ public class RelicItemsStatusHandler implements IStatusEffectHandler {
 
 		data.getCharacter().setDemonEyeGrowth(next);
 		player.refreshDimensions();
-	}
-
-	/** The forge-shaped entry: unwraps the event and delegates to the loader-neutral core. */
-	public static void onFinalDamage(LivingDamageEvent event) {
-		if (event.isCanceled() || event.getAmount() <= 0.0f) return;
-		if (!(event.getEntity() instanceof ServerPlayer victim)) return;
-		DamageSource source = event.getSource();
-		if (!(source.getEntity() instanceof LivingEntity attacker) || attacker == victim) return;
-		onFinalDamage(victim, attacker, source, event.getAmount());
 	}
 
 	/**

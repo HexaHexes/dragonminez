@@ -57,10 +57,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -766,8 +768,8 @@ public class CombatEvent {
 		return knockedDownInvuln[0];
 	}
 
-	public static void onKnockoutEffectRemoved(LivingEntity entity, MobEffectInstance effect) {
-		if (effect.getEffect() != MainEffects.KNOCKOUT.get()) return;
+	public static void onKnockoutEffectRemoved(LivingEntity entity, MobEffect effect) {
+		if (effect != MainEffects.KNOCKOUT.get()) return;
 		if (!(entity instanceof ServerPlayer player)) return;
 		StatsProvider.get(player).ifPresent(data -> releaseKnockdown(player, data));
 	}
@@ -783,8 +785,12 @@ public class CombatEvent {
 		NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
 	}
 
-	public static boolean deflectProjectilesWhileCharging(AbstractKiProjectile projectile, Entity shooter, Player victim) {
-		if (victim.level().isClientSide) return false;
+	public static boolean deflectProjectilesWhileCharging(net.minecraft.world.phys.HitResult rayTraceResult, Projectile projectile) {
+		if (!(rayTraceResult instanceof EntityHitResult hit)) return false;
+		if (!(hit.getEntity() instanceof Player victim) || victim.level().isClientSide) return false;
+		if (projectile instanceof AbstractKiProjectile) return false;
+
+		Entity shooter = projectile.getOwner();
 		if (shooter != null && shooter.is(victim)) return false;
 
 		final boolean[] deflected = {false};
@@ -983,7 +989,7 @@ public class CombatEvent {
 		victim.getPersistentData().putLong(HIT_KNOCKBACK_TICK_TAG, victim.level().getGameTime());
 	}
 
-	public static Float scaleKnockbackByDamage(LivingEntity target, float knockbackStrength, float amount) {
+	public static Float scaleKnockbackByDamage(LivingEntity target, float knockbackStrength) {
 		if (target.level().isClientSide) return null;
 		if (!target.getPersistentData().contains(HIT_KNOCKBACK_MULT_TAG)) return null;
 
