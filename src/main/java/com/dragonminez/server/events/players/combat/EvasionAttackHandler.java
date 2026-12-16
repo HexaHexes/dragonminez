@@ -60,16 +60,9 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.HashSet;
 import java.util.Iterator;
@@ -78,7 +71,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EvasionAttackHandler {
 
 	public static final String BLIND_UNTIL_TAG = "dmz_taiyoken_blind_until";
@@ -442,11 +434,9 @@ public class EvasionAttackHandler {
 		return data.hasUUID(AFTERIMAGE_LOST_BY_TAG) && data.getUUID(AFTERIMAGE_LOST_BY_TAG).equals(other.getUUID());
 	}
 
-	@SubscribeEvent
-	public static void onChangeTarget(LivingChangeTargetEvent event) {
-		LivingEntity newTarget = event.getNewTarget();
-		if (newTarget == null || event.getEntity().level().isClientSide()) return;
-		if (hasLostTrackOf(event.getEntity(), newTarget)) event.setCanceled(true);
+	public static boolean onChangeTarget(LivingEntity entity, LivingEntity newTarget) {
+		if (newTarget == null || entity.level().isClientSide()) return false;
+		return hasLostTrackOf(entity, newTarget);
 	}
 
 	private static LivingEntity findBeamTarget(ServerPlayer caster, int targetId, double range, boolean holdable) {
@@ -530,13 +520,10 @@ public class EvasionAttackHandler {
 		return (r << 16) | (g << 8) | b;
 	}
 
-	@SubscribeEvent
-	public static void onCandyAttack(LivingAttackEvent event) {
-		if (event.getEntity().level().isClientSide()) return;
-		if (event.getSource().getEntity() instanceof LivingEntity attacker && attacker != event.getEntity()
-				&& (attacker.hasEffect(MainEffects.CANDY.get()) || GumBindEntity.isBound(attacker.getUUID()))) {
-			event.setCanceled(true);
-		}
+	public static boolean shouldCancelCandyAttack(Level targetLevel, LivingEntity target, DamageSource source) {
+		if (targetLevel.isClientSide()) return false;
+		return source.getEntity() instanceof LivingEntity attacker && attacker != target
+				&& (attacker.hasEffect(MainEffects.CANDY.get()) || GumBindEntity.isBound(attacker.getUUID()));
 	}
 
 	private static void castSleepRecovery(ServerPlayer caster) {
@@ -645,9 +632,8 @@ public class EvasionAttackHandler {
 		});
 	}
 
-	@SubscribeEvent
-	public static void onLevelTick(TickEvent.LevelTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || event.level.isClientSide) return;
+	public static void onLevelTick(Level level) {
+		if (level.isClientSide) return;
 		if (BLINDED_MOBS.isEmpty()) return;
 
 		Iterator<LivingEntity> it = BLINDED_MOBS.iterator();
@@ -661,12 +647,8 @@ public class EvasionAttackHandler {
 		}
 	}
 
-	@SubscribeEvent
-	public static void onServerTick(TickEvent.ServerTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || ACTIVE.isEmpty()) return;
-
-		MinecraftServer server = ModPlatforms.getServer();
-		if (server == null) return;
+	public static void onServerTick(MinecraftServer server) {
+		if (ACTIVE.isEmpty()) return;
 
 		Iterator<Map.Entry<UUID, ActiveEvasion>> it = ACTIVE.entrySet().iterator();
 		while (it.hasNext()) {
@@ -728,22 +710,21 @@ public class EvasionAttackHandler {
 		}
 	}
 
-	@SubscribeEvent
-	public static void onLivingAttack(LivingAttackEvent event) {
-		if (event.getEntity().level().isClientSide()) return;
-		if (event.getSource().getEntity() == null) return;
-		ActiveEvasion activeEvasion = ACTIVE.get(event.getEntity().getUUID());
+	public static boolean shouldCancelAttack(LivingEntity entity, DamageSource source) {
+		if (entity.level().isClientSide()) return false;
+		if (source.getEntity() == null) return false;
+		ActiveEvasion activeEvasion = ACTIVE.get(entity.getUUID());
 		if (activeEvasion != null && !"sleep_recovery".equals(activeEvasion.techniqueId)) {
-			event.setCanceled(true);
-		} else if (hasLostTrackOf(event.getEntity(), event.getSource().getEntity())) {
-			event.getEntity().getPersistentData().remove(AFTERIMAGE_LOST_UNTIL_TAG);
+			return true;
 		}
+		if (hasLostTrackOf(entity, source.getEntity())) {
+			entity.getPersistentData().remove(AFTERIMAGE_LOST_UNTIL_TAG);
+		}
+		return false;
 	}
 
-	@SubscribeEvent
-	public static void onLivingHurt(LivingHurtEvent event) {
-		if (event.getEntity().level().isClientSide() || event.getAmount() <= 0.0F) return;
-		if (!(event.getEntity() instanceof ServerPlayer player)) return;
+	public static void onPlayerHurt(ServerPlayer player, float amount) {
+		if (player.level().isClientSide() || amount <= 0.0F) return;
 		ActiveEvasion active = ACTIVE.get(player.getUUID());
 		if (active == null || !"sleep_recovery".equals(active.techniqueId)) return;
 
@@ -757,9 +738,7 @@ public class EvasionAttackHandler {
 				new TriggerAnimationS2C(player.getUUID(), TriggerAnimationS2C.AnimationType.KI_ANIMATION_STOP, 0), player);
 	}
 
-	@SubscribeEvent
-	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
+	public static void onPlayerTick(ServerPlayer player) {
 		if (ACTIVE.containsKey(player.getUUID())) return;
 		StatsProvider.get(player).ifPresent(stats -> {
 			if (!stats.getStatus().isSleepRecovering()) return;
@@ -776,39 +755,13 @@ public class EvasionAttackHandler {
 				.orElse(false);
 	}
 
-	@SubscribeEvent
-	public static void onAttackEntity(AttackEntityEvent event) {
-		if (isSleepRecovering(event.getEntity())) event.setCanceled(true);
-	}
 
-	@SubscribeEvent
-	public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-		if (isSleepRecovering(event.getEntity())) event.setCanceled(true);
-	}
 
-	@SubscribeEvent
-	public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
-		if (isSleepRecovering(event.getEntity())) event.setCanceled(true);
-	}
 
-	@SubscribeEvent
-	public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
-		if (isSleepRecovering(event.getEntity())) event.setCanceled(true);
-	}
 
-	@SubscribeEvent
-	public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-		if (isSleepRecovering(event.getEntity())) event.setCanceled(true);
-	}
 
-	@SubscribeEvent
-	public static void onEntityInteractSpecific(PlayerInteractEvent.EntityInteractSpecific event) {
-		if (isSleepRecovering(event.getEntity())) event.setCanceled(true);
-	}
 
-	@SubscribeEvent
-	public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
-		Player player = event.getEntity();
+	public static void onPlayerLoggedOut(Player player) {
 		BLINDED_MOBS.remove(player);
 		if (ACTIVE.remove(player.getUUID()) != null) {
 			StatsProvider.get(player).ifPresent(stats -> {
