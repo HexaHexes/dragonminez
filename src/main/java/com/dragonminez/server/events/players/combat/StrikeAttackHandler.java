@@ -63,10 +63,6 @@ import net.minecraftforge.entity.PartEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.HashMap;
 import java.util.List;
@@ -74,8 +70,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.ArrayList;
+import net.minecraft.world.entity.player.Player;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class StrikeAttackHandler {
 	private static final double CONNECT_RANGE = 4.0;
 	private static final int ORPHANED_LOCK_RELEASE_TICKS = 40;
@@ -394,10 +390,7 @@ public class StrikeAttackHandler {
 		}
 	}
 
-	@SubscribeEvent
-	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
-		if (!(event.player instanceof ServerPlayer player)) return;
+	public static void onPlayerTick(ServerPlayer player) {
 
 		processPending(player);
 		processActive(player);
@@ -428,9 +421,8 @@ public class StrikeAttackHandler {
 		return StrikeClash.isClashing(id) || HeldVictim.isHeld(player);
 	}
 
-	@SubscribeEvent
-	public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
-		UUID id = event.getEntity().getUUID();
+	public static void onPlayerLoggedOut(Player player) {
+		UUID id = player.getUUID();
 		PENDING.remove(id);
 		ORPHANED_LOCK_TICKS.remove(id);
 		HeldVictim.forget(id);
@@ -438,7 +430,7 @@ public class StrikeAttackHandler {
 		SLAM_RINGS.remove(id);
 		DIM_PUNCH_MARKS.remove(id);
 		ActiveStrike active = ACTIVE.remove(id);
-		if (active != null && event.getEntity() instanceof ServerPlayer attacker) {
+		if (active != null && player instanceof ServerPlayer attacker) {
 			clearVictimStrikeLock(attacker, null, active.targetId());
 			stopVictimAnimation(attacker, null, active.targetId());
 			stopStrikeHurtAnimation(attacker);
@@ -455,13 +447,12 @@ public class StrikeAttackHandler {
 		releaseSpiritBreaker(id);
 	}
 
-	@SubscribeEvent
-	public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-		if (!(event.getEntity() instanceof ServerPlayer player)) return;
+	public static void onPlayerLoggedIn(Player player) {
+		if (!(player instanceof ServerPlayer serverPlayer)) return;
 		StatsProvider.get(player).ifPresent(stats -> {
 			if (stats.getStatus().isStrikeLocked()) {
 				stats.getStatus().setStrikeLocked(false);
-				NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(player), player);
+				NetworkHandler.sendToTrackingEntityAndSelf(new StatsSyncS2C(serverPlayer), serverPlayer);
 			}
 		});
 	}
