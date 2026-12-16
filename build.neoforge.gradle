@@ -1307,6 +1307,9 @@ sourceSets.main {
         exclude 'com/dragonminez/server/world/structure/fitted/TerrainFitPiece.java'
         exclude 'com/dragonminez/server/world/structure/processor/ExteriorAirProcessor.java'
         exclude 'com/dragonminez/server/world/structure/processor/FoundationProcessor.java'
+        exclude 'com/dragonminez/common/stats/NeoForgeStatsStorage.java' // the neoforge stats glue gates with the seam roots (shared namespace)
+        exclude 'com/dragonminez/common/stats/NeoForgeStatsServerBridge.java' // ditto
+        exclude 'com/dragonminez/common/stats/NeoForgeGravityBridge.java' // ditto
     }
     // The dynamic-registry worldgen (the 1.20.1-fabric rationale): the biome
     // JSONs reference entities/biomes that don't register on the interim node -
