@@ -22,18 +22,12 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class RageEvents {
 	private enum AttackCategory { MELEE, STRIKE, KI, OTHER }
 
@@ -73,7 +67,7 @@ public class RageEvents {
 
 		if (source.getEntity() instanceof ServerPlayer attacker && attacker != victim) {
 			withMutant(attacker, data -> {
-				if (!isWorthyTarget(attacker, victim, event.getAmount(), cfg)) return;
+				if (!isWorthyTarget(attacker, victim, amount, cfg)) return;
 				CombatState state = state(attacker);
 				long now = System.currentTimeMillis();
 				state.lastCombatMs = now;
@@ -113,9 +107,7 @@ public class RageEvents {
 		data.getResources().setRage((float) (data.getResources().getRage() + gain));
 	}
 
-	@SubscribeEvent
-	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
+	public static void onPlayerTick(ServerPlayer player) {
 		GeneralServerConfig.RageConfig cfg = config();
 		if (cfg == null) return;
 
@@ -208,9 +200,7 @@ public class RageEvents {
 		player.refreshDimensions();
 	}
 
-	@SubscribeEvent
-	public static void onDeath(LivingDeathEvent event) {
-		if (!(event.getEntity() instanceof ServerPlayer player)) return;
+	public static void onDeath(ServerPlayer player) {
 		StatsProvider.get(player).ifPresent(data -> {
 			data.getResources().setRage(0.0f);
 			data.getStatus().setRageActive(false);
@@ -218,9 +208,8 @@ public class RageEvents {
 		STATES.remove(player.getUUID());
 	}
 
-	@SubscribeEvent
-	public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-		STATES.remove(event.getEntity().getUUID());
+	public static void onLogout(Player player) {
+		STATES.remove(player.getUUID());
 	}
 
 	private static CombatState state(ServerPlayer player) {

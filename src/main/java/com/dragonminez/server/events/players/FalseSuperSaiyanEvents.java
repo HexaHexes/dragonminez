@@ -20,18 +20,12 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class FalseSuperSaiyanEvents {
 	private static final Map<UUID, Long> LAST_HIT_MS = new HashMap<>();
 
@@ -61,7 +55,7 @@ public class FalseSuperSaiyanEvents {
 		if (source.getEntity() instanceof ServerPlayer attacker && attacker != victim) {
 			StatsProvider.get(attacker).ifPresent(data -> {
 				if (!canGain(attacker, data)) return;
-				if (!isWorthyTarget(attacker, victim, event.getAmount(), cfg)) return;
+				if (!isWorthyTarget(attacker, victim, amount, cfg)) return;
 				double fraction = amount / Math.max(1.0f, victim.getMaxHealth());
 				addRage(attacker, data, cfg, fraction * cfg.getGainPerDealtHealthFraction());
 			});
@@ -77,9 +71,7 @@ public class FalseSuperSaiyanEvents {
 		data.getResources().setRage((float) (data.getResources().getRage() + gain));
 	}
 
-	@SubscribeEvent
-	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
+	public static void onPlayerTick(ServerPlayer player) {
 		GeneralServerConfig.FalseSuperSaiyanConfig cfg = config();
 		if (cfg == null) return;
 
@@ -216,9 +208,7 @@ public class FalseSuperSaiyanEvents {
 		sync(player);
 	}
 
-	@SubscribeEvent
-	public static void onDeath(LivingDeathEvent event) {
-		if (!(event.getEntity() instanceof ServerPlayer player)) return;
+	public static void onDeath(ServerPlayer player) {
 		StatsProvider.get(player).ifPresent(data -> {
 			if (!FalseSuperSaiyanHelper.isActiveForm(data) && !FalseSuperSaiyanHelper.meetsBaseRequirements(data)) return;
 			data.getResources().setRage(0.0f);
@@ -229,9 +219,8 @@ public class FalseSuperSaiyanEvents {
 		LAST_HIT_MS.remove(player.getUUID());
 	}
 
-	@SubscribeEvent
-	public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-		LAST_HIT_MS.remove(event.getEntity().getUUID());
+	public static void onLogout(Player player) {
+		LAST_HIT_MS.remove(player.getUUID());
 	}
 
 	private static void sync(ServerPlayer player) {
