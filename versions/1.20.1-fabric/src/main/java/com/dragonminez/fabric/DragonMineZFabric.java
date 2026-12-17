@@ -40,6 +40,7 @@ public class DragonMineZFabric implements ModInitializer {
 			{"MainSounds", "com.dragonminez.common.init.MainSounds", "register"},
 			{"MainTabs", "com.dragonminez.common.init.MainTabs", "register"},
 			{"MainEntities", "com.dragonminez.common.init.MainEntities", "register"},
+			{"MainEntitiesSpawnPlacements", "com.dragonminez.common.init.MainEntities", "registerSpawnPlacements"},
 			{"MainVillagers", "com.dragonminez.common.init.MainVillagers", "register"},
 			{"MainParticles", "com.dragonminez.common.init.MainParticles", "register"},
 			{"MainRecipes", "com.dragonminez.common.init.MainRecipes", "register"},

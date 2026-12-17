@@ -33,6 +33,7 @@ public class DragonMineZ {
 		ForgeDMZBusListeners.registerAll();
 		ForgeVanillaEventHooks.registerAll();
 		com.dragonminez.common.stats.ForgeDynamicGrowthHooks.register();
+		com.dragonminez.common.init.registry.ForgeMultipartAccess.register();
 		com.dragonminez.common.ForgeDMZPermissions.register();
 		com.dragonminez.common.ForgeKiShareEvents.register();
 

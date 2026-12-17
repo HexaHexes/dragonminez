@@ -31,6 +31,11 @@ public class ForgePlatformAccess implements PlatformAccess {
 	}
 
 	@Override
+	public boolean isModLoaded(String modId) {
+		return net.minecraftforge.fml.ModList.get().isLoaded(modId);
+	}
+
+	@Override
 	@org.jetbrains.annotations.Nullable
 	public net.minecraft.server.MinecraftServer getServer() {
 		return net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();

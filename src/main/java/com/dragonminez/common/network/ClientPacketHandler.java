@@ -76,6 +76,10 @@ public final class ClientPacketHandler {
 		if (impl != null) impl.handleOpenRecustomizePacket();
 	}
 
+	public static void handleOpenWishScreen(int entityId, String screenId, int wishCount, net.minecraft.world.entity.player.Player player) {
+		if (impl != null) impl.handleOpenWishScreen(entityId, screenId, wishCount, player);
+	}
+
 	public static void handleOpenQuestNpcDialoguePacket(OpenQuestNPCDialogueS2C msg) {
 		if (impl != null) impl.handleOpenQuestNpcDialoguePacket(msg);
 	}

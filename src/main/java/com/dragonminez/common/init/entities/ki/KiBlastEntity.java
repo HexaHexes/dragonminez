@@ -975,10 +975,8 @@ public class KiBlastEntity extends AbstractKiProjectile {
 
     private static AABB effectiveBounds(LivingEntity owner) {
         AABB box = owner.getBoundingBox();
-        if (owner.isMultipartEntity() && owner.getParts() != null) {
-            for (net.minecraftforge.entity.PartEntity<?> part : owner.getParts()) {
-                if (part != null) box = box.minmax(part.getBoundingBox());
-            }
+        for (Entity part : com.dragonminez.common.init.registry.MultipartAccess.parts(owner)) {
+            box = box.minmax(part.getBoundingBox());
         }
         return box;
     }

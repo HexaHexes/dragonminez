@@ -8,8 +8,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
+
 import com.dragonminez.common.init.registry.RLCompat;
 
 
@@ -28,7 +27,7 @@ public final class MobBattlePowerHelper {
 
 	public static boolean isDmzManaged(LivingEntity entity) {
 		if (entity instanceof Player) return true;
-		ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+		ResourceLocation key = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
 		return key != null && "dragonminez".equals(key.getNamespace());
 	}
 
@@ -65,8 +64,8 @@ public final class MobBattlePowerHelper {
 	}
 
 	private static double autoLevelingBonus(LivingEntity entity, ResourceLocation id) {
-		if (!ModList.get().isLoaded("autoleveling")) return 0.0;
-		Attribute attribute = ForgeRegistries.ATTRIBUTES.getValue(id);
+		if (!com.dragonminez.common.init.registry.PlatformAccess.get().isModLoaded("autoleveling")) return 0.0;
+		Attribute attribute = net.minecraft.core.registries.BuiltInRegistries.ATTRIBUTE.getOptional(id).orElse(null);
 		if (attribute == null) return 0.0;
 		AttributeInstance instance = entity.getAttribute(attribute);
 		return instance == null ? 0.0 : Math.max(0.0, sanitize(instance.getValue()) - 1.0);

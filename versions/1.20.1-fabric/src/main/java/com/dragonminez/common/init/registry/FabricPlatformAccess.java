@@ -31,6 +31,11 @@ public class FabricPlatformAccess implements PlatformAccess {
 	}
 
 	@Override
+	public boolean isModLoaded(String modId) {
+		return net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded(modId);
+	}
+
+	@Override
 	@org.jetbrains.annotations.Nullable
 	public net.minecraft.server.MinecraftServer getServer() {
 		// on a dedicated server the game instance IS the server; on the client it is

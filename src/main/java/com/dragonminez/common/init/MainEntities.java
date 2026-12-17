@@ -30,13 +30,11 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+
+import java.util.ArrayList;
 import com.dragonminez.common.init.registry.RLCompat;
 
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class MainEntities {
 	public static final ModRegistrar REGISTRAR = ModPlatforms.registrar();
     public static final int WILD_ENEMY_CAP = 14;
@@ -2274,71 +2272,72 @@ public class MainEntities {
 
     public static void register() {
     }
-    @SubscribeEvent
-    public static void registerSpawnPlacements(SpawnPlacementRegisterEvent event) {
+    /**
+     * One spawn-placement entry (loader-neutral data; issue HexaHexes/dragonminez#111).
+     * Forge registers these through the {@code SpawnPlacementRegisterEvent} with
+     * REPLACE (calling the vanilla {@code SpawnPlacements.register} from inside the
+     * event handler double-registers - the boot test caught that); fabric applies
+     * the vanilla register directly.
+     */
+    public record Placement(EntityType<? extends Mob> type, SpawnPlacements.Type placement,
+                            Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<? extends Mob> predicate) {}
+
+    /** Builds every spawn-placement entry the mod registers. */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static List<Placement> spawnPlacements() {
+        List<Placement> list = new ArrayList<>();
         for (ModHolder<? extends EntityType<? extends Mob>> sE : getSagaEntities()) {
-            registerSagaSpawn(event, sE.get());
+            list.add(new Placement(sE.get(), SpawnPlacements.Type.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING,
+                    (e, w, r, p, rand) -> DBSagasEntity.canSpawnHere((EntityType) e, w, r, p, rand)));
         }
 
         List<ModHolder<? extends EntityType<? extends Mob>>> dinoEntities = List.of(
                 DINOSAUR1, DINOSAUR2, DINOSAUR3, DINO_KID);
-
         for (ModHolder<? extends EntityType<? extends Mob>> dE : dinoEntities) {
-            registerDinoSpawn(event, dE.get());
+            list.add(new Placement(dE.get(), SpawnPlacements.Type.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING,
+                    (e, w, r, p, rand) -> DinoGlobalEntity.canSpawnHere((EntityType) e, w, r, p, rand)));
         }
 
         for (ModHolder<? extends EntityType<? extends Mob>> wE : getWildEnemies()) {
-            registerWildSpawn(event, wE.get());
+            list.add(new Placement(wE.get(), SpawnPlacements.Type.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    (e, w, r, p, rand) -> WildSpawnRules.canSpawn((EntityType) e, w, r, p, rand)));
         }
 
         for (ModHolder<? extends EntityType<? extends Mob>> clone : getEvilClones()) {
-            event.register(clone.get(), SpawnPlacements.Type.ON_GROUND,
+            list.add(new Placement(clone.get(), SpawnPlacements.Type.ON_GROUND,
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    EvilCloneEntity::canSpawnAtNight,
-                    SpawnPlacementRegisterEvent.Operation.REPLACE);
+                    (e, w, r, p, rand) -> EvilCloneEntity.canSpawnAtNight((EntityType) e, w, r, p, rand)));
         }
 
-        event.register(WILD_GIRAN.get(), SpawnPlacements.Type.ON_GROUND,
+        list.add(new Placement(WILD_GIRAN.get(), SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                SagaZFightersEntity.WildGiranEntity::canSpawnNaturally,
-                SpawnPlacementRegisterEvent.Operation.REPLACE);
+                (e, w, r, p, rand) -> SagaZFightersEntity.WildGiranEntity.canSpawnNaturally((EntityType) e, w, r, p, rand)));
 
-        event.register(GIANT_FISH.get(), SpawnPlacements.Type.IN_WATER,
+        list.add(new Placement(GIANT_FISH.get(), SpawnPlacements.Type.IN_WATER,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                GiantFishEntity::canSpawnHere,
-                SpawnPlacementRegisterEvent.Operation.REPLACE);
+                (e, w, r, p, rand) -> GiantFishEntity.canSpawnHere((EntityType) e, w, r, p, rand)));
 
-        event.register(GIANT_TURTLE.get(), SpawnPlacements.Type.ON_GROUND,
+        list.add(new Placement(GIANT_TURTLE.get(), SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                GiantTurtleEntity::canSpawnHere,
-                SpawnPlacementRegisterEvent.Operation.REPLACE);
+                (e, w, r, p, rand) -> GiantTurtleEntity.canSpawnHere((EntityType) e, w, r, p, rand)));
 
         for (ModHolder<EntityType<SagaOgreEntity>> ogre : List.of(SAGA_OGRE_RED, SAGA_OGRE_BLUE)) {
-            event.register(ogre.get(), SpawnPlacements.Type.ON_GROUND,
+            list.add(new Placement(ogre.get(), SpawnPlacements.Type.ON_GROUND,
                     Heightmap.Types.MOTION_BLOCKING,
-                    SagaOgreEntity::canSpawnInHell,
-                    SpawnPlacementRegisterEvent.Operation.REPLACE);
+                    (e, w, r, p, rand) -> SagaOgreEntity.canSpawnInHell((EntityType) e, w, r, p, rand)));
+        }
+        return list;
+    }
+
+    /** The vanilla application (the fabric path: called from the entrypoint's init chain). */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static void registerSpawnPlacements() {
+        for (Placement p : spawnPlacements()) {
+            SpawnPlacements.register(p.type(), p.placement(), p.heightmap(), (SpawnPlacements.SpawnPredicate) p.predicate());
         }
     }
-
-    private static <T extends Mob> void registerSagaSpawn(SpawnPlacementRegisterEvent event, EntityType<T> entityType) {
-        event.register(entityType, SpawnPlacements.Type.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING,
-                (e, w, r, p, rand) -> DBSagasEntity.canSpawnHere((EntityType<? extends DBSagasEntity>) e, w, r, p, rand),
-                SpawnPlacementRegisterEvent.Operation.REPLACE);
-    }
-
-    private static <T extends Mob> void registerDinoSpawn(SpawnPlacementRegisterEvent event, EntityType<T> entityType) {
-        event.register(entityType, SpawnPlacements.Type.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING,
-                (e, w, r, p, rand) -> DinoGlobalEntity.canSpawnHere((EntityType<? extends DinoGlobalEntity>) e, w, r, p, rand),
-                SpawnPlacementRegisterEvent.Operation.REPLACE);
-    }
-
-    private static <T extends Mob> void registerWildSpawn(SpawnPlacementRegisterEvent event, EntityType<T> entityType) {
-        event.register(entityType, SpawnPlacements.Type.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                WildSpawnRules::canSpawn,
-                SpawnPlacementRegisterEvent.Operation.REPLACE);
-    }
 }
+

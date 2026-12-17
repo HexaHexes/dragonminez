@@ -1,14 +1,11 @@
 package com.dragonminez.common.init.entities.dragon;
 
-import com.dragonminez.client.gui.WishesScreen;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.dragonball.DragonBallDefinitions;
 import com.dragonminez.common.dragonball.DragonDefinition;
-import com.dragonminez.common.init.MainSounds;
 import com.dragonminez.server.events.DragonBallsHandler;
 import com.dragonminez.server.world.data.DragonBallSavedData;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -53,9 +50,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jspecify.annotations.NonNull;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
@@ -169,15 +163,17 @@ public class DragonWishEntity extends Mob implements GeoEntity {
 		return true;
 	}
 
-	@OnlyIn(Dist.CLIENT)
 	@Override
 	public @NonNull InteractionResult mobInteract(@NonNull Player player, @NonNull InteractionHand hand) {
 		DragonDefinition definition = getDragonDefinition();
-		if (definition != null && this.level().isClientSide && this.getOwnerName().equals(player.getName().getString())) {
-			if (!this.hasGrantedWish() && Minecraft.getInstance().player != null && Minecraft.getInstance().player.equals(player)) {
-				Minecraft.getInstance().setScreen(new WishesScreen(this.getId(), definition.getWishScreenId(), definition.getWishCount()));
-				Minecraft.getInstance().player.playSound(MainSounds.UI_MENU_SWITCH.get());
-			}
+		if (definition != null && this.level().isClientSide && this.getOwnerName().equals(player.getName().getString())
+				&& !this.hasGrantedWish()) {
+			// The screen/sound work lives behind the client facade: the shared entity
+			// carries no client-class references (the dedicated server cannot load
+			// them - the boot test caught that), and a fabric client without the
+			// impl no-ops.
+			com.dragonminez.common.network.ClientPacketHandler.handleOpenWishScreen(
+					this.getId(), definition.getWishScreenId(), definition.getWishCount(), player);
 		}
 		return super.mobInteract(player, hand);
 	}

@@ -180,6 +180,15 @@ public class ClientPacketHandlerImpl implements com.dragonminez.common.network.C
 	}
 
 	@Override
+	public void handleOpenWishScreen(int entityId, String screenId, int wishCount, net.minecraft.world.entity.player.Player player) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player != null && mc.player.equals(player)) {
+			mc.setScreen(new com.dragonminez.client.gui.WishesScreen(entityId, screenId, wishCount));
+			mc.player.playSound(com.dragonminez.common.init.MainSounds.UI_MENU_SWITCH.get());
+		}
+	}
+
+	@Override
 	public void handleOpenQuestNpcDialoguePacket(OpenQuestNPCDialogueS2C msg) {
 		NpcDialogueScreen.open(msg);
 	}

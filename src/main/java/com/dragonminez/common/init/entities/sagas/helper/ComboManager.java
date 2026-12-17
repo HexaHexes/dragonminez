@@ -32,12 +32,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.entity.PartEntity;
 
 
 public class ComboManager {
@@ -240,8 +240,8 @@ public class ComboManager {
 
     private static double rushGap(Vec3 from, LivingEntity target) {
         double best = distanceToBox(from, target.getBoundingBox());
-        if (target.isMultipartEntity() && target.getParts() != null) {
-            for (PartEntity<?> part : target.getParts()) best = Math.min(best, distanceToBox(from, part.getBoundingBox()));
+        for (Entity part : com.dragonminez.common.init.registry.MultipartAccess.parts(target)) {
+            best = Math.min(best, distanceToBox(from, part.getBoundingBox()));
         }
         return best;
     }

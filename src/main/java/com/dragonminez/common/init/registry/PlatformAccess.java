@@ -27,6 +27,9 @@ public interface PlatformAccess {
 	/** True when running on the client distribution (forge {@code FMLEnvironment.dist}, fabric {@code FabricLoader.getEnvironmentType()}). */
 	boolean isClient();
 
+	/** Whether the optional mod with the given id is loaded (forge/neoforge {@code ModList.isLoaded}, fabric {@code FabricLoader.isModLoaded}). */
+	boolean isModLoaded(String modId);
+
 	/**
 	 * The running server instance, or {@code null} when none is running in this JVM
 	 * (forge {@code ServerLifecycleHooks.getCurrentServer()}; fabric: the game

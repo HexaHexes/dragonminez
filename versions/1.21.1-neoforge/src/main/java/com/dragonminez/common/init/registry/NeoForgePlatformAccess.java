@@ -40,6 +40,11 @@ public final class NeoForgePlatformAccess implements PlatformAccess {
 	}
 
 	@Override
+	public boolean isModLoaded(String modId) {
+		return net.neoforged.fml.ModList.get().isLoaded(modId);
+	}
+
+	@Override
 	public MinecraftServer getServer() {
 		return ServerLifecycleHooks.getCurrentServer();
 	}

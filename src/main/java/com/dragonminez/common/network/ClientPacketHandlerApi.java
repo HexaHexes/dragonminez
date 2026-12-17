@@ -36,6 +36,7 @@ public interface ClientPacketHandlerApi {
 	void handleTechniqueChargeSync(int playerId, float percent, boolean charging);
 	void handleBeamClashState(BeamClashStateS2C msg);
 	void handleOpenRecustomizePacket();
+	void handleOpenWishScreen(int entityId, String screenId, int wishCount, net.minecraft.world.entity.player.Player player);
 	void handleOpenQuestNpcDialoguePacket(OpenQuestNPCDialogueS2C msg);
 	void handleDialogueNodePacket(OpenDialogueNodeS2C msg);
 	void handleDialogueResult(DialogueResultS2C msg);
