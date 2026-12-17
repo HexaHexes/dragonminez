@@ -1085,7 +1085,6 @@ sourceSets.main {
         exclude 'com/dragonminez/server/world/structure/helper/StructureLocator.java'
         exclude 'com/dragonminez/server/world/structure/placement/StructureRepairManager.java'
         exclude 'com/dragonminez/server/world/structure/placement/StructureSpawnPlanner.java'
-        exclude 'com/dragonminez/common/hair/HairManager.java'
         exclude 'com/dragonminez/common/init/CapsuleCorpMapTrade.java'
         exclude 'com/dragonminez/common/init/item/consumables/MightTreeFruitItem.java'
         exclude 'com/dragonminez/common/init/item/DragonRadarItem.java'
@@ -1124,7 +1123,6 @@ sourceSets.main {
         exclude 'com/dragonminez/common/stats/character/Stats.java'
         exclude 'com/dragonminez/common/stats/FormTransition.java'
         exclude 'com/dragonminez/common/stats/FusedData.java'
-        exclude 'com/dragonminez/common/stats/GenericAttributes.java'
         exclude 'com/dragonminez/common/stats/StatsData.java'
         exclude 'com/dragonminez/common/stats/techniques/TechniqueDispatcher.java'
         exclude 'com/dragonminez/common/racial/RacialAbility.java'
@@ -1238,6 +1236,7 @@ sourceSets.main {
         exclude 'com/dragonminez/server/world/region/OverworldRegion.java'
         exclude 'com/dragonminez/server/world/feature/OtherworldConfiguredFeatures.java'
         exclude 'com/dragonminez/common/combat/util/FabricKiTerrainDestructionEvents.java' // gates with KiTerrainDestruction (the closure loop re-excluded it)
+        exclude 'com/dragonminez/common/hair/HairManager.java' // gates with stats.character.Character (a Character<->HairManager cycle)
     }
 }
 } else {
@@ -1515,7 +1514,6 @@ sourceSets.main {
             exclude 'com/dragonminez/common/stats/character/Stats.java'
             exclude 'com/dragonminez/common/stats/FormTransition.java'
             exclude 'com/dragonminez/common/stats/FusedData.java'
-            exclude 'com/dragonminez/common/stats/GenericAttributes.java'
             exclude 'com/dragonminez/common/stats/skills/Skills.java'
             exclude 'com/dragonminez/common/stats/StatsData.java'
             exclude 'com/dragonminez/common/stats/techniques/KiAttackData.java'
@@ -2508,6 +2506,7 @@ sourceSets.main {
         exclude 'com/dragonminez/server/events/players/combat/CombatEvent.java' // the 1.21.1 gate: the combat pipeline rides the 1.21.1 un-gating wave
         exclude 'com/dragonminez/server/events/players/FalseSuperSaiyanEvents.java' // ditto (the trio gates with the stats chain)
         exclude 'com/dragonminez/server/events/players/statuseffect/RelicItemsStatusHandler.java' // ditto
+        exclude 'com/dragonminez/common/stats/GenericAttributes.java' // the 1.21.1 gate: RangedAttributeMixin is in the shared mixins that don't compile on 1.21.1 yet
         }
         // The dynamic-registry worldgen (same rationale as the 1.20.1 node): the
         // biome JSONs use the custom spawn category and reference entities that

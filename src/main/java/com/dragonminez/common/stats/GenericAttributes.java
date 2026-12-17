@@ -1,6 +1,5 @@
 package com.dragonminez.common.stats;
 
-import com.dragonminez.Reference;
 import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.init.EntityAttributes;
 import com.dragonminez.common.init.MainAttributes;
@@ -8,21 +7,29 @@ import com.dragonminez.mixin.common.RangedAttributeMixin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+
 import com.dragonminez.common.init.registry.RLCompat;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+/**
+ * Raises the vanilla attribute maxima so the mod's stat ranges fit (issue
+ * HexaHexes/dragonminez#111). The registration itself is loader-neutral vanilla:
+ * the attributes are read from {@code BuiltInRegistries} and widened through the
+ * {@link RangedAttributeMixin} accessor. Each node calls
+ * {@link #raiseAttributeMaxima()} at its load-complete point: the forge node from
+ * the {@code FMLLoadCompleteEvent} glue, the fabric nodes from the entrypoint's
+ * init chain.
+ *
+ * <p>The vanilla attribute ids are the 1.20.1 spellings; the 1.21.1 nodes keep
+ * their gate entries until their attribute-id wave lands (the ids dropped the
+ * {@code generic.} prefix in 1.21).
+ */
 public class GenericAttributes {
 
-    @SubscribeEvent
-    public static void onLoadComplete(FMLLoadCompleteEvent event) {
-        Attribute armorAttribute = ForgeRegistries.ATTRIBUTES.getValue(RLCompat.create("minecraft:generic.armor"));
-        Attribute armorToughnessAttribute = ForgeRegistries.ATTRIBUTES.getValue(RLCompat.create("minecraft:generic.armor_toughness"));
-        Attribute maxHealth = ForgeRegistries.ATTRIBUTES.getValue(RLCompat.create("minecraft:generic.max_health"));
-        Attribute attackDamage = ForgeRegistries.ATTRIBUTES.getValue(RLCompat.create("minecraft:generic.attack_damage"));
+    public static void raiseAttributeMaxima() {
+        Attribute armorAttribute = attribute("minecraft:generic.armor");
+        Attribute armorToughnessAttribute = attribute("minecraft:generic.armor_toughness");
+        Attribute maxHealth = attribute("minecraft:generic.max_health");
+        Attribute attackDamage = attribute("minecraft:generic.attack_damage");
 
         if (armorAttribute instanceof RangedAttribute rangedAttribute) {
             ((RangedAttributeMixin) rangedAttribute).setMaxValue(Float.MAX_VALUE);
@@ -59,6 +66,13 @@ public class GenericAttributes {
         setMaxIfRanged(EntityAttributes.KI_BLAST_DAMAGE.get(), Float.MAX_VALUE);
         setMaxIfRanged(EntityAttributes.FLY_SPEED.get(), Float.MAX_VALUE);
         setMaxIfRanged(EntityAttributes.KI_BLAST_SPEED.get(), Float.MAX_VALUE);
+    }
+
+    /** The loader-neutral attribute lookup (vanilla registry; each node calls it after its registries load). */
+    private static Attribute attribute(String id) {
+        return net.minecraft.core.registries.BuiltInRegistries.ATTRIBUTE
+                .getOptional(RLCompat.create(id))
+                .orElse(null);
     }
 
     private static double getConfiguredMainStatMax() {

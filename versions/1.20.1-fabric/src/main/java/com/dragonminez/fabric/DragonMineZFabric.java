@@ -32,6 +32,7 @@ public class DragonMineZFabric implements ModInitializer {
 			{"NetworkHandler", "com.dragonminez.common.network.NetworkHandler", "register"},
 			{"MainAttributes", "com.dragonminez.common.init.MainAttributes", "init"},
 			{"EntityAttributes", "com.dragonminez.common.init.EntityAttributes", "init"},
+			{"GenericAttributes", "com.dragonminez.common.stats.GenericAttributes", "raiseAttributeMaxima"},
 			{"MainBlocks", "com.dragonminez.common.init.MainBlocks", "register"},
 			{"MainBlockEntities", "com.dragonminez.common.init.MainBlockEntities", "register"},
 			{"MainItems", "com.dragonminez.common.init.MainItems", "register"},
