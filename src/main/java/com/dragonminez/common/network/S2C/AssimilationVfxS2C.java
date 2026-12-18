@@ -4,7 +4,6 @@ import com.dragonminez.client.render.effects.NamekAssimilationEffect;
 import com.dragonminez.common.network.PacketContext;
 import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
 
 
 public class AssimilationVfxS2C {

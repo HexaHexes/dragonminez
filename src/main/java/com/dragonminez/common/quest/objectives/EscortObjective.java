@@ -8,9 +8,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
-import net.minecraftforge.registries.ForgeRegistries;
 
-import javax.annotation.Nullable;
+import javax.annotation.Nullable;
+
 import com.dragonminez.common.init.registry.RLCompat;
 
 /**

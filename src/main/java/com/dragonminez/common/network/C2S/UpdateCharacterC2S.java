@@ -18,7 +18,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraft.server.level.ServerPlayer;
 import com.dragonminez.common.network.PacketContext;
-import net.minecraftforge.common.MinecraftForge;
 import com.dragonminez.common.network.PacketContext;
 
 

@@ -6,7 +6,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.entity.PartEntity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,11 +18,12 @@ public final class MultipartTargeting {
     public static List<LivingEntity> collectTargets(Level level, AABB box) {
         List<LivingEntity> out = level.getEntitiesOfClass(LivingEntity.class, box);
         if (level instanceof ServerLevel serverLevel) {
-            for (PartEntity<?> part : serverLevel.getPartEntities()) {
-                if (part.getParent() instanceof LivingEntity parent
+            for (Entity part : com.dragonminez.common.init.registry.MultipartAccess.levelParts(serverLevel)) {
+                Entity parent = com.dragonminez.common.init.registry.MultipartAccess.parent(part);
+                if (parent instanceof LivingEntity livingParent
                         && part.getBoundingBox().intersects(box)
-                        && !out.contains(parent)) {
-                    out.add(parent);
+                        && !out.contains(livingParent)) {
+                    out.add(livingParent);
                 }
             }
         }
@@ -31,9 +31,10 @@ public final class MultipartTargeting {
     }
 
     public static List<AABB> hitBoxes(Entity target) {
-        if (target.isMultipartEntity() && target.getParts() != null) {
+        List<Entity> parts = com.dragonminez.common.init.registry.MultipartAccess.parts(target);
+        if (!parts.isEmpty()) {
             List<AABB> boxes = new ArrayList<>();
-            for (PartEntity<?> part : target.getParts()) {
+            for (Entity part : parts) {
                 boxes.add(part.getBoundingBox());
             }
             if (!boxes.isEmpty()) return boxes;

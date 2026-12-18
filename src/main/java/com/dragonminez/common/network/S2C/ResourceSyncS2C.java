@@ -8,7 +8,6 @@ import com.dragonminez.common.network.DistGuard;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.api.distmarker.Dist;
 
 
 public class ResourceSyncS2C implements StatsGroupsPacket {

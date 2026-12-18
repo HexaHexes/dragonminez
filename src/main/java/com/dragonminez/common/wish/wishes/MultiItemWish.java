@@ -15,9 +15,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.List;
+import java.util.List;
+
 import com.dragonminez.common.init.registry.RLCompat;
 
 public class MultiItemWish extends Wish {

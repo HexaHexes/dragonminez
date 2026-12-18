@@ -4,7 +4,6 @@ import com.dragonminez.client.gui.character.SkillsMenuScreen;
 import com.dragonminez.common.network.PacketContext;
 import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
 
 
 public class TechniqueImportResultS2C {

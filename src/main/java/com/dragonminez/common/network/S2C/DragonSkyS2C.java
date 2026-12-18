@@ -5,7 +5,6 @@ import com.dragonminez.common.network.PacketContext;
 import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
 
 
 public class DragonSkyS2C {

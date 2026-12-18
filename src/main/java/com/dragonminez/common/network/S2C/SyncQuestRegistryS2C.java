@@ -47,8 +47,6 @@ import com.google.gson.JsonParser;
 import com.dragonminez.common.network.PacketContext;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.ByteArrayOutputStream;
@@ -127,7 +125,7 @@ public class SyncQuestRegistryS2C {
 
 	public void handle(PacketContext ctx) {
 		ctx.enqueueWork(() ->
-				DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> this::handleOnClient)
+				this.handleOnClient()
 		);
 		ctx.setPacketHandled(true);
 	}
@@ -600,3 +598,4 @@ public class SyncQuestRegistryS2C {
 	}
 
 }
+

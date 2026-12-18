@@ -4,7 +4,6 @@ import com.dragonminez.client.systems.KiBurstShakeState;
 import com.dragonminez.common.network.PacketContext;
 import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
 
 
 public class KiBurstVfxS2C {

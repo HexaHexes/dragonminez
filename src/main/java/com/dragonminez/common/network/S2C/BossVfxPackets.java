@@ -5,7 +5,6 @@ import com.dragonminez.client.render.effects.TelegraphEffect;
 import com.dragonminez.common.network.PacketContext;
 import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
 
 
 public final class BossVfxPackets {

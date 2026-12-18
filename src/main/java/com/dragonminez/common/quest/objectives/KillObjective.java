@@ -12,13 +12,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.ThreadLocalRandom;
+
 import com.dragonminez.common.init.registry.RLCompat;
 
 @Getter
@@ -113,13 +113,11 @@ public class KillObjective extends QuestObjective {
 		try {
 			if (isTag()) {
 				TagKey<EntityType<?>> tag = TagKey.create(Registries.ENTITY_TYPE, RLCompat.create(entityId.substring(1)));
-				var tags = ForgeRegistries.ENTITY_TYPES.tags();
-				if (tags == null) {
-					return null;
-				}
 				List<EntityType<?>> members = new ArrayList<>();
-				for (EntityType<?> type : tags.getTag(tag)) {
-					members.add(type);
+				for (EntityType<?> type : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE) {
+					if (type.is(tag)) {
+						members.add(type);
+					}
 				}
 				if (members.isEmpty()) {
 					return null;

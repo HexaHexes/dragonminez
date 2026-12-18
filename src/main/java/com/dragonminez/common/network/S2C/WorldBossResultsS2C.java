@@ -5,7 +5,6 @@ import com.dragonminez.common.worldboss.WorldBossResults;
 import com.dragonminez.common.network.PacketContext;
 import com.dragonminez.common.network.DistGuard;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
 
 
 public class WorldBossResultsS2C {

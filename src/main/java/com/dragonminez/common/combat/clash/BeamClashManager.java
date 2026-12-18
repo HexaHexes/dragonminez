@@ -24,15 +24,10 @@ import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.phys.Vec3;
 import com.dragonminez.common.init.registry.ModHolder;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.event.TickEvent;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.eventbus.api.EventPriority;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -41,7 +36,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class BeamClashManager {
     private static final double OPPOSITION_DOT = -0.3;
 
@@ -69,10 +63,7 @@ public class BeamClashManager {
         EXTERNAL_CLASHES.remove(clash);
     }
 
-    @SubscribeEvent
-    public static void onLevelTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
-        if (!(event.level instanceof ServerLevel level)) return;
+    public static void onLevelTick(ServerLevel level) {
 
         advanceActiveClashes(level);
 
@@ -331,12 +322,11 @@ public class BeamClashManager {
                 sound, SoundSource.PLAYERS, 1.0F, pitch);
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void onClashingHurt(LivingAttackEvent event) {
-        LivingEntity victim = event.getEntity();
-        if (victim.level().isClientSide) return;
+    public static boolean onClashingHurt(LivingEntity victim) {
+        if (victim.level().isClientSide) return false;
         if (isClashing(victim.getUUID())) {
-            event.setCanceled(true);
+            return true;
         }
+        return false;
     }
 }

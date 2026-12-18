@@ -45,21 +45,17 @@ import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.phys.AABB;
 import com.dragonminez.common.init.registry.ModHolder;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.LevelAccessor;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.event.TickEvent;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.event.level.LevelEvent;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import com.dragonminez.common.init.registry.ModHolder;
-import net.minecraftforge.fml.common.Mod;
 import com.dragonminez.common.init.registry.ModHolder;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class StrikeClash implements BeamClashManager.ExternalClash {
 	private static final double TRIGGER_GAP = 4.5;
 	private static final double HEADING_DOT = 0.35;
@@ -327,9 +323,7 @@ public final class StrikeClash implements BeamClashManager.ExternalClash {
 		return true;
 	}
 
-	@SubscribeEvent
-	public static void onLevelTick(TickEvent.LevelTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
+	public static void onLevelTick(ServerLevel level) {
 
 		ACTIVE.removeIf(clash -> {
 			if (clash.level != level) return false;
@@ -349,14 +343,13 @@ public final class StrikeClash implements BeamClashManager.ExternalClash {
 		});
 	}
 
-	@SubscribeEvent
-	public static void onLevelUnload(LevelEvent.Unload event) {
+	public static void onLevelUnload(LevelAccessor level) {
 		ACTIVE.removeIf(clash -> {
-			if (clash.level != event.getLevel()) return false;
+			if (clash.level != level) return false;
 			BeamClashManager.unregisterExternal(clash);
 			return true;
 		});
-		PENDING_EXHAUST.removeIf(pending -> pending.entity().level() == event.getLevel());
+		PENDING_EXHAUST.removeIf(pending -> pending.entity().level() == level);
 	}
 
 	private boolean valid(Side side) {

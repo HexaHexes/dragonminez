@@ -10,9 +10,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -20,7 +17,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 public final class SwordSlashManager {
 
 	public static final float[] ROLL_SEQUENCE = {0.0F, 90.0F, 35.0F, -35.0F, 0.0F, 90.0F};
@@ -105,10 +101,8 @@ public final class SwordSlashManager {
 		return new Vec3(cr * cy - sr * sp * sy, sr * cp, cr * sy + sr * sp * cy);
 	}
 
-	@SubscribeEvent
-	public static void onLevelTick(TickEvent.LevelTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || CUTS.isEmpty()) return;
-		if (!(event.level instanceof ServerLevel level)) return;
+	public static void onLevelTick(ServerLevel level) {
+	if (CUTS.isEmpty()) return;
 
 		Iterator<Cut> it = CUTS.iterator();
 		while (it.hasNext()) {

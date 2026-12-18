@@ -19,11 +19,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -34,7 +29,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 public final class PartyManager {
     private static final long INVITE_DURATION_MS = 60_000L;
     private static final String TEAM_PREFIX = "dmzp_";
@@ -605,9 +599,8 @@ public final class PartyManager {
         syncPartyToOnlineMembers(server, party);
     }
 
-    @SubscribeEvent
-    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+    public static void onPlayerLogout(Player player) {
+        if (!(player instanceof ServerPlayer serverPlayer)) return;
 
         StatsData statsData = getStatsData(player);
         if (statsData != null) {
@@ -624,10 +617,8 @@ public final class PartyManager {
         }
     }
 
-    @SubscribeEvent
-    public static void onServerStarted(ServerStartedEvent event) {
+    public static void onServerStarted(MinecraftServer server) {
         BOUTING_PARTIES.clear();
-        MinecraftServer server = event.getServer();
         Set<String> liveTeams = new HashSet<>();
         for (PartySavedData.PartyInstance party : PartySavedData.get(server).getParties()) {
             liveTeams.add(getTeamName(party.getPartyId()));
@@ -640,8 +631,7 @@ public final class PartyManager {
         }
     }
 
-    @SubscribeEvent
-    public static void onServerStopped(ServerStoppedEvent event) {
+    public static void onServerStopped() {
         BOUTING_PARTIES.clear();
     }
 

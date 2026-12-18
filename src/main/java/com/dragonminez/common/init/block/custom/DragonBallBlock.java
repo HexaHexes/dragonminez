@@ -65,9 +65,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.registries.ForgeRegistries;
-import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
+
 import com.dragonminez.common.init.registry.RLCompat;
 
 
