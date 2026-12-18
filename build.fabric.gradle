@@ -720,7 +720,6 @@ sourceSets.main {
         exclude 'com/dragonminez/server/events/players/statuseffect/RelicItemsStatusHandler.java'
         exclude 'com/dragonminez/server/events/players/TickHandler.java'
         exclude 'com/dragonminez/server/events/players/TPGainEvents.java'
-        exclude 'com/dragonminez/server/events/QuestEvents.java'
         exclude 'com/dragonminez/server/events/QuestFieldSessions.java'
         exclude 'com/dragonminez/server/storage/DatabaseManager.java'
         exclude 'com/dragonminez/server/storage/StorageManager.java'
@@ -1236,6 +1235,7 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/MainEntities.java' // 0 forge refs now (the spawn placements are neutral); the closure is the entity package wave
         exclude 'com/dragonminez/server/dynamicgrowth/DynamicGrowthService.java' // the honest verdict: the entity-package closure
         exclude 'com/dragonminez/server/events/players/KiSurgeService.java' // the honest verdict: the entity-package closure
+        exclude 'com/dragonminez/server/events/QuestEvents.java' // 0 forge refs now (ForgeQuestEvents delegates); the closure is the entity package wave
     }
 }
 } else {

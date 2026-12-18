@@ -44,34 +44,24 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.event.TickEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
 
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
+import java.util.Set;
+
 import com.dragonminez.common.init.registry.RLCompat;
 
-@Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 public class QuestEvents {
-	@SubscribeEvent
-	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-		if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) {
+	public static void onPlayerTick(ServerPlayer player) {
+		if (player.tickCount % 20 != 0) {
 			return;
 		}
-		if (event.player.tickCount % 20 != 0) {
-			return;
-		}
-		if (!(event.player instanceof ServerPlayer player) || StorageManager.isLoadPending(player)) {
+		if (StorageManager.isLoadPending(player)) {
 			return;
 		}
 
@@ -85,9 +75,8 @@ public class QuestEvents {
 		});
 	}
 
-	@SubscribeEvent(priority = EventPriority.LOWEST)
-	public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
-		if (event.getEntity() instanceof ServerPlayer player && !StorageManager.isLoadPending(player)) {
+	public static void onPlayerLogin(ServerPlayer player) {
+		if (!StorageManager.isLoadPending(player)) {
 			onPlayerDataReady(player);
 		}
 	}
@@ -101,22 +90,19 @@ public class QuestEvents {
 		});
 	}
 
-	@SubscribeEvent
-	public static void onSparHurt(LivingHurtEvent event) {
-		LivingEntity target = event.getEntity();
-		if (target.level().isClientSide) return;
-		if (!(event.getSource().getEntity() instanceof ServerPlayer attacker)) return;
-		if (!target.getPersistentData().contains(QuestService.QUEST_KEY_TAG)) return;
+	public static boolean onSparHurt(LivingEntity target, DamageSource source, float amount) {
+		if (target.level().isClientSide) return false;
+		if (!(source.getEntity() instanceof ServerPlayer attacker)) return false;
+		if (!target.getPersistentData().contains(QuestService.QUEST_KEY_TAG)) return false;
 		if (target.isRemoved()) {
-			event.setCanceled(true);
-			return;
+			return true;
 		}
 
 		String questKey = target.getPersistentData().getString(QuestService.QUEST_KEY_TAG);
 		int objectiveIndex = target.getPersistentData().getInt(QuestService.QUEST_OBJECTIVE_INDEX_TAG);
 		Quest quest = QuestRegistry.getQuest(questKey);
-		if (quest == null || objectiveIndex < 0 || objectiveIndex >= quest.getObjectives().size()) return;
-		if (!(quest.getObjectives().get(objectiveIndex) instanceof SparObjective)) return;
+		if (quest == null || objectiveIndex < 0 || objectiveIndex >= quest.getObjectives().size()) return false;
+		if (!(quest.getObjectives().get(objectiveIndex) instanceof SparObjective)) return false;
 
 		List<ServerPlayer> attackerParty = PartyManager.getAllPartyMembers(attacker);
 		String owner = target.getPersistentData().getString(QuestService.QUEST_OWNER_TAG);
@@ -128,27 +114,24 @@ public class QuestEvents {
 			}
 		}
 		if (!ownParty) {
-			event.setCanceled(true);
-			return;
+			return true;
 		}
 
-		if (target.getHealth() - event.getAmount() > target.getMaxHealth() * 0.15f) return;
+		if (target.getHealth() - amount > target.getMaxHealth() * 0.15f) return false;
 
-		event.setCanceled(true);
 		forEachSharedQuest(attacker, (member, qk, q, pqd) ->
 				processKillObjectives(member, pqd, qk, q, target, attackerParty));
 		attacker.displayClientMessage(Component.translatable("message.dragonminez.quest.spar_won",
 				target.getDisplayName()), true);
 		target.discard();
+		return true;
 	}
 
-	@SubscribeEvent(priority = EventPriority.HIGHEST)
-	public static void onSparDeath(LivingDeathEvent event) {
-		if (!(event.getEntity() instanceof ServerPlayer player)) return;
+	public static boolean onSparDeath(ServerPlayer player, DamageSource source) {
 		StatsData data = StatsProvider.get(player).orElse(null);
-		if (data == null || !tryKnockOutSpar(player, data, event.getSource())) return;
-		event.setCanceled(true);
+		if (data == null || !tryKnockOutSpar(player, data, source)) return false;
 		player.setHealth(1.0F);
+		return true;
 	}
 
 	public static boolean tryKnockOutSpar(ServerPlayer player, StatsData data, DamageSource source) {
@@ -186,30 +169,28 @@ public class QuestEvents {
 		return true;
 	}
 
-	@SubscribeEvent
-	public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-		if (event.getEntity() instanceof ServerPlayer player) {
-			QuestFieldSessions.clearAll(player);
-			QuestService.clearPlayer(player.getUUID());
-			com.dragonminez.common.network.C2S.SetTrackedQuestC2S.clear(player.getUUID());
-			com.dragonminez.server.world.tournament.Tournament.Manager.onPlayerLogout(player);
+	public static void onPlayerLogout(Player player) {
+		if (player instanceof ServerPlayer serverPlayer) {
+			QuestFieldSessions.clearAll(serverPlayer);
+			QuestService.clearPlayer(serverPlayer.getUUID());
+			com.dragonminez.common.network.C2S.SetTrackedQuestC2S.clear(serverPlayer.getUUID());
+			com.dragonminez.server.world.tournament.Tournament.Manager.onPlayerLogout(serverPlayer);
 		}
 	}
 
-	@SubscribeEvent
-	public static void onEntityKill(LivingDeathEvent event) {
-		QuestFieldSessions.onEntityDeath(event.getEntity());
+	public static void onEntityKill(LivingEntity dead, DamageSource source) {
+		QuestFieldSessions.onEntityDeath(dead);
 
-		if (event.getEntity() instanceof ServerPlayer deadPlayer) {
+		if (dead instanceof ServerPlayer deadPlayer) {
 			handlePlayerQuestFailure(deadPlayer);
 			com.dragonminez.server.world.tournament.Tournament.Manager.onPlayerDeath(deadPlayer);
 		}
 
-		if (!(event.getSource().getEntity() instanceof ServerPlayer killer)) {
+		if (!(source.getEntity() instanceof ServerPlayer killer)) {
 			return;
 		}
 
-		creditQuestKill(killer, event.getEntity());
+		creditQuestKill(killer, dead);
 	}
 
 	public static void creditQuestKill(ServerPlayer killer, LivingEntity killedEntity) {
@@ -307,19 +288,15 @@ public class QuestEvents {
 		return true;
 	}
 
-	@SubscribeEvent
-	public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-		if (!(event.getEntity() instanceof ServerPlayer interactor)) {
-			return;
-		}
-		if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND || StorageManager.isLoadPending(interactor)) {
+	public static void onEntityInteract(ServerPlayer interactor, Entity target, InteractionHand hand) {
+		if (hand != net.minecraft.world.InteractionHand.MAIN_HAND || StorageManager.isLoadPending(interactor)) {
 			return;
 		}
 
 		String interactedNpcId = null;
-		if (event.getTarget() instanceof QuestNPCEntity questNpc) {
+		if (target instanceof QuestNPCEntity questNpc) {
 			interactedNpcId = questNpc.getNpcId();
-		} else if (event.getTarget() instanceof MastersEntity master) {
+		} else if (target instanceof MastersEntity master) {
 			interactedNpcId = master.getMasterName();
 		}
 
@@ -331,7 +308,7 @@ public class QuestEvents {
 		}
 
 		forEachSharedQuest(interactor, (member, questKey, quest, pqd) ->
-				processInteractObjectives(member, pqd, questKey, quest, event, finalNpcId));
+				processInteractObjectives(member, pqd, questKey, quest, target, finalNpcId));
 	}
 	public static void onDragonSummoned(DMZEvent.DragonSummonedEvent event) {
 		if (!(event.getPlayer() instanceof ServerPlayer summoner)) {
@@ -497,7 +474,7 @@ public class QuestEvents {
 	}
 
 	private static void processInteractObjectives(ServerPlayer player, PlayerQuestData pqd, String questKey, Quest quest,
-												PlayerInteractEvent.EntityInteract event, String interactedNpcId) {
+												Entity target, String interactedNpcId) {
 		for (int i = 0; i < quest.getObjectives().size(); i++) {
 			QuestObjective objective = quest.getObjectives().get(i);
 			int currentProgress = pqd.getObjectiveProgress(questKey, i);
@@ -509,7 +486,7 @@ public class QuestEvents {
 			}
 
 			if (objective instanceof InteractObjective interactObjective) {
-				if (matchesInteractTarget(interactObjective, event)) {
+				if (matchesInteractTarget(interactObjective, target)) {
 					updateProgress(player, pqd, questKey, quest, i, currentProgress + 1);
 				}
 			} else if (objective instanceof TalkToObjective talkToObjective
@@ -523,17 +500,17 @@ public class QuestEvents {
 		checkAndComplete(player, pqd, questKey, quest);
 	}
 
-	private static boolean matchesInteractTarget(InteractObjective objective, PlayerInteractEvent.EntityInteract event) {
+	private static boolean matchesInteractTarget(InteractObjective objective, Entity target) {
 		String targetStr = objective.getEntityTypeId();
 		if (targetStr != null) {
 			ResourceLocation id = RLCompat.tryParse(targetStr);
 			if (id == null || !BuiltInRegistries.ENTITY_TYPE.containsKey(id)) return false;
 			EntityType<?> requiredType = BuiltInRegistries.ENTITY_TYPE.get(id);
-			if (!event.getTarget().getType().equals(requiredType)) return false;
+			if (!target.getType().equals(requiredType)) return false;
 		}
 		String requiredName = objective.getEntityName();
 		return requiredName == null || requiredName.isBlank()
-				|| event.getTarget().getName().getString().equals(requiredName);
+				|| target.getName().getString().equals(requiredName);
 	}
 
 	private static void processDragonSummonObjectives(ServerPlayer player, PlayerQuestData pqd, String questKey, Quest quest,
