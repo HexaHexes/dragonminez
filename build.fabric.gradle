@@ -534,6 +534,7 @@ sourceSets.main {
         exclude 'com/dragonminez/common/compat/KikonoStationCategory.java'
         exclude 'com/dragonminez/common/compat/PatternStationCategory.java'
         exclude 'com/dragonminez/common/compat/WeaponLevelingCompat.java'
+        exclude 'com/dragonminez/common/dragonball/ShapedDragonRadarRecipeDefinition.java'
         exclude 'com/dragonminez/common/events/ForgeCommonEvents.java'
         exclude 'com/dragonminez/common/events/ModCommonEvents.java'
         exclude 'com/dragonminez/common/init/armor/DbzArmorCapeItem.java'
@@ -549,12 +550,8 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/block/entity/FuelGeneratorBlockEntity.java'
         exclude 'com/dragonminez/common/init/block/entity/GravityDeviceBlockEntity.java'
         exclude 'com/dragonminez/common/init/block/entity/KikonoStationBlockEntity.java'
-        exclude 'com/dragonminez/common/init/entities/ai/AiTierResolver.java'
-        exclude 'com/dragonminez/common/init/entities/ai/SquadCoordinator.java'
-        exclude 'com/dragonminez/common/init/entities/dragon/DragonWishEntity.java'
         exclude 'com/dragonminez/common/init/entities/sagas/DBSagasEntity.java'
         exclude 'com/dragonminez/common/init/entities/sagas/DBSagasPart.java'
-        exclude 'com/dragonminez/common/init/entities/sagas/SagaGokuEntity.java'
         exclude 'com/dragonminez/common/init/item/consumables/SenzuBagItem.java'
         exclude 'com/dragonminez/common/init/item/DMZCuriosItem.java'
         exclude 'com/dragonminez/common/init/item/GravityDeviceItem.java'
@@ -575,7 +572,30 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/menu/menutypes/KikonoStationMenu.java'
         exclude 'com/dragonminez/common/init/menu/menutypes/PatternStationMenu.java'
         exclude 'com/dragonminez/common/loot/AddMusicDiscModifier.java'
+        exclude 'com/dragonminez/common/network/C2S/DamageCurioC2S.java'
         exclude 'com/dragonminez/common/network/PartyPackets.java'
+        exclude 'com/dragonminez/common/network/S2C/AfterimageVfxS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/AssimilationVfxS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/BossTelegraphS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/BossVfxPackets.java'
+        exclude 'com/dragonminez/common/network/S2C/CandyVfxS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/ClawSlashVfxS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/DimensionalFistS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/DimensionalShatterS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/ImpactBurstVfxS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/InstantTransmissionVfxS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/KiBladeExtendS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/KiBurstVfxS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/RageScreamVfxS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/SagaTitleCardS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/ShockwaveVfxS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/SwordSlashS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/TechniqueImportResultS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/TriggerImpactFrameS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/WorldBossContributionS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/WorldBossPlayerStateS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/WorldBossResultsS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/WorldBossStateS2C.java'
         exclude 'com/dragonminez/common/network/StatsDeltaSync.java'
         exclude 'com/dragonminez/common/network/TournamentPackets.java'
         exclude 'com/dragonminez/common/network/TriBeamPackets.java'
@@ -637,12 +657,14 @@ sourceSets.main {
         exclude 'com/dragonminez/server/events/players/FalseSuperSaiyanEvents.java'
         exclude 'com/dragonminez/server/events/players/GodRitualService.java'
         exclude 'com/dragonminez/server/events/players/KiShareService.java'
+        exclude 'com/dragonminez/server/events/players/KiSurgeService.java'
         exclude 'com/dragonminez/server/events/players/MutantEvents.java'
         exclude 'com/dragonminez/server/events/players/RageEvents.java'
         exclude 'com/dragonminez/server/events/players/StatsEvents.java'
         exclude 'com/dragonminez/server/events/players/statuseffect/RelicItemsStatusHandler.java'
         exclude 'com/dragonminez/server/events/players/TickHandler.java'
         exclude 'com/dragonminez/server/events/players/TPGainEvents.java'
+        exclude 'com/dragonminez/server/events/QuestEvents.java'
         exclude 'com/dragonminez/server/events/QuestFieldSessions.java'
         exclude 'com/dragonminez/server/storage/DatabaseManager.java'
         exclude 'com/dragonminez/server/storage/StorageManager.java'
@@ -668,43 +690,32 @@ sourceSets.main {
         exclude 'com/dragonminez/server/world/worldboss/WorldBossRewards.java'
         exclude 'com/dragonminez/server/world/worldboss/WorldBossSession.java'
         exclude 'com/dragonminez/api/DMZCombat.java'
-        exclude 'com/dragonminez/common/combat/clash/BeamClash.java'
+        exclude 'com/dragonminez/common/combat/clash/StrikeClash.java'
         exclude 'com/dragonminez/common/combat/logic/player/TargetHelper.java'
-        exclude 'com/dragonminez/common/combat/SilentDamage.java'
-        exclude 'com/dragonminez/common/combat/util/KiTerrainDestruction.java'
-        exclude 'com/dragonminez/common/dialogue/DialogueAction.java'
-        exclude 'com/dragonminez/common/dialogue/DialogueService.java'
+        exclude 'com/dragonminez/common/combat/util/SwordSlashManager.java'
+        exclude 'com/dragonminez/common/dragonball/DragonBallDataPackResources.java'
         exclude 'com/dragonminez/common/init/armor/client/model/ArmorCapeModel.java'
         exclude 'com/dragonminez/common/init/armor/client/render/ArmorCapeRenderer.java'
+        exclude 'com/dragonminez/common/init/block/custom/DragonBallBlock.java'
         exclude 'com/dragonminez/common/init/block/custom/FuelGeneratorBlock.java'
         exclude 'com/dragonminez/common/init/block/custom/GravityDeviceBlock.java'
         exclude 'com/dragonminez/common/init/block/custom/KikonoStationBlock.java'
         exclude 'com/dragonminez/common/init/block/custom/PatternStationBlock.java'
         exclude 'com/dragonminez/common/init/entities/ai/EnemyBrain.java'
         exclude 'com/dragonminez/common/init/entities/ai/SkillEconomy.java'
-        exclude 'com/dragonminez/common/init/entities/ai/TargetSelector.java'
+        exclude 'com/dragonminez/common/init/entities/ai/SquadCoordinator.java'
         exclude 'com/dragonminez/common/init/entities/bioandroid/CellJrEntity.java'
-        exclude 'com/dragonminez/common/init/entities/CarEntity.java'
-        exclude 'com/dragonminez/common/init/entities/ki/AbstractKiProjectile.java'
+        exclude 'com/dragonminez/common/init/entities/dragon/DragonWishEntity.java'
         exclude 'com/dragonminez/common/init/entities/ki/GumBindEntity.java'
         exclude 'com/dragonminez/common/init/entities/ki/HellzoneGrenadeEntity.java'
-        exclude 'com/dragonminez/common/init/entities/ki/KiAreaEntity.java'
-        exclude 'com/dragonminez/common/init/entities/ki/KiBarrierEntity.java'
         exclude 'com/dragonminez/common/init/entities/ki/KiBlastEntity.java'
-        exclude 'com/dragonminez/common/init/entities/ki/KiDiskEntity.java'
-        exclude 'com/dragonminez/common/init/entities/ki/KiExplosionEntity.java'
         exclude 'com/dragonminez/common/init/entities/ki/KiLaserEntity.java'
         exclude 'com/dragonminez/common/init/entities/ki/KillDriverEntity.java'
         exclude 'com/dragonminez/common/init/entities/ki/KiWaveEntity.java'
-        exclude 'com/dragonminez/common/init/entities/ki/OzaruFistEntity.java'
-        exclude 'com/dragonminez/common/init/entities/ki/SPBlueHurricaneEntity.java'
-        exclude 'com/dragonminez/common/init/entities/ki/SPDragonFistEntity.java'
-        exclude 'com/dragonminez/common/init/entities/ki/SPMajinCandyEntity.java'
         exclude 'com/dragonminez/common/init/entities/MajinSkillEntity.java'
-        exclude 'com/dragonminez/common/init/entities/MastersEntity.java'
         exclude 'com/dragonminez/common/init/entities/namek/NamekWarriorEntity.java'
-        exclude 'com/dragonminez/common/init/entities/questnpc/QuestNPCEntity.java'
         exclude 'com/dragonminez/common/init/entities/sagas/EvilCloneEntity.java'
+        exclude 'com/dragonminez/common/init/entities/sagas/helper/ComboManager.java'
         exclude 'com/dragonminez/common/init/entities/sagas/helper/DBSagasAnimationHandler.java'
         exclude 'com/dragonminez/common/init/entities/sagas/helper/SkillManager.java'
         exclude 'com/dragonminez/common/init/entities/sagas/MiniJanembaStampedeEntity.java'
@@ -720,6 +731,7 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/entities/sagas/SagaFriezaSoldier02Entity.java'
         exclude 'com/dragonminez/common/init/entities/sagas/SagaGinyuForcesEntity.java'
         exclude 'com/dragonminez/common/init/entities/sagas/SagaGohanEntity.java'
+        exclude 'com/dragonminez/common/init/entities/sagas/SagaGokuEntity.java'
         exclude 'com/dragonminez/common/init/entities/sagas/SagaGotenEntity.java'
         exclude 'com/dragonminez/common/init/entities/sagas/SagaGTEntity.java'
         exclude 'com/dragonminez/common/init/entities/sagas/SagaGTVillainsEntity.java'
@@ -738,17 +750,11 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/entities/sagas/SagaZarbonEntity.java'
         exclude 'com/dragonminez/common/init/entities/sagas/SagaZFightersEntity.java'
         exclude 'com/dragonminez/common/init/entities/ShadowDummyEntity.java'
-        exclude 'com/dragonminez/common/init/entities/WildSpawnRules.java'
         exclude 'com/dragonminez/common/init/entities/worldboss/AllWorldBossesEntity.java'
         exclude 'com/dragonminez/common/init/entities/worldboss/GeteStarEntities.java'
         exclude 'com/dragonminez/common/init/entities/worldboss/WorldBossEntity.java'
-        exclude 'com/dragonminez/common/init/item/consumables/KiBatteryItem.java'
         exclude 'com/dragonminez/common/init/item/consumables/MediBugBeetleItem.java'
         exclude 'com/dragonminez/common/init/item/consumables/SacredWaterItem.java'
-        exclude 'com/dragonminez/common/init/item/entities/BlackNimbusItem.java'
-        exclude 'com/dragonminez/common/init/item/entities/FlyingNimbusItem.java'
-        exclude 'com/dragonminez/common/init/item/entities/PunchMachineItem.java'
-        exclude 'com/dragonminez/common/init/item/entities/SaiyanShipItem.java'
         exclude 'com/dragonminez/common/init/item/render/GravityDeviceItemModel.java'
         exclude 'com/dragonminez/common/init/item/render/GravityDeviceItemRenderer.java'
         exclude 'com/dragonminez/common/init/item/render/PatternStationItemModel.java'
@@ -773,35 +779,69 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/MainBlockEntities.java'
         exclude 'com/dragonminez/common/init/MainItems.java'
         exclude 'com/dragonminez/common/init/menu/menutypes/GravityDeviceMenu.java'
-        exclude 'com/dragonminez/common/network/ClientPacketHandler.java'
-        exclude 'com/dragonminez/common/network/ClientPacketHandlerApi.java'
+        exclude 'com/dragonminez/common/network/C2S/ClaimAllQuestRewardsC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/ClaimQuestRewardC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/CombatAttackRequestC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/CreateCharacterC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/DashC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/DynamicGrowthToggleC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/EvasionCastC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/ExecuteActionC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/GrantWishC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/GravityDeviceUpdateC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/ImportTechniqueC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/IncreaseStatC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/InstantTransmissionTapC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/InstantTransmissionTravelC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/InstantTransmissionTravelToPlayerC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/KiBlastC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/KiShareC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/MeleeAttackStartC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/MinigameInputC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/MinigameStartC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/NPCActionC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/QuestActionC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/RacialSlotActionC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/RequestITTargetsC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/SetTrackedQuestC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/StrikeAttackC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/SummonPlayerShadowDummyC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/TechniqueChargeC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/UpdateSkillC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/UpdateStatC2S.java'
+        exclude 'com/dragonminez/common/network/S2C/StatsSyncS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/SyncQuestRegistryS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/SyncWeaponRegistryS2C.java'
+        exclude 'com/dragonminez/common/quest/PartyManager.java'
+        exclude 'com/dragonminez/common/quest/QuestParser.java'
+        exclude 'com/dragonminez/common/quest/QuestParty.java'
+        exclude 'com/dragonminez/common/quest/QuestService.java'
+        exclude 'com/dragonminez/common/quest/rewards/GenericItemReward.java'
+        exclude 'com/dragonminez/common/racial/capture/RacialCapture.java'
+        exclude 'com/dragonminez/common/racial/impl/AndroidBarrier.java'
+        exclude 'com/dragonminez/common/racial/impl/NamekAssimilation.java'
+        exclude 'com/dragonminez/common/stats/techniques/TechniqueDispatcher.java'
         exclude 'com/dragonminez/common/util/gson/GenericItemTypeAdapterFactory.java'
-        exclude 'com/dragonminez/common/util/gson/WishTypeAdapterFactory.java'
         exclude 'com/dragonminez/common/util/ITTeleportHelper.java'
         exclude 'com/dragonminez/common/util/types/items/EnchantedBookDTO.java'
         exclude 'com/dragonminez/common/util/types/items/LingeringPotionDTO.java'
         exclude 'com/dragonminez/common/util/types/items/SplashPotionDTO.java'
         exclude 'com/dragonminez/common/util/types/items/TippedArrowDTO.java'
         exclude 'com/dragonminez/common/util/types/items/TrimmedArmorDTO.java'
-        exclude 'com/dragonminez/common/worldboss/WorldBossRewardText.java'
+        exclude 'com/dragonminez/common/wish/DefaultWishes.java'
+        exclude 'com/dragonminez/common/wish/wishes/ItemListWish.java'
         exclude 'com/dragonminez/server/commands/DragonBallsCommand.java'
-        exclude 'com/dragonminez/server/commands/PartyCommand.java'
         exclude 'com/dragonminez/server/commands/RaidCommand.java'
         exclude 'com/dragonminez/server/commands/TournamentCommand.java'
         exclude 'com/dragonminez/server/commands/WorldBossCommand.java'
+        exclude 'com/dragonminez/server/dynamicgrowth/DynamicGrowthService.java'
         exclude 'com/dragonminez/server/events/players/actionmode/FormModeHandler.java'
         exclude 'com/dragonminez/server/events/players/actionmode/FusionModeHandler.java'
         exclude 'com/dragonminez/server/events/players/actionmode/StackFormModeHandler.java'
         exclude 'com/dragonminez/server/events/players/combat/StrikeCombos.java'
-        exclude 'com/dragonminez/server/events/players/PlayerLifecycleService.java'
-        exclude 'com/dragonminez/server/events/players/statuseffect/FlyStatusHandler.java'
         exclude 'com/dragonminez/server/events/players/statuseffect/FusionStatusHandler.java'
-        exclude 'com/dragonminez/server/events/players/statuseffect/MajinStatusHandler.java'
         exclude 'com/dragonminez/server/events/players/statuseffect/MutantStatusHandler.java'
-        exclude 'com/dragonminez/server/events/players/statuseffect/TransformStatusHandler.java'
         exclude 'com/dragonminez/server/util/BabaReviveService.java'
-        exclude 'com/dragonminez/server/world/biome/NamekBiomes.java'
-        exclude 'com/dragonminez/server/world/biome/SacredKaiBiomes.java'
         exclude 'com/dragonminez/server/world/feature/DemonRealmFeatures.java'
         exclude 'com/dragonminez/server/world/feature/OverworldFeatures.java'
         exclude 'com/dragonminez/server/world/gen/DemonRealmGeneration.java'
@@ -815,12 +855,14 @@ sourceSets.main {
         exclude 'com/dragonminez/common/alignment/NpcAlignmentRule.java'
         exclude 'com/dragonminez/common/alignment/NpcAlignmentRules.java'
         exclude 'com/dragonminez/common/alignment/NpcDispositionService.java'
-        exclude 'com/dragonminez/common/combat/clash/ClashParticipant.java'
+        exclude 'com/dragonminez/common/combat/clash/BeamClash.java'
+        exclude 'com/dragonminez/common/combat/clash/BeamClashManager.java'
         exclude 'com/dragonminez/common/combat/logic/player/MeleeWindupTracker.java'
+        exclude 'com/dragonminez/common/combat/util/KiTerrainDestruction.java'
+        exclude 'com/dragonminez/common/dialogue/DialogueAction.java'
         exclude 'com/dragonminez/common/dialogue/DialogueParser.java'
-        exclude 'com/dragonminez/common/dialogue/DialogueTree.java'
+        exclude 'com/dragonminez/common/dialogue/DialogueService.java'
         exclude 'com/dragonminez/common/DMZCommon.java'
-        exclude 'com/dragonminez/common/events/DMZEvent.java'
         exclude 'com/dragonminez/common/init/armor/client/model/WeightCapeModel.java'
         exclude 'com/dragonminez/common/init/armor/client/render/WeightCapeRenderer.java'
         exclude 'com/dragonminez/common/init/armor/ModArmorMaterials.java'
@@ -828,49 +870,161 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/block/entity/DragonBallBlockEntity.java'
         exclude 'com/dragonminez/common/init/block/entity/PatternStationBlockEntity.java'
         exclude 'com/dragonminez/common/init/block/entity/TimeChamberPortalBlockEntity.java'
-        exclude 'com/dragonminez/common/init/entities/ai/IncomingThreat.java'
         exclude 'com/dragonminez/common/init/entities/ai/PlayerRead.java'
+        exclude 'com/dragonminez/common/init/entities/ai/TargetSelector.java'
         exclude 'com/dragonminez/common/init/entities/ai/ThreatScanner.java'
-        exclude 'com/dragonminez/common/init/entities/AllMastersEntity.java'
         exclude 'com/dragonminez/common/init/entities/BlackNimbusEntity.java'
+        exclude 'com/dragonminez/common/init/entities/CarEntity.java'
         exclude 'com/dragonminez/common/init/entities/CC576Entity.java'
         exclude 'com/dragonminez/common/init/entities/demon/DemonVillagersEntity.java'
         exclude 'com/dragonminez/common/init/entities/FlyingNimbusEntity.java'
         exclude 'com/dragonminez/common/init/entities/FriezaCapsuleEntity.java'
         exclude 'com/dragonminez/common/init/entities/goals/NamekDefendVillageGoal.java'
         exclude 'com/dragonminez/common/init/entities/goals/VillageAlertSystem.java'
+        exclude 'com/dragonminez/common/init/entities/ki/AbstractKiProjectile.java'
+        exclude 'com/dragonminez/common/init/entities/ki/SPMajinCandyEntity.java'
+        exclude 'com/dragonminez/common/init/entities/MastersEntity.java'
         exclude 'com/dragonminez/common/init/entities/namek/CCNamekianEntity.java'
         exclude 'com/dragonminez/common/init/entities/namek/NamekTraderEntity.java'
         exclude 'com/dragonminez/common/init/entities/namek/NamekVillagerEntity.java'
         exclude 'com/dragonminez/common/init/entities/PunchMachineEntity.java'
+        exclude 'com/dragonminez/common/init/entities/questnpc/QuestNPCEntity.java'
         exclude 'com/dragonminez/common/init/entities/sagas/helper/DBSagasAnimations.java'
         exclude 'com/dragonminez/common/init/entities/SpacePodEntity.java'
         exclude 'com/dragonminez/common/init/item/ArmorCraftingKitItem.java'
         exclude 'com/dragonminez/common/init/item/weapons/BlasterCannonItem.java'
-        exclude 'com/dragonminez/common/init/MainDamageTypes.java'
         exclude 'com/dragonminez/common/init/MainEnchants.java'
-        exclude 'com/dragonminez/common/init/particles/KiFlashParticle.java'
-        exclude 'com/dragonminez/common/spacepod/SpacePodUnlockExpression.java'
-        exclude 'com/dragonminez/common/util/FormRequisites.java'
+        exclude 'com/dragonminez/common/init/MainEntities.java'
+        exclude 'com/dragonminez/common/network/C2S/AcceptPartyInviteC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/AuraModeC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/CreatePartyC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/DeleteMasterC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/FlightModeC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/FlightModeLockC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/GumStruggleC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/InvitePartyMemberC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/NamekRegenC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/RejectPartyInviteC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/SelectFormC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/SelectKiWeaponC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/SetFlightSpeedLimitC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/SetReleaseLimitC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/SetStoryDifficultyC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/SokidanControlC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/StatsSyncC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/SwitchActionC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/WorldBossReviveC2S.java'
+        exclude 'com/dragonminez/common/network/S2C/OpenQuestNPCDialogueS2C.java'
+        exclude 'com/dragonminez/common/quest/PartyFeedback.java'
+        exclude 'com/dragonminez/common/quest/PlayerQuestData.java'
+        exclude 'com/dragonminez/common/racial/capture/CaptureRequest.java'
+        exclude 'com/dragonminez/common/racial/impl/BioAndroidEvolution.java'
+        exclude 'com/dragonminez/common/racial/impl/HumanAdaptation.java'
+        exclude 'com/dragonminez/common/racial/impl/MajinAbsorption.java'
+        exclude 'com/dragonminez/common/racial/impl/SaiyanZenkai.java'
+        exclude 'com/dragonminez/common/util/gson/WishTypeAdapterFactory.java'
         exclude 'com/dragonminez/common/util/TransformationsHelper.java'
+        exclude 'com/dragonminez/common/wish/wishes/AttributePointsWish.java'
+        exclude 'com/dragonminez/common/wish/wishes/AttributesWish.java'
+        exclude 'com/dragonminez/common/wish/wishes/RelocateStatsWish.java'
+        exclude 'com/dragonminez/common/wish/wishes/ReviveWish.java'
+        exclude 'com/dragonminez/server/commands/PartyCommand.java'
         exclude 'com/dragonminez/server/commands/WeightCommand.java'
+        exclude 'com/dragonminez/server/events/players/statuseffect/FlyStatusHandler.java'
         exclude 'com/dragonminez/server/world/biome/DemonRealmBiomes.java'
         exclude 'com/dragonminez/server/world/dimension/DemonRealmDimension.java'
-        exclude 'com/dragonminez/server/world/gen/NamekGeneration.java'
-        exclude 'com/dragonminez/server/world/gen/SacredKaiGeneration.java'
         exclude 'com/dragonminez/server/world/npc/NPCPlacementManager.java'
-        exclude 'com/dragonminez/server/world/npc/StructureNpcs.java'
         exclude 'com/dragonminez/server/world/raid/RaidSavedData.java'
         exclude 'com/dragonminez/server/world/structure/fitted/FittedTemplatePiece.java'
         exclude 'com/dragonminez/server/world/structure/fitted/FittedTemplateStructure.java'
         exclude 'com/dragonminez/server/world/structure/fitted/IncrementalFittedTemplateStructure.java'
         exclude 'com/dragonminez/server/world/structure/fitted/TerrainFitPiece.java'
         exclude 'com/dragonminez/server/world/structure/TallJigsawStructure.java'
+        exclude 'com/dragonminez/common/combat/clash/ClashParticipant.java'
+        exclude 'com/dragonminez/common/dialogue/DialogueTree.java'
+        exclude 'com/dragonminez/common/dragonball/DragonBallPackManager.java'
+        exclude 'com/dragonminez/common/init/entities/ai/IncomingThreat.java'
+        exclude 'com/dragonminez/common/init/entities/AllMastersEntity.java'
+        exclude 'com/dragonminez/common/init/entities/ki/KiAreaEntity.java'
+        exclude 'com/dragonminez/common/init/entities/ki/KiBarrierEntity.java'
+        exclude 'com/dragonminez/common/init/entities/ki/KiDiskEntity.java'
+        exclude 'com/dragonminez/common/init/entities/ki/KiExplosionEntity.java'
+        exclude 'com/dragonminez/common/init/entities/ki/OzaruFistEntity.java'
+        exclude 'com/dragonminez/common/init/entities/ki/SPBlueHurricaneEntity.java'
+        exclude 'com/dragonminez/common/init/entities/ki/SPDragonFistEntity.java'
+        exclude 'com/dragonminez/common/init/entities/WildSpawnRules.java'
+        exclude 'com/dragonminez/common/init/item/entities/BlackNimbusItem.java'
+        exclude 'com/dragonminez/common/init/item/entities/FlyingNimbusItem.java'
+        exclude 'com/dragonminez/common/init/item/entities/PunchMachineItem.java'
+        exclude 'com/dragonminez/common/init/item/entities/SaiyanShipItem.java'
+        exclude 'com/dragonminez/common/init/MainDamageTypes.java'
+        exclude 'com/dragonminez/common/init/particles/KiFlashParticle.java'
+        exclude 'com/dragonminez/common/network/C2S/BeamClashInputC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/DialogueChoiceC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/FlyToggleC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/KickPartyMemberC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/LeavePartyC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/RacialRequestReplyC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/TravelToPlanetC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/UnlockSagaC2S.java'
+        exclude 'com/dragonminez/common/network/ClientPacketHandler.java'
+        exclude 'com/dragonminez/common/network/ClientPacketHandlerApi.java'
+        exclude 'com/dragonminez/common/quest/Quest.java'
+        exclude 'com/dragonminez/common/quest/QuestAvailabilityChecker.java'
+        exclude 'com/dragonminez/common/quest/QuestDataMigrations.java'
+        exclude 'com/dragonminez/common/quest/rewards/TransformationReward.java'
+        exclude 'com/dragonminez/common/racial/impl/GlindDivinity.java'
+        exclude 'com/dragonminez/common/racial/RacialReset.java'
+        exclude 'com/dragonminez/common/spacepod/SpacePodUnlockExpression.java'
+        exclude 'com/dragonminez/common/stats/FormTransition.java'
+        exclude 'com/dragonminez/common/stats/StatsData.java'
+        exclude 'com/dragonminez/common/util/FormRequisites.java'
+        exclude 'com/dragonminez/common/wish/WishManager.java'
+        exclude 'com/dragonminez/server/world/biome/NamekBiomes.java'
+        exclude 'com/dragonminez/server/world/biome/SacredKaiBiomes.java'
+        exclude 'com/dragonminez/server/world/dimension/OtherworldTournamentGrounds.java'
+        exclude 'com/dragonminez/server/world/npc/StructureNpcs.java'
+        exclude 'com/dragonminez/server/world/structure/helper/StructureFrame.java'
+        exclude 'com/dragonminez/server/world/structure/helper/StructureLocator.java'
+        exclude 'com/dragonminez/server/world/structure/placement/StructureSpawnPlanner.java'
         exclude 'com/dragonminez/common/dialogue/DialogueRegistry.java'
-        exclude 'com/dragonminez/common/events/DMZBus.java'
+        exclude 'com/dragonminez/common/events/DMZEvent.java'
+        exclude 'com/dragonminez/common/init/CapsuleCorpMapTrade.java'
         exclude 'com/dragonminez/common/init/item/consumables/CapsuleItem.java'
         exclude 'com/dragonminez/common/init/item/consumables/MasteryCapsuleItem.java'
         exclude 'com/dragonminez/common/init/item/farming/StatPlantItem.java'
+        exclude 'com/dragonminez/common/init/MainGameRules.java'
+        exclude 'com/dragonminez/common/network/S2C/AppearanceSyncS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/BeamClashStateS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/DebugFileS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/DialogueResultS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/DragonSkyS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/KnockbackFlightS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/MeleeAnimationS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/MinigameResultS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/MinigameStartS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/OpenDialogueNodeS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/OpenITMenuS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/OpenMinigameS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/OpenRecustomizeS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/PartyInviteToastS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/PlayerAnimationsSync.java'
+        exclude 'com/dragonminez/common/network/S2C/ProgressionSyncS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/QuestActionFeedbackS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/RadarSyncS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/RaidMusicS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/ResourceSyncS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/ReviveTargetsS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/SilentDamageS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/SkinPixelsSyncS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/StatsDeltaS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/StoryToastS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/StrikeCinematicS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/StrikeClashHoldS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/StrikeRushS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/SyncWishesS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/TechniqueChargeSyncS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/TriggerAnimationS2C.java'
         exclude 'com/dragonminez/common/passives/ClassPassives.java'
         exclude 'com/dragonminez/common/passives/handlers/BerserkerPassive.java'
         exclude 'com/dragonminez/common/passives/handlers/ClericPassive.java'
@@ -880,63 +1034,24 @@ sourceSets.main {
         exclude 'com/dragonminez/common/passives/handlers/UnversedPassive.java'
         exclude 'com/dragonminez/common/passives/handlers/WarriorPassive.java'
         exclude 'com/dragonminez/common/passives/IClassPassive.java'
-        exclude 'com/dragonminez/common/spacepod/SpacePodDestinationDefinition.java'
-        exclude 'com/dragonminez/common/spacepod/SpacePodDestinationRegistry.java'
-        exclude 'com/dragonminez/common/util/DMZTextPlaceholders.java'
-        exclude 'com/dragonminez/common/util/FalseSuperSaiyanHelper.java'
-        exclude 'com/dragonminez/common/util/FusionForms.java'
-        exclude 'com/dragonminez/common/util/GodRitualHelper.java'
-        exclude 'com/dragonminez/server/commands/StructureCommand.java'
-        exclude 'com/dragonminez/server/events/players/actionmode/RacialModeHandler.java'
-        exclude 'com/dragonminez/server/events/players/IActionModeHandler.java'
-        exclude 'com/dragonminez/server/events/players/IStatusEffectHandler.java'
-        exclude 'com/dragonminez/server/events/players/statuseffect/CooldownEffectHandler.java'
-        exclude 'com/dragonminez/server/events/players/statuseffect/FarmingBuffStatusHandler.java'
-        exclude 'com/dragonminez/server/events/players/statuseffect/KiChargeStatusHandler.java'
-        exclude 'com/dragonminez/server/events/players/statuseffect/MightFruitStatusHandler.java'
-        exclude 'com/dragonminez/server/events/players/statuseffect/RacialStatusHandler.java'
-        exclude 'com/dragonminez/server/util/PotionEffectHelper.java'
-        exclude 'com/dragonminez/server/util/TriggerFormMarker.java'
-        exclude 'com/dragonminez/server/world/dimension/OtherworldTournamentGrounds.java'
-        exclude 'com/dragonminez/server/world/structure/helper/StructureFrame.java'
-        exclude 'com/dragonminez/server/world/structure/helper/StructureLocator.java'
-        exclude 'com/dragonminez/server/world/structure/placement/StructureRepairManager.java'
-        exclude 'com/dragonminez/server/world/structure/placement/StructureSpawnPlanner.java'
-        exclude 'com/dragonminez/common/init/CapsuleCorpMapTrade.java'
-        exclude 'com/dragonminez/common/init/item/consumables/MightTreeFruitItem.java'
-        exclude 'com/dragonminez/common/init/item/DragonRadarItem.java'
-        exclude 'com/dragonminez/common/init/MainGameRules.java'
-        exclude 'com/dragonminez/common/init/sounds/AuraLoopSound.java'
-        exclude 'com/dragonminez/common/passives/handlers/PaladinPassive.java'
-        exclude 'com/dragonminez/common/util/FusionAppearance.java'
-        exclude 'com/dragonminez/common/util/FusionTraits.java'
-        exclude 'com/dragonminez/server/commands/LocateCommand.java'
-        exclude 'com/dragonminez/server/world/structure/placement/StructureAsyncResolver.java'
-        exclude 'com/dragonminez/common/stats/FabricStatsStorage.java' // the fabric glue gates with the seam roots (shared namespace)
-        exclude 'com/dragonminez/common/stats/FabricStatsServerBridge.java' // ditto - the glue + roots gate as a unit
-        exclude 'com/dragonminez/common/racial/capture/CaptureRequest.java'
-        exclude 'com/dragonminez/common/racial/capture/RacialCapture.java'
-        exclude 'com/dragonminez/common/racial/impl/AndroidBarrier.java'
-        exclude 'com/dragonminez/common/racial/impl/BioAndroidEvolution.java'
+        exclude 'com/dragonminez/common/quest/QuestRegistry.java'
+        exclude 'com/dragonminez/common/quest/QuestReward.java'
+        exclude 'com/dragonminez/common/quest/QuestTextFormatter.java'
+        exclude 'com/dragonminez/common/quest/QuestUnlockOrder.java'
+        exclude 'com/dragonminez/common/quest/QuestUnlocks.java'
+        exclude 'com/dragonminez/common/quest/rewards/AttributesReward.java'
+        exclude 'com/dragonminez/common/quest/Saga.java'
         exclude 'com/dragonminez/common/racial/impl/FrostDemonReserve.java'
-        exclude 'com/dragonminez/common/racial/impl/GlindDivinity.java'
-        exclude 'com/dragonminez/common/racial/impl/HumanAdaptation.java'
-        exclude 'com/dragonminez/common/racial/impl/MajinAbsorption.java'
-        exclude 'com/dragonminez/common/racial/impl/NamekAssimilation.java'
-        exclude 'com/dragonminez/common/racial/impl/SaiyanZenkai.java'
-        exclude 'com/dragonminez/common/stats/character/Character.java'
-        exclude 'com/dragonminez/common/stats/character/Resources.java'
-        exclude 'com/dragonminez/common/stats/character/Stats.java'
-        exclude 'com/dragonminez/common/stats/FormTransition.java'
-        exclude 'com/dragonminez/common/stats/FusedData.java'
-        exclude 'com/dragonminez/common/stats/StatsData.java'
-        exclude 'com/dragonminez/common/stats/techniques/TechniqueDispatcher.java'
         exclude 'com/dragonminez/common/racial/RacialAbility.java'
         exclude 'com/dragonminez/common/racial/RacialContext.java'
         exclude 'com/dragonminez/common/racial/RacialRegistry.java'
-        exclude 'com/dragonminez/common/racial/RacialReset.java'
         exclude 'com/dragonminez/common/racial/RacialStatUtil.java'
+        exclude 'com/dragonminez/common/spacepod/SpacePodDestinationDefinition.java'
+        exclude 'com/dragonminez/common/spacepod/SpacePodDestinationRegistry.java'
+        exclude 'com/dragonminez/common/stats/character/Character.java'
+        exclude 'com/dragonminez/common/stats/character/Resources.java'
         exclude 'com/dragonminez/common/stats/DynamicGrowthHooks.java'
+        exclude 'com/dragonminez/common/stats/FusedData.java'
         exclude 'com/dragonminez/common/stats/StatsProvider.java'
         exclude 'com/dragonminez/common/stats/StatsServerBridge.java'
         exclude 'com/dragonminez/common/stats/StatsStorage.java'
@@ -945,9 +1060,84 @@ sourceSets.main {
         exclude 'com/dragonminez/common/stats/techniques/ReviveTechniqueData.java'
         exclude 'com/dragonminez/common/stats/techniques/StrikeAttackData.java'
         exclude 'com/dragonminez/common/stats/techniques/TechniqueData.java'
+        exclude 'com/dragonminez/common/util/DMZTextPlaceholders.java'
+        exclude 'com/dragonminez/common/util/FalseSuperSaiyanHelper.java'
+        exclude 'com/dragonminez/common/util/FusionForms.java'
+        exclude 'com/dragonminez/common/util/GodRitualHelper.java'
+        exclude 'com/dragonminez/common/wish/DragonWishRegistry.java'
+        exclude 'com/dragonminez/common/wish/Wish.java'
+        exclude 'com/dragonminez/common/wish/wishes/PassiveResetWish.java'
+        exclude 'com/dragonminez/common/worldboss/WorldBossRewardText.java'
+        exclude 'com/dragonminez/server/commands/LocateCommand.java'
+        exclude 'com/dragonminez/server/commands/StructureCommand.java'
+        exclude 'com/dragonminez/server/events/players/actionmode/RacialModeHandler.java'
+        exclude 'com/dragonminez/server/events/players/IActionModeHandler.java'
+        exclude 'com/dragonminez/server/events/players/IStatusEffectHandler.java'
+        exclude 'com/dragonminez/server/events/players/statuseffect/CooldownEffectHandler.java'
+        exclude 'com/dragonminez/server/events/players/statuseffect/FarmingBuffStatusHandler.java'
+        exclude 'com/dragonminez/server/events/players/statuseffect/KiChargeStatusHandler.java'
+        exclude 'com/dragonminez/server/events/players/statuseffect/MajinStatusHandler.java'
+        exclude 'com/dragonminez/server/events/players/statuseffect/MightFruitStatusHandler.java'
+        exclude 'com/dragonminez/server/events/players/statuseffect/RacialStatusHandler.java'
+        exclude 'com/dragonminez/server/events/players/statuseffect/TransformStatusHandler.java'
+        exclude 'com/dragonminez/server/util/PotionEffectHelper.java'
+        exclude 'com/dragonminez/server/util/TriggerFormMarker.java'
+        exclude 'com/dragonminez/server/world/gen/NamekGeneration.java'
+        exclude 'com/dragonminez/server/world/gen/SacredKaiGeneration.java'
+        exclude 'com/dragonminez/server/world/structure/placement/StructureAsyncResolver.java'
+        exclude 'com/dragonminez/server/world/structure/placement/StructureRepairManager.java'
+        exclude 'com/dragonminez/common/combat/SilentDamage.java'
+        exclude 'com/dragonminez/common/events/DMZBus.java'
+        exclude 'com/dragonminez/common/hair/HairManager.java'
+        exclude 'com/dragonminez/common/init/item/consumables/KiBatteryItem.java'
+        exclude 'com/dragonminez/common/init/item/consumables/MightTreeFruitItem.java'
+        exclude 'com/dragonminez/common/init/item/DragonRadarItem.java'
+        exclude 'com/dragonminez/common/init/sounds/AuraLoopSound.java'
+        exclude 'com/dragonminez/common/network/C2S/CombatFlyImpulseC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/CreateTechniqueC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/DeleteTechniqueC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/EquipTechniqueC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/RacialSecondaryActionC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/RequestReviveTargetsC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/SelectTechniqueSlotC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/TrainingAnimationC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/UpdateCharacterC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/UpdateCustomHairC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/UpdateSkinPixelsC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/UpgradeTechniqueC2S.java'
+        exclude 'com/dragonminez/common/network/S2C/RacialDataSyncS2C.java'
+        exclude 'com/dragonminez/common/network/S2C/SyncSpacePodDestinationsS2C.java'
+        exclude 'com/dragonminez/common/passives/handlers/PaladinPassive.java'
+        exclude 'com/dragonminez/common/quest/QuestRewardRegistry.java'
+        exclude 'com/dragonminez/common/quest/rewards/AlignmentReward.java'
+        exclude 'com/dragonminez/common/quest/rewards/AttributePointsReward.java'
+        exclude 'com/dragonminez/common/quest/rewards/CommandReward.java'
+        exclude 'com/dragonminez/common/quest/rewards/ItemReward.java'
+        exclude 'com/dragonminez/common/quest/rewards/KiTechniqueReward.java'
+        exclude 'com/dragonminez/common/quest/rewards/PlaceholderReward.java'
+        exclude 'com/dragonminez/common/quest/rewards/SkillReward.java'
+        exclude 'com/dragonminez/common/quest/rewards/TPSReward.java'
+        exclude 'com/dragonminez/common/stats/character/Stats.java'
         exclude 'com/dragonminez/common/stats/techniques/PredefinedTechniques.java'
         exclude 'com/dragonminez/common/stats/techniques/Techniques.java'
+        exclude 'com/dragonminez/common/util/FusionAppearance.java'
+        exclude 'com/dragonminez/common/util/FusionTraits.java'
+        exclude 'com/dragonminez/common/wish/wishes/ChangeDifficultyWish.java'
+        exclude 'com/dragonminez/common/wish/wishes/CommandWish.java'
+        exclude 'com/dragonminez/common/wish/wishes/ItemWish.java'
+        exclude 'com/dragonminez/common/wish/wishes/MultiItemWish.java'
+        exclude 'com/dragonminez/common/wish/wishes/ReCustomizeWish.java'
+        exclude 'com/dragonminez/common/wish/wishes/ResetStoryWish.java'
+        exclude 'com/dragonminez/common/wish/wishes/SkillWish.java'
+        exclude 'com/dragonminez/common/wish/wishes/TPSWish.java'
+        exclude 'com/dragonminez/server/events/players/PlayerLifecycleService.java'
+        exclude 'com/dragonminez/common/stats/FabricStatsServerBridge.java' // the unit rule: the glue gates with the seam roots
+        exclude 'com/dragonminez/common/stats/FabricStatsStorage.java' // the unit rule: the glue gates with the seam roots
         exclude 'com/dragonminez/common/combat/logic/player/MeleeTargetValidator.java'
+        exclude 'com/dragonminez/common/dragonball/DragonBallDefinitions.java'
+        exclude 'com/dragonminez/common/dragonball/DragonDefinitionReloadListener.java'
+        exclude 'com/dragonminez/common/dragonball/DragonRadarDefinition.java'
+        exclude 'com/dragonminez/common/dragonball/DragonRadarRecipeDefinition.java'
         exclude 'com/dragonminez/common/init/block/custom/FlammableBlock.java'
         exclude 'com/dragonminez/common/init/block/custom/FlammableLeavesBlock.java'
         exclude 'com/dragonminez/common/init/block/custom/NamekGrassBlock.java'
@@ -963,6 +1153,7 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/item/weapons/MerusLaserItem.java'
         exclude 'com/dragonminez/common/init/MainBlocks.java'
         exclude 'com/dragonminez/common/init/MainTabs.java'
+        exclude 'com/dragonminez/common/network/C2S/ReserveFirstHotbarSlotC2S.java'
         exclude 'com/dragonminez/common/network/NetworkHandler.java'
         exclude 'com/dragonminez/common/stats/character/AppearanceValidator.java'
         exclude 'com/dragonminez/common/stats/character/EntityStatDebuffs.java'
@@ -988,6 +1179,8 @@ sourceSets.main {
         exclude 'com/dragonminez/common/init/item/farming/NamekMossItem.java'
         exclude 'com/dragonminez/common/init/MainRecipes.java'
         exclude 'com/dragonminez/common/init/sounds/VehicleEngineSound.java'
+        exclude 'com/dragonminez/common/network/C2S/VehicleFlightModeC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/VehicleSeatC2S.java'
         exclude 'com/dragonminez/server/world/data/DragonBallSavedData.java'
         exclude 'com/dragonminez/server/world/feature/CrystalSpikeFeature.java'
         exclude 'com/dragonminez/server/world/feature/FeatureUtil.java'
@@ -1020,6 +1213,8 @@ sourceSets.main {
         exclude 'com/dragonminez/server/world/tree/NamekSacredGrower.java'
         exclude 'com/dragonminez/common/init/entities/animal/NamekFrogGinyuEntity.java'
         exclude 'com/dragonminez/server/world/biome/OtherworldBiomes.java'
+        exclude 'com/dragonminez/common/dragonball/DragonBallSetDefinition.java'
+        exclude 'com/dragonminez/common/dragonball/DragonDefinition.java'
         exclude 'com/dragonminez/common/init/MainVillagers.java'
         exclude 'com/dragonminez/server/world/dimension/OtherworldLandmarks.java'
         exclude 'com/dragonminez/server/world/feature/BoneSpineFeature.java'
@@ -1032,205 +1227,7 @@ sourceSets.main {
         exclude 'com/dragonminez/server/world/biome/OverworldBiomes.java'
         exclude 'com/dragonminez/server/world/region/OverworldRegion.java'
         exclude 'com/dragonminez/server/world/feature/OtherworldConfiguredFeatures.java'
-        exclude 'com/dragonminez/common/combat/util/FabricKiTerrainDestructionEvents.java' // gates with KiTerrainDestruction (the closure loop re-excluded it)
-        exclude 'com/dragonminez/common/hair/HairManager.java' // gates with stats.character.Character (a Character<->HairManager cycle)
-        exclude 'com/dragonminez/common/init/entities/sagas/helper/ComboManager.java' // gates with DBSagasEntity (the saga multipart chain)
-        exclude 'com/dragonminez/common/init/MainEntities.java' // 0 forge refs now (the spawn placements are neutral); the closure is the entity package wave
-        exclude 'com/dragonminez/server/dynamicgrowth/DynamicGrowthService.java' // the honest verdict: the entity-package closure
-        exclude 'com/dragonminez/server/events/players/KiSurgeService.java' // the honest verdict: the entity-package closure
-        exclude 'com/dragonminez/server/events/QuestEvents.java' // 0 forge refs now (ForgeQuestEvents delegates); the closure is the entity package wave
-        exclude 'com/dragonminez/common/combat/clash/BeamClashManager.java' // the honest verdict
-        exclude 'com/dragonminez/common/combat/clash/StrikeClash.java' // the honest verdict
-        exclude 'com/dragonminez/common/combat/util/SwordSlashManager.java' // the honest verdict
-        exclude 'com/dragonminez/common/dragonball/DragonBallPackManager.java' // the honest verdict
-        exclude 'com/dragonminez/common/dragonball/ShapedDragonRadarRecipeDefinition.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/block/custom/DragonBallBlock.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/AuraModeC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/ClaimAllQuestRewardsC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/ClaimQuestRewardC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/CombatAttackRequestC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/CombatFlyImpulseC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/CreateCharacterC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/CreateTechniqueC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/DamageCurioC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/DashC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/DeleteMasterC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/DeleteTechniqueC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/DialogueChoiceC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/DynamicGrowthToggleC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/EquipTechniqueC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/EvasionCastC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/ExecuteActionC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/FlightModeC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/FlightModeLockC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/FlyToggleC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/GrantWishC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/GravityDeviceUpdateC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/GumStruggleC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/ImportTechniqueC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/IncreaseStatC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/InstantTransmissionTapC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/InstantTransmissionTravelC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/InstantTransmissionTravelToPlayerC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/KiBlastC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/KiShareC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/MeleeAttackStartC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/MinigameInputC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/MinigameStartC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/NamekRegenC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/NPCActionC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/QuestActionC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/RacialRequestReplyC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/RacialSecondaryActionC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/RacialSlotActionC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/RequestITTargetsC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/RequestReviveTargetsC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/SelectFormC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/SelectKiWeaponC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/SelectTechniqueSlotC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/SetFlightSpeedLimitC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/SetReleaseLimitC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/SetStoryDifficultyC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/SetTrackedQuestC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/SokidanControlC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/StatsSyncC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/StrikeAttackC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/SummonPlayerShadowDummyC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/SwitchActionC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/TechniqueChargeC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/TrainingAnimationC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/TravelToPlanetC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/UnlockSagaC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/UpdateCharacterC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/UpdateCustomHairC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/UpdateSkillC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/UpdateSkinPixelsC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/UpdateStatC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/UpgradeTechniqueC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/VehicleFlightModeC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/VehicleSeatC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/WorldBossReviveC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/AfterimageVfxS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/AppearanceSyncS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/AssimilationVfxS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/BeamClashStateS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/BossTelegraphS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/BossVfxPackets.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/CandyVfxS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/ClawSlashVfxS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/DebugFileS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/DialogueResultS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/DimensionalFistS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/DimensionalShatterS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/DragonSkyS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/ImpactBurstVfxS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/InstantTransmissionVfxS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/KiBladeExtendS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/KiBurstVfxS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/KnockbackFlightS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/MeleeAnimationS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/MinigameResultS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/MinigameStartS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/OpenDialogueNodeS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/OpenITMenuS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/OpenMinigameS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/OpenQuestNPCDialogueS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/OpenRecustomizeS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/PartyInviteToastS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/PlayerAnimationsSync.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/ProgressionSyncS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/QuestActionFeedbackS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/RacialDataSyncS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/RadarSyncS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/RageScreamVfxS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/RaidMusicS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/ResourceSyncS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/ReviveTargetsS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/SagaTitleCardS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/ShockwaveVfxS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/SilentDamageS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/SkinPixelsSyncS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/StatsDeltaS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/StatsSyncS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/StoryToastS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/StrikeCinematicS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/StrikeClashHoldS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/StrikeRushS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/SwordSlashS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/SyncQuestRegistryS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/SyncSpacePodDestinationsS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/SyncWeaponRegistryS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/SyncWishesS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/TechniqueChargeSyncS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/TechniqueImportResultS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/TriggerAnimationS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/TriggerImpactFrameS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/WorldBossContributionS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/WorldBossPlayerStateS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/WorldBossResultsS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/S2C/WorldBossStateS2C.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/PartyManager.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/QuestAvailabilityChecker.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/QuestParser.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/QuestParty.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/QuestReward.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/QuestService.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/QuestTextFormatter.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/QuestUnlocks.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/rewards/AlignmentReward.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/rewards/AttributePointsReward.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/rewards/AttributesReward.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/rewards/GenericItemReward.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/rewards/KiTechniqueReward.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/rewards/SkillReward.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/rewards/TPSReward.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/rewards/TransformationReward.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/DefaultWishes.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/DragonWishRegistry.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/Wish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/AttributePointsWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/AttributesWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/ChangeDifficultyWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/ItemListWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/PassiveResetWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/ReCustomizeWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/RelocateStatsWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/ResetStoryWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/ReviveWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/SkillWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/TPSWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/WishManager.java' // the honest verdict
-        exclude 'com/dragonminez/common/dragonball/DragonBallDataPackResources.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/AcceptPartyInviteC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/BeamClashInputC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/CreatePartyC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/InvitePartyMemberC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/RejectPartyInviteC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/PartyFeedback.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/PlayerQuestData.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/Quest.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/QuestDataMigrations.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/QuestRewardRegistry.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/rewards/CommandReward.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/rewards/ItemReward.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/rewards/PlaceholderReward.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/CommandWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/ItemWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/wish/wishes/MultiItemWish.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/KickPartyMemberC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/LeavePartyC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/QuestRegistry.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/QuestUnlockOrder.java' // the honest verdict
-        exclude 'com/dragonminez/common/quest/Saga.java' // the honest verdict
-        exclude 'com/dragonminez/common/dragonball/DragonBallDefinitions.java'
-        exclude 'com/dragonminez/common/dragonball/DragonDefinitionReloadListener.java'
-        exclude 'com/dragonminez/common/dragonball/DragonRadarDefinition.java'
-        exclude 'com/dragonminez/common/dragonball/DragonRadarRecipeDefinition.java'
-        exclude 'com/dragonminez/common/network/C2S/ReserveFirstHotbarSlotC2S.java'
-        exclude 'com/dragonminez/common/quest/objectives/KillObjective.java'
-        exclude 'com/dragonminez/common/quest/objectives/SparObjective.java'
-        exclude 'com/dragonminez/common/dragonball/DragonBallSetDefinition.java'
-        exclude 'com/dragonminez/common/dragonball/DragonDefinition.java'
+        exclude 'com/dragonminez/common/combat/util/FabricKiTerrainDestructionEvents.java' // the unit rule
     }
 }
 } else {
