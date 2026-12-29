@@ -1,18 +1,22 @@
 package com.dragonminez.common.util;
 
 import com.dragonminez.common.config.FormConfig;
-import com.dragonminez.common.stats.character.Character;
 import com.google.gson.Gson;
 
+import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Map;
-import java.util.WeakHashMap;
 
 public final class FusionAppearance {
 	private static final Gson GSON = new Gson();
 	private static final float FORM_COLOR_WEIGHT = 0.5f;
-	private static final int MAX_ENTRIES_PER_CHARACTER = 32;
-	private static final Map<Character, Map<FormConfig.FormData, Entry>> CACHE = new WeakHashMap<>();
+	private static final int MAX_ENTRIES_PER_VISUALS = 32;
+	private static final Map<CharacterVisuals, Map<FormConfig.FormData, Entry>> CACHE = new HashMap<>();
+
+	/** The character's visual state, extracted by the caller so this class holds no Character reference. */
+	public record CharacterVisuals(String raceName, String bodyColor, String bodyColor2, String bodyColor3,
+			String hairColor, String auraColor) {
+	}
 
 	private record Entry(String signature, FormConfig.FormData presented) {
 	}
@@ -20,30 +24,30 @@ public final class FusionAppearance {
 	private FusionAppearance() {
 	}
 
-	public static FormConfig.FormData present(Character character, String group, FormConfig.FormData raw) {
-		if (raw == null || character == null) return raw;
+	public static FormConfig.FormData present(CharacterVisuals visuals, String group, FormConfig.FormData raw) {
+		if (raw == null || visuals == null) return raw;
 		boolean foreign = FusionForms.isQualified(group);
-		String signature = character.getRaceName() + '|' + character.getBodyColor() + '|' + character.getBodyColor2() + '|'
-				+ character.getBodyColor3() + '|' + character.getHairColor() + '|' + character.getAuraColor() + '|' + foreign;
+		String signature = visuals.raceName() + '|' + visuals.bodyColor() + '|' + visuals.bodyColor2() + '|'
+				+ visuals.bodyColor3() + '|' + visuals.hairColor() + '|' + visuals.auraColor() + '|' + foreign;
 
 		synchronized (CACHE) {
-			Map<FormConfig.FormData, Entry> entries = CACHE.computeIfAbsent(character, key -> new IdentityHashMap<>());
+			Map<FormConfig.FormData, Entry> entries = CACHE.computeIfAbsent(visuals, key -> new IdentityHashMap<>());
 			Entry entry = entries.get(raw);
 			if (entry != null && entry.signature().equals(signature)) return entry.presented();
-			if (entries.size() >= MAX_ENTRIES_PER_CHARACTER) entries.clear();
-			FormConfig.FormData presented = build(character, raw, foreign);
+			if (entries.size() >= MAX_ENTRIES_PER_VISUALS) entries.clear();
+			FormConfig.FormData presented = build(visuals, raw, foreign);
 			entries.put(raw, new Entry(signature, presented));
 			return presented;
 		}
 	}
 
-	private static FormConfig.FormData build(Character character, FormConfig.FormData raw, boolean foreign) {
+	private static FormConfig.FormData build(CharacterVisuals visuals, FormConfig.FormData raw, boolean foreign) {
 		FormConfig.FormData copy = GSON.fromJson(GSON.toJson(raw), FormConfig.FormData.class);
-		copy.setBodyColor1(blend(character.getBodyColor(), raw.getBodyColor1()));
-		copy.setBodyColor2(blend(character.getBodyColor2(), raw.getBodyColor2()));
-		copy.setBodyColor3(blend(character.getBodyColor3(), raw.getBodyColor3()));
-		copy.setHairColor(blend(character.getHairColor(), raw.getHairColor()));
-		copy.setAuraColor(blend(character.getAuraColor(), raw.getAuraColor()));
+		copy.setBodyColor1(blend(visuals.bodyColor(), raw.getBodyColor1()));
+		copy.setBodyColor2(blend(visuals.bodyColor2(), raw.getBodyColor2()));
+		copy.setBodyColor3(blend(visuals.bodyColor3(), raw.getBodyColor3()));
+		copy.setHairColor(blend(visuals.hairColor(), raw.getHairColor()));
+		copy.setAuraColor(blend(visuals.auraColor(), raw.getAuraColor()));
 
 		if (foreign) {
 			copy.setHairType("");

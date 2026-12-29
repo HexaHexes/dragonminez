@@ -586,7 +586,8 @@ public class TransformationsHelper {
 	public static FormConfig.FormData presentNextForm(StatsData statsData) {
 		FormConfig.FormData next = getNextAvailableForm(statsData);
 		if (next == null || !statsData.getCharacter().isFused()) return next;
-		return FusionAppearance.present(statsData.getCharacter(), getTransformTargetGroup(statsData), next);
+        var visuals = new FusionAppearance.CharacterVisuals(statsData.getCharacter().getRaceName(), statsData.getCharacter().getBodyColor(), statsData.getCharacter().getBodyColor2(), statsData.getCharacter().getBodyColor3(), statsData.getCharacter().getHairColor(), statsData.getCharacter().getAuraColor());
+        return FusionAppearance.present(visuals, getTransformTargetGroup(statsData), next);
 	}
 
 	public static FormConfig.FormData presentNextStackForm(StatsData statsData) {
@@ -594,7 +595,8 @@ public class TransformationsHelper {
 		if (next == null || !statsData.getCharacter().isFused()) return next;
 		var character = statsData.getCharacter();
 		String group = character.hasActiveStackForm() ? character.getActiveStackFormGroup() : character.getSelectedStackFormGroup();
-		return FusionAppearance.present(character, group, next);
+        var visuals = new FusionAppearance.CharacterVisuals(character.getRaceName(), character.getBodyColor(), character.getBodyColor2(), character.getBodyColor3(), character.getHairColor(), character.getAuraColor());
+        return FusionAppearance.present(visuals, group, next);
 	}
 
 	public static FormConfig.FormData getNextFormCandidate(StatsData statsData) {

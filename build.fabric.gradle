@@ -1092,7 +1092,6 @@ sourceSets.main {
         exclude 'com/dragonminez/common/stats/character/Stats.java'
         exclude 'com/dragonminez/common/stats/FormTransition.java'
         exclude 'com/dragonminez/common/stats/FusedData.java'
-        exclude 'com/dragonminez/common/stats/techniques/TechniqueDispatcher.java'
         exclude 'com/dragonminez/common/init/entities/ai/IncomingThreat.java'
         exclude 'com/dragonminez/common/init/entities/ai/PlayerRead.java'
         exclude 'com/dragonminez/common/init/entities/ai/SkillEconomy.java'
@@ -1137,11 +1136,6 @@ sourceSets.main {
         exclude 'com/dragonminez/common/racial/RacialStatUtil.java'
         exclude 'com/dragonminez/common/stats/DynamicGrowthHooks.java'
         exclude 'com/dragonminez/common/stats/StatsServerBridge.java'
-        exclude 'com/dragonminez/common/stats/techniques/EvasionAttackData.java'
-        exclude 'com/dragonminez/common/stats/techniques/KiAttackData.java'
-        exclude 'com/dragonminez/common/stats/techniques/ReviveTechniqueData.java'
-        exclude 'com/dragonminez/common/stats/techniques/StrikeAttackData.java'
-        exclude 'com/dragonminez/common/stats/techniques/TechniqueData.java'
         exclude 'com/dragonminez/common/init/entities/goals/NamekDefendVillageGoal.java'
         exclude 'com/dragonminez/common/init/entities/goals/VillageAlertSystem.java'
         exclude 'com/dragonminez/common/network/C2S/AuraModeC2S.java'
@@ -1190,8 +1184,6 @@ sourceSets.main {
         exclude 'com/dragonminez/common/network/S2C/StrikeRushS2C.java'
         exclude 'com/dragonminez/common/network/S2C/TechniqueChargeSyncS2C.java'
         exclude 'com/dragonminez/common/network/S2C/TriggerAnimationS2C.java'
-        exclude 'com/dragonminez/common/stats/techniques/PredefinedTechniques.java'
-        exclude 'com/dragonminez/common/stats/techniques/Techniques.java'
         exclude 'com/dragonminez/common/network/C2S/RequestReviveTargetsC2S.java'
         exclude 'com/dragonminez/common/stats/FabricStatsServerBridge.java' // the unit rule
         exclude 'com/dragonminez/common/stats/FabricStatsStorage.java' // the unit rule
@@ -1228,6 +1220,14 @@ sourceSets.main {
         exclude 'com/dragonminez/common/util/GodRitualHelper.java'
         exclude 'com/dragonminez/common/stats/character/AppearanceValidator.java'
         exclude 'com/dragonminez/common/stats/character/EntityStatDebuffs.java'
+        exclude 'com/dragonminez/common/stats/techniques/EvasionAttackData.java'
+        exclude 'com/dragonminez/common/stats/techniques/KiAttackData.java'
+        exclude 'com/dragonminez/common/stats/techniques/ReviveTechniqueData.java'
+        exclude 'com/dragonminez/common/stats/techniques/StrikeAttackData.java'
+        exclude 'com/dragonminez/common/stats/techniques/TechniqueData.java'
+        exclude 'com/dragonminez/common/stats/techniques/TechniqueDispatcher.java'
+        exclude 'com/dragonminez/common/stats/techniques/PredefinedTechniques.java'
+        exclude 'com/dragonminez/common/stats/techniques/Techniques.java'
     }
 }
 } else {

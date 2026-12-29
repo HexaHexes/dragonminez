@@ -7,7 +7,6 @@ import com.dragonminez.common.config.RaceCharacterConfig;
 import com.dragonminez.common.events.DMZBus;
 import com.dragonminez.common.events.DMZEvent;
 import com.dragonminez.common.hair.CustomHair;
-import com.dragonminez.common.hair.HairManager;
 import com.dragonminez.common.hair.HairPresets;
 import com.dragonminez.common.hair.HairStyleSlot;
 import com.dragonminez.common.racial.RacialContext;
@@ -19,7 +18,6 @@ import com.dragonminez.common.stats.extras.UsedForms;
 import com.dragonminez.common.init.MainSounds;
 import com.dragonminez.common.util.FusionAppearance;
 import com.dragonminez.common.util.FusionForms;
-import com.dragonminez.common.util.FusionTraits;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.core.BlockPos;
@@ -33,6 +31,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -319,7 +318,7 @@ public class Character {
 	}
 
 	public CustomHair emptyHair() {
-		return HairManager.getPresetStyle(HairPresets.BALD_PRESET_ID, HairStyleSlot.BASE);
+        return HairPresets.get(HairPresets.BALD_PRESET_ID, HairStyleSlot.BASE);
 	}
 
 	public CustomHair getOwnHairStyle(HairStyleSlot slot) {
@@ -338,7 +337,7 @@ public class Character {
 		FusedData fused = fusedData();
 		CustomHair fusedStyle = fused != null ? fused.getHairStyle(slot) : null;
 		if (fusedStyle != null) return fusedStyle;
-		if (this.hairId > 0) return HairManager.getPresetStyle(this.hairId, slot);
+        if (this.hairId > 0) return HairPresets.get(this.hairId, slot);
 		return resolveOwnStyle(hairStyles, slot);
 	}
 
@@ -348,7 +347,23 @@ public class Character {
 
 	public boolean rendersHair() {
 		FusedData fused = fusedData();
-		return fused != null ? fused.hasHair() : HairManager.canUseHair(this);
+        return fused != null ? fused.hasHair() : canUseHair();
+    }
+
+    /** The race/config hair permission (the logic moved out of HairManager - the cycle break). */
+    private boolean canUseHair() {
+        if (this == null) return false;
+        String race = getRace().toLowerCase(Locale.ROOT);
+        for (String defaultRace : DEFAULT_HAIR_RACES) {
+            if (race.equals(defaultRace)) return true;
+        }
+        RaceCharacterConfig config = ConfigManager.getRaceCharacter(race);
+        if (config != null && config.getHeadBones() != null) {
+            for (String bone : config.getHeadBones()) {
+                if (bone.equals("hair")) return true;
+            }
+        }
+        return false;
 	}
 
 	public boolean hasVisibleHair() {
@@ -426,7 +441,7 @@ public class Character {
 		RaceCharacterConfig raceConfig = ConfigManager.getRaceCharacter(getRaceName());
 		if (raceConfig == null || Boolean.TRUE.equals(raceConfig.getUseVanillaSkin())) return 0;
 		String baseKey = Boolean.TRUE.equals(raceConfig.hasCustomModel()) ? raceConfig.getCustomModel() : getRaceName();
-		return FusionTraits.modelFamily(baseKey).equals("human") ? 1 : 0;
+        return modelFamily(baseKey).equals("human") ? 1 : 0;
 	}
 
 	public Float[] getModelScaling() {
@@ -735,7 +750,7 @@ public class Character {
 	public FormConfig.FormData getActiveFormData() {
 		if (!hasActiveForm()) return null;
 		FormConfig.FormData raw = ConfigManager.getForm(getRaceName(), activeFormGroup, activeForm);
-		return isFused() ? FusionAppearance.present(this, activeFormGroup, raw) : raw;
+        return isFused() ? FusionAppearance.present(characterVisuals(), activeFormGroup, raw) : raw;
 	}
 
 	public boolean isFused() {
@@ -842,7 +857,7 @@ public class Character {
 	public FormConfig.FormData getActiveStackFormData() {
 		if (!hasActiveStackForm()) return null;
 		FormConfig.FormData raw = ConfigManager.getStackForm(activeStackFormGroup, activeStackForm);
-		return isFused() ? FusionAppearance.present(this, activeStackFormGroup, raw) : raw;
+        return isFused() ? FusionAppearance.present(characterVisuals(), activeStackFormGroup, raw) : raw;
 	}
 
 	public boolean areExtraHeadBonesEnabled() {
@@ -938,4 +953,25 @@ public class Character {
 		this.demonEyeGrowth = other.demonEyeGrowth;
 		updateOozaruCache();
 	}
+
+    /** The model family for a form key (the logic moved out of FusionTraits - the cycle break). */
+    private static String modelFamily(String key) {
+        if (key == null || key.isEmpty()) return "human";
+        String k = key.toLowerCase(Locale.ROOT);
+        if (k.startsWith("oozaru")) return "oozaru";
+        if (k.startsWith("namekian")) return "namekian";
+        if (k.startsWith("frostdemon")) return "frostdemon";
+        if (k.startsWith("bioandroid")) return "bioandroid";
+        if (k.startsWith("majin") || k.startsWith("janemba")) return "majin";
+        if (k.startsWith("human") || k.startsWith("saiyan") || k.contains("ssj4d") || k.contains("ssj4gt")
+                || k.startsWith("buffed") || k.equals("4arms") || k.equals("glinddark")) return "human";
+        return "custom";
+    }
+
+    /** The visual snapshot for the fusion-appearance cache (the value-based key). */
+    private FusionAppearance.CharacterVisuals characterVisuals() {
+        return new FusionAppearance.CharacterVisuals(getRaceName(), getBodyColor(), getBodyColor2(), getBodyColor3(), getHairColor(), getAuraColor());
+    }
+
+    private static final String[] DEFAULT_HAIR_RACES = {"saiyan", "human", "half_saiyan"};
 }
