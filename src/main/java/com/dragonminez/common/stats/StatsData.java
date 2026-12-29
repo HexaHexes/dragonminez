@@ -9,6 +9,7 @@ import com.dragonminez.common.hair.CustomHair;
 import com.dragonminez.common.init.MainAttributes;
 import com.dragonminez.common.init.MainEnchants;
 import com.dragonminez.common.config.FormConfig;
+import com.dragonminez.common.config.GeneralServerConfig;
 import com.dragonminez.common.config.RaceCharacterConfig;
 import com.dragonminez.common.config.RaceStatsConfig;
 import com.dragonminez.common.config.TpBoost;
@@ -16,7 +17,7 @@ import com.dragonminez.common.config.TpSource;
 import com.dragonminez.common.init.MainEffects;
 import com.dragonminez.common.quest.PlayerQuestData;
 import com.dragonminez.common.racial.RacialData;
-import com.dragonminez.common.racial.impl.GlindDivinity;
+import com.dragonminez.common.racial.RacialSkillIds;
 import com.dragonminez.common.stats.character.*;
 import com.dragonminez.common.stats.character.Character;
 import com.dragonminez.common.stats.extras.DynamicGrowthData;
@@ -388,7 +389,7 @@ public class StatsData {
 		double actionMod = (player != null && player.getPersistentData().contains("dmz_stamina_regen_mod"))
 				? player.getPersistentData().getDouble("dmz_stamina_regen_mod") : 1.0;
 
-		double regenPerSecond = (sp5 / 5.0) * meditationBonus * enchMult * regenMultiplier * actionMod * GlindDivinity.regenMultiplier(this) * secondaryStatEffects.getMultiplier(SecondaryStatEffects.STM_REGEN);
+		double regenPerSecond = (sp5 / 5.0) * meditationBonus * enchMult * regenMultiplier * actionMod * glindRegenMultiplier() * secondaryStatEffects.getMultiplier(SecondaryStatEffects.STM_REGEN);
 		return StatsServerBridge.get().applyStaminaRegenMultiplier(player, regenPerSecond);
 	}
 
@@ -411,7 +412,7 @@ public class StatsData {
 		if (adjustedHealthDrain > 0.0) regenMultiplier = Math.max(0.0, 1.0 - (adjustedHealthDrain / 10.0));
 		else if (adjustedHealthDrain < 0.0) regenMultiplier = 1.0 + Math.abs(adjustedHealthDrain);
 
-		return (hp5 / 5.0) * enchMult * regenMultiplier * GlindDivinity.regenMultiplier(this) * secondaryStatEffects.getMultiplier(SecondaryStatEffects.HP_REGEN);
+		return (hp5 / 5.0) * enchMult * regenMultiplier * glindRegenMultiplier() * secondaryStatEffects.getMultiplier(SecondaryStatEffects.HP_REGEN);
 	}
 
 	public double getEnergyRegenPerSecond(boolean activeCharging) {
@@ -450,7 +451,24 @@ public class StatsData {
 			energyChange += StatsServerBridge.get().applyKiRegenMultiplier(player, baseRegenPerSecond) * androidRegenMult;
 		}
 
-		return energyChange * GlindDivinity.regenMultiplier(this) * secondaryStatEffects.getMultiplier(SecondaryStatEffects.ENE_REGEN);
+		return energyChange * glindRegenMultiplier() * secondaryStatEffects.getMultiplier(SecondaryStatEffects.ENE_REGEN);}
+
+	/**
+	 * The Glind Divinity regen multiplier, evaluated from this stats object's race
+	 * and the config layer (the logic moved out of {@code GlindDivinity} so the
+	 * stats roots do not depend on the racial impl classes - the cycle break,
+	 * issue #106).
+	 */
+	private double glindRegenMultiplier() {
+		GeneralServerConfig.RacialSkillsConfig racial = ConfigManager.getServerConfig().getRacialSkills();
+		if (!Boolean.TRUE.equals(racial.getEnableRacialSkills()) || !Boolean.TRUE.equals(racial.getGlind().getEnabled())) {
+			return 1.0;
+		}
+		RaceCharacterConfig race = ConfigManager.getRaceCharacter(getCharacter().getRaceName());
+		if (race == null || !RacialSkillIds.GLIND_DIVINITY.equals(race.getRacialSkill())) {
+			return 1.0;
+		}
+		return racial.getGlind().getRegenMultiplier();
 	}
 
 	public float getMaxPoise() {

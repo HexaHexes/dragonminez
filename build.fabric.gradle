@@ -1213,20 +1213,20 @@ sourceSets.main {
         exclude 'com/dragonminez/common/network/NetworkHandler.java' // the honest verdict
         exclude 'com/dragonminez/common/stats/character/AppearanceValidator.java' // the honest verdict
         exclude 'com/dragonminez/common/stats/character/EntityStatDebuffs.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/entities/animal/DinoFlyEntity.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/entities/animal/DinoGlobalEntity.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/entities/animal/GiantFishEntity.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/entities/redribbon/RedRibbonEntity.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/VehicleFlightModeC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/network/C2S/VehicleSeatC2S.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/entities/animal/Dino1Entity.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/entities/animal/Dino2Entity.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/entities/animal/DinoKidEntity.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/entities/animal/NamekFrogEntity.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/entities/animal/SabertoothEntity.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/entities/redribbon/BanditEntity.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/entities/redribbon/RedRibbonSoldierEntity.java' // the honest verdict
-        exclude 'com/dragonminez/common/init/entities/redribbon/RobotEntity.java' // the honest verdict
+        exclude 'com/dragonminez/common/init/entities/animal/DinoFlyEntity.java'
+        exclude 'com/dragonminez/common/init/entities/animal/DinoGlobalEntity.java'
+        exclude 'com/dragonminez/common/init/entities/animal/GiantFishEntity.java'
+        exclude 'com/dragonminez/common/init/entities/redribbon/RedRibbonEntity.java'
+        exclude 'com/dragonminez/common/network/C2S/VehicleFlightModeC2S.java'
+        exclude 'com/dragonminez/common/network/C2S/VehicleSeatC2S.java'
+        exclude 'com/dragonminez/common/init/entities/animal/Dino1Entity.java'
+        exclude 'com/dragonminez/common/init/entities/animal/Dino2Entity.java'
+        exclude 'com/dragonminez/common/init/entities/animal/DinoKidEntity.java'
+        exclude 'com/dragonminez/common/init/entities/animal/NamekFrogEntity.java'
+        exclude 'com/dragonminez/common/init/entities/animal/SabertoothEntity.java'
+        exclude 'com/dragonminez/common/init/entities/redribbon/BanditEntity.java'
+        exclude 'com/dragonminez/common/init/entities/redribbon/RedRibbonSoldierEntity.java'
+        exclude 'com/dragonminez/common/init/entities/redribbon/RobotEntity.java'
         exclude 'com/dragonminez/common/init/entities/animal/NamekFrogGinyuEntity.java'
     }
 }
