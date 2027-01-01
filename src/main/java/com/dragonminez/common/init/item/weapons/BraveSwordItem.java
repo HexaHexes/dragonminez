@@ -3,8 +3,8 @@ package com.dragonminez.common.init.item.weapons;
 import com.dragonminez.common.init.item.weapons.render.BraveSwordRenderer;
 import java.util.function.Consumer;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import software.bernie.geckolib.animatable.GeoItem;
-import software.bernie.geckolib.animatable.client.RenderProvider;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.util.GeckoLibUtil;
@@ -23,14 +23,18 @@ public class BraveSwordItem extends WeaponItem implements GeoItem {
 	}
 
 	@Override
-	public void createRenderer(Consumer<Object> consumer) {
-		consumer.accept(new RenderProvider() {
+	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+		consumer.accept(new IClientItemExtensions() {
 
-			private final BraveSwordRenderer renderer = new BraveSwordRenderer();
+			private BraveSwordRenderer renderer;
 
 			@Override
 			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-				return renderer;
+				if (this.renderer == null)
+					this.renderer = new BraveSwordRenderer();
+
+				return this.renderer;
+
 			}
 		});
 	}
