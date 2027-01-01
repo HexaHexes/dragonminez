@@ -4,7 +4,8 @@ import com.google.gson.JsonSyntaxException;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+
 import com.dragonminez.common.init.registry.RLCompat;
 
 /**

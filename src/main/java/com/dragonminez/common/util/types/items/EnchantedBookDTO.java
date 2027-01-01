@@ -9,7 +9,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 
-import java.util.Map;
+import java.util.Map;
+
 import com.dragonminez.common.init.registry.RLCompat;
 
 /**

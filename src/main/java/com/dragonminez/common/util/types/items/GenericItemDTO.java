@@ -12,7 +12,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * A plain item stack described in JSON: an id and a count.
@@ -82,7 +81,7 @@ public class GenericItemDTO {
 			LogUtil.warn(Env.COMMON, "{} has no item id, skipping.", this.getClass().getSimpleName());
 			return null;
 		}
-		if (!ForgeRegistries.ITEMS.containsKey(this.itemId)) {
+		if (!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(this.itemId)) {
 			LogUtil.warn(Env.COMMON, "Unknown item '{}', skipping.", this.itemId);
 			return null;
 		}

@@ -5,7 +5,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.List;
+import java.util.List;
+
 import com.dragonminez.common.init.registry.RLCompat;
 
 @Getter
