@@ -29,7 +29,7 @@ public final class EntityStatDebuffs {
 		String key = stat.toUpperCase();
 		if (!SUPPORTED.contains(key)) return;
 
-		CompoundTag data = entity.getPersistentData();
+		CompoundTag data = com.dragonminez.common.init.registry.EntityDataAccess.get().getPersistentData(entity);
 		long now = entity.level().getGameTime();
 		boolean active = data.getLong(untilKey(key)) > now;
 
@@ -41,13 +41,13 @@ public final class EntityStatDebuffs {
 	public static double getMultiplier(LivingEntity entity, String stat) {
 		if (entity == null || stat == null) return 1.0;
 		String key = stat.toUpperCase();
-		CompoundTag data = entity.getPersistentData();
+		CompoundTag data = com.dragonminez.common.init.registry.EntityDataAccess.get().getPersistentData(entity);
 		if (data.getLong(untilKey(key)) <= entity.level().getGameTime()) return 1.0;
 		return Math.max(0.0, 1.0 + data.getDouble(factorKey(key)));
 	}
 
 	public static boolean hasDebuff(LivingEntity entity, String stat) {
 		if (entity == null || stat == null) return false;
-		return entity.getPersistentData().getLong(untilKey(stat.toUpperCase())) > entity.level().getGameTime();
+		return com.dragonminez.common.init.registry.EntityDataAccess.get().getPersistentData(entity).getLong(untilKey(stat.toUpperCase())) > entity.level().getGameTime();
 	}
 }

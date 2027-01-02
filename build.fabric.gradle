@@ -1216,7 +1216,6 @@ sourceSets.main {
         exclude 'com/dragonminez/common/stats/FabricStatsStorage.java' // the unit rule (re-gated until the gson/dragonball chain frees)
         exclude 'com/dragonminez/common/stats/FabricStatsServerBridge.java' // ditto
         exclude 'com/dragonminez/common/stats/character/AppearanceValidator.java' // Character's members invisible across the generated-tree boundary (the lombok/processing order investigation)
-        exclude 'com/dragonminez/common/stats/character/EntityStatDebuffs.java' // getPersistentData is forge-only - the EntityDataAccess seam pending
         exclude 'com/dragonminez/common/init/item/weapons/BraveSwordItem.java' // the forge IClientItemExtensions hook: the loader-split needs the stonecutter conditionals (the client-render wave)
     }
 }
